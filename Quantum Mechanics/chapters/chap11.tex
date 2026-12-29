@@ -3,14 +3,14 @@
 
 \section{密度算符与混合态}
 
-上一章的双光子实验统计的是两个输出端各收到一个光子的次数。若只测量其中一路，怎样描述这一路的量子态？
-先看一个较简单的问题。设自旋制备装置每次以相等概率输出 $\ket{+z}$ 或 $\ket{-z}$，实验者没有记录每次选了哪一种。
+上一章的双光子实验把两端的计数配对。若只保留一个输出端的记录，就要把另一端各种可能的结果对计数的贡献加起来。
+制备时也会遇到类似的情形。设自旋制备装置每次以相等概率输出 $\ket{+z}$ 或 $\ket{-z}$，实验者没有记录每次选了哪一种。
 沿 $z$ 轴测量时，正负读数各占一半，与每次都制备 $\ket{+x}$ 的情形相同。改沿 $x$ 轴测量，随机制备的束流仍是正负各半，$\ket{+x}$ 束却全给正读数。
 
-一般地，设装置以概率 $p_r$ 制备 $\ket{\psi_r}$。对这一制备，粒子从分析器的 $\ket a$ 出口通过的概率为 $\abs{\braket{a}{\psi_r}}^2$。对各种制备取加权平均，便得到总通过率，
+一般地，设装置以概率 $p_r$ 制备 $\ket{\psi_r}$。若这次制备的是 $\ket{\psi_r}$，粒子从分析器的 $\ket a$ 出口出来的概率就是 $\abs{\braket{a}{\psi_r}}^2$。按 $p_r$ 加权求和，便得到总通过率，
 \begin{equation}
     \P(A = a) = \sum_r p_r\abs{\braket{a}{\psi_r}}^2
-        = \mel{a}{\sum_rp_r\ketbra{\psi_r}{\psi_r}}{a}.
+        = \Bigmel{a}{\sum_r p_r\ketbra{\psi_r}{\psi_r}}{a}.
 \end{equation}
 右端夹在 $\bra a$ 和 $\ket a$ 之间的算符只取决于制备，称为密度算符 $\op\rho$。改变分析方向，只需换入相应的 $\ket a$。
 
@@ -20,11 +20,10 @@
     \qquad
     \op{\rho}_{+x} \longleftrightarrow \frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}.
 \end{equation}
-这里的 $+$、$-$ 是 $z$ 基的行列标号。例如 $\rho_{+-} = \mel{+z}{\op{\rho}}{-z}$ 是一个复数。两种制备的对角元相同，沿 $z$ 轴测量都给出两端各半。对任意两态密度算符，
-把$\bra{+x} = (\bra{+z} + \bra{-z})/\sqrt2$从左乘、$\ket{+x}$从右乘，
-得到 $\P(+x) = (\rho_{++} + \rho_{--} + \rho_{+-} + \rho_{-+})/2$。
-混合束的这个概率是$1/2$，纯$\ket{+x}$束为1。
-用同一组基描述时，非对角元保留了在另一方向可以读出的相干信息。
+在 $z$ 基中，两个矩阵的对角元都是 $1/2$，所以沿 $z$ 轴测量时两束原子都给出正、负各半的结果。改测 $x$，非对角元也会影响计数。
+记 $\rho_{+-} = \mel{+z}{\op\rho}{-z}$，其余矩阵元同理。把 $\ket{+x} = (\ket{+z} + \ket{-z})/\sqrt2$ 代入 $\P(+x) = \mel{+x}{\op\rho}{+x}$，得到
+$\P(+x) = (\rho_{++} + \rho_{--} + \rho_{+-} + \rho_{-+})/2$。
+混合束的两个非对角元都为零，故 $\P(+x) = 1/2$。纯 $\ket{+x}$ 束的两个非对角元都是 $1/2$，故 $\P(+x) = 1$。
 
 \begin{definition}{密度算符与迹}{qm-density}
     密度算符(density operator) $\op{\rho}$是正的、迹为1的算符。
@@ -32,16 +31,17 @@
     \begin{equation}
         \tr \op{A} = \sum_a\mel{a}{\op{A}}{a}.
     \end{equation}
-    迹直接以算符为输入，在有限维对所有算符有定义，在无限维可取迹类算符为定义域。迹与所选基底无关。对有限维算符，或一个迹类算符与一个有界算符，满足循环性质 $\tr(\op{A}\op{B}) = \tr(\op{B}\op{A})$。
+    这个和与所选基底无关。在有限维空间中，每个算符都有迹。在无限维空间中，下文只对迹类算符取迹。若两个算符都是有限维的，或者其中一个是迹类算符、另一个有界，迹就满足循环性质 $\tr(\op{A}\op{B}) = \tr(\op{B}\op{A})$。
     正性(positivity) $\op{\rho} \geq 0$指每个$\ket{u}$都满足$\mel{u}{\op{\rho}}{u} \geq 0$。
 \end{definition}
 
-若以经典概率$p_r$制备$\ket{\psi_r}$，忽略制备标签，定义密度算符
+若以概率 $p_r$ 制备 $\ket{\psi_r}$，忽略制备标签，就用各纯态投影的加权平均定义密度算符
 \begin{equation}
-    \op{\rho} = \sum_rp_r\ketbra{\psi_r}{\psi_r},\qquad
-    \op{\rho} \geq 0,\quad\tr\op{\rho} = 1.
+    \op{\rho} = \sum_r p_r\ketbra{\psi_r}{\psi_r}.
 \end{equation}
-设 $\op\Pi_a$ 为可观测量 $\op A$ 对应于本征值 $a$ 的正交投影。先取有界的 $\op A$，平均读数和测得 $a$ 的概率分别为
+每个一维投影都正半定，迹为 $1$，故其加权平均也满足 $\op\rho \geq 0$ 和 $\tr\op\rho = 1$。
+
+设 $\op A$ 是有界可观测量，$\op\Pi_a$ 是读数 $a$ 对应的正交投影。平均读数和测得 $a$ 的概率分别为
 \begin{subequations}
     \begin{align}
         \ave{\op{A}} &= \tr(\op{\rho}\op{A}),\\
@@ -73,20 +73,19 @@
 等号只有在一个$\lambda_j = 1$、其余为零时成立，
 这时$\op{\rho}$就是一维投影。
 
-两态系统的密度算符可以唯一写成
+同一台装置反复制备自旋 $1/2$ 粒子，分三批沿 $x,y,z$ 轴测量。每批统计正、负出口的粒子数之差，再除以总数。这样估计出的三个概率差就足以预言沿任意方向测量的结果分布。
+
+迹为 $1$ 的二阶 Hermite 矩阵还剩三个实参数，即两个对角元之差和一个非对角元的实部、虚部。用单位矩阵和三个 Pauli 矩阵作基底，两态系统的密度算符可以唯一写成
 \begin{equation}
     \op{\rho} = \frac12(\one + \bm r \cdot \opbm{\sigma}),\qquad \abs{\bm r} \leq 1.
 \end{equation}
-本征值为$(1 \pm \abs{\bm r})/2$，故所有物理态都在 Bloch 球内或球面上，纯态恰在球面。
-
-$\bm r = (r_x,r_y,r_z)$称为 Bloch 向量，其分量由自旋测量确定，
+归一化条件固定了 $\one$ 的系数为 $1/2$。利用 $\tr(\op\sigma_i\op\sigma_j) = 2\delta_{ij}$，可得 Bloch 向量 $\bm r = (r_x,r_y,r_z)$ 的三个分量
 \begin{equation}
     r_i = \tr(\op{\rho}\op{\sigma}_i) = \ave{\op{\sigma}_i}.
 \end{equation}
-因为 $\one,\op{\sigma}_x,\op{\sigma}_y,\op{\sigma}_z$ 在实系数下张成两态系统的全部自伴算符，
-迹为1固定了$\one$的系数为$1/2$。
-其余三个系数由$\tr(\op{\sigma}_i\op{\sigma}_j) = 2\delta_{ij}$读出。
-由于 $\bm r \cdot \opbm{\sigma}$ 的迹为零，平方又等于 $\abs{\bm r}^2\one$，它的本征值为 $\pm\abs{\bm r}$。加上单位算符再除以二，便得到 $\op\rho$ 的两个本征值。
+这正是沿各轴测得的正、负出口概率之差。沿任意单位向量 $\bm n$ 测量时，概率之差就是 $\bm n \cdot \bm r$，所以正出口的概率为 $(1 + \bm n \cdot \bm r)/2$。
+
+由于 $\bm r \cdot \opbm{\sigma}$ 的迹为零，平方又等于 $\abs{\bm r}^2\one$，它的本征值为 $\pm\abs{\bm r}$。加上单位算符再除以二，得到 $\op\rho$ 的本征值 $(1 \pm \abs{\bm r})/2$。两者都不能为负，故所有物理态都在 Bloch 球内或球面上，纯态恰在球面。
 
 对封闭系统，$\op{\rho}(t) = \op{U}(t)\op{\rho}(0)\op{U}\adjoint(t)$，求导便得von Neumann方程
 \begin{equation}
@@ -94,16 +93,18 @@ $\bm r = (r_x,r_y,r_z)$称为 Bloch 向量，其分量由自旋测量确定，
 \end{equation}
 幺正演化保持$\op{\rho}$的本征值，所以保持纯度(purity)和熵(entropy)。
 当 Hamilton 算符不显含时间时，满足$[\op{H},\op{\rho}] = 0$的态是平稳态，可以是混合态；
-能量基中的非对角元以相应能量差频率变化，简并态间的相干也可以保持不变。
+一般而言，在能量基中，第 $m$ 行、第 $n$ 列的矩阵元随时间乘上 $\e^{-\i(E_m - E_n)t/\hbar}$。若两态简并，这个因子就恒为一，因此平稳态也可以有非零的非对角元。
 
 \section{部分迹与约化密度算符}
-上节的混合态来自舍去制备标签。设两台分析器分别测量联合系统的两端 $\subsysA,\subsysB$。
-若只保留 $\subsysA$ 端的记录，将联合计数表中 $a$ 相同的各项相加，就得到边缘概率 $p_{\subsysA}(a)$。
-要预言转动 $\subsysA$ 分析器后的计数，还需要找出对每一种测量方向都适用的局部密度算符。
+上节中，即使每次都制备了纯态，只要不记录制备的是哪一种，描述整束粒子就可能需要混合态。还有一种情形，即使知道两个粒子的联合纯态，单独看其中一个粒子时，也可能得到混合态。
+设两台分析器分别测量 $\subsysA,\subsysB$ 两端的粒子。只看 $\subsysA$ 端时，把所有 $a$ 相同的联合概率相加，就得到边缘概率 $p_{\subsysA}(a)$。转动 $\subsysA$ 端的分析器后，原先的联合概率一般不足以预言新方向上的计数，还需要各振幅之间的相对相位。
 
 在 $\subsysA,\subsysB$ 两端各选一组正交归一基，按先 $\subsysA$ 后 $\subsysB$ 的次序组成乘积基 $\ket{a,b} = \ket{a}_{\subsysA} \otimes \ket{b}_{\subsysB}$。任意联合纯态都可在这组基中展开，
 \begin{equation}\label{eq:qm-bipartite-amplitudes}
-    \ket{\Psi} = \sum_{a,b}C_{ab}\ket{a,b},\qquad C_{ab} = \braket{a,b}{\Psi}.
+    \begin{aligned}
+        \ket{\Psi} &= \sum_{a,b}C_{ab}\ket{a,b},\\
+        C_{ab} &= \braket{a,b}{\Psi}.
+    \end{aligned}
 \end{equation}
 把 $\subsysA$ 端的分析器转到 $\ket{u}$，仍忽略 $\subsysB$ 端的结果，则
 \begin{equation}
@@ -113,7 +114,7 @@ $\bm r = (r_x,r_y,r_z)$称为 Bloch 向量，其分量由自旋测量确定，
 \end{equation}
 固定$b$时，通向同一结果$(u,b)$的各项先相加振幅。
 不同$b$代表互相正交的结果，忽略读数时再相加概率。括号内的系数是 $\subsysA$ 端约化密度算符的矩阵元，记这个算符为 $\op{\rho}_{\subsysA}$。
-\begin{definition}[unbreakable]{部分迹与约化密度算符}{qm-partial-trace}
+\begin{definition}{部分迹与约化密度算符}{qm-partial-trace}
     对联合态 $\op{\rho}_{\subsysAB}$，取 $\subsysB$ 的任意一组正交归一基 $\ket{b}$，对 $\subsysB$ 作部分迹(partial trace)得到 $\subsysA$ 的约化密度算符
     \begin{equation}
         \op{\rho}_{\subsysA} = \tr_{\subsysB}\op{\rho}_{\subsysAB}
@@ -139,9 +140,9 @@ $\rho_{(a,b),(a',b')} = \mel{a,b}{\op{\rho}_{\subsysAB}}{a',b'}$，
 
 \begin{example}{双自旋态的单侧测量}{qm-marginal-counts}
     两端的自旋制备在 $\ket{\Psi} = (\ket{+z,+z} + \ket{-z,+x})/\sqrt2$，第一个标签对应 $\subsysA$ 端。两端都测 $z$ 时，按 $(+,+),(+,-),(-,+),(-,-)$ 排序的概率为 $1/2,0,1/4,1/4$。现在将 $\subsysA$ 端的分析器转向 $x$，求在该端测得正结果的概率。若只知道原来的四项计数，能否作出同一预言？
-    \par\smallskip\textbf{解}\quad
+    \begin{solution}
     原先在 $\subsysA$ 端测得正、负结果的概率均为 $1/2$。
-    用 $z$ 基展开 $\ket{+x}_{\subsysB}$。系数矩阵的行、列分别对应 $\subsysA,\subsysB$ 两端的基态，在这些基底中有
+    用 $z$ 基展开 $\ket{+x}_{\subsysB}$。系数矩阵的行、列分别对应 $\subsysA,\subsysB$ 两端的基矢，在这些基底中有
     \begin{subequations}
         \begin{align}
             C &= \begin{pmatrix}1/\sqrt2&0\\1/2&1/2\end{pmatrix},\\
@@ -156,9 +157,10 @@ $\rho_{(a,b),(a',b')} = \mel{a,b}{\op{\rho}_{\subsysAB}}{a',b'}$，
         \label{fig:qm-reduced-spin-density-matrices}
     \end{notecaptionblock}
     若把原态两项之间的加号改为减号，两端都测 $z$ 时的联合概率与原来相同。此时 $\op\rho_{\subsysA}$ 的两个非对角元反号（图\ref{fig:qm-reduced-spin-density-matrices}），$p_{\subsysA}(+x)$ 变为 $(1 - 1/\sqrt2)/2$。只知道沿 $z$ 的计数，就无法确定转向 $x$ 后的测量概率。
+    \end{solution}
 \end{example}
 
-能否分别给两端各指定一个纯态，从而完整描述联合制备？
+如果两端各有确定的纯态，联合态就可以写成乘积。这个条件能从系数矩阵直接看出来。
 若 $\ket{\Psi} = \ket{u}_{\subsysA} \otimes \ket{v}_{\subsysB}$，系数矩阵 $C$ 的每一行
 都是同一行向量$(v_1,v_2,\ldots)$的倍数。上例的两行并不成比例，故这个态无法写成乘积，
 称为纠缠的纯态。一般情形可用下面的方法找出所需的乘积项数。
@@ -166,8 +168,10 @@ $\rho_{(a,b),(a',b')} = \mel{a,b}{\op{\rho}_{\subsysAB}}{a',b'}$，
 \begin{theorem}{二分纯态的Schmidt分解}{qm-schmidt}
     对有限维的两个系统，归一化联合纯态总可写成 Schmidt 分解
     \begin{equation}
-        \ket{\Psi} = \sum_r\sqrt{\lambda_r}\,\ket{a_r}_{\subsysA} \otimes \ket{b_r}_{\subsysB},
-        \qquad \lambda_r > 0,\quad\sum_r\lambda_r = 1.
+        \begin{gathered}
+            \ket{\Psi} = \sum_r\sqrt{\lambda_r}\,\ket{a_r}_{\subsysA} \otimes \ket{b_r}_{\subsysB},\\
+            \lambda_r > 0,\quad \sum_r\lambda_r = 1.
+        \end{gathered}
     \end{equation}
     两组局部态各自正交归一，$\lambda_r$ 是两端约化态共有的非零本征值。
 \end{theorem}
@@ -204,24 +208,28 @@ $\rho_{(a,b),(a',b')} = \mel{a,b}{\op{\rho}_{\subsysAB}}{a',b'}$，
     对联合纯态，只要一端的约化态是纯态，联合态就是乘积态，反之亦然。
     因为一端的约化态为纯态恰好表示只有一个非零本征值，而此时 Schmidt 分解只含一个乘积项。
 \end{corollary}
-约化态(reduced state)的 von Neumann 熵量化纯联合态的二分纠缠。$S$ 将密度算符映为一个数。计算时先取标量函数 $s(\lambda) = -\lambda\ln\lambda$，它在 $\lambda = 0$ 处按连续极限取 $s(0) = 0$，再对 $s(\op\rho_{\subsysA})$ 取迹，
+若两个子系统的联合态是纯态，取其中任一端的约化态(reduced state)，就能用它的 von Neumann 熵衡量两端的纠缠程度。计算时先取标量函数 $s(\lambda) = -\lambda\ln\lambda$，它在 $\lambda = 0$ 处按连续极限取 $s(0) = 0$，再对 $s(\op\rho_{\subsysA})$ 取迹，
 \begin{equation}\label{eq:qm-entanglement-entropy}
     S(\op{\rho}_{\subsysA}) = -\sum_r\lambda_r\ln\lambda_r .
 \end{equation}
-当联合态是混合态时，局部熵也包含随机制备所贡献的不确定性。
+若允许随机制备，单看一端的熵就不能判定纠缠。例如，掷一枚均匀硬币，按结果制备 $\ket{\up,\dn}$ 或 $\ket{\dn,\up}$。每一端的约化态都是 $\one/2$，熵为 $\ln 2$，与双自旋单态相同。可是在这个例子里，只要知道硬币的结果，两端各自的自旋态就都确定了。
+
+这里的熵无量纲。《统计力学》“量子系综与自由能变分原理”对同一密度算符使用热力学单位，在此式上乘以 $\kB$。
 \begin{definition}{可分态与纠缠}{qm-separability}
     两个有限维系统的联合态若可由下式制备，则称为可分态(separable state)，
     \begin{equation}\label{eq:qm-separable-state}
-        \op{\rho}_{\subsysAB} = \sum_r p_r\,\op{\rho}_{\subsysA}^{(r)} \otimes \op{\rho}_{\subsysB}^{(r)},\qquad
-        p_r \geq 0,\qquad \sum_r p_r = 1 .
+        \begin{gathered}
+            \op{\rho}_{\subsysAB} = \sum_r p_r\,\op{\rho}_{\subsysA}^{(r)} \otimes \op{\rho}_{\subsysB}^{(r)},\\
+            p_r \geq 0,\quad \sum_r p_r = 1.
+        \end{gathered}
     \end{equation}
     即先以概率 $p_r$ 选择共同标签 $r$，再按标签分别制备两端。
     无法这样制备的联合态称为纠缠态(entangled state)。对纯态，可分条件化为态矢本身是乘积态。
 \end{definition}
 
-\begin{example}[unbreakable]{自旋单态的双轴关联}{qm-singlet-density}
+\begin{example}{自旋单态的双轴关联}{qm-singlet-density}
     两个自旋为 $1/2$ 的粒子处于单态 $\ket{\singlet} = (\ket{\up,\dn} - \ket{\dn,\up})/\sqrt2$，箭头给出沿 $z$ 轴的自旋投影方向。求第一粒子的约化密度算符。若两端各沿单位向量 $\bm a,\bm b$ 测量自旋，并把每端读数记为 $\pm1$，求两读数乘积的期望值。
-    \par\smallskip\textbf{解}\quad
+    \begin{solution}
     由 $\ketbra{\singlet}{\singlet}$ 写出单态密度算符的 Pauli 展开，
     \begin{equation}
         \op{\rho}_{\singlet} = \frac14\Bigp{\one \otimes \one
@@ -245,13 +253,13 @@ $\rho_{(a,b),(a',b')} = \mel{a,b}{\op{\rho}_{\subsysAB}}{a',b'}$，
         = -\bm a \cdot \bm b.
         \label{eq:singlet-correlation}
     \end{equation}
+    \end{solution}
 \end{example}
 
-\subsectionstar{两端各自测量能否确定联合态}
+\subsectionstar{局部测量与联合态的重建}
 \label{ss:qm-local-tomography}
 在\secref{sec:interference}的单路相移中，复数可用一对实坐标表示。现在考虑两台分开的自旋分析器。
-对许多次相同的制备，两端各自选择测量轴，再逐次配对读数。把各轴组合都测遍，能否由这些局部测量的联合统计重建完整的密度算符？
-这种能力称为局部层析（local tomography）\cite{hardy-wootters}。对两个复二维系统，令 $\op\sigma_0 = \one$。
+反复制备相同的联合态，两端各自选择测量轴，再逐次配对读数。若这些局部测量的联合统计足以确定整个系统的密度算符，就称该理论允许局部层析（local tomography）\cite{hardy-wootters}。对两个复二维系统，令 $\op\sigma_0 = \one$。
 十六个乘积 $\op\sigma_i \otimes \op\sigma_j$（$i,j = 0,x,y,z$）构成联合系统自伴算符空间的一组正交基。
 每个乘积的期望都能从两端配对的读数求得，下标为零的一端只需记常数 $1$。这些期望就给出了重建联合态所需的全部系数。
 
@@ -265,14 +273,13 @@ $\rho_{(a,b),(a',b')} = \mel{a,b}{\op{\rho}_{\subsysAB}}{a',b'}$，
 \section{路径标记、量子擦除与暗端计数}
 \label{sec:qm-path-readout}
 沿用图\ref{fig:two-path-interferometer}的平衡干涉仪。每次送入一个光子，先使两臂都畅通，调节相移器直到光子全部从正端出射，把这个位置记作 $\varphi = 0$。
-保持分束器、合束器和两端的探测器固定。先在臂中给路径加上可读的标记，再改变标记的读出基，最后撤去标记、在一臂放入吸收体。三种操作会怎样改变同一对探测器的计数？
+保持分束器、合束器和探测器不动，让两臂的偏振彼此正交。此时测量偏振就能区分路径。扫描相移时，正端的平均光子数保持不变。若在出口按另一组偏振方向把光子分组，各组的计数里还能看到条纹吗？
 
-\subsection{能从记录辨认哪条路径}
+\subsection{路径信息与干涉可见度}
 \label{ss:qm-path-marking}
 可让 $a$ 臂中的光子保持水平偏振，在 $b$ 臂放入波片，转动其偏振方向。让两个输出端接收所有偏振。
 此时偏振充当记录器，它随光子一起到达合束器。即使无人读偏振，条纹可见度也会改变。
 
-\Needspace{4\baselineskip}
 用 $\ket{D_a},\ket{D_b}$ 表示两臂留下的归一化记录态。按“路径、记录”的顺序写成 $\ket{a,D_a} = \ket a \otimes \ket{D_a}$，则耦合后的联合态为
 \begin{equation}
     \ket{\Psi} = \frac{\ket{a,D_a} + \e^{\i\varphi}\ket{b,D_b}}{\sqrt2}.
@@ -309,7 +316,7 @@ $\rho_{(a,b),(a',b')} = \mel{a,b}{\op{\rho}_{\subsysAB}}{a',b'}$，
 
 \subsection{量子擦除与条件条纹}
 \label{ss:qm-quantum-eraser}
-回到偏振标记装置。在输出端再加偏振分析器，把每次的路径端口读数与偏振读数配对保存。
+在合束器的两个出口各加一台偏振分析器。每次探测到光子，同时记下它从哪个出口出来、测得的偏振是什么。
 
 设 $\ket{D_a}$ 与 $\ket{D_b}$ 正交，改在记录器的基 $\ket{D_\pm} = (\ket{D_a} \pm \ket{D_b})/\sqrt2$ 中测量，按读数把粒子分成两组。
 沿 $\ket{D_\pm}$ 取联合态的分量，得到 $(\ket a \pm \e^{\i\varphi}\ket b)/2$，其范数平方为 $1/2$，即各组出现的概率。
@@ -320,7 +327,7 @@ $\rho_{(a,b),(a',b')} = \mel{a,b}{\op{\rho}_{\subsysAB}}{a',b'}$，
         P_+ &= \frac12\P(+ \mid D_+) + \frac12\P(+ \mid D_-) = \frac12 .
     \end{align}
 \end{subequations}
-图\ref{fig:qm-quantum-eraser-fringes}中，一组条纹达到峰值时，另一组恰好达到谷值。两组各占一半，合并后的正端概率始终为 $1/2$。这种按另一组基分析路径标记、在条件样本中读出干涉的操作称为量子擦除。
+图\ref{fig:qm-quantum-eraser-fringes}中，一组条纹达到峰值时，另一组恰好达到谷值。两组光子数各占一半，合并后从正端出射的概率始终为 $1/2$。选择一组不能区分路径的偏振基来测量，按结果分组后就能在各组内重新看到干涉条纹。这称为量子擦除。
 
 \begin{figure}[htbp]
     \centering
@@ -333,7 +340,7 @@ $\rho_{(a,b),(a',b')} = \mel{a,b}{\op{\rho}_{\subsysAB}}{a',b'}$，
 
 \phantomsection\label{exp:qm-eraser-2002}2002 年，Walborn 等将一对偏振纠缠光子中的一个送向双缝，另一个送到偏振分析器。两缝前各有一片四分之一波片，快轴相互垂直。两条路径对应正交的双光子偏振态。要靠偏振认出经过哪条缝，须比较伙伴光子的线偏振和过缝光子的圆偏振。为观察擦除后的条纹，研究者移动双缝后的探测器，在各个位置统计它与伙伴光子的符合计数。伙伴端的偏振片分别沿两片波片的快轴取向时，测到的两组条纹峰谷互换。合并两种偏振的结果，干涉条纹消失\cite{eraser-double-slit}。
 
-\subsection{好炸弹与坏炸弹的暗端检验}
+\subsection{用干涉仪暗端判别吸收体}
 \label{ss:qm-absorber-test}
 Elitzur 与 Vaidman 的思想实验可以在同一台干涉仪上用光学吸收体说明\cite{ev-object,kwiat-object}。
 撤去偏振标记和分析器，将相位固定在原来的零点。待检物放入 $b$ 臂。“好炸弹”遇到一个光子就触发，模型取为理想吸收体；
@@ -342,7 +349,7 @@ Elitzur 与 Vaidman 的思想实验可以在同一台干涉仪上用光学吸收
 物体能吸收时，第一个分束器把一半概率送往吸收通道。在没有吸收的试验中，到达合束器的未归一化态为 $\ket a/\sqrt2$。
 其正、负端振幅分别为 $\braket{+}{a}/\sqrt2$、$\braket{-}{a}/\sqrt2$，两者都等于 $1/2$。以全部入射光子为分母，就得到\tabref{tab:qm-dark-port}的三种计数概率。
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{干涉仪调至零相位时，每个入射光子的三种互斥结果。}
 \label{tab:qm-dark-port}
@@ -356,8 +363,8 @@ Elitzur 与 Vaidman 的思想实验可以在同一台干涉仪上用光学吸收
 \end{tabular}
 \end{table}
 
-在这两个备选假设下，暗端的一次点击就确认了吸收体存在，而且这次的光子到达了探测器。正端点击与两种假设都相容。
-对一个理想吸收体，一次检验既辨认出它又保留它的概率为 $1/4$。若只在光子幸存的试次中计数，一半会到达暗端。
+待检物只有上述两种可能时，若在暗端探测到光子，就能断定 $b$ 臂放着吸收体，而这个光子并未被它吸收。若在正端探测到光子，两种可能都不能排除。
+放入理想吸收体时，每个入射光子有 $1/4$ 的概率到达暗端。若只统计未被吸收的光子，其中一半到达暗端。
 
 \phantomsection\label{exp:qm-absorber-1995}1995 年，Kwiat 等将一对光子中的一个送往触发探测器，另一个送入 Michelson 干涉仪。两臂畅通时，先把一个出口的符合计数调到最低，测出暗端背景。再将一面可移动的镜子插入一臂，把这一路的光引向吸收探测器，暗端与触发端的符合计数随即升高。暗端收到的光子来自畅通的一臂，它能从这里出射，是因为另一路受阻后两路不再在暗端相消\cite{kwiat-object}。
 
@@ -374,7 +381,7 @@ Bell 实验要把每对粒子的两端读数配成一次联合计数，并按两
 \begin{figure}[htbp]
     \centering
     \tikzfigure{bell-pair}
-    \caption{从中央的源 $\mathrm{S}$ 沿箭头向两端读：方框内的 $a,a'$ 与 $b,b'$ 分别是 Alice 和 Bob 可选的方向；每端在所选方向的两个出口之一记录 $+1$ 或 $-1$。}
+    \caption{从中央的源 $\sourceLabel$ 沿箭头向两端读：方框内的 $a,a'$ 与 $b,b'$ 分别是 Alice 和 Bob 可选的方向；每端在所选方向的两个出口之一记录 $+1$ 或 $-1$。}
     \label{fig:bell-pair}
 \end{figure}
 
@@ -382,7 +389,7 @@ Bell 实验要把每对粒子的两端读数配成一次联合计数，并按两
 和异号计数$N_{+-},N_{-+}$。
 若每次试验两端都登记为 $\pm1$，这四项计数之和就是总次数 $N_{ab}$。关联的实验估计为
 \begin{equation}
-    E_{\mathrm{obs}}(a,b) =
+    E_{\observed}(a,b) =
     \frac{N_{++} + N_{--} - N_{+-} - N_{-+}}{N_{ab}}.
 \end{equation}
 同号结果对乘积贡献$+1$，异号结果贡献$-1$，
@@ -425,23 +432,22 @@ Bell 实验要把每对粒子的两端读数配成一次联合计数，并按两
 自旋单态 $\ket{\singlet}$ 的量子预测由式\eqref{eq:singlet-correlation}给出。取 Alice 的测量方向为 $\bm a = \bm e_z$、$\bm a' = \bm e_x$，
 Bob 的测量方向为 $\bm b = (\bm e_z + \bm e_x)/\sqrt2$、$\bm b' = (\bm e_z - \bm e_x)/\sqrt2$。四个点积分别给出
 \begin{subequations}
-    \begin{alignat}{2}
+    \begin{align}
         E(a,b) &= -\frac1{\sqrt2},
-        &\quad E(a,b') &= -\frac1{\sqrt2},\\
+        & E(a,b') &= -\frac1{\sqrt2},\\
         E(a',b) &= -\frac1{\sqrt2},
-        &\quad E(a',b') &= \frac1{\sqrt2}.
-    \end{alignat}
+        & E(a',b') &= \frac1{\sqrt2}.
+    \end{align}
 \end{subequations}
 于是$S = -2\sqrt2$，其绝对值超过式\eqref{eq:qm-chsh-local-bound}给出的局域界 $2$。
-这里使用的是自旋测量轴；线偏振光子实验的物理偏振角与Bloch球角相差二倍，
-选取光学分析器角度时应转换这一约定。
+这里的夹角是两根自旋测量轴的夹角。若用线偏振光子做实验，偏振片转过 $\theta$，Bloch 球上的测量轴就转过 $2\theta$。要实现同一组测量方向，偏振片只需转过相应角度的一半。
 
 \phantomsection\label{exp:qm-bell-1972}1972 年，Freedman 与 Clauser 利用钙原子级联跃迁发出光子对。两端各放一块偏振片，改变两片的夹角，测量两端同时探测到光子的速率。不同夹角下的符合率违反了他们检验的 Bell 不等式。由于只有部分光子能被探测到，推导该实验的局域界时还假定，对已经到达探测器的光子，记录效率与它此前是否通过偏振片无关\cite{belltests}。
 
 \phantomsection\label{exp:qm-bell-1982}1982 年，Aspect 等在两端各用声光开关把飞行中的光子导向两块取向不同的偏振片。切换方向所用的时间短于光在两端之间的飞行时间，两端的偏振关联仍违反 Bell 不等式。这次实验采用预设的频率切换，设置随时间的变化可以预知\cite{belltests}。
 
-\Needspace{5\baselineskip}
-\phantomsection\label{exp:qm-bell-2015}2015 年，Hensen 等在相距 $\qty{1.3}{km}$ 的两处分别测量金刚石中的电子自旋。中间站探测来自两地的光子，用特定的符合信号标记纠缠制备成功的试次。两端各自随机选轴并迅速读出自旋。一端选轴的信息即使以光速传播，也来不及影响另一端当次的读数。每个有制备成功信号的试次都计入统计，无须假定检出的样本能代表其余试次。245 次试验给出 $S_{\mathrm{obs}} = 2.42 \pm 0.20$。式\eqref{eq:qm-chsh-local-bound}限制的是理论期望，有限样本会有涨落。按论文的统计检验，在局域模型下，观测到同样大或更大偏离的概率至多为 $0.039$\cite{belltests}。
+\phantomsection\label{exp:qm-bell-2015}2015 年，Hensen 等在相距 $\qty{1.3}{km}$ 的两处分别测量金刚石中的电子自旋。中间站接收两地发来的光子，一旦探测到特定的符合信号，就知道两地的电子已制备在纠缠态上。两端各自随机选轴并迅速测量自旋。一端选轴的信息即使以光速传播，也来不及影响另一端当次的测量。
+凡是中间站发出成功信号的试验都计入统计，无须假定两端都检出粒子的样本能代表全部试验。245 次试验给出 $S_{\observed} = 2.42 \pm 0.20$。式\eqref{eq:qm-chsh-local-bound}限制的是理论期望，有限样本会有涨落。按论文的统计检验，在局域模型下，观测到同样大或更大偏离的概率至多为 $0.039$\cite{belltests}。
 
 若 Bob 操作后保留全部测量结果，Alice 能否仅从本地计数察觉这一操作？
 设 $\op{M}_b$ 只作用在 Bob 的空间，$b$ 标记一个可能的结果。对结果求和，联合态成为
@@ -458,8 +464,8 @@ Bob 的测量方向为 $\bm b = (\bm e_z + \bm e_x)/\sqrt2$、$\bm b' = (\bm e_z
             \tr\Bigb{\op{\rho}\,
             (\one_A \otimes \op{M}_b\adjoint)(\op{O}_A \otimes \one_B)
             (\one_A \otimes \op{M}_b)}\\
-        &= \tr\Bigb{\op{\rho}\,
-            \bigp{\op{O}_A \otimes \sum_b\op{M}_b\adjoint \op{M}_b}}
+        &= \tr\biggb{\op{\rho}\,
+            \Bigp{\op{O}_A \otimes \sum_b\op{M}_b\adjoint \op{M}_b}}
             = \tr\bigb{\op{\rho}(\op{O}_A \otimes \one_B)}.
     \end{alignedat}
 \end{equation}
@@ -467,7 +473,7 @@ Bob 的测量方向为 $\bm b = (\bm e_z + \bm e_x)/\sqrt2$、$\bm b' = (\bm e_z
 
 \section{一般量子测量}
 \label{sec:povm}
-Bell 关联取决于分析器记录的正负号。如果读出电路偶尔将正、负标签互换，怎样给出所记录的概率？按这个标签筛出的粒子，又处于什么态？
+Bell 实验中，关联值由两端记录的正负号算出。如果电子线路偶尔把正负号记反，按正号筛出的粒子里就会混入来自负出口的粒子。误记既会影响正号出现的概率，也会改变这批粒子复测时的统计。
 
 设每次记录独立地以概率 $\epsilon$ 发生标记错误，$\op\Pi_+$、$\op\Pi_-$ 分别投影到正、负出口所对应的自旋态。正记录可能来自正确标记的正出口，也可能来自误记的负出口。
 用式\eqref{eq:density-statistics}计算实际出口的概率，再按标记正确或错误的概率加权，得到
@@ -477,14 +483,14 @@ Bell 关联取决于分析器记录的正负号。如果读出电路偶尔将正
         \op E_+ &= (1 - \epsilon)\op\Pi_+ + \epsilon\op\Pi_- .
     \end{align}
 \end{subequations}
-若 $0 < \epsilon < 1/2$，其本征值 $1 - \epsilon$ 和 $\epsilon$ 均在 0 与 1 之间，故 $\op{E}_+$ 已超出投影算符的范围。
+若 $0 < \epsilon < 1/2$，其本征值 $1 - \epsilon$ 和 $\epsilon$ 均在 0 与 1 之间，而投影算符的本征值只能是 0 或 1。因此 $\op{E}_+$ 不是投影算符。
 
 \begin{definition}{离散测量的POVM与仪器映射}{qm-povm-instrument}
     仪器映射(instrument map)将输入态 $\op{\rho}$ 映到记录 $m$ 对应的未归一化输出态，
     \begin{equation}\label{eq:qm-measurement-instrument}
         \mathcal I_m(\op{\rho}) = \sum_\alpha \op{M}_{m\alpha}\op{\rho} \op{M}_{m\alpha}\adjoint .
     \end{equation}
-    其中 $\alpha$ 标记同一记录下未进一步分辨的作用通道。相应的效应算符(effect operator)满足
+    不同的过程可能留下相同的记录 $m$。用 $\alpha$ 区分这些过程，仪器只报告 $m$。相应的效应算符(effect operator)满足
     \begin{subequations}
         \begin{align}
             \op{E}_m &= \sum_\alpha \op{M}_{m\alpha}\adjoint \op{M}_{m\alpha} \geq 0,\\
@@ -502,37 +508,40 @@ Bell 关联取决于分析器记录的正负号。如果读出电路偶尔将正
 \end{definition}
 由迹的循环性质，$\tr\mathcal I_m(\op{\rho}) = \tr(\op{E}_m\op{\rho}) = p_m$，这解释了条件态的归一化因子。各结果相加，由完备条件得到总迹 $\tr\op{\rho}$。
 在误记模型中，正记录的两个测量算符分别为 $\op{M}_{+,1} = \sqrt{1 - \epsilon}\,\op\Pi_+$、$\op{M}_{+,2} = \sqrt{\epsilon}\,\op\Pi_-$。
-两项的输出各保留实际出口的自旋，输出的迹相加便是 $p_+$。
+若只留下记录为正的粒子，且 $p_+ > 0$，它们的条件态为
+\begin{equation}
+    \op\rho_+ = \frac{(1 - \epsilon)\op\Pi_+\op\rho\op\Pi_+
+        + \epsilon\op\Pi_-\op\rho\op\Pi_-}{p_+}.
+\end{equation}
+用一台不会误记的仪器沿原方向复测，仍有比例 $\epsilon\tr(\op\rho\op\Pi_-)/p_+$ 的粒子会走负出口。这些粒子第一次就走了负出口，只是被误记为正。
 
 理想 Lüders 测量取 $\op{M}_m = \op\Pi_m$。若在出口 $m$ 接上幺正变换 $\op{U}_m$，新算符 $\op{U}_m\op\Pi_m$ 给出相同的概率，却可改变测后态。
 
 \begin{example}{单态与混合态的鉴别}{qm-singlet-mixture-test}
     一台装置制备双自旋单态，另一台以相等概率制备 $\ket{\up,\dn}$ 或 $\ket{\dn,\up}$，箭头均沿 $z$ 轴。两台装置在每一端的局部态都是 $\one/2$。设计一种联合测量，说明怎样从重复实验的计数分布区分这两种制备。
-    \par\smallskip\textbf{解}\quad
+    \begin{solution}
     分别沿 $x$ 轴测量两端自旋，统计同号结果的比例。单态在同一方向上完全反相关，同号概率为零。混合态的每一个乘积态在两端各以相等概率产生 $+x$、$-x$，同号概率为 $1/2$。
+    \end{solution}
 \end{example}
 \section{量子查询算法与 Deutsch 问题}
 \label{sec:qm-deutsch-query}
-干涉仪的正、负端可以读出两路振幅的相对符号。Deutsch 问题把这个读出用来判断一个未知函数的性质。
-给定一个只能调用的装置（黑箱），其中存有函数 $f$，输入 $0,1$ 各对应一个取值为 $0$ 或 $1$ 的输出。
-要求准确判断 $f(0)$ 和 $f(1)$ 是否相同。若每次送入一个经典比特并读取相应函数值，
-一次查询只能知道其中一个函数值。另一个值既可能与它相同，也可能与它不同，因此要保证答对就必须查询两次。
+设有一个黑箱，输入 $x = 0$ 或 $1$，它就返回一个函数值 $f(x)$，取值也是 $0$ 或 $1$。我们只想知道 $f(0)$ 和 $f(1)$ 是否相同。
+每次输入一个经典比特，只能知道一个函数值。另一个值既可能与它相同，也可能与它不同，所以必须查询两次。量子查询可以让两个输入的概率振幅发生干涉，只需调用一次黑箱，就能判断两个函数值是否相同。
 
-一个量子比特（qubit）是一套有两个正交基态 $\ket 0,\ket 1$ 的量子系统。量子电路中称可控的幺正操作为量子门。
-本题允许相干地调用黑箱，两比特查询门的作用由下面的规则及其线性延拓给定\cite{cleve-algorithms}，
+有两个正交归一基矢 $\ket 0,\ket 1$ 的两态系统称为量子比特（qubit）。量子电路中，可控的幺正操作称为量子门。
+在 Deutsch 问题中，黑箱是一个作用于两个量子比特的查询门。它按下式作用于基矢，对叠加态则按线性关系作用\cite{cleve-algorithms}，
 \begin{equation}\label{eq:qm-deutsch-oracle}
     \op U_f\ket{x,y} = \ket{x,y\mathbin{\oplus}f(x)},\qquad x,y\in\{0,1\}.
 \end{equation}
-这里 $\oplus$ 为模二加法。固定 $x$，若 $f(x) = 1$，第二比特的两个基态就互换。
-制备 $\ket{\pm} = (\ket0 \pm \ket1)/\sqrt2$，令第一比特处于 $\ket+$，第二比特处于 $\ket-$。
-互换 $\ket-$ 的两个分量会给它整体乘上 $-1$。因而一次查询后的联合态是
+这里 $\oplus$ 为模二加法。固定 $x$，若 $f(x) = 1$，查询门就互换第二比特的两个基矢 $\ket0$ 和 $\ket1$。
+为了把翻转的效果变成一个相位，选取翻转操作的本征态作为第二比特的初态。记 $\ket{\pm} = (\ket0 \pm \ket1)/\sqrt2$。若第二比特处在 $\ket+$，翻转后原封不动，查询就没有留下任何信息。换成 $\ket-$，翻转会给这个态乘上 $-1$。
+把第一比特制备成 $\ket+$，让 $x = 0,1$ 两个分量各自按 $f(x)$ 的值取得一个符号。一次查询后，联合态为
 \[
     \op U_f(\ket+\otimes\ket-)
        = \frac{(-1)^{f(0)}\ket0 + (-1)^{f(1)}\ket1}{\sqrt2}\otimes\ket- .
 \]
 查询后第二比特仍处于 $\ket-$。若 $f(0) = f(1)$，第一比特的两个振幅同号，所得态与 $\ket+$ 只差一个整体相位。若 $f(0) \ne f(1)$，两振幅异号，第一比特就处于 $\ket-$（略去整体相位）。
-以 $\ket\pm$ 为基读取第一比特就能确定答案。实际若沿 $\ket0,\ket1$ 读出，可先施加 Hadamard 门，
-它将 $\ket+$ 送到 $\ket0$，将 $\ket-$ 送到 $\ket1$。末端的一位记录给出两函数值的奇偶性 $f(0)\oplus f(1)$。
-这里比较的是同一个查询任务所需的黑箱调用次数，搭建查询门和保持相干所需的资源须另行计算。
+因此只需用 $\ket\pm$ 这组基测量第一比特。若仪器只能在 $\ket0,\ket1$ 基中测量，可先施加 Hadamard 门，把 $\ket+$ 变成 $\ket0$，把 $\ket-$ 变成 $\ket1$。测得 $0$ 表示两个函数值相同，测得 $1$ 表示不同，恰好就是 $f(0)\oplus f(1)$。
+以上只比较两种方法调用黑箱的次数。实现查询门和保持相干所需的资源还须另行计算。
 
 \reading{Bell 实验见文献\cite{belltests}，部分迹与量子操作见文献\cite{manzano}。量子比特在有噪声时如何存储，见\secref{sec:qm-error-correction}。下一章从远处的散射计数反推相互作用。}

@@ -28,8 +28,8 @@ colormap hsv
 
 set(gca, Children=[p1; p2; p3; p4])
 
-xlabel("$\lambda/\mu\mathrm{m}$", Interpreter="latex")
-ylabel("$B_\lambda/(\mathrm{MW}\,\mathrm{m}^{-2}\,\mathrm{sr}^{-1}\,{\mu\mathrm{m}}^{-1})$", Interpreter="latex")
+xl = xlabel("$\lambda/\mu\mathrm{m}$", Interpreter="latex");
+yl = ylabel("$B_\lambda/(\mathrm{MW}\,\mathrm{m}^{-2}\,\mathrm{sr}^{-1}\,{\mu\mathrm{m}}^{-1})$", Interpreter="latex");
 ylim([0, 15])
 
 pad_legend(legend([p1; p2; p3], "$T=" + [T + "$ K"; ...
@@ -39,4 +39,4 @@ grid on
 
 set(gcf, Units='centimeters', Position=[2 2 11.5 8])
 
-exportgraphics(gca, '../blackbody.pdf', ContentType='vector', BackgroundColor='none')
+export_micrometre_plot("../blackbody.pdf", [xl yl], "none")

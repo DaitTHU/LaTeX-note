@@ -2,14 +2,12 @@
 \label{ch:identical}
 
 \section{全同粒子与交换对称性}
-\chapref{ch:em}给出了一个 Landau 能级中的单电子态数。要从态数推得该能级可容纳的电子数，
-还需确定两个电子能否占据同一个态。电子的电荷、质量和内禀自旋相同。
-即使探测器能区分它们所占的模式，也不能给两个电子赋予可观测的粒子编号。
+在\chapref{ch:em}中，每个 Landau 能级所能容纳的电子数恰好等于其中单电子态的数目。要说明两个电子为什么不能占据同一个单电子态，先看实验中能否区分这两个电子。
 
 考虑两个互不重叠的空间模式 $a,b$，并设探测器能够分辨粒子到达的模式。
 若入射的是电子和质子，$\ket{a}_{\electron} \otimes \ket{b}_{\proton}$和
 $\ket{b}_{\electron} \otimes \ket{a}_{\proton}$可以由“电子在哪一端”区分。
-换成两个电子，且自旋相同，实验仍可读出$a,b$各有一个电子，记录中却没有粒子编号。
+若入射的是两个自旋相同的电子，探测器可以告诉我们 $a,b$ 各有一个电子。可是两个电子的质量、电荷和内禀自旋都相同，没有哪项测量能分辨 $a$ 中的是“第一个电子”还是“第二个电子”。
 为构造两粒子态，先给张量积的两个因子临时编号 $1,2$，按这个次序写
 $\ket{a,b} = \ket a_1 \otimes \ket b_2$。交换编号后，乘积态写成 $\ket{b,a}$，两个模式的占据数均未改变。
 \begin{definition}{全同粒子与交换对称性}{qm-exchange}
@@ -24,13 +22,13 @@ $\ket{a,b} = \ket a_1 \otimes \ket b_2$。交换编号后，乘积态写成 $\ke
 交换两次使每个乘积态都回到原态，故 $\op P_{12}^2 = \one$，交换算符的本征值只能是 $+1$ 或 $-1$。两种符号分别对应哪类粒子，由自旋统计定理确定。
 
 \begin{theorem}{自旋与统计的联系}{qm-spin-statistics}
-    在三维空间的相对论量子场论中，在局域性、正能量与态空间正定等通常条件下，
+    三维空间中的相对论量子场论若满足局域性、能量非负、态空间的内积正定等通常条件，就有以下结论。
     全同的整数自旋粒子服从 Bose 统计，称为 Bose 子；全同的半整数自旋粒子服从 Fermi 统计，称为 Fermi 子。
     相应的多粒子态对任意一对粒子编号的交换分别对称、反对称。
 \end{theorem}
-本章把自旋统计定理(spin--statistics theorem)的结论作为非相对论模型的输入。
+在非相对论量子力学中，我们直接采用自旋统计定理(spin--statistics theorem)的结论。
 定理的场论条件见\href{https://web2.ph.utexas.edu/~vadim/Classes/2024f-qft/spinstat.pdf}{得克萨斯大学的自旋统计讲义}。
-二维准粒子的交换还可能产生其他相位，称为任意子(anyon)统计的情形需另行处理。
+在二维系统中，交换两个准粒子后，态矢还可能多出一个既不是 $+1$ 也不是 $-1$ 的相位因子。这类任意子(anyon)的统计不在本章讨论范围内。
 
 \section{全同粒子态的归一化与 Pauli 不相容原理}
 交换算符的本征值决定了两个粒子能否共同占据某个单粒子态。
@@ -73,8 +71,8 @@ $1 + 1 \pm \abs{s}^2 \pm \abs{s}^2 = 2(1 \pm \abs{s}^2)$。
 \label{ss:qm-helium-exchange}
 
 \ssecref{ss:qm-helium-ground}用两个电子占据同一个 $1\orbitalS$ 轨道的试探态估计了氦的基态能量。
-现在将一个电子激发到 $2\orbitalS$ 轨道。两个自旋可以合成为单态或三重态。
-电子间的 Coulomb 斥力只依赖距离，为什么这两种自旋态却有不同的激发能？
+现在将一个电子激发到 $2\orbitalS$ 轨道。两个自旋可以合成为单态或三重态。查 NIST 氦能级表，同为 $1\orbitalS\,2\orbitalS$ 组态，三重态却比单态低约 $\qty{0.796}{eV}$\cite{nisthelium}。
+电子间的 Coulomb 斥力只依赖距离，为什么改变自旋组合就会改变激发能？
 
 固定氦核，忽略自旋相关作用。取裸核电荷 $+2e$ 的两个氢样轨道 $a = 1\orbitalS$、$b = 2\orbitalS$。
 它们正交归一，故单态和三重态所配的空间因子依次为
@@ -96,35 +94,67 @@ $v = e^2/(4\pi\varepsilon_0 r_{12})$，其中 $r_{12} = \abs{\bm r_1 - \bm r_2}$
 $1/r_{12}$ 变为 $1/\max(r_1,r_2)$。取式\eqref{eq:qm-hydrogen-radial-state}中的实径向波函数，
 记 $a_2 = a_0/2$、$x = r/a_2$。半径 $r$ 以内的轨道重叠为
 \[
-    Q(r) = \int_0^r R_{10}(s)R_{20}(s)s^2\,\d s
-        = \frac{1}{\sqrt2}\int_0^x u^2(2 - u)\e^{-3u/2}\,\d u
+    Q(r) = \int_0^r R_{10}(s)R_{20}(s)s^2 \d s
+        = \frac{1}{\sqrt2}\int_0^x u^2(2 - u)\e^{-3u/2} \d u
         = \frac{\sqrt2}{3}x^3\e^{-3x/2}.
 \]
 将径向双积分按 $r_1 < r_2$ 和 $r_1 > r_2$ 分为相等的两部分，再分部积分，得到
 \[
-    K = \frac{e^2}{4\pi\varepsilon_0}\intRplus\frac{2Q(r)Q'(r)}{r}\,\d r
-     = \frac{e^2}{4\pi\varepsilon_0}\intRplus\frac{Q(r)^2}{r^2}\,\d r
+    K = \frac{e^2}{4\pi\varepsilon_0}\intRplus\frac{2Q(r)Q'(r)}{r} \d r
+     = \frac{e^2}{4\pi\varepsilon_0}\intRplus\frac{Q(r)^2}{r^2} \d r
      = \frac{16}{729}\frac{e^2}{4\pi\varepsilon_0 a_2} > 0 .
 \]
-因此三重态能量较低。这一能差来自交换对称性所要求的空间振幅干涉，即使 Hamilton 算符完全不含自旋，它也会出现。
-固定氢样轨道给出 $E_{S=0} - E_{S=1} = 2K \simeq \qty{2.39}{eV}$。
-NIST 氦能级表中，这两个态相差约 $\qty{0.796}{eV}$\cite{nisthelium}。
-本模型给出了正确的能级顺序，精确计算间距还须允许轨道形状调整，并计入其他组态的混合。
+因此三重态能量较低。虽然斥力与自旋无关，自旋态却决定了两种空间排列的振幅是相加还是相减。这就使交换积分 $K$ 在两个能量中带上相反的符号。
+固定氢样轨道给出 $E_{S=0} - E_{S=1} = 2K \simeq \qty{2.39}{eV}$，能级顺序与实验相符，间距却约为实测值的三倍。要更准确地计算间距，还须允许轨道形状调整，并计入其他组态的混合。
+
+\begin{example}{双电子组态与相互作用能}{qm-two-electron-configurations}
+    两个电子分别占据正交归一的空间轨道 $\ket a,\ket b$。求自旋单态和三重态各自允许的空间因子，比较两种组态对同一交换对称、与自旋无关的两体势 $\op v$ 的能量期望值。若两电子改占同一空间轨道，哪种自旋态仍允许？
+
+    \begin{solution}
+    将两个电子的空间自由度放在一个张量因子中，自旋自由度放在另一个因子中。记空间交换算符 $\op P_{12}^{\spatial}$ 将 $\ket{a,b}$ 变为 $\ket{b,a}$。
+    自旋交换算符 $\op P_{12}^{\spinlabel}$ 将 $\ket{\up,\dn}$ 与 $\ket{\dn,\up}$ 互换，并保持两自旋平行的态不变。完整交换同时交换空间和自旋标签，因而
+    \begin{equation}\label{eq:qm-exchange-space-spin}
+        \op P_{12} = \op P_{12}^{\spatial} \otimes \op P_{12}^{\spinlabel}.
+    \end{equation}
+    由线性，上式也适用于空间与自旋纠缠的态。本题取空间与自旋的乘积态，两个因子的交换本征值相乘必须等于 $-1$，总态才是反对称的。
+    \exmref{exm:qm-two-spins}中的自旋单态是 $\ket{\up,\dn}$ 与 $\ket{\dn,\up}$ 的反对称组合，交换本征值为 $-1$，所以空间因子必须对称。
+    三重态包括这两个态的对称组合及两个平行自旋态，交换本征值均为 $+1$，所以空间因子必须反对称。
+
+    对两个正交轨道，单态和三重态分别配下式的正号和负号，
+    \begin{equation}
+        \ket{\Phi_\pm}
+        = \frac{\ket{a,b} \pm \ket{b,a}}{\sqrt2}.
+    \end{equation}
+
+    两体势在自旋因子上作用为恒等，因此只需求空间因子的期望值。对本题的 $\op v$ 沿用式\eqref{eq:qm-direct-exchange-integrals}中的直接积分 $D$ 和交换积分 $K$。
+    交换对称性使两个对角矩阵元都等于 $D$，两个交叉矩阵元都等于 $K$。后两者又因自伴性互为共轭，所以 $K$ 为实数。展开空间态的矩阵元，得到
+    \begin{subequations}
+        \begin{align}
+            \mel{\Phi_+}{\op v}{\Phi_+} &= \frac{D + D + K + K}{2} = D + K \qquad (\text{自旋单态}),\\
+            \mel{\Phi_-}{\op v}{\Phi_-} &= \frac{D + D - K - K}{2} = D - K \qquad (\text{自旋三重态}).
+        \end{align}
+    \end{subequations}
+    因此单态的相互作用能减去三重态的相互作用能为 $2K$。
+
+    若两个电子占据同一空间轨道 $\ket a$，交换前后都是 $\ket{a,a}$，反对称组合相消，对称组合归一化后就是 $\ket{a,a}$。因此只允许自旋单态。
+    \end{solution}
+\end{example}
 
 \begin{example}{方势阱中两个 Fermi 子的接触能移}{qm-fermion-contact-box}
     两个质量为 $m$、自旋为 $1/2$ 的全同 Fermi 子处在宽为 $L$ 的一维无限深势阱内。单粒子轨道为 $u_n(x) = \sqrt{2/L}\sin(n\pi x/L)$，能量为 $\epsilon_n = n^2\epsilon_1$。
     在无相互作用的第一激发能级，一个粒子占据 $u_1$，另一个占据 $u_2$。加入弱斥力 $V = g\delta(x_1 - x_2)$，其中 $0 < g/L \ll \epsilon_1$。求这个能级的一阶劈裂和各支的简并度。
-    \par\smallskip\textbf{解}\quad
+    \begin{solution}
     两种轨道排列的未扰能量均为 $\epsilon_1 + \epsilon_2 = 5\epsilon_1$。用 $\Phi_+$、$\Phi_-$ 分别记两个轨道构成的归一化对称、反对称空间组合。在微扰矩阵元中用 $\delta(x_1 - x_2)$ 完成一个坐标积分，便有
-    \[
-        \Delta E_\pm^{(1)} = g\int_0^L \abs{\Phi_\pm(x,x)}^2 \d x ,
-        \qquad \Phi_\pm(x,x) = \frac{1 \pm 1}{\sqrt{2}}u_1(x)u_2(x).
-    \]
+    \begin{align*}
+        \Phi_\pm(x,x) &= \frac{1 \pm 1}{\sqrt{2}}u_1(x)u_2(x),\\
+        \D E_\pm^{(1)} &= g\int_0^L \abs{\Phi_\pm(x,x)}^2 \d x.
+    \end{align*}
     $\Phi_-$ 在重合处为零。对 $\Phi_+$，用 $2\sin^2 y = 1 - \cos(2y)$ 将两个轨道密度展开，积分后只剩常数项，给出
     \[
-        \Delta E_+^{(1)} = 2g\int_0^L \abs{u_1(x)}^2\abs{u_2(x)}^2 \d x = \frac{2g}{L}.
+        \D E_+^{(1)} = 2g\int_0^L \abs{u_1(x)}^2\abs{u_2(x)}^2 \d x = \frac{2g}{L}.
     \]
     总态必须反对称，故 $\Phi_+$ 配自旋单态，$\Phi_-$ 配自旋三重态。微扰与自旋无关，这两支之间的矩阵元因自旋正交而为零。到一阶，单态支的能量为 $5\epsilon_1 + 2g/L$，简并度为 $1$。三重态支的能量为 $5\epsilon_1$，简并度为 $3$。三重态即使取总自旋投影为零，空间波函数在重合处也仍为零。
+    \end{solution}
 \end{example}
 
 \section{占据数表示与二次量子化}
@@ -137,8 +167,10 @@ Slater 行列式用粒子编号写出所有排列。实际计数实验直接给�
     汇集所有扇区的基便得到 Fock 空间的一组基，这种空间组合称为正交直和。
     用 $\ket{\Psi_N}$ 记总粒子数为 $N$ 的分量，归一化态的扇区分解满足
     \begin{equation}
-        \ket{\Psi} = \sum_{N=0}^\infty\ket{\Psi_N},\qquad
-        \sum_{N=0}^\infty\norm{\Psi_N}^2 = 1.
+        \begin{gathered}
+            \ket{\Psi} = \sum_{N=0}^\infty\ket{\Psi_N},\\
+            \sum_{N=0}^\infty\norm{\Psi_N}^2 = 1.
+        \end{gathered}
     \end{equation}
 \end{definition}
 例如只保留模式 $a,b$ 时，真空扇区有一个基矢 $\ket{0,0}$，单粒子扇区有两个基矢 $\ket{1,0},\ket{0,1}$，
@@ -214,8 +246,8 @@ Fermi 子的产生、湮灭算符满足反对易关系
     = -\op{c}_1\adjoint\op{c}_2\op{c}_2\adjoint\ket{\vac}
     = -\op{c}_1\adjoint\ket{\vac}.
 \]
-对 Bose 子，$\op{a}_1\adjoint\ket{1,1} = \sqrt2\ket{2,1}$，产生算符使两粒子态进入三粒子扇区。
-给定$N$且演化守恒粒子数时，整个计算都在同一扇区内完成。
+对 Bose 子，$\op{a}_1\adjoint\ket{1,1} = \sqrt2\ket{2,1}$，产生算符再添一个粒子，原来的两粒子态就变成三粒子态。
+若初态有确定的粒子数 $N$，演化过程中粒子数又守恒，就只需考虑 $N$ 粒子扇区。
 
 \subsectionstar{从粒子编号到占据数算符}
 \label{ss:qm-second-quantization}
@@ -268,56 +300,60 @@ $\op a_a\adjoint\op a_b\ket{1,1} = \sqrt2\,\ket{2,0}$。同一末态的两个振
 \begin{equation}\label{eq:qm-occupation-energy}
     \op H\ket{\bm n} = \Bigp{\sum_r \epsilon_r n_r}\ket{\bm n}.
 \end{equation}
-对 Fermi 子，Pauli 原理要求每个 $n_r$ 至多为 $1$。若改用\secref{sec:tunneling}双阱模型中的局域态 $\ket{\leftLabel},\ket{\rightLabel}$ 作模式，单体矩阵元 $h_{\mathrm{LR}} = -J$ 就描述阱间的隧穿。即使只有一个粒子，左阱占据数确定为 $1$ 的态也是两个能量本征态的叠加。
+对 Fermi 子，Pauli 原理要求每个 $n_r$ 至多为 $1$。若改用\secref{sec:tunneling}双阱模型中的局域态 $\ket{\leftLabel},\ket{\rightLabel}$ 作模式，单体矩阵元 $h_{\leftLabel\rightLabel} = -J$ 就描述阱间的隧穿。即使只有一个粒子，左阱占据数确定为 $1$ 的态也是两个能量本征态的叠加。
 
 \section{Hong--Ou--Mandel符合凹陷}
 \label{sec:hom}
-上节的 $\ket{1,1}$ 可以通过在分束器的两个输入端各制备一个光子来实现。
-1987 年，Hong、Ou 与 Mandel 改变两束入射光的相对延迟 $\tau$，在每个延迟下重复送入光子对，统计有多少次两个输出端各测到一个光子。这称为符合计数(coincidence counting)。
-当延迟远大于光子波包的持续时间时，符合计数给出基线。实验中，两光子的频谱、偏振和横向光场分布匹配时，符合计数在零延迟附近降至最低，形成凹陷\cite{hom}。
-在理想无损的情形，每次仍有两个光子从分束器出射。符合概率下降，表示两个光子从同一个端口出射的概率增加。
+1987 年，Hong、Ou 与 Mandel 在分束器的两个输入端各送入一个光子，在两个输出端各放一只探测器。两只探测器在同一个 $\qty{7.5}{ns}$ 的时间窗内都给出脉冲，就记一次符合(coincidence)。他们用这套装置测得的光子相干时间约为 $\qty{100}{fs}$\cite{hom}。符合窗比相干时间长了几万倍，这么短的时间是从哪里读出来的？
 
-图\ref{fig:hom-ports}标出可调延迟和两路计数信号的去向。
+他们用测微螺旋移动分束器，改变两光子到达分束器的相对延迟 $\tau$（图\ref{fig:hom-ports}）。每移到一个位置，就累计相同时间内的符合次数。扣除偶然符合后，把计数对分束器位置作图。两路光程相差很大时，计数几乎不变，给出了曲线的基线。两路光程相等时，符合计数只剩基线的百分之几，曲线在这里形成一个凹陷。
+
+在基线和谷底的正中间画一条水平线，它与曲线的两个交点相距约 $\qty{16}{\micro\metre}$。在原实验的几何安排下，分束器移动这段距离，两路光程差改变约 $\qty{32}{\micro\metre}$，除以光速就得到约 $\qty{100}{fs}$。测出这个宽度靠的是精细调节光程，符合电路只需判断两个探测脉冲是否落在同一时间窗内。
 \begin{figure}[htbp]
     \centering\tikzfigure{hom-ports}
-    \caption{Hong--Ou--Mandel 实验。每次在 $a,b$ 各送入一个光子，扫描一路的延迟 $\tau$，记录同次试验中 $c,d$ 都发生点击的次数。}
+    \caption{Hong--Ou--Mandel 实验的等效光路。图中用 $b$ 路的可调延迟表示移动分束器产生的相对延迟。两路探测信号送到同一符合计数器。}
     \label{fig:hom-ports}
 \end{figure}
 
-“两光子都透射”和“两光子都反射”通向同一符合结果。先按分束器的透反射相位叠加这两条过程的振幅，再取模平方，便得到符合概率。
+符合计数在两个光子同时到达时降到最低。要解释这一点，先考虑理想无损的平衡分束器。每次从两端各入射一个光子，输入态便是上节的 $\ket{1,1}$。两光子都透射或都反射，才会使每个输出端各有一个光子。若两种过程留下的末态完全相同，就要先把它们的振幅相加。
 以 $a,b$ 标记输入端口，$c,d$ 标记输出端口。取无损平衡分束器的相位约定，使相应的产生算符满足
 \begin{equation}
     \op{a}\adjoint \longmapsto \frac{\op{c}\adjoint + \op{d}\adjoint}{\sqrt2},\qquad
     \op{b}\adjoint \longmapsto \frac{\op{c}\adjoint - \op{d}\adjoint}{\sqrt2}.
 \end{equation}
-两个输入端各一个、其他自由度完全不可分辨的光子满足
+按图\ref{fig:qm-hom-alternatives}的端口排列，透射时 $a$ 通向 $c$，$b$ 通向 $d$，两个系数相乘得到 $-1/2$。反射时两光子互换去向，系数相乘得到 $+1/2$。
+\begin{figure}[htbp]
+    \centering\tikzfigure{hom-alternatives}
+    \caption{两个输出端各有一个光子的两种过程。蓝、橙两色只标明光从哪个端口入射。若两个光子的偏振、频谱及到达时间完全相同，两种过程的符合振幅恰好相消。}
+    \label{fig:qm-hom-alternatives}
+\end{figure}
+当两个光子除入射端口外完全相同时，用输出端的产生算符展开输入态，得到
 \begin{equation}
     \begin{alignedat}{1}
         \ket{1,1}_{ab} = \op{a}\adjoint \op{b}\adjoint\ket{\vac} &\longmapsto \frac{(\op{c}\adjoint)^2 - (\op{d}\adjoint)^2}{2}\ket{\vac}\\
         &= \frac{\ket{2,0}_{cd} - \ket{0,2}_{cd}}{\sqrt2}.
     \end{alignedat}
 \end{equation}
-两输出各一个的振幅相消，符合概率为零。
-如果两个光子只有部分重叠，符合计数会恢复多少？
-设它们的归一化内部模式为 $\ket{u},\ket{v}$，忽略损耗，探测器只分辨输出端口。
-先保留内部标签，对 $\op{a}\adjoint(u)\op{b}\adjoint(v)\ket{\vac}$ 作同一分束变换，
-恰好每个输出一个光子的部分是
+符合概率为零，两个光子总从同一个端口出射。从 $c$ 端一起出射和从 $d$ 端一起出射的概率各为 $1/2$。
+
+现在把一路的偏振转过一个小角度。只看同一个输出端，两光子都透射时收到的偏振与两光子都反射时不同。两种过程的振幅不再完全相消，即使探测器不测偏振，也会出现符合计数。
+用 $\ket{u},\ket{v}$ 分别描述两路光子的偏振和波包形状，统称为光子的内部态，取二者归一化。$\op a\adjoint(u)$ 表示在端口 $a$ 产生一个内部态为 $\ket u$ 的光子。假设分束器只混合端口，保持内部态不变。对 $\op{a}\adjoint(u)\op{b}\adjoint(v)\ket{\vac}$ 作同一分束变换，取出两个输出端各有一个光子的部分，得到
 \begin{equation}
     \ket{\Psi_{1,1}}
     = \frac12\bigp{\ket{v}_c \otimes \ket{u}_d - \ket{u}_c \otimes \ket{v}_d}.
 \end{equation}
-下标$c,d$指输出端口。这个未归一化分量的范数平方就是符合概率：
+下标 $c,d$ 指输出端口。探测器只分辨端口，符合概率就是这个分量的范数平方，
 \begin{equation}
     \begin{alignedat}{1}
         P_{1,1} = \braket{\Psi_{1,1}}{\Psi_{1,1}} &= \frac14\bigb{2 - \braket{v}{u}\braket{u}{v} - \braket{u}{v}\braket{v}{u}}\\
         &= \frac12(1 - \abs{\braket{u}{v}}^2).
     \end{alignedat}
 \end{equation}
-内部模式相同时，两个到达不同端口的振幅相消，符合概率为零；
-内部模式正交时，交叉项为零，符合概率回到 $1/2$。
-相对延迟通过单光子内部态的时间演化改变重叠：
-若$\op{H}_\mathrm{ph}\ket{\omega} = \hbar\omega\ket{\omega}$，
-则$\ket{v_\tau} = \exp(-\i \op{H}_\mathrm{ph}\tau/\hbar)\ket{v}$。
+例如，两个光子只有线偏振方向不同，夹角为 $\vartheta$，则 $\abs{\braket{u}{v}}^2 = \cos^2\vartheta$。符合概率从平行偏振时的零升至正交偏振时的 $1/2$，转过 $45^\circ$ 时已达到 $1/4$。
+
+再把两路偏振调回平行，改为让一个光子晚到一段时间。两个波包的重叠也会改变。
+若$\op{H}_\photon\ket{\omega} = \hbar\omega\ket{\omega}$，
+则$\ket{v_\tau} = \exp(-\i \op{H}_\photon\tau/\hbar)\ket{v}$。
 对相同频谱包络的纯单光子输入，记
 $f(\omega) = \braket{\omega}{u} = \braket{\omega}{v}$，
 把频谱归一化到总概率为 1，得到
@@ -329,7 +365,7 @@ $f(\omega) = \braket{\omega}{u} = \braket{\omega}{v}$，
 
 \begin{example}{Gauss 频谱的符合曲线}{qm-hom-gaussian}
     两个偏振相同的纯单光子分别从平衡分束器的两端入射，其中一个延迟 $\tau$。两者初始频谱振幅相同，谱强度在载频 $\omega_0$ 附近为 Gauss 分布，角频率标准差为 $\sigma_\omega \ll \omega_0$。求两个输出端各测得一个光子的概率随 $\tau$ 的变化，说明带宽如何影响符合凹陷的宽度。
-    \par\smallskip\textbf{解}\quad
+    \begin{solution}
     将窄带积分延伸到整个实轴，有
     \begin{equation}
         \abs{f(\omega)}^2
@@ -343,49 +379,17 @@ $f(\omega) = \braket{\omega}{u} = \braket{\omega}{v}$，
         P_{1,1}(\tau)
         = \frac12\bigp{1 - \e^{-\sigma_\omega^2\tau^2}}.
     \end{equation}
-    符合凹陷的时间尺度是$1/\sigma_\omega$；
-    因而带宽越窄，两态的时间重叠就能维持到越大的延迟（图\ref{fig:hom-dip}）。
+    \begin{notecaptionblock}
+        \includegraphics[width=.60\linewidth]{figures/hom_dip.pdf}
+        \captionof{figure}{理想平衡分束器的符合概率 $P_{1,1}$。每条曲线的两个入射光子频谱相同、偏振平行；横轴用同一参考带宽 $\sigma_{\refLabel}$ 标度延迟，可在相同符合概率处比较两个凹陷的宽度。}
+        \label{fig:hom-dip}
+    \end{notecaptionblock}
+    按本节开头的方法量凹陷的宽度。基线在 $1/2$，谷底在 $0$，令 $P_{1,1} = 1/4$，得到两个交点 $\tau = \pm\sqrt{\ln 2}/\sigma_\omega$。它们相距 $2\sqrt{\ln 2}/\sigma_\omega$。带宽越窄，光子波包持续的时间越长，要使两个波包的重叠减小到同一程度，所需的延迟也越长（图\ref{fig:hom-dip}）。
     若两光子的偏振不同，即使频谱相同且没有延迟，内部态的重叠也小于 $1$，最低符合率会升高。
+    \end{solution}
 \end{example}
 
-\begin{figure}[htbp]
-    \centering\includegraphics[width=.60\linewidth]{figures/hom_dip.pdf}
-    \caption{理想平衡分束器的符合概率 $P_{1,1}$。每条曲线的两个入射光子频谱相同、偏振平行；横轴用同一参考带宽 $\sigma_{\mathrm{ref}}$ 标度延迟，可在相同符合概率处比较两个凹陷的宽度。}
-    \label{fig:hom-dip}
-\end{figure}
-上面的重叠公式假设两个输入各有确定的纯态。对随试次变化的光子对，要按实际的配对方式平均符合概率。例如，若每次都送入两个内部态相同的光子，只让共同的载频随试次随机改变，零延迟处仍可完全相消。若光子对在频率上纠缠，则须用联合频率态计算交换重叠。
-
-\begin{example}[unbreakable]{双电子组态与相互作用能}{qm-two-electron-configurations}
-    两个电子分别占据正交归一的空间轨道 $\ket a,\ket b$。求自旋单态和三重态各自允许的空间因子，比较两种组态对同一交换对称、与自旋无关的两体势 $\op v$ 的能量期望值。若两电子改占同一空间轨道，哪种自旋态仍允许？
-
-    \par\smallskip\textbf{解}\quad
-    将两个电子的空间自由度放在一个张量因子中，自旋自由度放在另一个因子中。记空间交换算符 $\op P_{12}^{\spatial}$ 将 $\ket{a,b}$ 变为 $\ket{b,a}$。
-    自旋交换算符 $\op P_{12}^{\spinlabel}$ 将 $\ket{\up,\dn}$ 与 $\ket{\dn,\up}$ 互换，并保持两自旋平行的态不变。完整交换同时交换空间和自旋标签，因而
-    \begin{equation}\label{eq:qm-exchange-space-spin}
-        \op P_{12} = \op P_{12}^{\spatial} \otimes \op P_{12}^{\spinlabel}.
-    \end{equation}
-    由线性，上式也适用于空间与自旋纠缠的态。本题取空间与自旋的乘积态，两个因子的交换本征值相乘必须等于 $-1$，总态才是反对称的。
-    \exmref{exm:qm-two-spins}中的自旋单态是 $\ket{\up,\dn}$ 与 $\ket{\dn,\up}$ 的反对称组合，交换本征值为 $-1$，所以空间因子必须对称。
-    三重态包括这两个态的对称组合及两个平行自旋态，交换本征值均为 $+1$，所以空间因子必须反对称。
-
-    对两个正交轨道，单态和三重态分别配下式的正号和负号，
-    \begin{equation}
-        \ket{\Phi_\pm}
-        = \frac{\ket{a,b} \pm \ket{b,a}}{\sqrt2}.
-    \end{equation}
-
-    两体势在自旋因子上作用为恒等，因此只需求空间因子的期望值。对本题的 $\op v$ 沿用式\eqref{eq:qm-direct-exchange-integrals}中的直接积分 $D$ 和交换积分 $K$。
-    交换对称性使两个对角矩阵元都等于 $D$，两个交叉矩阵元都等于 $K$。后两者又因自伴性互为共轭，所以 $K$ 为实数。展开空间态的矩阵元，得到
-    \begin{subequations}
-        \begin{align}
-            \mel{\Phi_+}{\op v}{\Phi_+} &= \frac{D + D + K + K}{2} = D + K \qquad (\text{自旋单态}),\\
-            \mel{\Phi_-}{\op v}{\Phi_-} &= \frac{D + D - K - K}{2} = D - K \qquad (\text{自旋三重态}).
-        \end{align}
-    \end{subequations}
-    因此单态的相互作用能减去三重态的相互作用能为 $2K$。
-
-    若两个电子占据同一空间轨道 $\ket a$，交换前后都是 $\ket{a,a}$，反对称组合相消，对称组合归一化后就是 $\ket{a,a}$。因此只允许自旋单态。
-\end{example}
+上面用两个内部态的重叠计算符合概率，假定了两个入射光子各自处于确定的纯态。如果每次实验制备的光子对不同，应先算出每一对的符合概率，再对所有光子对求平均。例如，若每一对中的两个光子总有相同的内部态，即使每次实验都随机改变它们共同的载频，零延迟时的符合概率仍为零。若两光子的频率纠缠在一起，则须计算联合态与交换两个光子后的态之间的重叠。
 
 \reading{交换振幅与占据数参照Feynman第III卷第4章\cite{feynman4}；HOM原始实验见\cite{hom}。
     下一章将粒子交换与一般的量子纠缠区别开来。}

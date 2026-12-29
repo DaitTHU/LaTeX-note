@@ -2,38 +2,36 @@
 \label{ch:scattering}
 
 \section{散射截面}
-上一章讨论了如何从量子态预测仪器记录各个结果的概率。散射实验测量粒子进入给定角窗的计数，它还取决于入射通量和束流照射到的靶粒子数。用这两个量归一化计数，就得到可在不同装置间比较的散射截面。截面的角分布又能提供哪些关于相互作用的信息？
+把一束粒子射向薄靶，在靶的周围放上探测器，就能数出有多少粒子散射到各个方向。即使靶的材料相同，增大束流强度或靶的厚度，计数也会增加。要比较两种材料散射粒子的能力，怎样消去束流强度和靶厚度的影响？
 
 \begin{definition}{微分散射截面}{qm-cross-section}
-    对单个靶散射中心，进入给定末态通道的微分截面(differential cross section)定义为
+    对单个散射中心，进入给定末态通道的微分截面(differential cross section)定义为
     \begin{equation}
         \frac{\d\sigma}{\nd\Omega}
         = \frac{\text{单位时间进入单位立体角的粒子数}}{\text{入射通量密度}}.
     \end{equation}
     对探测器接收的立体角积分得到相应的部分截面，量纲为面积。
 \end{definition}
-设入射通量密度为$j_{\incoming}$，量纲为面积$^{-1}$时间$^{-1}$；
-束流照到$N_{\mathrm{T}}$个彼此独立的有效散射中心，
-探测器接收$\Delta\Omega$立体角，效率为$\eta$，计数时间为$\tau$。
-若角窗内微分截面近似常量，单次散射给出
+入射通量密度 $j_{\incoming}$ 是单位时间穿过垂直于束流的单位面积的入射粒子数。设束流照到 $N_{\targetLabel}$ 个彼此独立的散射中心，探测器接收的立体角为 $\D\Omega$，探测效率为 $\eta$，计数时间为 $\tau$。
+若靶足够薄，每个粒子至多散射一次，且微分截面在 $\D\Omega$ 内近似不变，扣除背景后的计数为
 \begin{equation}
     N_\detection - N_\bg
-    \simeq \eta\tau j_{\incoming} N_{\mathrm{T}}
-        \frac{\d\sigma}{\nd\Omega}\Delta\Omega.
+    \simeq \eta\tau j_{\incoming} N_{\targetLabel}
+        \frac{\d\sigma}{\nd\Omega}\D\Omega.
 \end{equation}
 因此从实验计数提取截面，要分别标定通量、靶厚度、效率和角接受度（图\ref{fig:scattering-aperture}）。
 \begin{figure}[htbp]
     \centering\tikzfigure{scattering-aperture}
-    \caption{散射计数的几何。$\theta$ 是探测器中心相对入射束的散射角；阴影为接收锥的截面，从靶心看去，整个探测面张开的立体角是 $\Delta\Omega$。}\label{fig:scattering-aperture}
+    \caption{散射计数的几何。$\theta$ 是探测器中心相对入射束的散射角；阴影为接收锥的截面，从靶心看去，整个探测面张开的立体角是 $\D\Omega$。}\label{fig:scattering-aperture}
 \end{figure}
-当靶太厚时，后续再次散射改变出射角分布，
-计数不再与$N_{\mathrm{T}}$简单成正比。
+靶太厚时，同一个粒子可能先后散射几次，出射方向也会随之改变。此时
+计数不再与$N_{\targetLabel}$简单成正比。
 
 改变入射动量可以探测相互作用的不同空间尺度。即使碰撞是弹性的，入射粒子也可能将部分动能传给反冲的靶。若靶起初静止，可以利用出射粒子的能量和方向求出靶的反冲动能。入射粒子损失的动能扣除这一部分，余下的才是内部激发能。
-有限探测器实际积分一个角度和能量窗口；多次散射、靶的热运动及非弹性通道(inelastic channel)要另行建模。
-本章先取无自旋粒子在短程势(short-range potential)中的非相对论弹性散射(elastic scattering)。两体问题用约化质量 $\mu$ 描述相对运动，下文的 $\bm k$ 和散射角均取在质心系。与有限质量靶的实验比较时，要把探测器在实验室系的角窗换算到质心系。
+探测器能接收一定范围的角度和能量，与实测计数比较时，要把理论预言的计数率在这个范围内积分。若多次散射、靶的热运动或非弹性散射(inelastic scattering)不可忽略，还须计入它们的影响。
+本章先讨论无自旋粒子在短程势(short-range potential)中的非相对论弹性散射(elastic scattering)。两体问题用约化质量 $\mu$ 描述相对运动，下文的 $\bm k$ 和散射角均取在质心系。与有限质量靶的实验比较时，要把探测器在实验室系接收的角度范围换算到质心系。
 
-自由能量为$E_k = \hbar^2k^2/(2\mu)$。采用三维波矢态约定
+自由粒子的能量为$E_k = \hbar^2k^2/(2\mu)$。三维波矢态按下式归一化
 \begin{subequations}
     \begin{align}
         \braket{\bm k}{\bm k'} &= \delta^{(3)}(\bm k - \bm k'),\\
@@ -49,16 +47,16 @@
 取靶心为原点，入射方向为 $z$ 轴。探测器的位置为 $\bm x$，到靶心的距离为 $r = \abs{\bm x}$。当 $r$ 远大于势的作用范围时，
 入射波的波面近似平面；从靶向某一方向散出的波穿过的面积却随$r^2$增长。
 为使每秒穿过相同立体角的粒子数与$r$无关，出射波的振幅必须按$1/r$衰减。
-采用时间因子$\exp(-\i E_k t/\hbar)$，于是可把散射态的位置分量写为
+弹性散射前后波数相同，沿探测器方向出射的波矢为 $\bm k' = k\,\bm x/r$。
+沿用上面的平面波归一化，记 $C = (2\pi)^{-3/2}$。取时间因子 $\exp(-\i E_k t/\hbar)$，散射态的位置分量在远处满足
 \begin{equation}
-    \braket{\bm x}{\bm k^{(+)}}\  \sim \
-    C\Bigb{\e^{\i kz} + f(\bm k',\bm k)\frac{\e^{\i kr}}{r}},
-    \qquad C = (2\pi)^{-3/2},\quad \bm k' = k\,\bm x/r .
+    \braket{\bm x}{\bm k^{(+)}} \sim
+    C\Bigb{\e^{\i kz} + f(\bm k',\bm k)\frac{\e^{\i kr}}{r}}.
     \label{eq:outgoing-wave-pattern}
 \end{equation}
 相位$kr - E_kt/\hbar$恒定的波面向外移动，$f$就是散射振幅(scattering amplitude)，其量纲是长度。
-在直射束以外，探测器只接收出射波。将出射分量$\psi_{\mathrm{sc}}$代入自由粒子的径向概率流
-$j_r = (\hbar/\mu)\Im(\psi_{\mathrm{sc}}\conj\p_r\psi_{\mathrm{sc}})$，得
+在直射束以外，探测器只接收出射波。将出射分量$\psi_{\scattered}$代入自由粒子的径向概率流
+$j_r = (\hbar/\mu)\Im(\psi_{\scattered}\conj\p_r\psi_{\scattered})$，得
 \begin{subequations}
     \begin{align}
         j_r &= \frac{\hbar k}{\mu}\abs{C}^2\frac{\abs{f}^2}{r^2},\\
@@ -72,9 +70,8 @@ $j_r = (\hbar/\mu)\Im(\psi_{\mathrm{sc}}\conj\p_r\psi_{\mathrm{sc}})$，得
 
 \section{散射态、预解式与跃迁算符}
 
-远处探测器的角分布给出散射振幅的模平方。给定靶的势能算符 $\op{V}$，怎样求出这个振幅？
-把定态方程写成 $(E - \op{H}_0)\ket{\psi} = \op{V}\ket{\psi}$，就能把右边看成分布在靶区内的波源。
-需要找到将源传播到探测器的算符，并选对边界条件，使靶激起的波向外传播。
+远处探测器测得的角分布给出散射振幅的模平方。要从靶的势能算符 $\op{V}$ 算出这个振幅，可以把定态方程写成 $(E - \op{H}_0)\ket{\psi} = \op{V}\ket{\psi}$，将右边看作分布在靶区内的波源。
+计算这个波源在探测器处产生的波时，要选取出射边界条件，使波从靶区向外传播。
 
 \begin{definition}{预解式与出射边界值}{qm-resolvent}
     对自伴Hamilton算符$\op{H}$，复数$z$不在其谱上时，
@@ -89,7 +86,7 @@ $j_r = (\hbar/\mu)\Im(\psi_{\mathrm{sc}}\conj\p_r\psi_{\mathrm{sc}})$，得
     $\eta \to 0^+$的边界值，本章通过核或波包之间的矩阵元理解这个极限。
 \end{definition}
 
-对本章的短程势，取碰撞前、后均可用自由传播描述的散射波包。
+入射波包的制备和出射粒子的探测都在远离靶区的地方进行。对短程势，波包在碰撞前很久或碰撞后很久都近似自由传播。我们可以利用这一点，从远处的自由波包反推出碰撞时的态。
 先用自由演化把波包从参考时刻 $0$ 推到远离靶区的时刻 $t$，
 再用含相互作用的演化把它带回 $0$。分别取遥远的过去和未来，得到入、出态映射
 \begin{subequations}
@@ -98,8 +95,7 @@ $j_r = (\hbar/\mu)\Im(\psi_{\mathrm{sc}}\conj\p_r\psi_{\mathrm{sc}})$，得
         \op{\Omega}_{\outgoing} &= \lim_{t\to+\infty}\e^{\i \op{H}t/\hbar}\e^{-\i \op{H}_0t/\hbar}.
     \end{alignat}
 \end{subequations}
-$\op{\Omega}_{\incoming}$ 把自由入射态 $\ket{\bm k}$ 映到相互作用中的散射态(scattering state)。
-再用 $\op{\Omega}_{\outgoing}\adjoint$ 读出最终的自由态，就得到从入射到出射的散射算符 $\op S$，
+$\op{\Omega}_{\incoming}$ 把自由入射态 $\ket{\bm k}$ 映到相互作用中的散射态(scattering state)。再对散射态作用 $\op{\Omega}_{\outgoing}\adjoint$，就得到相应的自由出射态。把这两步合起来，便得到散射算符 $\op S$，
 \begin{subequations}
     \begin{align}
         \ket{\bm k^{(+)}} &= \op{\Omega}_{\incoming}\ket{\bm k},\\
@@ -107,14 +103,15 @@ $\op{\Omega}_{\incoming}$ 把自由入射态 $\ket{\bm k}$ 映到相互作用中
     \end{align}
 \end{subequations}
 
-令$\op{H} = \op{H}_0 + \op{V}$，定义自由预解式
-$\op{G}_0^{(+)}(E) = (E - \op{H}_0 + \i0)^{-1}$。
-Lippmann--Schwinger方程写作
+对给定的入射平面波，散射态也可以直接从定态方程求出。代入 $\op H = \op H_0 + \op V$，移项得
+\[
+    (E_k - \op H_0)\ket{\bm k^{(+)}} = \op V\ket{\bm k^{(+)}}.
+\]
+把右端暂时当作波源。它激发的波应从靶区向外传播，入射平面波 $\ket{\bm k}$ 则是左边齐次方程的解。用自由预解式的出射边界值求出源产生的波，再加上指定的入射波，便得到 Lippmann--Schwinger 方程
 \begin{equation}
     \ket{\bm k^{(+)}} = \ket{\bm k} + \op{G}_0^{(+)}(E_k)\op{V}\ket{\bm k^{(+)}}.
 \end{equation}
-它由$(E - \op{H}_0)\ket{\bm k^{(+)}} = \op{V}\ket{\bm k^{(+)}}$配合出射边界条件得到；
-$+\i0$表示先取$E + \i\eta$、$\eta > 0$，再令$\eta \to 0^+$。
+这里 $\op G_0^{(+)}(E) = (E - \op H_0 + \i0)^{-1}$，即先取 $E + \i\eta$、$\eta > 0$，再令 $\eta \to 0^+$。源本身含有未知的散射态，因此还要解这个方程。
 
 在位置表象中可以看出 $+\i0$ 如何选定传播方向。记 $R = \abs{\bm x - \bm x'}$，自由预解式的核为
 \begin{equation}
@@ -167,7 +164,7 @@ $+\i0$表示先取$E + \i\eta$、$\eta > 0$，再令$\eta \to 0^+$。
 当 $r \gg a$ 且 $ka^2/r \ll 1$ 时，既可用 $1/r$ 代替 $1/R$，也可忽略相位中的二阶修正，于是核中的 $\e^{\i kR}/R$ 成为 $(\e^{\i kr}/r)\e^{-\i\bm k'\cdot\bm x'}$。
 与式\eqref{eq:outgoing-wave-pattern}比较，球面波的系数满足
 \begin{equation}
-    C f = -\frac{\mu}{2\pi\hbar^2}\int\d^3 x'\,
+    C f = -\frac{\mu}{2\pi\hbar^2}\int\d^3 x'
         \e^{-\i\bm k'\cdot\bm x'}\mel{\bm x'}{\op{V}}{\bm k^{(+)}}
     = -\frac{\mu}{2\pi\hbar^2 C}\mel{\bm k'}{\op{T}(E_k)}{\bm k}.
 \end{equation}
@@ -181,19 +178,18 @@ $+\i0$表示先取$E + \i\eta$、$\eta > 0$，再令$\eta \to 0^+$。
         \frac{\d\sigma}{\nd\Omega} &= \abs{f}^2.
     \end{align}
 \end{subequations}
-最后一式限同一弹性通道；不同通道通常还带末初速度比。
+最后一式适用于弹性散射。若出射速率不同于入射速率，由振幅计算截面时，通常还要乘以出射速率与入射速率之比。
 完整的散射子空间中，概率守恒要求$\op{S}\adjoint \op{S} = \one$。
 无屏蔽的 Coulomb 势在远处仍会使波累积随距离变化的附加相位，入、出态的渐近形式须相应修改。
 
 \section{Born近似}
 在式\eqref{eq:born-scattering-series}中，第一项只包含一次势的作用。如果反复散射的振幅可以忽略，散射振幅就正比于入射和出射平面波之间的势能矩阵元。
-对局域势，这个矩阵元是势的一个 Fourier 分量。改变探测器方向，就能选取不同的波矢转移 $\bm q$，从而测得不同 Fourier 分量的模平方。
+对局域势，这个矩阵元是势的一个 Fourier 分量。改变探测器方向，就能选取不同的波矢转移 $\bm q = \bm k' - \bm k$，从而测得不同 Fourier 分量的模平方。
 
 为核对式\eqref{eq:scatnorm}的因子，暂用体积$\mathcal V$中单位归一的动量态。
 对局域势 $\op{V} = V(\opbm{X})$，动量态之间的矩阵元是$\widetilde V(\bm q)/\mathcal V$，其中
 \begin{equation}
-    \widetilde V(\bm q) = \int\d^3x\e^{-\i\bm q\cdot\bm x}V(\bm x),\qquad
-    \bm q = \bm k' - \bm k.
+    \widetilde V(\bm q) = \int\d^3x\e^{-\i\bm q\cdot\bm x}V(\bm x).
 \end{equation}
 末态数为 $\mathcal V k'^2\d k'\d\Omega/(2\pi)^3$。利用 $E_{k'} = \hbar^2 k'^2/(2\mu)$，
 能量壳积分只选中正根 $k' = k$，给出
@@ -209,8 +205,7 @@ $+\i0$表示先取$E + \i\eta$、$\eta > 0$，再令$\eta \to 0^+$。
         \frac{\mathcal V}{(2\pi)^3}
         \frac{\mu k}{\hbar^2}.
 \end{equation}
-第一项是黄金规则系数，第二项是盒归一化的矩阵元平方，
-第三项计数末态，最后一项来自能量$\delta$函数的Jacobian。
+右边第一个因子来自黄金规则，第二个是盒内归一化的矩阵元的模平方，第三个是波矢空间中单位体积内的末态数。最后一个因子来自对 $k'$ 的积分。在 $k' = k$ 处，用球坐标的 $k'^2$ 除以 $\d E_{k'}/\nd k' = \hbar^2 k'/\mu$，就得到 $\mu k/\hbar^2$。
 单位归一化入射态在盒内的粒子数密度为$1/\mathcal V$，
 速度为$\hbar k/\mu$，故通量密度为$j_{\incoming} = \hbar k/(\mu\mathcal V)$。
 将上式除以这个通量，得到截面的Born近似。振幅的符号由前面选定的出射波约定给出。
@@ -224,7 +219,7 @@ $+\i0$表示先取$E + \i\eta$、$\eta > 0$，再令$\eta \to 0^+$。
 盒体积 $\mathcal V$ 在跃迁率与入射通量的比值中消去，所得振幅具有长度量纲。
 
 盒归一化态与$\delta$归一化态的关系为
-$\ket{\bm k}_{\boxnorm} = (2\pi)^{3/2}\ket{\bm k}/\sqrt{\mathcal V}$。
+$\ket{\bm k}_{\boxLabel} = (2\pi)^{3/2}\ket{\bm k}/\sqrt{\mathcal V}$。
 因此对局域势，
 \begin{equation}
     \mel{\bm k'}{\op{V}}{\bm k} = \frac{\widetilde V(\bm k' - \bm k)}{(2\pi)^3}.
@@ -246,24 +241,32 @@ $r^2$的体积因子与势中的$1/r$、角积分中的$1/r$相消，留下
     = \frac{4\pi g}{q^2 + a^{-2}},\qquad q = 2k\sin\frac\theta2.
 \end{equation}
 因而$f_{\Born} = -2\mu g/[\hbar^2(q^2 + a^{-2})]$。
-低能弱耦合的自然检验参数为$\mu\abs{g}a/\hbar^2 \ll 1$；更一般应检查Born后项。
+在低能下，可以先比较距离 $a$ 处的势能大小与将粒子限制在这段距离内所需的动能。两者分别与 $\abs{g}/a$ 和 $\hbar^2/(\mu a^2)$ 同量级。若 $\mu\abs{g}a/\hbar^2 \ll 1$，势就很弱。要估计一级 Born 近似的误差，还需看下一阶散射振幅有多大。
 取 $a \to \infty$ 可得未屏蔽势的 Fourier 变换（取 $q > 0$）。构造散射态时还要使用适合 Coulomb 长程尾的渐近边界条件。
 
 \begin{example}{双中心弹性散射的角分布}{qm-exam-two-centres}
     相干平面波沿 $z$ 轴入射，波数为 $k$。两个完全相同的弱短程势固定在 $x = \pm d/2$ 处，两中心均保持原态。已知单中心的一阶 Born 振幅为 $f_1(\bm q)$。
     在 $xz$ 平面的前半球，探测器从正前方逐渐转开。求双中心的微分截面，以及两中心干涉产生的第一个零点。什么条件下这个角度可达？
 
-    \par\smallskip\textbf{解}\quad 把势平移 $\bm a$，在 Fourier 积分中换元 $\bm x = \bm y + \bm a$，振幅便多一个相位 $\e^{-\i\bm q\cdot\bm a}$。
+    \begin{solution}
+    把势平移 $\bm a$，在 Fourier 积分中换元 $\bm x = \bm y + \bm a$，振幅便多一个相位 $\e^{-\i\bm q\cdot\bm a}$。
     两条散射途径通向同一末态，相加后得到
     \begin{align*}
         f(\bm q) &= f_1(\bm q)(\e^{-\i q_xd/2} + \e^{\i q_xd/2})
                   = 2 f_1(\bm q)\cos(q_xd/2),\\
         \frac{\d\sigma}{\nd\Omega}
-                 &= 4\abs{f_1(\bm q)}^2\cos^2\!\left(\frac{kd\sin\theta}{2}\right).
+                 &= 4\abs{f_1(\bm q)}^2\cos^2\biggp{\frac{kd\sin\theta}{2}}.
     \end{align*}
     这里取转向 $+x$ 的一侧，$\theta$ 从入射方向量起。两中心沿 $x$ 分开，控制相位的是 $q_x = k\sin\theta$。
     假设单中心在考察范围内的振幅非零，首次相消要求 $kd\sin\theta = \pi$，故 $\theta = \arcsin[\pi/(kd)]$，只有 $kd \geq \pi$ 时可达。在正前方，两中心的一阶振幅同相，截面为单中心的四倍。
+
+    两个中心都保持原态，因而无法从靶的末态分辨粒子在哪个中心散射。若两条途径使靶处于彼此正交的末态，即使探测器只测出射方向，也要将两个末态的概率相加。保持单中心截面不变，双中心截面就处处是单中心的两倍，原来相消方向的探测器也会计数（图\ref{fig:two-centre-fringes}）。
+    \end{solution}
 \end{example}
+\begin{figure}[htbp]
+    \centering\tikzfigure{two-centre-fringes}
+    \caption{双中心散射。左图红段是两条出射路径的路程差。右图取 $kd = 2\pi$，$R$ 为双中心与单中心微分截面之比。若两条途径通向同一末态，$\theta = \pi/6$ 时路程相差半个波长，出现第一个零点。虚线表示末态可分辨的情形。}\label{fig:two-centre-fringes}
+\end{figure}
 
 \section{分波、幺正性与低能共振}
 势强到需要保留多次散射时，一级Born结果可能失准。若靶具有球对称性，
@@ -289,12 +292,16 @@ $r^2$的体积因子与势中的$1/r$、角积分中的$1/r$相消，留下
 \end{equation}
 为了求总弹性截面，还需对 $\abs{f(\theta)}^2$ 作全立体角积分。利用正交关系
 \begin{equation}\label{eq:qm-legendre-angular-orthogonality}
-    \int\d\Omega P_\ell(\cos\theta)P_{\ell'}(\cos\theta) = \frac{4\pi}{2\ell + 1}\delta_{\ell\ell'}
+    \inp{P_\ell}{P_{\ell'}}_{S^2}
+    = \int_{S^2}P_\ell(\cos\theta)P_{\ell'}(\cos\theta)\d\Omega
+    = \frac{4\pi}{2\ell + 1}\delta_{\ell\ell'}
 \end{equation}
 不同 $\ell$ 的交叉项在积分后消失，因此
 \begin{equation}
-    \sigma_{\elastic} = \frac{4\pi}{k^2}\sum_\ell(2\ell + 1)\sin^2\delta_\ell .
+    \sigma_{\elastic} = \inp{f}{f}_{S^2}
+    = \frac{4\pi}{k^2}\sum_\ell(2\ell + 1)\sin^2\delta_\ell .
 \end{equation}
+将散射到各个方向的通量相加，可以求出总截面。也可以看原来那束波损失了多少通量。正前方的出射波与入射波相干叠加，干涉项取决于散射振幅的相位。因此，下面的关系用到的是前向振幅的虚部，单测正前方的微分截面 $\abs{f(0)}^2$ 还不够。
 \begin{theorem}{光学定理}{qm-optical}
     对短程相互作用，若所有开放通道的总通量守恒，本章的出射波约定给出
     \begin{equation}
@@ -314,19 +321,21 @@ $r^2$的体积因子与势中的$1/r$、角积分中的$1/r$相消，留下
     前向虚部与总计数的关系因此直接来自各弹性通道的幺正性。
 \end{proof}
 
-有开放非弹性通道时，弹性块可写$S_\ell = \eta_\ell\e^{2\i\delta_\ell}$，$0 \leq \eta_\ell \leq 1$，
-光学定理(optical theorem)中的总截面(total cross section)必须包括这些通道。
+若粒子有足够的能量激发靶，部分通量可以进入非弹性通道。第 $\ell$ 个分波的弹性散射矩阵元可写成 $S_\ell = \eta_\ell\e^{2\i\delta_\ell}$，$0 \leq \eta_\ell \leq 1$。
+光学定理(optical theorem)中的总截面(total cross section)必须包括这些通道。《电动力学》在“Rayleigh散射与光学定理”中从入射波与前向散射波的干涉求消光，那里要把散射和吸收都计入从入射束移走的功率。
 
 \begin{example}{低能硬球散射}{qm-hard-sphere-phase}
     半径为$a$的硬球要求波在$r = a$处为零。考虑角度上均匀的$\ell = 0$分波（$\orbitalS$ 波），
     写$u_0 = rR_0$，其中$R_0$是态的径向分量。
     求该分波的相移，以及 $ka \ll 1$ 时的微分截面和总截面。
 
-    \par\smallskip\textbf{解}\quad 球外的自由方程为 $u_0'' + k^2u_0 = 0$，满足硬壁条件的解正比于 $\sin[k(r - a)]$。
+    \begin{solution}
+    球外的自由方程为 $u_0'' + k^2u_0 = 0$，满足硬壁条件的解正比于 $\sin[k(r - a)]$。
     与无势时的$\sin(kr)$对照，硬壁使球外的波节向外移了$a$（图\ref{fig:hard-sphere-nodes}），故$\delta_0 = -ka$（模$\pi$）。
     当$ka \ll 1$，其余分波贡献很小，$f \simeq \e^{\i\delta_0}\sin\delta_0/k \simeq -a$。
     探测器转到各个方向都测得约$a^2$的微分截面；对整个球面积分得$\sigma \simeq 4\pi a^2$。
     这说明波长远大于靶时，按出射通量定义的截面可以超过硬球的几何投影面积$\pi a^2$。
+    \end{solution}
 \end{example}
 
 \begin{figure}[htbp]
@@ -341,31 +350,65 @@ $r^2$的体积因子与势中的$1/r$、角积分中的$1/r$相消，留下
 低能下可将 $k\cot\delta_0$ 按 $k^2$ 展开，称为有效力程(effective range)展开。由它可求出 $\orbitalS$ 波的散射振幅 $f_0$，
 \begin{subequations}
     \begin{align}
-        k\cot\delta_0 &= -\frac1{a_{\orbitalS}} + \frac12r_{\mathrm{e}} k^2 + \cdots,\\
+        k\cot\delta_0 &= -\frac1{a_{\orbitalS}} + \frac12r_{\rangeLabel} k^2 + \cdots,\\
         f_0 &= \frac1{k\cot\delta_0 - \i k}.
     \end{align}
 \end{subequations}
-$a_{\orbitalS}$ 是散射长度(scattering length)，$r_{\mathrm{e}}$ 是有效力程，两者都有长度量纲。
+$a_{\orbitalS}$ 是散射长度(scattering length)，$r_{\rangeLabel}$ 是有效力程，两者都有长度量纲。
 忽略有效力程项和更高阶项，在 $\orbitalS$ 波占优时得到
 \begin{equation}
     \sigma \simeq 4\pi\abs{f_0}^2
         \simeq \frac{4\pi a_{\orbitalS}^2}{1 + k^2a_{\orbitalS}^2}.
 \end{equation}
-$a_{\orbitalS}$也能从低能径向波认出。有限$a_{\orbitalS}$时取$\delta_0$趋零模$\pi$的分支，
-$k\cot\delta_0 \to -1/a_{\orbitalS}$意味着$\delta_0 \simeq -ka_{\orbitalS}$。
-在势外且$kr \ll 1$时，$\sin(kr + \delta_0) \simeq k(r - a_{\orbitalS})$。
-把这一段近似直线延长到零，其$r$轴截距就是$a_{\orbitalS}$；对刚才的硬球，截距恰好为半径$a$。
+散射长度还有一个直观的几何意义。相移 $\delta_0$ 可以相差 $\pi$ 的整数倍。当 $a_{\orbitalS}$ 有限时，可选取在 $k \to 0$ 时趋于零的 $\delta_0$。
+由 $k\cot\delta_0 \to -1/a_{\orbitalS}$ 得 $\delta_0 \simeq -ka_{\orbitalS}$。在势的作用范围以外，若 $kr \ll 1$，径向波 $\sin(kr + \delta_0) \simeq k(r - a_{\orbitalS})$。
+把这段近似直线延长到与 $r$ 轴相交，交点的横坐标就是 $a_{\orbitalS}$。例如对硬球，这个交点恰好在球面 $r = a$ 上。
 $a_{\orbitalS}$ 可以为正或负。当 $k\abs{a_{\orbitalS}} \ll 1$ 时，截面近似为 $4\pi a_{\orbitalS}^2$。在仍可忽略有效力程项的条件下，若 $k\abs{a_{\orbitalS}} \gg 1$，分母中的 $k^2 a_{\orbitalS}^2$ 占优，截面趋近 $\orbitalS$ 波的幺正上限 $4\pi/k^2$。
+
+\begin{example}{Born 展开与光学定理}{qm-born-optical-order}
+    实势的一阶 Born 前向振幅为实数，但一阶 Born 振幅给出的总截面通常非零。应保留哪些阶数，才能检验光学定理？
+
+    \begin{solution}
+    振幅与截面的微扰阶数不同。
+    给势能算符乘上无量纲参数 $\lambda$ 以标记阶数，式\eqref{eq:born-scattering-series}展开为
+    \[
+        \op{T} = \lambda\op{V} + \lambda^2\op{V}\op{G}_0^{(+)}\op{V} + \cdots .
+    \]
+    一级振幅与 $\lambda$ 成正比，其模平方给出二阶截面。下式取 $\lambda = 1$。
+    要在二阶检验光学定理，就必须保留二阶振幅的虚部。
+
+    在自由能量基中，用式\eqref{eq:outgoing-principal-value}取出前向二阶矩阵元的虚部，
+    \begin{equation}
+        \Im\mel{\bm k}{\op{V}\op{G}_0^{(+)}(E_k)\op{V}}{\bm k}
+        = -\pi\int\d^3k'\,
+            \abs{\mel{\bm k'}{\op{V}}{\bm k}}^2\delta(E_k - E_{k'}).
+    \end{equation}
+    势为自伴保证两侧矩阵元互为共轭。
+    对 $k'$ 作能量壳积分得到 $\mu k/\hbar^2$，再将 $\op{T}$ 的壳上矩阵元乘以 $-4\pi^2\mu/\hbar^2$ 换算为振幅，得到
+    \begin{equation}
+        \Im f^{(2)}(0)
+        = \frac{4\pi^3\mu^2k}{\hbar^4}
+            \int\abs{\mel{\bm k'}{\op{V}}{\bm k}}^2\d\Omega.
+    \end{equation}
+    另一方面，将一级振幅的模平方在全立体角上积分给出
+    \[
+        \sigma^{(2)} = \frac{16\pi^4\mu^2}{\hbar^4}
+            \int\abs{\mel{\bm k'}{\op{V}}{\bm k}}^2\d\Omega .
+    \]
+    因而$\Im f^{(2)}(0) = k\sigma^{(2)}/(4\pi)$，
+    正是在一致阶数上的光学定理。
+    \end{solution}
+\end{example}
 
 \sectionstar{一维接触相互作用}
 \label{sec:qm-contact-potential}
-分波分析表明，低能散射对近阈束缚态很敏感。一维接触势允许精确求和多次散射振幅，可借此考察同一跃迁算符怎样联系散射与束缚态。粒子的出射方向只有反射和透射两种，两者的通量之和还可用于检验概率守恒。
+对一维接触势，可以把各阶散射振幅全部加起来。由此得到的函数在正能量处给出反射和透射振幅，在负能量处还能用来确定束缚能。
 
 取位于原点的一维 $\delta$ 势，形式上写作 $\op{H} = \op{P}^2/(2m) + g\delta(\op{X})$，实数 $g$ 的量纲为能量乘长度。
 $\delta$ 是分布，整个 Hamilton 算符由接触条件定义。它在原点两侧按自由动能作用，定义域取两侧各有平方可积二阶弱导数的波函数，并要求它们在原点连续，满足式\eqref{eq:qm-contact-slope-jump}的斜率跳跃条件。
 在三维，点相互作用需要正则化并用物理散射参数确定耦合。
 采用$\braket{p}{p'} = \delta(p - p')$，势矩阵元为$g/(2\pi\hbar)$，
-因此$\op{T}$的核仍可分离：$\mel{p'}{\op{T}}{p} = \tau(E)/(2\pi\hbar)$。
+与入射、出射动量均无关。势作用多次也不会引入对这两个动量的依赖，故可写 $\mel{p'}{\op{T}}{p} = \tau(E)/(2\pi\hbar)$。
 代入 $\op{T} = \op{V} + \op{V}\op{G}_0\op{T}$，用标量函数 $I(E)$ 记中间动量的积分，得到
 \begin{subequations}
     \begin{align}
@@ -376,7 +419,7 @@ $\delta$ 是分布，整个 Hamilton 算符由接触条件定义。它在原点�
 \end{subequations}
 对于 $E = \hbar^2 k^2/(2m) > 0$，积分在实轴上有两个极点。采用出射边界条件时，可使用分布恒等式
 \begin{equation}
-    \frac{1}{x + \i0} = \PV\!\left(\frac1x\right) - \i\pi\delta(x),
+    \frac{1}{x + \i0} = \PV\biggp{\frac1x} - \i\pi\delta(x),
     \label{eq:outgoing-principal-value}
 \end{equation}
 其中 $\PV$ 表示 Cauchy 主值。正能量下主值部分的积分为零，而
@@ -417,7 +460,20 @@ $\delta$ 是分布，整个 Hamilton 算符由接触条件定义。它在原点�
         \mathcal T + \mathcal R = 1.
     \end{gather}
 \end{subequations}
-在负能量 $E = -\hbar^2\kappa_{\boundLabel}^2/(2m)$ 时，$\kappa_{\boundLabel} > 0$ 是束缚态的逆长度尺度。
+把接触势的强度 $g$ 换成 $-g$，$\eta$ 随之反号，透射率和反射率却都不变。只数两端的粒子，就分不出吸引和排斥。在负能量处，吸引势有一个束缚态，排斥势则没有。
+
+\paragraph{束缚态与散射振幅的极点}
+束缚态没有入射波。能量 $E < 0$ 时，自由 Hamilton 算符没有这个能量的本征态，因而可以对定态方程两边作用 $\op G_0(E)$。接触势只在原点产生波源，令 $\psi(0) = \braket{x = 0}{\psi}$，得到
+\begin{equation}
+    \ket{\psi} = g\psi(0)\op G_0(E)\ket{x = 0}.
+\end{equation}
+若 $\psi(0) = 0$，右边就只能给出零向量。要得到非零解，在原点取上式的分量并约去 $\psi(0)$，便有
+\begin{equation}
+    1 = g\mel{x = 0}{\op G_0(E)}{x = 0} = g I(E).
+\end{equation}
+最后一步在两个原点位置态之间插入动量表象的完备关系，得到的正是前面的积分 $I(E)$。可见束缚态存在的条件恰好使 $\tau(E)$ 的分母为零。
+
+写成 $E = -\hbar^2\kappa_{\boundLabel}^2/(2m)$ 时，$\kappa_{\boundLabel} > 0$ 表示波函数在势外的衰减率，波函数的模每经过距离 $1/\kappa_{\boundLabel}$ 缩小到原来的 $1/\e$。
 此时积分没有实轴极点(pole)，直接得到
 \begin{equation}
     I = -\frac{2m}{2\pi\hbar}
@@ -425,44 +481,14 @@ $\delta$ 是分布，整个 Hamilton 算符由接触条件定义。它在原点�
     = -\frac{m}{\hbar^2\kappa_{\boundLabel}}.
 \end{equation}
 
-极点条件$1 - gI = 0$仅在$g < 0$时有解，
+极点条件 $1 - gI = 0$ 仅在 $g < 0$ 时有解，
 \begin{equation}
     \label{eq:qm-contact-bound-energy}
-    \kappa_{\boundLabel} = -\frac{mg}{\hbar^2},\qquad E_{\boundLabel} = -\frac{mg^2}{2\hbar^2}.
+    \begin{aligned}
+        \kappa_{\boundLabel} &= -\frac{mg}{\hbar^2},\\
+        E_{\boundLabel} &= -\frac{\hbar^2\kappa_{\boundLabel}^2}{2m} = -\frac{mg^2}{2\hbar^2}.
+    \end{aligned}
 \end{equation}
 式\eqref{eq:qm-contact-bound-energy}与方势阱一节按原点斜率求出的束缚能相同。反射、透射和束缚能由同一个 $\op{T}(E)$ 的连续谱边界值与极点给出。
-
-\begin{example}{Born 展开与光学定理}{qm-born-optical-order}
-    实势的一阶 Born 前向振幅为实数，但一阶 Born 振幅给出的总截面通常非零。应保留哪些阶数，才能检验光学定理？
-
-    \par\smallskip\textbf{解}\quad 振幅与截面的微扰阶数不同。
-    给势能算符乘上无量纲参数 $\lambda$ 以标记阶数，式\eqref{eq:born-scattering-series}展开为
-    \[
-        \op{T} = \lambda\op{V} + \lambda^2\op{V}\op{G}_0^{(+)}\op{V} + \cdots .
-    \]
-    一级振幅与 $\lambda$ 成正比，其模平方给出二阶截面。下式取 $\lambda = 1$。
-    要在二阶检验光学定理，就必须保留二阶振幅的虚部。
-
-    在自由能量基中，用式\eqref{eq:outgoing-principal-value}取出前向二阶矩阵元的虚部，
-    \begin{equation}
-        \Im\mel{\bm k}{\op{V}\op{G}_0^{(+)}(E_k)\op{V}}{\bm k}
-        = -\pi\int\d^3k'\,
-            \abs{\mel{\bm k'}{\op{V}}{\bm k}}^2\delta(E_k - E_{k'}).
-    \end{equation}
-    势为自伴保证两侧矩阵元互为共轭。
-    对 $k'$ 作能量壳积分得到 $\mu k/\hbar^2$，再将 $\op{T}$ 的壳上矩阵元乘以 $-4\pi^2\mu/\hbar^2$ 换算为振幅，得到
-    \begin{equation}
-        \Im f^{(2)}(0)
-        = \frac{4\pi^3\mu^2k}{\hbar^4}
-            \int\abs{\mel{\bm k'}{\op{V}}{\bm k}}^2\d\Omega.
-    \end{equation}
-    另一方面，将一级振幅的模平方在全立体角上积分给出
-    \[
-        \sigma^{(2)} = \frac{16\pi^4\mu^2}{\hbar^4}
-            \int\abs{\mel{\bm k'}{\op{V}}{\bm k}}^2\d\Omega .
-    \]
-    因而$\Im f^{(2)}(0) = k\sigma^{(2)}/(4\pi)$，
-    正是在一致阶数上的光学定理。
-\end{example}
 
 \reading{散射积分方程、Born 近似与散射截面的推导见 MIT 8.06 讲义 7\cite{mitscattering}。}

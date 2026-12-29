@@ -1,0 +1,130 @@
+% 两个等强散射中心，散射角从入射方向量起。
+\begin{tikzpicture}[>=Latex,color=ink]
+    \label{two-centre-fringes}
+    \begin{scope}[shift={(0,.23)}]
+        \coordinate (A) at (0,2);
+        \coordinate (B) at (0,0);
+        \coordinate (Q) at (30:1);
+        \foreach \x in {-1.7,-1.25,-.8} \draw[matrixnavy!30] (\x,-.3) -- (\x,2.3);
+        \foreach \P in {A,B}{
+            \draw[->,matrixnavy,thick] ($(\P)+(-2,0)$) -- (\P);
+            \draw[->,curve,very thick] (\P) -- ++(30:2.75);
+        }
+        \node[matrixnavy,above] at (-1.35,2) {$\bm k$};
+        \node[curve,above] at (2.2,3.34) {$\bm k'$};
+        \draw[dashed,ink!50] (B) -- (3,0);
+        \draw (1.7,0) arc (0:30:1.7);
+        \node at (15:2.1) {$\theta$};
+        \draw[<->] (-.35,.03) -- node[left,fill=white,inner sep=1pt] {$d$} (-.35,1.97);
+        \draw[dashed,curve] (A) -- (Q);
+        \draw[curve] ($(Q)+(120:.16)$) -- ++(210:.16) -- ++(-60:.16);
+        \draw[matrixbrick,line width=2.2pt] (B) -- (Q);
+        \draw[matrixbrick] (30:.55) -- (.83,-.48) node[right] {$d\sin\theta$};
+        \foreach \P in {A,B} \fill[ink] (\P) circle (2pt);
+    \end{scope}
+    \begin{scope}[shift={(4.45,0)},x=5.45cm,y=.74cm]
+        \draw[->] (0,0) -- (1.09,0) node[below] {$\sin\theta$};
+        \draw[->] (0,0) -- (0,4.6) node[above] {$R$};
+        \foreach \y in {0,2,4} \draw (0,\y) -- (-.02,\y) node[left] {$\y$};
+        \draw[dashed,matrixnavy,thick] (0,2) -- (1,2);
+        \node[matrixnavy,above,fill=white,inner sep=1pt] at (.5,2.1) {可分辨来源};
+        \draw[ink!25,dashed] (1,0) -- (1,4) -- (0,4);
+        \draw[curve,very thick,domain=0:1,samples=101] plot (\x,{4*cos(180*\x)^2});
+        \node[curve] at (.5,3.55) {相干叠加};
+        \foreach \x/\v in {.5/{1/2},1/1} \draw (\x,0) -- ++(0,-.12) node[below] {$\v$};
+        \fill[matrixbrick] (.5,0) circle (1.9pt);
+    \end{scope}
+\end{tikzpicture}
+
+% 正反绕行后，单个自旋分量与参考臂的干涉。
+\begin{tikzpicture}[>=Latex,color=ink,x=4.9cm,y=2.65cm]
+    \label{berry-fringe-shift}
+    \draw[->] (-1,0) -- (1.09,0) node[below right] {$\varphi - \delta_{\dyn}$};
+    \draw[->] (-1,0) -- (-1,1.16) node[above] {$P$};
+    \foreach \y/\v in {0/0,.5/{1/2},1/1}
+        \draw (-1,\y) -- ++(-.02,0) node[left] {$\v$};
+    \draw[ink!25] (-1,.5) -- (1,.5);
+    \foreach \x/\v in {-1/{-\pi},-.33333/{-\pi/3},0/0,.33333/{\pi/3},1/\pi}
+        \draw (\x,0) -- ++(0,-.035) node[below] {$\v$};
+    \foreach \x in {-.33333,.33333} \draw[densely dotted] (\x,0) -- (\x,1.15);
+    \draw[<->] (-.33333,1.11) -- node[above] {$2\pi/3$} (.33333,1.11);
+    \draw[curve,very thick,samples=140,domain=-1:1] plot (\x,{.5+.5*cos(180*\x+60)});
+    \draw[matrixbrick,very thick,dashed,samples=140,domain=-1:1] plot (\x,{.5+.5*cos(180*\x-60)});
+    \fill[curve] (-.33333,1) circle (2pt);
+    \fill[matrixbrick] (.33333,1) circle (2pt);
+    \node[curve] at (-.7,1.04) {正向绕行};
+    \node[matrixbrick] at (.7,1.04) {反向绕行};
+\end{tikzpicture}
+
+% 静态失谐的自旋回波。横向分量为 x + iy，绕 z 正向进动。
+\begin{tikzpicture}[>=Latex,color=ink]
+    \label{spin-echo-rephasing}
+    \foreach \x/\lab/\sgn in {0/0/0,3.2/{(T/2)^-}/1,6.4/{(T/2)^+}/-1,9.6/T/0}{
+        \begin{scope}[shift={(\x,0)}]
+            \filldraw[fill=matrixnavy!4,draw=matrixnavy!28] (0,0) circle (.79);
+            \draw[ink!30] (-.9,0) -- (.9,0) (0,-.89) -- (0,.89);
+            \node[above] at (0,.87) {$\lab$};
+            \draw[->,ink,very thick] (0,0) -- (.77,0);
+            \ifnum\sgn=0\relax
+                \node[right] at (.77,0) {$x$};
+            \else
+                \draw[->,curve,very thick] (0,0) -- ({\sgn*65}:.78);
+                \draw[->,matrixbrick,very thick] (0,0) -- ({-\sgn*65}:.78);
+            \fi
+        \end{scope}
+    }
+    \foreach \x/\lab in {1.6/{T/2},4.8/{\pi_x},8/{T/2}}
+        \draw[->,matrixnavy,thick] (\x-.49,.24) -- node[above] {$\lab$} (\x+.49,.24);
+    \begin{scope}[shift={(0,-3.75)},x=9.6cm,y=2.15cm]
+        \draw[->] (0,0) -- (1.08,0) node[below] {$t$};
+        \draw[->] (0,0) -- (0,1.18) node[left] {对比度};
+        \draw[ink!20] (0,1) -- (1,1) -- (1,0);
+        \draw[ink!40,densely dashed] (.5,0) -- (.5,1.07);
+        \foreach \x/\lab in {0/0,.5/{T/2},1/T} \draw (\x,0) -- ++(0,-.05) node[below] {$\lab$};
+        \node[left] at (0,1) {$1$};
+        \draw[matrixnavy,dashed,very thick,samples=60,domain=.5:1] plot (\x,{exp(-8*\x^2)});
+        \draw[curve,very thick,samples=60,domain=0:.5] plot (\x,{exp(-8*\x^2)});
+        \draw[curve,very thick,samples=60,domain=.5:1] plot (\x,{exp(-8*(1-\x)^2)});
+        \node[curve] at (.275,.82) {自由进动};
+        \node[curve] at (.695,.82) {加脉冲};
+        \node[matrixnavy] at (.85,.18) {不加脉冲};
+    \end{scope}
+\end{tikzpicture}
+
+% 只示意明暗切换，非实验数据。无背景，暗期内光子数为零。
+\begin{tikzpicture}[>=Latex,color=ink,x=.247cm,y=.18cm]
+    \label{ion-dark-time}
+    \fill[matrixpale!62] (18,0) rectangle (32,10.4);
+    \foreach \n [count=\idx from 0] in {5,8,5,7,4,3,0,4,8,6,7,4,6,4,5,8,6,5,
+        0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,7,4,8,6,3,5,4,5,7,3,5,6,6,5,9,5,5}{
+        \fill[specPi] (\idx+.10,0) rectangle ++(.8,\n);}
+    \draw[->] (0,0) -- (52,0) node[right] {时间};
+    \draw[->] (0,0) -- (0,11.5) node[above] {光子数};
+    \foreach \n in {0,5,10} \draw (0,\n) -- ++(-.38,0) node[left] {$\n$};
+    \draw[specPlus,thick,->] (6.5,9) -- (6.5,.3);
+    \foreach \x/\lab in {9/亮期,25/暗期,41/亮期}
+        \node at (\x,11.32) {\lab};
+    \draw[<->,specMinus] (18.28,4.5) -- (31.72,4.5);
+\end{tikzpicture}
+
+\begin{tikzpicture}[>=Latex,color=ink]
+    \label{hyperfine-radio}
+    \node at (2.95,2.93) {$1\orbitalS_{1/2}$ 基态};
+    \draw[specMinus,thick] (.7,2.02) node[left] {$F = 1$} -- (5.16,2.02) node[right] {$A/4$};
+    \draw[specPi,thick] (.7,.11) node[left] {$F = 0$} -- (5.16,.11) node[right] {$-3A/4$};
+    \foreach \x/\m in {1.36/{-1},2.93/0,4.50/{+1}}{
+        \node[above] at (\x,2.02) {$m_F=\m$};
+        \draw[->,specPlus,thick] (\x,1.97) -- (2.93,.17);}
+    \node[below] at (2.93,.11) {$m_F = 0$};
+    \draw[ink!25] (6.88,-.25) -- (6.88,3.01);
+    \begin{scope}[xshift=7.48cm]
+        \node at (2.78,2.93) {同一条射电谱线};
+        \spectralBand{0}{5.56}{.73}{1.01}
+        \emissionLine{2.78}{.73}{1.01}{specCyan}
+        \node[above] at (2.78,1.82) {$\lambda \simeq \qty{21.1}{cm}$};
+        \draw[->] (0,.60) -- (5.70,.60);
+        \foreach \x/\tag in {.48/1419.4,2.78/1420.4,5.08/1421.4}
+            \draw (\x,.60) -- ++(0,-.09) node[below] {$\tag$};
+        \node at (2.78,-.28) {$\nu/\unit{MHz}$};
+    \end{scope}
+\end{tikzpicture}

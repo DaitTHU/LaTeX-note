@@ -3,7 +3,7 @@
 
 \section{幺正演化与Hamilton算符}
 沿 $x$ 方向筛出一束原子，让它们在沿 $z$ 的均匀磁场中飞行，再用另一台沿 $x$ 的分析器测量。两台仪器的朝向都固定，改变原子在磁场中的飞行时间，两个出口的计数比例却会变化。
-Born 规则用原子到达分析器时的态预言出口概率。若在 $t_0$ 时刻制备了 $\ket{\psi(t_0)}$，怎样求出测量时刻 $t$ 的态？
+实验者在 $t_0$ 时刻制备的是 $\ket{\psi(t_0)}$，而 Born 规则要用原子到达第二台分析器时的态 $\ket{\psi(t)}$。要预言出口的计数比例，就得算出自旋在飞行期间的演化。
 
 将外磁场视为给定，并忽略损失以及自旋与其他自由度的纠缠，就可以把自旋当作封闭系统(closed system)。设它的演化满足叠加原理，即分别演化初态的各个分量，再按原来的系数叠加，得到的就是末态。
 因此可用线性算符 $\op U(t,t_0)$ 表示这段演化，写作 $\ket{\psi(t)} = \op U(t,t_0)\ket{\psi(t_0)}$。
@@ -54,7 +54,7 @@ $\braket{\psi}{\psi} = \mel{\psi}{\op{U}\adjoint \op{U}}{\psi}$ 对所有初态�
 \end{equation}
 具体的 $\op H$ 仍须根据系统和外场来建立。
 
-若沿固定方向分析自旋，怎样从式\eqref{eq:schrket}读出两个出口的振幅如何变化？
+沿固定方向分析自旋时，两个出口分别对应两个固定的基矢。把式\eqref{eq:schrket}写在这组基底中，就能分别求出两个出口的振幅。
 取一组不随时间变化的离散正交归一基 $\ket n$，记 $c_n(t) = \braket{n}{\psi(t)}$，
 $H_{mn}(t) = \mel{m}{\op H(t)}{n}$。左乘 $\bra m$ 时，基矢固定，左边只需对振幅求导。
 在右边插入这组基的完备关系，得到
@@ -76,8 +76,10 @@ $H_{mn}(t) = \mel{m}{\op H(t)}{n}$。左乘 $\bra m$ 时，基矢固定，左边
 对应的概率可以随相对相位振荡，这与两束频率不同的光叠加产生拍频的计算相同。
 仅积累整体相位的态称为定态(stationary state)。简并能级内的任意固定叠加也都是定态。
 
+例如，本章开头的 $\ket{+x}$ 在两个 $z$ 分量上的振幅起初相同。在静磁场中，等到相对相位变成 $\pi$，两项在 $+x$ 出口恰好相消，所有原子都改从 $-x$ 出口离开。再等同样长的时间，它们又全从 $+x$ 出口离开。测出这个周期就能求出能级间隔，\secref{sec:qm-precession}再算具体的场强依赖。
+
 \subsectionstar{平移群与 Stone 定理}
-先用空间平移说明，一个有限变换可以怎样通过它在零点的变化率来刻画。
+上面从短时间内的演化引出了 Hamilton 算符。空间平移也有相应的生成元。由于平移后波包的形状已知，我们可以直接从位移和波函数的关系找出这个算符。
 
 \paragraph{从空间平移到动量生成元}
 探测器固定不动，将归一化波包 $\ket\psi$ 整体向右平移 $a$，记平移后的态为 $\ket{\psi_a} = \op T(a)\ket\psi$。
@@ -91,10 +93,10 @@ $H_{mn}(t) = \mel{m}{\op H(t)}{n}$。左乘 $\bra m$ 时，基矢固定，左边
 \begin{equation}\label{eq:qm-translation-generator}
     \mel{p}{\op T(a)}{\psi} = \e^{-\i ap/\hbar}\widetilde\psi(p).
 \end{equation}
-相位的模为 $1$，所以整个波包移了位置，动量读数的概率分布保持不变。
+相位因子的模为 $1$，所以整个波包移了位置，动量读数的概率分布保持不变。
 先平移 $b$ 再平移 $a$，各动量分量上的两个相位因子相乘，相当于一次平移 $a + b$，即 $\op T(a + b) = \op T(a)\op T(b)$。
 
-在位移很小时，平移怎样改变波包？对前面选取的光滑波包，将 $\psi(x - a)$ 对 $a$ 求导，在 $a = 0$ 处有
+对光滑波包，将 $\psi(x - a)$ 对位移 $a$ 求导，在 $a = 0$ 处有
 \[
     \left.\dd{a}\mel{x}{\op T(a)}{\psi}\right|_{a=0}
     = -\psi'(x) = -\frac{\i}{\hbar}\mel{x}{\op P}{\psi}.
@@ -103,8 +105,8 @@ $H_{mn}(t) = \mel{m}{\op H(t)}{n}$。左乘 $\bra m$ 时，基矢固定，左边
 
 \paragraph{时间平移的生成元}
 若演化规律与起始时刻无关，记 $\op{U}(t,t_0) = \op U(t - t_0)$。与空间平移一样，群律
-$\op U(t + s) = \op U(t)\op U(s)$ 表示先等 $s$ 再等 $t$ 与一次等完效果相同。
-那么只要求短时间内每个态的变化都很小，是否已足以谈论瞬时变化率？Stone 定理给出它存在的确切范围\cite{stone}。
+$\op U(t + s) = \op U(t)\op U(s)$ 表示先演化时间 $s$，再演化时间 $t$，与一次演化时间 $s + t$ 等价。
+即使每个态都随时间连续变化，也未必每个态都有瞬时变化率。Stone 定理说明了哪些态可以对时间求导\cite{stone}。
 \begin{theorem}{Stone定理}{qm-stone}
     设 $\op U(t)$ 是复 Hilbert 空间上的幺正算符，$t \in \RR$，满足群律和 $\op U(0) = \one$。
     若每个态 $\ket\psi$ 都满足
@@ -122,10 +124,10 @@ $\op U(t + s) = \op U(t)\op U(s)$ 表示先等 $s$ 再等 $t$ 与一次等完效
     \end{equation}
     反过来，每个自伴 $\op H$ 都以此指数确定一个强连续的单参数幺正群。
 \end{theorem}
-按\ssecref{ss:qm-spectral-functions}的构造规则，从式\eqref{eq:qm-translation-generator}的空间平移到式\eqref{eq:qm-stone-unitary-group}的时间平移，只需把给各动量分量乘上的相位 $\e^{-\i ap/\hbar}$ 换成给各能量分量乘上 $\e^{-\i Et/\hbar}$。
-把群律用于差商，$\op U(t)$ 就能移到极限之外。
+用\ssecref{ss:qm-spectral-functions}的谱分解来比较空间平移和时间平移。空间平移 $a$ 时，动量为 $p$ 的分量乘以 $\e^{-\i ap/\hbar}$（式\eqref{eq:qm-translation-generator}）。时间推移 $t$ 时，能量为 $E$ 的分量乘以 $\e^{-\i Et/\hbar}$（式\eqref{eq:qm-stone-unitary-group}）。
+由群律 $\op U(t + \tau) - \op U(t) = \op U(t)[\op U(\tau) - \one]$，求 $t$ 时刻的导数时可把 $\op U(t)$ 提到极限之外。
 因此初态属于 $\Dom(\op H)$ 时，$\op U(t)\ket{\psi(0)}$ 在每一时刻都可微并满足式\eqref{eq:schrket}。
-有限维时所有初态都有导数。一般情形中，指数仍能演化每个初态，导数只在定理给出的域上存在。
+在有限维空间中，这对所有初态都成立。在无限维空间中，每个初态都能按式\eqref{eq:qm-stone-unitary-group}演化，但只有属于 $\Dom(\op H)$ 的初态才有上述导数。
 这里的唯一性是对给定的 $\op U(t)$ 而言。若把各能级同时抬高 $C$，传播子会多出整体相位 $\e^{-\i Ct/\hbar}$，上述自旋计数仍相同。
 从强连续性构造生成元并证明它自伴的步骤见\secref{sec:stone-proof}。
 
@@ -142,7 +144,7 @@ $\op U(t + s) = \op U(t)\op U(s)$ 表示先等 $s$ 再等 $t$ 与一次等完效
         \op H(t_2)\op H(t_1), & t_1 < t_2.
     \end{cases}
 \end{equation}
-对三个或更多因子也按同一规则排列。下面的\emph{时间序指数}以整段 $\op H(s)$ 为输入。它的定义是先按阶写出各重积分，再将被积式中的算符乘积按时刻排序。
+有更多因子时也按同一规则排列。下面用到的\emph{时间序指数}可以这样计算。先把指数按幂级数展开，再将每一项写成多重积分，把其中的算符按作用时刻排序。
 在有限维空间中，若 $\op H(t)$ 连续，式\eqref{eq:schrket}从 $t_0$ 到 $t \ge t_0$ 的传播子可写为
 \begin{equation}
     \op{U}(t,t_0) = \mathcal T\exp\biggb{-\frac\i\hbar\int_{t_0}^t\op{H}(s)\d s}.
@@ -153,12 +155,12 @@ $\op U(t + s) = \op U(t)\op U(s)$ 表示先等 $s$ 再等 $t$ 与一次等完效
 \begin{equation}
     \op{U}(t_N,t_0)
     \simeq
-    \Bigp{\one - \frac{\i \op{H}(t_{N-1})\Delta t}{\hbar}}
+    \Bigp{\one - \frac{\i \op{H}(t_{N-1})\D t}{\hbar}}
     \cdots
-    \Bigp{\one - \frac{\i \op{H}(t_0)\Delta t}{\hbar}}.
+    \Bigp{\one - \frac{\i \op{H}(t_0)\D t}{\hbar}}.
 \end{equation}
-这里 $t_j = t_0 + j\Delta t$，最右侧的因子把初态从 $t_0$ 演化到 $t_1$。恒定$\op{H}$的所有因子对易，
-取$\Delta t \to 0$便恢复指数$\exp[-\i \op{H}(t - t_0)/\hbar]$。
+这里 $t_j = t_0 + j\D t$，最右侧的因子把初态从 $t_0$ 演化到 $t_1$。恒定$\op{H}$的所有因子对易，
+取$\D t \to 0$便恢复指数$\exp[-\i \op{H}(t - t_0)/\hbar]$。
 
 \section{一维 Schrödinger 方程与方势阱}
 \subsection{无限深方势阱的定态与能级}
@@ -207,8 +209,7 @@ $\op U(t + s) = \op U(t)\op U(s)$ 表示先等 $s$ 再等 $t$ 与一次等完效
     \end{align}
 \end{subequations}
 在这段区间内，正弦平方的平均值为 $1/2$，所以积分为 $L/2$。归一化给出上式的系数，整体相位取零。
-和弦的驻波一样，两端条件选出 $L = n\lambda_n/2$。粒子的自由动能为 $\hbar^2k_n^2/(2m)$，
-所以第二能级是第一能级的四倍。弦上的纵坐标表示位移，粒子位置探测器读出的是区间里的计数。
+和两端固定的弦一样，阱内恰好容纳整数个半波长，即 $L = n\lambda_n/2$。动能正比于 $k_n^2$，所以第二能级是第一能级的四倍。弦的振动曲线表示各点的位移。箱中粒子的波函数却要先取模平方，才能用来计算探测概率。
 
 \begin{figure}[htbp]
     \centering
@@ -216,7 +217,7 @@ $\op U(t + s) = \op U(t)\op U(s)$ 表示先等 $s$ 再等 $t$ 与一次等完效
     \caption{箱中第一激发态 $n = 2$。左图给出带符号的空间振幅，右图给出相应的位置概率密度。横坐标为 $x/L$；右图阴影的面积给出探测窗内的概率。}
     \label{fig:well-detection}
 \end{figure}
-对图\ref{fig:well-detection}中的探测窗 $L/4 < x < 3L/4$，不同位置的计数相加，所以要对振幅的模平方积分。令 $\xi = x/L$，用 $2\sin^2 y = 1 - \cos(2y)$，同一扇窗对两个态给出
+例如，要算粒子落在图\ref{fig:well-detection}中 $L/4 < x < 3L/4$ 的概率，就把 $\abs{u_n(x)}^2$ 在这段区间上积分。令 $\xi = x/L$，利用 $2\sin^2 y = 1 - \cos(2y)$，得到
 \begin{subequations}
     \begin{gather}
         P_n = \int_{1/4}^{3/4}[1 - \cos(2n\pi\xi)]\d\xi,\\
@@ -250,7 +251,8 @@ $\op U(t + s) = \op U(t)\op U(s)$ 表示先等 $s$ 再等 $t$ 与一次等完效
 \begin{example}{左半箱的粒子计数}{qm-half-box-count}
     在上述方阱中，用最低的两个能量本征态制备初态 $(\ket 1 + \ket 2)/\sqrt2$，其中 $u_n(x) = \braket{x}{n}$ 取上文的正弦函数。每次制备后等待时间 $t$ 再测位置。粒子落在左半箱 $B = (0,L/2)$ 的概率是多少？
 
-    \par\smallskip\textbf{解}\quad 在能量基中，两个非零振幅为 $c_n(t) = \e^{-\i E_nt/\hbar}/\sqrt2$，$n = 1,2$。左半箱投影 $\op\Pi_X(B)$ 在这两个态之间的矩阵元为
+    \begin{solution}
+    在能量基中，两个非零振幅为 $c_n(t) = \e^{-\i E_nt/\hbar}/\sqrt2$，$n = 1,2$。左半箱投影 $\op\Pi_X(B)$ 在这两个态之间的矩阵元为
     \[
         M_{mn} = \mel{m}{\op\Pi_X(B)}{n} = \int_0^{L/2} u_m\conj(x)u_n(x)\d x .
     \]
@@ -258,7 +260,7 @@ $\op U(t + s) = \op U(t)\op U(s)$ 表示先等 $s$ 再等 $t$ 与一次等完效
     \[
         M_{12} = M_{21} = \frac4\pi\int_0^{\pi/2}\sin^2 y\cos y\d y = \frac{4}{3\pi}.
     \]
-    记 $\omega_{21} = (E_2 - E_1)/\hbar$。按两行矩阵元求和，左半箱的概率为
+    记 $\omega_{21} = (E_2 - E_1)/\hbar$。把两个振幅和这四个矩阵元代入投影的期望值，左半箱的概率为
     \begin{equation}\label{eq:qm-half-box-probability}
         P_B(t) = \sum_{m,n=1}^2 c_m\conj(t)M_{mn}c_n(t)
         = \frac12 + \frac{4}{3\pi}\cos(\omega_{21}t).
@@ -271,6 +273,7 @@ $\op U(t + s) = \op U(t)\op U(s)$ 表示先等 $s$ 再等 $t$ 与一次等完效
                            + u_1(x)u_2(x)\cos(\omega_{21}t)}\d x .
     \]
     前两项积分合为 $1/2$，干涉项的空间积分正是 $M_{12}$，于是得到式\eqref{eq:qm-half-box-probability}。测量能量时两个读数的概率始终各半，左半箱的计数则随相对相位的余弦振荡。符号相反的两个相位给出相同的左半箱概率。
+    \end{solution}
 \end{example}
 
 图\ref{fig:qm-half-box-projector}把同一个投影画在最低十个能级上。关于箱中心有相同宇称的两个不同本征态，其波函数乘积关于箱中心对称，因此左半箱的积分等于全箱积分的一半，也就是零。
@@ -285,8 +288,9 @@ $\op U(t + s) = \op U(t)\op U(s)$ 表示先等 $s$ 再等 $t$ 与一次等完效
 \begin{example}{无限深方势阱突然加宽后的能量分布}{qm-exam-sudden-well}
     粒子起初处于无限深方势阱 $0 < x < L$ 的基态。右壁突然移到 $2L$，左壁固定。立即测量能量，得到新基态能量和原基态能量的概率各是多少？哪些新能级的概率为零？
 
-    \par\smallskip\textbf{解}\quad 在突然近似下，原来的波函数来不及改变，新开放区间 $L < x < 2L$ 上的初始振幅为零。
-    新阱第 $n$ 个能级的波函数为 $v_n(x) = L^{-1/2}\sin[n\pi x/(2L)]$。它与初态的重叠只需在旧阱内积分。
+    \begin{solution}
+    在突然近似下，原来的波函数来不及改变，新开放区间 $L < x < 2L$ 上的初始振幅为零。
+    新阱第 $n$ 个能级的波函数为 $v_n(x) = L^{-1/2}\sin[n\pi x/(2L)]$。旧阱基态 $u_1$ 在新阱基底中的展开系数为 $c_n = \braket{v_n}{u_1}$，按式\eqref{eq:qm-position-inner-product}只需在旧阱内积分。
     对 $n \ne 2$，用积化和差得到
     \[
         c_n = \frac{\sqrt 2}{L}\int_0^L
@@ -296,6 +300,7 @@ $\op U(t + s) = \op U(t)\op U(s)$ 表示先等 $s$ 再等 $t$ 与一次等完效
     对 $n = 2$，两个正弦的波数相等，直接积分 $\sin^2(\pi x/L)$ 得 $c_2 = 1/\sqrt 2$。
     因此测得新基态能量的概率是 $\abs{c_1}^2 = 32/(9\pi^2)$。原基态能量恰好等于新阱的第二能级，测得它的概率是 $1/2$。
     其余偶数 $n = 4,6,\ldots$ 的重叠均为零。若右壁绝热地移到同一位置，初态将跟随到新基态，后者的概率趋于 $1$（\chapref{ch:adiabatic}）。
+    \end{solution}
 \end{example}
 
 \subsection{有限深方势阱的束缚态数目}
@@ -344,7 +349,8 @@ $\op U(t + s) = \op U(t)\op U(s)$ 表示先等 $s$ 再等 $t$ 与一次等完效
     质量为 $m$ 的粒子处于宽 $2a$、深 $V_0$ 的方阱中。把阱压窄并保持 $g = -2aV_0$ 不变，得到点势 $V(x) = g\delta(x)$。
     已知波函数 $u$ 在原点连续。求原点两侧斜率之差、束缚态数目和束缚能。
 
-    \par\smallskip\textbf{解}\quad 对式\eqref{eq:position-stationary}从 $-\epsilon$ 积到 $\epsilon$，再令 $\epsilon \to 0^+$。
+    \begin{solution}
+    对式\eqref{eq:position-stationary}从 $-\epsilon$ 积到 $\epsilon$，再令 $\epsilon \to 0^+$。
     右侧 $Eu$ 的积分趋于零，势能项的积分留下 $g u(0)$，因而
     \begin{equation}
         u'(0^+) - u'(0^-) = \frac{2mg}{\hbar^2}u(0).
@@ -355,14 +361,18 @@ $\op U(t + s) = \op U(t)\op U(s)$ 表示先等 $s$ 再等 $t$ 与一次等完效
     对 $E = -\hbar^2\kappa^2/(2m) < 0$，两侧衰减且在原点连续的解为 $u(x) = C\e^{-\kappa\abs{x}}$。
     代入式\eqref{eq:qm-contact-slope-jump}得到 $-2\kappa C = 2mgC/\hbar^2$，因此
     \begin{equation}
-        \kappa = -\frac{mg}{\hbar^2},\qquad E = -\frac{mg^2}{2\hbar^2}.
+        \begin{aligned}
+            \kappa &= -\frac{mg}{\hbar^2},\\
+            E &= -\frac{\hbar^2\kappa^2}{2m} = -\frac{mg^2}{2\hbar^2}.
+        \end{aligned}
     \end{equation}
     对 $g < 0$，只有这一个正的 $\kappa$，因而恰有一个束缚态。\secref{sec:qm-contact-potential}由同一势的散射振幅独立求得这个束缚能。
+    \end{solution}
 \end{example}
 
 \subsection{概率流与连续性方程}
 \label{ss:position-current}
-同一批次的粒子穿过一段区域时，区域内的概率会随进出而改变。对实势 $V$，
+波包经过区间 $[a,b]$ 时，区间内的概率随之变化。要算出有多少概率从两端流入或流出，先求概率密度的时间导数。设势能 $V$ 为实数。
 将式\eqref{eq:position-schrodinger}乘以 $\psi\conj$，再减去它的复共轭，势能项相消。用 $\p_x$、$\p_t$ 分别简写对 $x$、$t$ 的偏导数，得到
 \begin{subequations}
     \begin{align}
@@ -383,9 +393,8 @@ $\op U(t + s) = \op U(t)\op U(s)$ 表示先等 $s$ 再等 $t$ 与一次等完效
 后面计算隧穿时，透射率等于透射概率流除以入射概率流。关于位置方程、概率守恒及硬墙边界，参见文献\cite{mitwave}。
 
 \section{自旋进动}
-现在可以计算本章开头的计数了：等候时间增加，筛出的 $+x$ 束是否仍能全部通过 $x$ 分析器？
-在恒定磁场中，两个能量分量各自只积累相位；沿 $x$ 分析时，这两个分量会在同一出口相加。
-因而只要算出场造成的能量差，便能预言通过率的变化周期。
+\label{sec:qm-precession}
+回到本章开头的实验。原子在静磁场中飞行时，两个能量分量不断积累相对相位。沿 $x$ 轴测量时，这两个分量在同一出口干涉。相对相位每增加 $2\pi$，两个出口的通过率就各自重复一次。
 
 均匀磁场 $B\bm e_z$ 与磁矩 $\opbm\mu = \gamma\opbm S$ 耦合，
 能量为 $\op{H} = -\op{\mu}_z B = -\gamma B(\hbar/2)\op{\sigma}_z$。写成 $\op{H} = \hbar\omega_0\op{\sigma}_z/2$，
@@ -416,7 +425,7 @@ $(\e^{-\i\omega_0t/2} + \e^{\i\omega_0t/2})/2 = \cos(\omega_0t/2)$。
 \section{Rabi振荡}
 \label{sec:rabi}
 只加静磁场时，自旋可以进动，沿静场方向的两个能级却各自保持原来的占据概率。
-若先把所有原子制备在低能级，再加一个振荡横向磁场，高能级出口会出现多少原子？
+若把原子都制备在低能级，再加一个随时间旋转的横向磁场，就能使一部分原子跃迁到高能级。
 当横向场的旋转频率与自旋的进动频率一致时，各小段时间产生的翻转振幅可以同相积累。调节加场的时长，就能控制在高能级出口测得原子的概率。
 
 \subsection{磁共振的制备、驱动与读出}
@@ -424,7 +433,12 @@ $(\e^{-\i\omega_0t/2} + \e^{\i\omega_0t/2})/2 = \cos(\omega_0t/2)$。
 
 1938 年，Rabi 等人用两段不均匀磁场先把分子束按磁矩分开，再将分子聚回探测器。在两段之间施加均匀静磁场和与它垂直的射频磁场。实验固定射频频率 $\nu$，逐渐改变静磁场，使磁能级的间隔随之改变\cite{rabi}。
 当能级差等于 $h\nu$ 时，射频场驱动分子在磁子态之间跃迁。改变了磁子态的分子在第二段磁场中偏离原来的聚焦轨迹，探测器上的束流强度因而出现低谷。这个低谷标出磁共振(magnetic resonance)发生的场强，由已知的 $\nu$ 便可求出该场强下的能级差。
-在现代脉冲实验中，还可以固定频率，改变驱动持续时间，逐次清点高、低能级出口的原子数。
+\begin{figure}[htbp]
+    \centering\tikzfigure{rabi-refocus}
+    \caption{分子束磁共振的选态和读出。左图只画出一束分子，虚线表示发生跃迁后偏离探测器的路径。右图示意固定射频、扫描静磁场时的计数低谷。}
+    \label{fig:qm-rabi-refocus}
+\end{figure}
+图\ref{fig:qm-rabi-refocus}中，发生跃迁的分子越多，探测器计数越低。在脉冲实验中，也可以固定频率，改变驱动持续时间，分别清点高、低能级出口的原子数。
 
 以两态 $\ket{-z}$、$\ket{+z}$ 为例，令静场能量为 $E_\pm = \pm\hbar\omega_0/2$，$\omega_0 > 0$。
 每次都制备 $\ket{-z}$，驱动同样长的时间 $t$，再测量 $z$ 分量。若 100 次中有 30 次从高能级出口出来，就用 $30/100$ 估计此时测得高能级的概率。
@@ -435,7 +449,7 @@ $(\e^{-\i\omega_0t/2} + \e^{\i\omega_0t/2})/2 = \cos(\omega_0t/2)$。
 \subsection{旋转场与旋转系}
 \label{ss:rabi-rotating}
 
-隔离出这一对能级，并把横向场强及磁矩矩阵元合并为角频率$\Omega$。
+假定驱动只使这两个能级之间发生跃迁。横向磁场越强，两能级间的耦合也就越强。用角频率 $\Omega$ 表示耦合强度，它由场强和磁矩的跃迁矩阵元共同决定。
 对旋转驱动，取
 \begin{equation}
     \op{H}(t) = \frac\hbar2\bigb{\omega_0\op{\sigma}_z +
@@ -504,12 +518,12 @@ $\Omega_{\rabiLabel} = 0$时$\op{H}_{\rotframe} = 0$，直接得到$\op{U}_{\rot
     \label{eq:rabi}
 \end{equation}
 固定驱动强度时，$\abs{\Delta}$ 越大，旋转系中的进动轴越接近纵向，自旋进动时 $z$ 投影的变化幅度越小（图\ref{fig:rabi-detuning}）。
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \raisebox{-.5\height}{\tikzfigure[width=.44\linewidth]{rabi-axes}}\hfill
     \raisebox{-.5\height}{\includegraphics[width=.54\linewidth]{figures/rabi.pdf}}
     \caption{从 $\ket{-z}$ 出发的 Rabi 振荡（$\Omega > 0$）。左图虚线箭头为旋转系中的进动轴 $(\Omega,0,\Delta)$，
-        曲线从南极空心点画到首次布居峰，直实箭头给出此时的态。共振时可达北极，$\Delta = \Omega$ 时只到赤道，
+        曲线从南极的空心点起，画到高能级的占据概率第一次达到最大值为止。实线箭头标出此时的态。共振时可达北极，$\Delta = \Omega$ 时只到赤道，
         对应右图中峰值为 $1$ 和 $1/2$ 的两条曲线。}
     \label{fig:rabi-detuning}
 \end{figure}
@@ -524,11 +538,42 @@ $\Omega_{\rabiLabel} = 0$时$\op{H}_{\rotframe} = 0$，直接得到$\op{U}_{\rot
 \end{equation}
 曲线的对称中心给出 $\omega_0$。有限脉宽和驱动强度都影响线形；从实测谱线提取由寿命决定的自然线宽时，需要分辨这两种效应。
 
+\begin{example}{共振脉冲的跃迁概率}{qm-resonant-pulse-duration}
+    两能级系统从 $\ket{-z}$ 出发，在共振驱动下，旋转系中的 Hamilton 算符为 $\op{H}_{\rotframe} = \hbar\Omega\op{\sigma}_x/2$。
+    求脉冲持续 $t$ 后的跃迁概率。若只保留跃迁振幅中与 $t$ 成正比的项，得到 $P \simeq \Omega^2t^2/4$。这一近似对脉冲时长有何要求？
+
+    \begin{solution}
+    由 $\op{\sigma}_x^2 = \one$，有
+    \begin{equation}
+        \op{U}_{\rotframe}(t)\ket{-z}
+        = \cos\frac{\Omega t}{2}\ket{-z}
+            - \i\sin\frac{\Omega t}{2}\ket{+z}.
+    \end{equation}
+    两个振幅的模平方之和严格为1。
+    以$x = \Omega t/2$展开，跃迁概率为
+    \[
+        \sin^2x = x^2 - \frac{x^4}{3} + \bigo(x^6).
+    \]
+    被删去的首项相对于$x^2$为$x^2/3$，
+    因而弱激发近似的条件是$\abs{\Omega}t \ll 1$。
+
+    初态振幅也从$1$变成
+    $1 - x^2/2 + \bigo(x^4)$；其模平方为$1 - x^2 + \bigo(x^4)$，
+    恰好补偿跃迁概率的$x^2$项。
+    若把初态振幅永远固定为1，同时保留有限的末态概率，
+    就会在二阶破坏归一化。
+    微扰计算必须在同一阶上比较各通道的概率。
+
+    当 $\Omega t = \pi$ 时，系统完全转入另一能级。再驱动同样长的时间，系统就回到原来的能级。保持共振驱动，两个能级的占据概率便这样周期性地变化。
+    \end{solution}
+\end{example}
+
 \begin{example}{有限时长脉冲的共振线形}{qm-rabi-weak}
     对处于 $\ket{-z}$ 的两能级系统施加时长 $\tau$、Rabi 频率为 $\Omega$ 的矩形脉冲，扫描角频率失谐 $\Delta$。
     在弱激发条件下，求脉冲结束时的跃迁概率和中心峰两侧最近零点的位置，并给出共振处近似成立的条件。
 
-    \par\smallskip\textbf{解}\quad 在固定 $\tau$ 下，将式\eqref{eq:rabi}按 $\Omega$ 展开，保留跃迁概率中最低阶的 $\Omega^2$ 项，得到
+    \begin{solution}
+    在固定 $\tau$ 下，将式\eqref{eq:rabi}按 $\Omega$ 展开，保留跃迁概率中最低阶的 $\Omega^2$ 项，得到
     \begin{equation}
         P_{-z\to+z}(\tau)
         \simeq \frac{\Omega^2\tau^2}{4}
@@ -536,16 +581,19 @@ $\Omega_{\rabiLabel} = 0$时$\op{H}_{\rotframe} = 0$，直接得到$\op{U}_{\rot
     \end{equation}
     此处$\sinc x = \sin x/x$，在$x = 0$连续定义为1。
     第一对零点位于$\Delta = \pm2\pi/\tau$，
-    因而延长相互作用时间可缩小中心峰的频率尺度。
+    因而脉冲越长，中心峰越窄。
     共振处近似要求$\abs{\Omega}\tau \ll 1$；
     要描述完整翻转和多次振荡，应使用式\eqref{eq:rabi}。
+    \end{solution}
 \end{example}
 
 \subsection{线偏振驱动与旋波近似}
 
-若实际驱动为线偏振形式
+给一对固定线圈通交变电流，产生的横向磁场沿同一条直线往复变化。把它分解为大小相等、旋向相反的两个旋转场，就能利用上面的结果。在随其中一个场转动的坐标系里，另一个场以两倍角频率反向转动。
+
+取线偏振驱动
 $\op{H}_{\drive} = \hbar\Omega\cos(\omega t)\op{\sigma}_x$，旋转系(rotating frame)中还存在$2\omega$项。
-在$\abs{\Delta},\abs{\Omega} \ll \omega_0,\omega$且观察尺度允许平均快速项时，旋波近似(rotating-wave approximation, RWA)给出同一个$\op{H}_{\rotframe}$。
+若 $\abs{\Delta},\abs{\Omega} \ll \omega_0,\omega$，在一个驱动周期内自旋在旋转系里几乎不动。只关心经过许多个周期后的缓慢变化时，可以忽略快速振荡项。这就是旋波近似(rotating-wave approximation, RWA)，所得 $\op{H}_{\rotframe}$ 与旋转场的相同。
 式\eqref{eq:rabi}对旋转场是精确解，对线偏振场则是上述旋波近似的结果。
 
 具体地，
@@ -558,20 +606,15 @@ $\op{H}_{\drive} = \hbar\Omega\cos(\omega t)\op{\sigma}_x$，旋转系(rotating 
 后一组快速振荡项在多个载波周期内平均接近零；
 保留第一项后，驱动贡献恰是$\hbar\Omega\op{\sigma}_x/2$。
 
-还须保证对其他能级的失谐大于相关耦合，并在相干时间内操作。
+要把实际原子看成两能级系统，驱动频率与其他跃迁频率之差还应远大于相应的 Rabi 角频率。忽略退相干则要求脉冲持续时间远短于相干时间。
 
 \section{Ramsey干涉}
 \label{sec:ramsey}
-一次共振脉冲可以把一个确定的能量态变成两个能级各占一半的叠加态。
-如果此时关掉驱动，两个布居保持不变，怎样读出自由进动期间积累的相对相位？
-Ramsey 方法在自由演化时间 $T$ 之后加第二个短脉冲，使两支振幅在同一出口汇合，
-由末端计数读出它们的相位差。
-两次驱动必须具有已知的相位关系，否则逐次平均会洗掉条纹\cite{ramsey}。
+用一次共振脉冲把原子制备在两个能级等权叠加的态上。关掉驱动以后，两个能级的布居始终各为一半。怎样测出这两个分量在自由演化期间积累的相对相位？
+Ramsey 的办法是等待时间 $T$，再加一个短脉冲。两个分量都能通过第二个脉冲到达同一末态，干涉的结果取决于它们的相位差。若两次脉冲的相对相位在每次实验中完全随机，对许多次实验求平均就看不到条纹了\cite{ramsey}。
 
-在分子束装置中，两个空间分开的振荡场区域承担两次脉冲，
-自由飞行时间由区域间距与束速决定；在囚禁粒子实验中则直接按时间开关驱动。
-实验可以扫驱动频率，也可以扫第二脉冲相位。
-两种扫描读出的都是原子相位相对于外部振荡器的差。
+在分子束实验中，分子先后穿过两个相隔一段距离的振荡场区，每穿过一个场区就相当于受到一次脉冲。中间的自由飞行时间等于两场区的间距除以分子速度。若粒子被囚禁在阱中，直接按时开关外场即可。
+改变驱动频率或第二个脉冲的相位，观察末态的计数怎样变化，都可以测出原子相对于外部振荡器积累的相位。
 
 在驱动旋转系，先用$\op{R}_y(\pi/2)$将$\ket{+z}$制备为$\ket{+x}$。
 等待$T$后施加$\op{R}_y(-\pi/2)$。
@@ -615,17 +658,21 @@ $\ket{+\chi} = (\ket{+z} + \e^{\i\chi}\ket{-z})/\sqrt2$，
 \begin{equation}
     P_{+}(\Delta,\chi) = \frac{1 + \cos(\Delta T - \chi)}2.
 \end{equation}
-因此自由演化期间即使两个能级的布居始终各为一半，
-其相位仍可通过第二脉冲读出。
-相邻条纹在角频率上的间隔为$2\pi/T$，在普通频率上为$1/T$。
+由此可见，改变第二个脉冲的相位 $\chi$，直到正出口的计数最多，就能确定相位差 $\Delta T$（相差 $2\pi$ 的整数倍无法区分）。
+若固定 $\chi$，改为扫描驱动频率，相邻两个峰的角频率相差 $2\pi/T$，频率相差 $1/T$。延长自由飞行时间就能缩小峰间距，无须延长脉冲（图\ref{fig:qm-ramsey-scan}）。
+\begin{figure}[htbp]
+    \centering\tikzfigure{ramsey-scan}
+    \caption{理想短脉冲下的 Ramsey 条纹。固定 $\chi = 0$，扫描普通频率失谐 $\Delta/(2\pi)$。把等待时间从 $\qty{1}{ms}$ 加倍到 $\qty{2}{ms}$，峰间距从 $\qty{1}{kHz}$ 减至 $\qty{0.5}{kHz}$。圆点标出正出口概率为一半、斜率最大的工作点之一。}
+    \label{fig:qm-ramsey-scan}
+\end{figure}
 
 \begin{example}{Ramsey条纹的统计灵敏度}{qm-ramsey-sensitivity}
     两个 $\pi/2$ 脉冲相隔时间 $T$，第二个脉冲相对第一个的相位 $\chi$ 固定，理想的正出口概率为 $P_+ = [1 + \cos(\Delta T - \chi)]/2$。
-    用 $N$ 次独立读出的计数，在条纹中点估计一个小的角频率失谐变化。求估计的标准差；若条纹可见度降为 $\mathcal C$，结果怎样改变？
+    在条纹中点附近重复做 $N$ 次独立测量，用正出口的计数估计失谐 $\Delta$ 的微小变化。求估计值的标准差。若条纹可见度降为 $\mathcal C$，结果怎样改变？
 
-    \par\smallskip\textbf{解}\quad 在条纹斜率最大的工作点 $\Delta T - \chi = \pi/2$，
-    $P_+ = 1/2$。固定第二脉冲的相位 $\chi$，此处的斜率大小为 $\abs{\p_\Delta P_+} = T/2$。
-    $N$次独立读出的概率估计标准差为
+    \begin{solution}
+    在 $\Delta T - \chi = \pi/2$ 处，$P_+ = 1/2$，斜率的绝对值 $\abs{\p_\Delta P_+} = T/2$ 最大。
+    用正出口计数除以 $N$ 来估计 $P_+$。由二项分布，这个比例的标准差为
     $\sqrt{P_+(1 - P_+)/N} = 1/(2\sqrt N)$。
     线性误差传播给出失谐估计的标准差
     \begin{equation}
@@ -634,43 +681,47 @@ $\ket{+\chi} = (\ket{+z} + \e^{\i\chi}\ket{-z})/\sqrt2$，
     若可见度为$\mathcal C < 1$，条纹成为
     $P_+ = [1 + \mathcal C\cos(\Delta T - \chi)]/2$，
     同一工作点的统计极限变为$1/(\mathcal C T\sqrt N)$。
-    延长$T$只有在相干性与振荡器稳定性仍可维持时才继续改善读出。
+    延长 $T$ 能否提高精度，取决于条纹可见度是否下降得太快，以及振荡器在这段时间内是否稳定。
+    \end{solution}
 \end{example}
 
-上述短脉冲表达式要求脉冲时间远小于$T$，并且脉冲内失谐相对于驱动足够小。
-有限脉宽可用\secref{sec:rabi}的传播子逐段相乘计算；
-速度分布、场不均匀和退相干则需要对不同自由演化相位或条件态作平均。
+以上假定脉冲持续时间远小于 $T$，且脉冲期间的失谐远小于驱动的 Rabi 角频率。
+若不能忽略脉冲的持续时间，可用\secref{sec:rabi}的传播子逐段相乘。分子速度不同，自由飞行时间也不同，应按速度分布对测得正出口的概率求平均。场不均匀时还须考虑各分子实际经历的磁场。退相干对条纹的影响见\chapref{ch:open}。
 
 \section{量子隧穿与一维散射}
 \label{sec:tunneling}
 \subsection{氨分子的反演劈裂与隧穿振荡}
-在 Ramsey 实验中，两种能量分量积累不同的相位，使另一组读数出现振荡。
-氨分子在平衡时呈三角锥形，三个氢原子构成底面，氮原子位于锥顶。
-用微波脉冲相干激发一对反演能级后，两能量分量也会积累相对相位。实验可以从氨气随后辐射的微波中读出这一演化。
+让微波穿过低压氨气，逐渐改变频率，比较气室前后的微波功率。在 $\qty{24}{GHz}$ 附近，氨气会吸收几个特定频率的微波。图\ref{fig:ammonia-lines}选出了其中三条谱线。
+微波常能激发分子转动。在刚体近似下，氨分子的转动能量由两个量子数 $(J_{\rot},\abs K)$ 决定。它们分别标记转动角动量的大小和它沿分子对称轴的投影大小。图中三条谱线的特殊之处在于，吸收前后这两个数都没变\cite{ammonia-spectrum}。例如，吸收了频率约为 $\qty{23.6945}{GHz}$ 的微波后，转动量子数仍为 $(1,1)$。转动能量没变，分子吸收的能量去了哪里？
 
-图\ref{fig:ammonia-inversion}用小写字母标记三个相同的氢原子，以便追踪各自的位置。
-绕底面中心与 $\mathrm{H_a}$ 的连线将左阱构型整体转过 $180^\circ$，氮从下方转到上方，各键角保持不变。
-$\mathrm{H_a}$ 留在原位，$\mathrm{H_b}$ 与 $\mathrm{H_c}$ 互换位置。遮住字母标记，转过的分子就与右阱构型重合。
-普通氨分子能这样与自身的镜像重合，因此没有手性\cite{ammonia-inversion-symmetry}。
+\begin{figure}[htbp]
+    \centering\tikzfigure{ammonia-lines}
+    \caption{两种分子的氮核均为 $\nuclide{14}{N}$。左图选取普通氨的三条微波吸收线，每条线上方标出跃迁前后相同的转动量子数。右图只比较两种分子的 $(1,1)$ 线。两图横轴尺度不同。线心取自谱表和分子束实验\cite{ammonia-spectrum,nd3-spectrum}，用伪彩色标出，略去超精细结构和强度差异。}
+    \label{fig:ammonia-lines}
+\end{figure}
 
-约定从底面正面看，$\mathrm{H_a},\mathrm{H_b},\mathrm{H_c}$ 依次逆时针排列。
-记氮到底面的有符号距离为 $q$，氮在正面时 $q > 0$。底面的正面随分子一起转动，整体转动保持 $q$ 不变。
-沿伞形反演坐标从左阱移向右阱时，三个氢保持原有的排列，三角锥逐渐变平。
-在 $q = 0$ 处四核共面，三个氢氮氢键角都张开到 $120^\circ$，势能升至峰顶。随后氮移到正面，三角锥重新形成，势能降低。
+把普通氨 $\chem{NH_3}$ 中的三个氕核全部换成氘核，得到 $\chem{ND_3}$。核电荷都没变，而 $(1,1)$ 线的频率降到约 $\qty{1.589}{GHz}$，只有原来的约 $1/15$。两次测量表明，同一组转动量子数下至少有两个能级，它们的间距对核的质量十分敏感。
+
+\paragraph{整体转动和伞形振动}
+按价层电子对互斥理论（VSEPR），氮原子周围有三对成键电子和一对孤对电子，氨分子的平衡构型是三角锥。若只想让锥顶从朝下变成朝上，把整个分子转过 $180^\circ$ 就够了。这样转动，键长、键角都不变。在没有外场时，朝向不同的两个构型势能相同，单靠朝向就解释不了同一转动能级内的能量差。
+
+氨分子还有一种内部振动。三角锥像一把被风吹翻的伞，先变平，再向另一侧鼓起。四核共面时，三个 $\chem{H{-}N{-}H}$ 键角都张开到 $120^\circ$。这个平面构型的势能确实比三角锥高。VSEPR 能说明分子为什么倾向于保持三角锥形。要算出两个能级的间距，还要看核的波函数在这道有限的势垒中衰减得有多快。
+
+图\ref{fig:ammonia-inversion}给三个氢核临时编了号。从底面的一侧看，$\chem{H_a},\chem{H_b},\chem{H_c}$ 依次逆时针排列，把这一侧定为正面。用 $q$ 表示氮核到底面的有符号距离，氮核在正面时 $q > 0$。
+整体转动时正面跟着转，$q$ 不变。沿伞形振动改变构型时，氮核和三个氢核都有位移，$q$ 经过零再变号，这才是分子内部的\textbf{反演}。
 \begin{figure}[htbp]
     \centering\tikzfigure{ammonia-inversion}
-    \caption{氨分子反演的两阱和中央共面构型。最右图为左阱构型绕点划线转过半圈的结果。
-        零外场下，对称态和反对称态之间的能量差 $2J$ 可由微波吸收测出。}
+    \caption{沿反演坐标的势能和最低两个能级（间距放大）。前三幅构型沿 $q$ 轴排列。最右图把最左图绕点划线转过半圈，比较右侧两图中 $\chem{H_b},\chem{H_c}$ 的位置。}
     \label{fig:ammonia-inversion}
 \end{figure}
 
-现在保持四个核的位置不动，只在图上对调 $\mathrm{H_b}$ 和 $\mathrm{H_c}$ 的字母。原先逆时针的顺序变成顺时针，所定义的正面随之翻转，同一个构型的 $q$ 就变了号。
-三个氢核完全相同，给它们换名字不影响任何实验读数。因此，对没有标记的自由氨分子，单凭内部构型无法判定图中的左阱或右阱\cite{ammonia-inversion-symmetry}。
-实验仍可选定一个空间方向，例如微波电场的偏振方向，测量电偶极矩沿这个方向的分量。
+擦掉字母，图中最右边的两个分子就重合了。三个氢核全同，调换其中两个的编号就能让 $q$ 变号，因而不能依据 $q$ 的正负把自由氨分子分成两类\cite{ammonia-inversion-symmetry}。整体转动和伞形振动虽然能得到重合的构型，沿途的势能变化却不同。只有伞形振动涉及图中央的势垒。
 
-为计算反演劈裂，固定转动态，忽略其他振动激发，在带符号的反演坐标上取分别局域于两阱的态 $\ket{\leftLabel}$ 和 $\ket{\rightLabel}$ 为基\cite{feynman9}。
-即使能量低于中央势垒，两阱的波函数仍可穿入势垒区并相互耦合。
-在相位选取使耦合$J > 0$后，
+\paragraph{转动量子数相同的两个能级}
+固定转动量子数，只考虑伞形振动的最低两个态。设想先在 $q = 0$ 处竖一道不可穿透的墙。两边的势阱一样深、形状相同，各自的基态能量就相等。去掉这道墙，势垒仍然很高，但和有限深方势阱一样，波函数的尾部可以伸进经典禁阻区。两边的波函数在势垒中相接，偶解在中央斜率为零，奇解在中央有节点。两种边界条件给出了不同的能量。
+
+在这个一维模型里，选取分别集中在左、右两阱的两个正交态 $\ket{\leftLabel},\ket{\rightLabel}$ 表示这对低能态\cite{feynman9}。两阱对称，两态的能量期望相等，记为 $E_0$。若只有这两个对角元，能级就不会分裂。两阱之间的耦合由非对角元描述，称为\textbf{隧穿矩阵元}。
+选取基矢的相位，使非对角矩阵元 $\mel{\leftLabel}{\op H}{\rightLabel} = -J$，其中 $J > 0$。于是 Hamilton 算符、能量本征态和本征值分别为
 \begin{subequations}
     \begin{align}
         \op{H} &= E_0\one - J(\ketbra{\leftLabel}{\rightLabel} + \ketbra{\rightLabel}{\leftLabel}),\\
@@ -678,6 +729,13 @@ $\mathrm{H_a}$ 留在原位，$\mathrm{H_b}$ 与 $\mathrm{H_c}$ 互换位置。�
     \end{align}
 \end{subequations}
 
+于是同一组转动量子数下，对称态和反对称态相差 $2J$，称为\textbf{反演劈裂}。沿反演坐标翻转时，电偶极矩沿分子轴的分量变号，微波电场能把这两个态耦合起来。吸收峰的中心频率 $\nu_0$ 满足
+\begin{equation}\label{eq:qm-inversion-line}
+    h\nu_0 = E_- - E_+ = 2J .
+\end{equation}
+由式\eqref{eq:qm-inversion-line}，图\ref{fig:ammonia-lines}中两种分子的 $(1,1)$ 线频率之比就等于隧穿矩阵元之比。换成氘以后，沿 $q$ 运动的有效质量增大。在近乎相同的势能曲线上，波函数在势垒内衰减得更快，两阱的耦合变弱。后面用 WKB 近似就能看出，为什么氘核的质量约为氕核的两倍，频率却能降低这么多。
+
+\paragraph{双阱中的占据概率与分子的电偶极矩}
 在这个一维模型中取初态 $\ket{\leftLabel} = (\ket{+} + \ket{-})/\sqrt2$。两个能量分量分别演化后，
 \begin{equation}
     \begin{alignedat}{1}
@@ -694,35 +752,35 @@ $\mathrm{H_a}$ 留在原位，$\mathrm{H_b}$ 与 $\mathrm{H_c}$ 互换位置。�
 \end{equation}
 初始时刻，两个能量分量在 $\ket{\rightLabel}$ 上的振幅相消。相对相位积累到 $\pi$ 时，两项同相相加，$P_{\rightLabel}$ 达到 $1$。
 这就是双阱模型从 $\ket{\leftLabel}$ 出发的隧穿(tunneling)振荡。若取单个能量本征态为初态，两个阱的占据概率都恒为 $1/2$。
-把模型中的 $P_{\rightLabel}(t)$ 换算成分子计数，需要有能区分两阱的测量。对调氢的字母就能交换这两个投影，因而普通氨气的实验没有这样的左右计数。
+模型中 $P_{\rightLabel}(t)$ 的周期为 $1/\nu_0$，普通氨的 $(1,1)$ 线对应约 $\qty{42}{ps}$。这里要注意模型的限度。计入分子转动和全同氢核的交换对称性后，按核编号定义的 $q$ 在真实分子中的概率分布始终左右对称\cite{ammonia-inversion-symmetry}。不能把 $P_{\rightLabel}$ 当成氨气中测得 $q > 0$ 的分子比例。
 
-在零外场下，用弱微波扫过一条反演跃迁，记录各频率处的吸收强度。吸收峰的中心频率 $\nu_0$ 给出能级差 $E_- - E_+ = h\nu_0 = 2J$。
-施加静电场后，吸收峰的移动还能检验分子电偶极矩与电场的耦合\cite{feynman9}。
-
-在时域实验中，有确定偏振方向的微波脉冲使两个反演能级之间建立相干性。关掉脉冲后，两分量继续以角频率 $2\pi\nu_0$ 积累相对相位。
+要在时域里看到振荡，可以测分子沿实验室某一方向的电偶极矩。用沿这个方向偏振的微波脉冲使两个反演能级之间建立相干性。关掉脉冲后，两分量继续以角频率 $2\pi\nu_0$ 积累相对相位。
 由于沿偏振方向的电偶极矩在两能级间有非零矩阵元，这个相位差使分子沿该方向的平均偶极矩以频率 $\nu_0$ 振荡。
 许多分子的偶极矩相干相加，产生随时间振荡的宏观极化。接收天线记录它辐射的微波，随着分子间的相位逐渐失去一致，信号包络衰减。
-这种脉冲结束后的信号称为自由感应衰减(free induction decay)，氨气的实测波形见文献\cite{ammonia-fid}图~2。
+这种脉冲结束后的信号称为自由感应衰减(free induction decay)，文献\cite{ammonia-fid}图~2(b) 给出了宽带脉冲激发氨气后多条谱线叠加的实测信号。
 
-对不对称双阱，加入$\varepsilon(\ketbra{\leftLabel}{\leftLabel} - \ketbra{\rightLabel}{\rightLabel})/2$，便有
+静电场还能使吸收峰发生移动\cite{feynman9}。选定一个转动子态，使沿场方向的偶极矩在两个反演能级之间有非零矩阵元。在这两个能级张成的子空间内，改用这个偶极矩分量的本征态作基。此时 $\ket{\leftLabel},\ket{\rightLabel}$ 表示偶极投影相反的两个态。静电场使这两个态的能量期望向相反方向移动。
+设 $\ket{\leftLabel}$ 的能量期望比 $\ket{\rightLabel}$ 高 $\varepsilon$，在 Hamilton 算符中加入 $\varepsilon(\ketbra{\leftLabel}{\leftLabel} - \ketbra{\rightLabel}{\rightLabel})/2$。与式\eqref{eq:rabi}比较，耦合和失谐的大小分别为 $2J/\hbar$ 和 $\abs{\varepsilon}/\hbar$。从 $\ket{\leftLabel}$ 出发，测到 $\ket{\rightLabel}$ 的概率为
 \begin{equation}
     P_{\rightLabel}(t) = \frac{4J^2}{\varepsilon^2 + 4J^2}
     \sin^2\Bigp{\frac{t\sqrt{\varepsilon^2 + 4J^2}}{2\hbar}}.
 \end{equation}
-这里$J$是低能有效模型的矩阵元，必须由更完整的势能模型计算或由实验拟合。
-在对称极限 $\varepsilon = 0$，由吸收峰确定的 $\nu_0$ 也给出了模型中局域布居的振荡周期 $1/\nu_0$。
+两态的能量差增至 $\sqrt{\varepsilon^2 + 4J^2}$，共振频率随之升高，转入 $\ket{\rightLabel}$ 的最大概率却降低了。
 
 \begin{example}{对称双阱束缚态的简并性}{qm-exam-wronskian}
     一个无自旋粒子在整条直线上运动。双阱左右对称，势能分段连续且处处有限，远离双阱后为零。
     中央势垒很高时，能量相近的偶、奇束缚态能否严格同能？若在对称中心插入一道不可穿透的硬墙，答案会怎样改变？
 
-    \par\smallskip\textbf{解}\quad 设两个解 $u,v$ 具有同一能量 $E < 0$。把各自的定态方程分别乘以另一个解再相减，势能和能量项同时消去，得到
+    \begin{solution}
+    设两个解 $u,v$ 具有同一能量 $E < 0$，记 $W = uv' - u'v$。
+    把各自的定态方程分别乘以另一个解再相减，势能和能量项同时消去，得到
     \[
-        W = uv' - u'v,\qquad W' = uv'' - u''v = 0 .
+        W' = uv'' - u''v = 0 .
     \]
     波函数和一阶导数在有限的势阶处连续，因此 $W$ 在整条直线上取同一常数。左端势外两个解都正比于 $\exp(\sqrt{-2mE}\,x/\hbar)$，故 $W = 0$。
     在左端取一点，存在同一个常数 $c$ 使 $v = cu$、$v' = cu'$；二阶方程的初值唯一性把 $v = cu$ 延续到整个双阱，包括波函数的节点。
     所以偶、奇两个独立态的劈裂可以很小，却始终非零。插入硬墙后，运动区间分为两段，左半阱的解与它在右半阱的镜像成为严格同能的两个独立态。
+    \end{solution}
 \end{example}
 
 \subsection{势阶的反射与透射}
@@ -733,10 +791,10 @@ $\mathrm{H_a}$ 留在原位，$\mathrm{H_b}$ 与 $\mathrm{H_c}$ 互换位置。�
 左侧空间波函数为 $\e^{\i kx} + r\e^{-\i kx}$，右侧只有沿 $+x$ 传播的 $t\e^{\i qx}$。
 在 $x = 0$ 接续波函数及其一阶导数，得到 $1 + r = t$、$k(1 - r) = qt$，因此
 \begin{subequations}
-    \begin{gather}
-        r = \frac{k - q}{k + q},\quad t = \frac{2k}{k + q},\\
-        R = \abs{r}^2,\quad T = \frac{q}{k}\abs{t}^2 = \frac{4kq}{(k + q)^2}.
-    \end{gather}
+    \begin{align}
+        r &= \frac{k - q}{k + q}, & t &= \frac{2k}{k + q},\\
+        R &= \abs{r}^2, & T &= \frac{q}{k}\abs{t}^2 = \frac{4kq}{(k + q)^2}.
+    \end{align}
 \end{subequations}
 反射波的流为负，$R$ 取其绝对值与入射流之比。右侧的粒子速度变为 $\hbar q/m$，
 透射率中相应出现速度比 $q/k$，直接相加可以检验 $R + T = 1$。
@@ -822,8 +880,8 @@ $A_{\incoming}\e^{\i kx} + A_{\reflected}\e^{-\i kx}$。
 \subsection{平滑势垒的 WKB 近似}
 \label{ss:qm-wkb}
 
-矩形势垒中，向右衰减的解每走一小段 $\d x$，振幅就乘以 $\e^{-\kappa\,\d x}$。
-若势垒的高度缓慢变化，可以把每一段的衰减率取为当地的 $\kappa(x)$ 吗？Wentzel--Kramers--Brillouin (WKB) 近似从定态方程给出这一做法的条件\cite{mitwkb}。
+矩形势垒中，向右衰减的解每走一小段 $\d x$，振幅就乘以 $\e^{-\kappa \d x}$。
+若势垒高度随位置缓慢变化，就可以尝试在每一小段中用当地的 $\kappa(x)$ 代替常数 $\kappa$。从定态方程推导 Wentzel--Kramers--Brillouin (WKB) 近似，可以给出这个做法的适用条件\cite{mitwkb}。
 
 先看经典允许区 $E > V(x)$。记局域波数 $k(x) = \sqrt{2m[E - V(x)]}/\hbar$，则 $\psi'' + k^2\psi = 0$。
 把右行波写为
@@ -838,7 +896,7 @@ $A_{\incoming}\e^{\i kx} + A_{\reflected}\e^{-\i kx}$。
 因此右行波的振幅正比于 $k^{-1/2}$，相位梯度为 $k$，其概率流正比于 $k\abs A^2$，沿途保持不变。
 在禁阻区 $V(x) > E$，定义 $\kappa(x) = \sqrt{2m[V(x) - E]}/\hbar$，同样代入实指数形式得到两个局域解
 \begin{equation}\label{eq:qm-wkb-forbidden-waves}
-    \psi_\pm(x) \simeq \frac{C_\pm}{\sqrt{\kappa(x)}}\,
+    \psi_\pm(x) \simeq \frac{C_\pm}{\sqrt{\kappa(x)}}
         \exp\bigg[\pm\int^x\kappa(s)\d s\bigg].
 \end{equation}
 远离转折点时，可用 $\abs{k'}/k^2 \ll 1$ 或 $\abs{\kappa'}/\kappa^2 \ll 1$ 检查局域波数的缓变条件。
@@ -855,10 +913,12 @@ $A_{\incoming}\e^{\i kx} + A_{\reflected}\e^{-\i kx}$。
 穿过宽势垒时，衰减分量从左到右积累指数 $\textstyle -\int_{x_1}^{x_2}\kappa(x)\d x$。在右侧匹配到只有出射波的解，两端的连接给出前因子。若该积分远大于 $1$，取透射流与入射流之比，主导指数为
 \begin{equation}
     \ln T \simeq -2\int_{x_1}^{x_2}\kappa(x)\d x
-       = -\frac{2}{\hbar}\int_{x_1}^{x_2}\sqrt{2m[V(x) - E]}\,\d x .
+       = -\frac{2}{\hbar}\int_{x_1}^{x_2}\sqrt{2m[V(x) - E]} \d x .
     \label{eq:qm-wkb-barrier}
 \end{equation}
 因子 $2$ 来自振幅的模平方。若垒内 $\kappa$ 为常数，这个指数成为 $-2\kappa a$，与宽矩形势垒的精确结果一致。矩形垒的边界有跳变，其前因子须用端点匹配求出。
+
+现在回到图\ref{fig:ammonia-lines}。估计双阱间的耦合 $J$ 时需要的是振幅，因而指数中只取一次 $\textstyle\int_{x_1}^{x_2}\kappa(x)\d x$。若暂时固定势能和能量，质量变为两倍，这个积分就增至原来的 $\sqrt2$ 倍。反过来估算，若仅靠这一项就使振幅降为原来的 $1/15$，原来的积分须为 $\ln 15/(\sqrt2 - 1) \simeq 6.5$。这个数是从频率比倒推的。要预言氨的频移，还得求出两种分子的有效质量、振动能量、势能曲线和指数前的系数。
 
 例如，两转折点之间若有 $V(x) = V_0 - m\omega_{\barrierLabel}^2x^2/2$，记 $\Delta = V_0 - E > 0$，则 $x_{1,2} = \mp b$，$b = \sqrt{2\Delta/(m\omega_{\barrierLabel}^2)}$。
 此时 $\kappa(x) = (m\omega_{\barrierLabel}/\hbar)\sqrt{b^2 - x^2}$。积分是半圆面积乘以 $m\omega_{\barrierLabel}/\hbar$，故 $\ln T \simeq -2\pi\Delta/(\hbar\omega_{\barrierLabel})$。
@@ -869,7 +929,7 @@ $A_{\incoming}\e^{\i kx} + A_{\reflected}\e^{-\i kx}$。
 
 在光滑势阱里，给定能量 $E$，设 $x_1 < x_2$ 是两个简单转折点，阱内 $V(x) < E$，两侧直到无穷远均有 $V(x) > E$。
 束缚态在阱外的两条尾部都须衰减。从左端的衰减尾部向阱内延拓，得到一列驻波。从右端延拓也得到一列驻波。
-什么能量能让它们接成同一个态？
+只有当这两列驻波在阱内处处成正比时，才得到一个在两端都衰减的解。这个条件决定了允许的能量。
 
 沿用\ssecref{ss:qm-wkb}的局域波数 $k(x)$，记 $\textstyle \theta(x) = \int_{x_1}^x k(s)\d s$，$\Theta = \theta(x_2)$。
 两端分别使用 Airy 连接关系，朝阱内量取相位，得到的两个驻波在远离转折点处分别正比于
@@ -885,9 +945,10 @@ $A_{\incoming}\e^{\i kx} + A_{\reflected}\e^{-\i kx}$。
 
 在阱内向右运动时，经典动量为 $p(x) = \hbar k(x)$。用 $E_n$ 处的转折点和动量，束缚能级的最低阶 WKB 量子化条件写为
 \begin{equation}
-    \int_{x_1}^{x_2}p(x)\d x \simeq \pi\hbar\bigp{n + 1/2},
-    \qquad
-    \oint p\,\d x \simeq h\bigp{n + 1/2}.
+    \begin{aligned}
+        \int_{x_1}^{x_2}p(x)\d x &\simeq \pi\hbar\bigp{n + 1/2},\\
+        \oint p \d x &\simeq h\bigp{n + 1/2}.
+    \end{aligned}
     \label{eq:qm-wkb-bound}
 \end{equation}
 第二式沿相空间中的闭合轨道积分。返回时动量和位移都反号，因此往返积分是单程的两倍。
@@ -903,22 +964,21 @@ $A_{\incoming}\e^{\i kx} + A_{\reflected}\e^{-\i kx}$。
 对二次势，这个能谱与下一章\thmref{thm:qm-oscillator}的精确结果吻合。一般光滑势阱的能级仍有更高阶修正。
 
 \section{时间演化的绘景与 Ehrenfest 定理}
-前面的进动和反演问题都先求态随时间的变化，再计算读数。如果实验只问一个波包的中心怎样移动，
-能否直接写出平均位置的运动方程？同一个期望值可以把时间变化放在态上，也可以放在测量算符上。
-后一种写法直接给出量子平均值的运动方程，从而可以判定它何时近似服从经典的 Newton 方程。
+计算自旋进动和氨分子反演时，我们先把态演化到测量时刻，再求读数的概率。若只关心波包中心的运动，直接求平均位置的运动方程更方便。为此，可以把初态固定下来，让位置算符随时间演化。这种写法也便于比较波包中心的运动与经典质点的运动。
 
 \begin{definition}{Schrödinger、Heisenberg与相互作用绘景}{qm-pictures}
     \textbf{Schrödinger 绘景}\quad 取初始时刻 $t_0 = 0$，记系统的传播子为 $\op U = \op U(t,0)$。
     先把初态演化到测量时刻 $t$，再用测量算符 $\op A_{\picS}(t)$ 求期望值，便有
     \begin{equation}\label{eq:qm-schrodinger-picture}
-        \ket{\psi(t)} = \op U\ket{\psi(0)},\qquad
-        \ave{\op A}_t = \mel{\psi(t)}{\op A_{\picS}(t)}{\psi(t)} .
+        \begin{aligned}
+            \ket{\psi(t)} &= \op U\ket{\psi(0)},\\
+            \ave{\op A}_t &= \mel{\psi(t)}{\op A_{\picS}(t)}{\psi(t)}.
+        \end{aligned}
     \end{equation}
     若所测的量不显含时间，$\op A_{\picS}$ 固定，期望值随时间的变化来自态的演化。
 
     \smallskip
-    \textbf{Heisenberg 绘景}\quad 如果始终用初态计算，同一次测量要用什么算符？
-    将 $\ket{\psi(t)} = \op U\ket{\psi(0)}$ 代入刚才的期望值，得到
+    \textbf{Heisenberg 绘景}\quad 将 $\ket{\psi(t)} = \op U\ket{\psi(0)}$ 代入刚才的期望值，得到
     \[
         \mel{\psi(t)}{\op A_{\picS}(t)}{\psi(t)}
         = \mel{\psi(0)}{\op U\adjoint\op A_{\picS}(t)\op U}{\psi(0)} .
@@ -933,8 +993,10 @@ $A_{\incoming}\e^{\i kx} + A_{\reflected}\e^{-\i kx}$。
     要看清外场怎样改变各能级的振幅，可选用随 $\op U_0 = \e^{-\i\op H_0t/\hbar}$ 一起演化的基底。
     在这组基底中表示同一个态和测量算符，便有
     \begin{equation}
-        \ket{\psi_{\picI}(t)} = \op U_0\adjoint\ket{\psi(t)},\qquad
-        \op A_{\picI}(t) = \op U_0\adjoint\op A_{\picS}(t)\op U_0 .
+        \begin{aligned}
+            \ket{\psi_{\picI}(t)} &= \op U_0\adjoint\ket{\psi(t)},\\
+            \op A_{\picI}(t) &= \op U_0\adjoint\op A_{\picS}(t)\op U_0.
+        \end{aligned}
     \end{equation}
     $\op U_0\adjoint$ 恰好消去上述相位。当 $\op V = 0$ 时，态保持在 $\ket{\psi(0)}$。
     有外场时，态由变换后的相互作用 $\op V_{\picI}(t) = \op U_0\adjoint\op V(t)\op U_0$ 驱动。
@@ -973,7 +1035,7 @@ $A_{\incoming}\e^{\i kx} + A_{\reflected}\e^{-\i kx}$。
 \]
 第二式的对易子来自 $\op U_0\adjoint$ 和 $\op U_0$ 的导数。三种绘景对态和算符同时作幺正变换，测量概率相同。
 
-\begin{theorem}[unbreakable]{Ehrenfest定理在一维力学中的形式}{qm-ehrenfest}
+\begin{theorem}{Ehrenfest定理在一维力学中的形式}{qm-ehrenfest}
     设直线上粒子的 $\op H = \op P^2/(2m) + V(\op X)$，$V$ 可微。若 $[\op H,\op X]$、$[\op H,\op P]$ 在波包上有定义，且可在位置和动量的期望值内对态矢求时间导数，则
     \begin{subequations}
         \begin{align}
@@ -1002,7 +1064,7 @@ $A_{\incoming}\e^{\i kx} + A_{\reflected}\e^{-\i kx}$。
 \end{equation}
 其中 $t_{\spreadLabel} = 2m\sigma_0^2/\hbar$ 是波包展宽的时间尺度。在位置表象中还可看见展宽对应的相位变化。把初始中心取为原点，写平均动量为 $\hbar k_0$，取
 \begin{equation}
-    \psi(x,0) = \frac{1}{(2\pi\sigma_0^2)^{1/4}}\,
+    \psi(x,0) = \frac{1}{(2\pi\sigma_0^2)^{1/4}}
          \exp\bigg(-\frac{x^2}{4\sigma_0^2} + \i k_0x\bigg).
 \end{equation}
 波数 $k$ 的平面波以 $\omega(k) = \hbar k^2/(2m)$ 积累相位。
@@ -1015,13 +1077,13 @@ $\omega(k_0 + s) = \omega(k_0) + v_0s + \hbar s^2/(2m)$，其中群速度 $v_0 =
 \]
 完成平方，并用 $t = 0$ 的归一化固定系数，得到
 \begin{equation}
-    \psi(x,t) = \frac{\exp[\i k_0x - \i\omega(k_0)t]}{(2\pi\sigma_0^2)^{1/4}\sqrt{1 + \i t/t_{\spreadLabel}}}\,
+    \psi(x,t) = \frac{\exp[\i k_0x - \i\omega(k_0)t]}{(2\pi\sigma_0^2)^{1/4}\sqrt{1 + \i t/t_{\spreadLabel}}}
     \exp\bigg[-\frac{(x - v_0t)^2}{4\sigma_0^2(1 + \i t/t_{\spreadLabel})}\bigg],
 \end{equation}
 平方根取从 $t = 0$ 的正根连续延伸的一支。位置的二次项随时间获得虚部，
 波包前后两侧因而有不同的相位梯度。取模平方则给出中心在 $v_0t$、
 标准差为 $\sigma_x(t)$ 的归一化 Gauss 密度，展宽伴随峰值下降（图\ref{fig:free-packet}）。
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering\includegraphics[width=.62\linewidth]{figures/free_packet.pdf}
     \caption{横坐标以各时刻的波包中心 $\ave{\op{X}}_t$ 为原点，以初始标准差 $\sigma_0$ 为长度单位。三条曲线分别对应 $t/t_{\spreadLabel} = 0,1,2$，可直接比较同一共动位置的概率密度。}
     \label{fig:free-packet}
@@ -1030,8 +1092,7 @@ $\omega(k_0 + s) = \omega(k_0) + v_0s + \hbar s^2/(2m)$，其中群速度 $v_0 =
 \subsectionstar{Feynman 路径积分}
 \label{ss:qm-path-integral}
 
-在\secref{sec:interference}的干涉仪中，两路都通向同一探测端时，要把两路的振幅相加。换成整条直线上的粒子，
-从 $x_\initial$ 传播到 $x_\final$ 的振幅可以怎样按中途的位置展开？对一维粒子定义位置表象中的传播核
+在\secref{sec:interference}的干涉仪中，两路都通向同一探测端时，要把两路的振幅相加。沿直线运动的粒子在中间时刻可以出现在任意位置。若不测量中途的位置，就要把经由这些位置到达 $x_\final$ 的振幅全部相加。记从 $x_\initial$ 到 $x_\final$ 的传播子在位置表象中的矩阵元为 $K$，称为传播核。由此可求出末态的波函数，
 \begin{subequations}\label{eq:qm-position-kernel}
     \begin{align}
         K(x_\final,t_\final;x_\initial,t_\initial) &= \mel{x_\final}{\op U(t_\final,t_\initial)}{x_\initial},\\
@@ -1050,23 +1111,23 @@ $\omega(k_0 + s) = \omega(k_0) + v_0s + \hbar s^2/(2m)$，其中群速度 $v_0 =
     K_0(x',\epsilon;x,0)
     = \int_\RR\frac{\d p}{2\pi\hbar}
        \exp\bigg[\frac{\i}{\hbar}\bigp{p(x' - x) - \epsilon p^2/(2m)}\bigg]
-    = \sqrt{\frac{m}{2\pi\i\hbar\epsilon}}\,
+    = \sqrt{\frac{m}{2\pi\i\hbar\epsilon}}
        \exp\bigg[\frac{\i m(x' - x)^2}{2\hbar\epsilon}\bigg].
     \label{eq:qm-free-kernel}
 \end{equation}
 振荡积分可先在被积函数中乘 $\e^{-\eta p^2}$，再令 $\eta\to0$，这也固定了平方根的相位。自由粒子的这个结果对任意正时长都成立。
 
 取 $\op H = \op P^2/(2m) + V(\op X)$，为说明时间切片，设 $V$ 为光滑有界的实势。将短时演化拆成先积累势能相位、再自由传播。
-第 $j$ 段的核近似为 $K_0(x_j,\epsilon;x_{j-1},0)\exp[-\i\epsilon V(x_{j-1})/\hbar]$。在固定总时长下取切片极限，这些传播子的乘积作用在任一初始波包上，都按态矢范数收敛到完整演化的结果。
+第 $j$ 段的核近似为 $K_0(x_j,\epsilon;x_{j-1},0)\exp[-\i\epsilon V(x_{j-1})/\hbar]$。把各段传播子依次作用于初始波包。保持总时长不变，让分段数趋于无穷，所得末态与精确末态之差的范数就趋于零。
 记 $x_0 = x_\initial$、$x_N = x_\final$，把各段的相位相加，得到离散作用量和传播核\cite{mitpath}：
 \begin{align}
     S_N &= \sum_{j=1}^{N}\epsilon\bigg[
        \frac{m}{2}\bigg(\frac{x_j - x_{j-1}}{\epsilon}\bigg)^2 - V(x_{j-1})\bigg],\\
     K(x_\final,t_\final;x_\initial,t_\initial) &= \lim_{N\to\infty}
       \bigg(\frac{m}{2\pi\i\hbar\epsilon}\bigg)^{N/2}
-      \int_{\RR^{N-1}}\e^{\i S_N/\hbar}\,\d x_1\cdots\d x_{N-1}.
+      \int_{\RR^{N-1}}\e^{\i S_N/\hbar} \d x_1\cdots\d x_{N-1}.
 \end{align}
-每一组中间位置给出一条折线路径。常用的记号 $\textstyle \int\mathcal D x\,\e^{\i S[x]/\hbar}$ 表示上面的振荡积分极限，式中的核等式按作用在波包上的意义理解。
+每一组中间位置给出一条折线路径。常用的记号 $\textstyle \int\mathcal D x \e^{\i S[x]/\hbar}$ 表示上面的振荡积分极限，式中的核等式按作用在波包上的意义理解。
 其中的经典作用量为
 \begin{equation}\label{eq:qm-classical-action}
     S[x] = \int_{t_\initial}^{t_\final}\biggl(\frac{m\dot x^2}{2} - V(x)\biggr)\d t.
@@ -1078,39 +1139,9 @@ $\omega(k_0 + s) = \omega(k_0) + v_0s + \hbar s^2/(2m)$，其中群速度 $v_0 =
 用它检验\ssecref{ss:qm-free-packet}的展宽。取初始平均动量为零，$\psi(x_\initial,0) \propto \exp[-x_\initial^2/(4\sigma_0^2)]$。
 在卷积中与式\eqref{eq:qm-free-kernel}相乘，$x_\initial^2$ 的系数是 $-1/(4\sigma_0^2) + \i m/(2\hbar t)$。对 $x_\initial$ 完成平方，并使用展宽时间 $t_{\spreadLabel} = 2m\sigma_0^2/\hbar$，得到
 \[
-    \frac{\psi(x,t)}{\psi(0,0)} = \frac{1}{\sqrt{1 + \i t/t_{\spreadLabel}}}\,
+    \frac{\psi(x,t)}{\psi(0,0)} = \frac{1}{\sqrt{1 + \i t/t_{\spreadLabel}}}
        \exp\bigg[-\frac{x^2}{4\sigma_0^2(1 + \i t/t_{\spreadLabel})}\bigg].
 \]
 取模平方，读出 $\sigma_x^2(t) = \sigma_0^2[1 + (t/t_{\spreadLabel})^2]$，与用动量分量传播所得的结果相同。
-
-\begin{example}{共振脉冲的跃迁概率}{qm-resonant-pulse-duration}
-    两能级系统从 $\ket{-z}$ 出发，在共振驱动下，旋转系中的 Hamilton 算符为 $\op{H}_{\rotframe} = \hbar\Omega\op{\sigma}_x/2$。
-    求脉冲持续 $t$ 后的跃迁概率。一级微扰给出 $P \simeq \Omega^2t^2/4$，该近似对脉冲时长有何要求？
-
-    \par\smallskip\textbf{解}\quad 由 $\op{\sigma}_x^2 = \one$，有
-    \begin{equation}
-        \op{U}_{\rotframe}(t)\ket{-z}
-        = \cos\frac{\Omega t}{2}\ket{-z}
-            - \i\sin\frac{\Omega t}{2}\ket{+z}.
-    \end{equation}
-    两个振幅的模平方之和严格为1。
-    以$x = \Omega t/2$展开，跃迁概率为
-    \[
-        \sin^2x = x^2 - \frac{x^4}{3} + \bigo(x^6).
-    \]
-    被删去的首项相对于$x^2$为$x^2/3$，
-    因而弱激发近似的条件是$\abs{\Omega}t \ll 1$。
-
-    初态振幅也从$1$变成
-    $1 - x^2/2 + \bigo(x^4)$；其模平方为$1 - x^2 + \bigo(x^4)$，
-    恰好补偿跃迁概率的$x^2$项。
-    若把初态振幅永远固定为1，同时保留有限的末态概率，
-    就会在二阶破坏归一化。
-    微扰计算必须在同一阶上比较各通道的概率。
-
-    当$\Omega t = \pi$时系统完全翻转，
-    当$\Omega t = 2\pi$时布居返回初态。
-    孤立两态的布居在两个能级间周期性往返。
-\end{example}
 
 \reading{关于两能级系统的时间演化，可参见 MIT 8.05 讲义 7\cite{mittwostate}。下一章讨论谐振子的等间隔能谱，并用它解释空腔中不同频率的电磁模式各有多少平均热能。}

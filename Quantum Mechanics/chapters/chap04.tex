@@ -2,10 +2,17 @@
 \label{ch:oscillator}
 
 \section{谐振子模型与能谱}
-前一章用一对给定的能级解释了共振频率。测量分子的振动光谱或用振荡力激发陷阱中的粒子时，
-实验还会遇到一个新问题：为什么在低激发区相邻两级的跃迁频率常常近似相同？
-经典弹簧的回复力由势能在稳定平衡点的曲率决定。量子理论中，这个曲率决定相邻能级的间距，势能的高阶项则会使能级偏离等间隔。
+让红外光穿过一氧化碳气体，再把透过的光送入光谱仪，就能在很窄的波段内看到许多暗线（图\ref{fig:qm-co-band}）。分子吸收一个光子后，两个原子沿键的振动和整个分子的转动都可能改变。光谱学常用真空波长的倒数 $\widetilde\nu = 1/\lambda$ 标记谱线，光子能量就是 $hc\widetilde\nu$。
+把振动能级从低到高依次编为 $n = 0,1,2,\ldots$。左图的暗线都对应 $n = 0 \to 1$，光子能量的差别来自分子转动能量的变化。
+\begin{figure}[htbp]
+    \centering\tikzfigure{co-band}
+    \caption{一氧化碳 $\nuclide{12}{C}\nuclide{16}{O}$ 的红外吸收。左图取\href{https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication821.pdf}{NIST 谱表}中的部分线位，颜色和线深仅作示意。虚线标出扣除转动能量变化后得到的带原点，这里恰好没有吸收线。右图比较相邻振动能级的间距，除以 $hc$ 换算成波数。}
+    \label{fig:qm-co-band}
+\end{figure}
 
+从各条线中扣除转动的贡献后，第一对振动能级相差约 $hc \times \qty{2143.3}{\per\centi\metre}$。让已处在第一激发态的分子再升一级，相应的波数为 $\qty{2116.8}{\per\centi\metre}$（\href{https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds5.pdf}{美国国家标准局的一氧化碳光谱表}）。第二个间距比第一个小约 $1.2\%$。这两个间距为什么如此接近？
+
+先把分子想成用弹簧相连的两个质点。键长在平衡值附近小幅变化时，回复力近似正比于位移。这个近似能解释能级间距近乎相等的现象。
 若一维势能$V(x)$在$x_\eqm$有极小值，令 $\delta x = x - x_\eqm$，
 Taylor展开给出
 \begin{equation}
@@ -15,28 +22,27 @@ Taylor展开给出
 \end{equation}
 极小点的一阶导数为零，常数项只平移全部能级。
 记$m\omega^2 = V''(x_\eqm) > 0$，保留二次项便得到谐振子模型。
-截断条件是所占据态上的高阶势能矩阵元相对于相关能级差足够小，
-因此“位于平衡点附近”应由态的涨落范围来检验。
+能否忽略高阶项，要看波函数主要分布在哪个范围。即使位移的平均值为零，粒子也可能经常出现在远离平衡点的地方。
+要用谐振子近似计算低能级，需检查高阶势能项在有关态之间的矩阵元是否远小于能级间隔。
 
 分子振动、陷阱中粒子的微小运动和电磁场的单个模式，都能在适当条件下归结为一个二次Hamilton量。
 对稳定平衡点附近的一个自由度，舍去常数势能，以 $\op{X}$ 表示相对平衡点的位移算符。保留二次项并取 $\omega > 0$，得到
 \begin{equation}
     \op{H} = \frac{\op{P}^2}{2m} + \frac12m\omega^2\op{X}^2.
 \end{equation}
-较大振幅会探及势阱的非二次部分，相邻能级间距随之可能改变。
+
 
 $\op{X}$、$\op{P}$分别是位移和正则动量(canonical momentum)；$m$是该正常模式(normal mode)的有效质量(effective mass)，
 $\omega$是小振幅角频率。经典弹簧振子的位移为 $x = A\cos(\omega t + \phi)$。
-动量 $p = m\dot x$ 比位移相差四分之一个周期，两者合成一个复数便能同时记录振幅和相位：
+动量 $p = m\dot x$ 与位移相差四分之一个周期，两者合成一个复数便能同时记录振幅和相位：
 \begin{subequations}
     \begin{gather}
         x + \frac{\i p}{m\omega} = A\e^{-\i(\omega t+\phi)},\\
-        H_{\mathrm{cl}} = \frac{m\omega^2}{2}
+        H_{\classical} = \frac{m\omega^2}{2}
             \biggabs{x + \frac{\i p}{m\omega}}^2 .
     \end{gather}
 \end{subequations}
-相应地，在量子问题中将 $\op{X}$ 与 $\i \op{P}/(m\omega)$ 相加，把能量写成这一组合与其伴随的乘积。
-要使乘积以 $\hbar\omega$ 为能量单位，$\op{X} + \i\op{P}/(m\omega)$ 还要乘上 $\sqrt{m\omega/(2\hbar)}$。
+把经典能量除以 $\hbar\omega$，右边就是无量纲复振幅 $\sqrt{m\omega/(2\hbar)}\,[x + \i p/(m\omega)]$ 的模平方。换成量子算符后，复共轭对应于取伴随。由于 $\op X$ 和 $\op P$ 不对易，两个因子的次序会影响乘积。
 记相应的位移、动量尺度为
 \begin{subequations}
     \begin{align}
@@ -59,14 +65,14 @@ $x_0, p_0$ 分别具有长度和动量量纲。
 \end{definition}
 
 \begin{corollary}
-    易得
+    将升降算符写成 $\op X$ 和 $\op P$ 的线性组合，利用 $[\op X,\op P] = \i\hbar\one$，得到
     \begin{subequations}
         \begin{align}
             [\op{a},\op{a}\adjoint] &= \one\\
             [\op{N},\op{a}] &= -\op{a}.
         \end{align}
     \end{subequations}
-    Hamilton 量可写成
+    展开 $\op a\adjoint\op a$ 时，两个交叉项合起来给出 $-\one/2$。因此
     \begin{equation}
         \op{H} = \hbar\omega\bigp{\op{N} + \one/2}
     \end{equation}
@@ -76,11 +82,11 @@ $x_0, p_0$ 分别具有长度和动量量纲。
     取整条实线上只有一个位移自由度的谐振子，其态空间在位置表象中用 $L^2(\RR,\d x)$ 表示。
     它的能量本征态 $\ket n$ 构成一组正交归一基，$n = 0,1,\ldots$，满足
     \begin{subequations}
-        \begin{alignat}{2}
-            \op{H}\ket{n} &= E_n\ket{n},&\qquad
+        \begin{align}
+            \op{H}\ket{n} &= E_n\ket{n}, &
             E_n &= \hbar\omega\bigp{n + 1/2},\\
             \op{N}\ket{n} &= n\ket{n}.
-        \end{alignat}
+        \end{align}
     \end{subequations}
 \end{theorem}
 
@@ -98,7 +104,7 @@ $x_0, p_0$ 分别具有长度和动量量纲。
         = \mel{n}{\op{a}\op{a}\adjoint}{n}
         = \mel{n}{\op{N} + \one}{n} = n + 1.
     \end{equation}
-    从真空逐次升高，并在每一步除以$\sqrt{n + 1}$归一化，得到
+    从基态出发，逐次作用产生算符，并在每一步除以$\sqrt{n + 1}$归一化，得到
     \begin{subequations}
         \begin{align}
             \op{a}\ket{n} &= \sqrt n\ket{n - 1},\\
@@ -110,9 +116,10 @@ $x_0, p_0$ 分别具有长度和动量量纲。
     为验证这些态张成全部态空间，还需排除与每个 $\ket n$ 都正交的非零向量。求得位置波函数后，\ssecref{ss:qm-oscillator-completeness}将完成这一步。
 \end{proof}
 
+现在回看图\ref{fig:qm-co-band}。这个模型预言每一对相邻能级都相差 $\hbar\omega$。实际分子在伸长到接近解离时，回复力逐渐减弱，势能曲线在这一侧比抛物线平缓。越高的振动态越能伸到这一区域，纯二次势便难以解释间距逐渐缩小的现象。
+
 \section{零点涨落与可测矩阵元}
-基态具有零点能 $\hbar\omega/2$，其位置分布有多宽？振荡力又能在什么能级之间激发跃迁？
-前一问题取决于基态位移的方差，后一问题取决于位移算符在不同能量本征态之间的矩阵元。两者都可以用升降算符计算。
+基态的能量固定为 $\hbar\omega/2$，反复测量粒子的位置却会得到不同的读数。读数的分散程度可以用位移的标准差表示。对粒子施加微弱的振荡力时，位移算符在不同能级之间的矩阵元还决定了哪些跃迁能被直接激发。
 
 \subsection{谐振子能量本征态的波函数}
 \label{ss:oscillator-position}
@@ -147,7 +154,7 @@ $b = \sqrt{\hbar/(m\omega)} = \sqrt 2 x_0$、$\xi = x/b$。
     \centering
     \raisebox{-.5\height}{\includegraphics[width=.57\linewidth]{figures/oscillator_states.pdf}}\hfill
     \raisebox{-.5\height}{\tikzfigure{oscillator-ladder}}
-    \caption{按相同的 $n$ 对照两图：左图在共同的振幅零线上读节点和符号，右图以虚线所示的势阱底为能量零点，上、下箭头分别表示 $\op{a}\adjoint$、$\op{a}$ 连接的相邻能级。}
+    \caption{左图各条波函数曲线与横轴的交点就是节点。右图以虚线所示的势阱底为能量零点，上、下箭头分别表示 $\op{a}\adjoint$、$\op{a}$ 连接的相邻能级。}
     \label{fig:oscillator-states}
     \label{fig:osc-ladder}
 \end{figure}
@@ -165,16 +172,18 @@ $b = \sqrt{\hbar/(m\omega)} = \sqrt 2 x_0$、$\xi = x/b$。
     \end{align}
 \end{subequations}
 分母中的 $\sqrt{n!}$ 来自 $\ket n = (\op a\adjoint)^n\ket 0/\sqrt{n!}$。
-利用 $\braket{m}{n} = \delta_{mn}$ 并换元 $\d x = b\d\xi$，得到带权正交关系
+在 $\braket{m}{n} = \delta_{mn}$ 中换元 $\d x = b\d\xi$，两个波函数的 Gauss 因子相乘，给出权函数 $w(\xi) = \e^{-\xi^2}$。用下标 $w$ 表示按 $w(\xi)\d\xi$ 计算的函数内积，便得到 Hermite 多项式的正交关系
 \begin{equation}\label{eq:qm-hermite-orthogonality}
-    \intR \e^{-\xi^2}H_m(\xi)H_n(\xi)\d\xi
+    \inp{H_m}{H_n}_w
+       = \intR \e^{-\xi^2}H_m(\xi)H_n(\xi)\d\xi
        = \sqrt\pi\,2^n n!\,\delta_{mn}.
 \end{equation}
 
 \begin{example}{半谐振子的能谱与定态}{qm-exam-half-oscillator}
     粒子在半轴 $x > 0$ 上的谐振势 $m\omega^2x^2/2$ 中运动，原点处有一面不可穿透的硬墙。求全部能级及相应的归一化波函数，并给出基态能量和相邻能级间隔。
 
-    \par\smallskip\textbf{解}\quad 硬墙要求 $u(0) = 0$。把半轴上的任一本征函数作奇延拓，即令 $u(-x) = -u(x)$。
+    \begin{solution}
+    硬墙要求 $u(0) = 0$。把半轴上的任一本征函数作奇延拓，即令 $u(-x) = -u(x)$。
     延拓后函数和一阶导数在原点连续，且两侧都满足全线谐振子的方程。因此它必是全线的奇宇称本征函数。
     反过来，每个全线奇态限制到右半轴都满足硬墙条件。它在右半轴的概率为 $1/2$，归一化时振幅要乘 $\sqrt 2$。
     用 $j = 0,1,2,\ldots$ 依次编号，取全线量子数 $n = 2j + 1$，便有
@@ -183,11 +192,12 @@ $b = \sqrt{\hbar/(m\omega)} = \sqrt 2 x_0$、$\xi = x/b$。
         E_j &= \hbar\omega(2j + 3/2).
     \end{align*}
     基态能量为 $3\hbar\omega/2$，间隔为 $2\hbar\omega$。对任一全线奇态只降一级会得到在原点取非零值的偶态，因而这一步超出了硬墙允许的态。
+    \end{solution}
 \end{example}
 
 \subsectionstar{谐振子波函数的完备性与级数截断}
 \label{ss:qm-oscillator-completeness}
-升降算符生成的能级会不会漏掉某些波包的能量分量？由递推式，$H_n$ 的次数恰为 $n$，所以任意多项式都可用有限个 $H_n$ 线性表示。
+要证明由升降算符得到的定态足以展开任意平方可积的波包，只须证明与所有这些定态正交的波函数必为零。由递推式，$H_n$ 的次数恰为 $n$，所以任意多项式都可用有限个 $H_n$ 线性表示。
 若平方可积的 $f(\xi)$ 与每个 $\psi_n$ 都正交，令 $g(\xi) = f(\xi)\e^{-\xi^2/2}$。对每个非负整数 $j$，$g$ 的 $j$ 阶矩都等于零。因此对任意实数 $k$，
 \[
     \int_{\RR}\e^{-\i k\xi}g(\xi)\d\xi
@@ -219,7 +229,8 @@ $(k + 1)c_{2k+s+2}/c_{2k+s} \to 1$，其中 $s = 0$ 或 $1$。
 重现 $E_n = \hbar\omega(n + 1/2)$，相应的 $h$ 正比于 $H_n$。
 
 \subsection{位移矩与跃迁}
-由$\op{X} = x_0(\op{a} + \op{a}\adjoint)$，$x_0 = \sqrt{\hbar/(2m\omega)}$，直接得到
+对束缚在阱中的粒子施加微弱的振荡力 $F(t)$，势能便多出 $-F(t)\op X$。驱动频率调到 $2\omega$，恰好能补足跨两级的能量差，能否从基态直接激发到 $\ket 2$？
+按式\eqref{eq:qm-fixed-basis-dynamics}，初态 $\ket n$ 对另一态 $\ket m$ 的振幅变化率有多大贡献，取决于 $\mel{m}{\op X}{n}$。把 $\op X$ 写成 $x_0(\op a + \op a\adjoint)$，得
 \begin{subequations}
     \begin{alignat}{1}
         \mel{m}{\op{X}}{n} &= x_0\bigp{\sqrt n\,\delta_{m,n-1} + \sqrt{n + 1}\,\delta_{m,n+1}},\\
@@ -227,7 +238,7 @@ $(k + 1)c_{2k+s+2}/c_{2k+s} \to 1$，其中 $s = 0$ 或 $1$。
         \mel{n}{\op{P}^2}{n} &= \frac{m\hbar\omega}{2}(2n + 1).
     \end{alignat}
 \end{subequations}
-第一式意味着与 $\op X$ 线性耦合的微弱探针只在相邻谐振子能级间产生一阶跃迁。连续作用两次 $\op X$ 时，两步可以同向升降，也可以一升一降，因此 $\op X^2$ 的非零矩阵元落在主对角线和相隔两格的两条斜带上（图\ref{fig:qm-oscillator-position-matrices}）。
+第一式给出 $\mel{2}{\op X}{0} = 0$。线性驱动的一阶跃迁只能发生在相邻能级之间。若改为周期性地改变阱底的曲率，扰动便正比于 $\op X^2$。连续作用两次 $\op X$ 时，两步可以同向升降，也可以一升一降，因此 $\op X^2$ 的非零矩阵元落在主对角线和相隔两格的两条斜带上（图\ref{fig:qm-oscillator-position-matrices}）。
 基态的位置与动量均值都为零，二者的标准差满足$\Delta X\Delta P = \hbar/2$。
 这些涨落给出有限的平均动能与势能，两项之和就是零点能。
 
@@ -241,7 +252,8 @@ $(k + 1)c_{2k+s+2}/c_{2k+s} \to 1$，其中 $s = 0$ 或 $1$。
 \begin{example}{谐振子定态的四阶位移矩}{qm-x-fourth}
     质量为 $m$、角频率为 $\omega$ 的一维谐振子处于定态 $\ket n$。求四阶位移矩 $\mel{n}{\op X^4}{n}$，并给出基态的结果。
 
-    \par\smallskip\textbf{解}\quad 记 $x_0 = \sqrt{\hbar/(2m\omega)}$。由 $\op X = x_0(\op a + \op a\adjoint)$ 连续作用两次，得到
+    \begin{solution}
+    记 $x_0 = \sqrt{\hbar/(2m\omega)}$。由 $\op X = x_0(\op a + \op a\adjoint)$ 连续作用两次，得到
     \begin{equation}
         \op{X}^2\ket{n} = x_0^2\Bigb{
             \sqrt{n(n - 1)}\ket{n - 2}
@@ -256,6 +268,7 @@ $(k + 1)c_{2k+s+2}/c_{2k+s} \to 1$，其中 $s = 0$ 或 $1$。
             &= 3x_0^4(2n^2 + 2n + 1).
         \end{alignedat}
     \end{equation}
+    \end{solution}
 \end{example}
 
 对三个独立、等频自由度，能量是三个振子能量之和，$\op{H} = \hbar\omega(\op{N}_x + \op{N}_y + \op{N}_z + 3\one/2)$。
@@ -268,7 +281,12 @@ $(k + 1)c_{2k+s+2}/c_{2k+s} \to 1$，其中 $s = 0$ 或 $1$。
 \section{相干态}
 在单个能量本征态中，位置分布始终不变。经典弹簧的质点却会来回振动，振幅和初相位都能测量。
 要让位置分布的中心像经典振子一样往返，同时让波包宽度保持在基态的水平，
-就需要选择多个能级的振幅和相对相位。下面的一族态恰好有这样的运动，它们各由一个复数标记。
+就需要选择多个能级的振幅和相对相位。把基态波包平移到 $x_{\packetCenter}$，再给它平均动量 $p_{\packetCenter}$，形状不变。这个新态 $\ket\psi$ 相对于新中心仍满足基态方程，故
+\[
+    \frac12\bigg(\frac{\op X - x_{\packetCenter}\one}{x_0}
+        + \i\frac{\op P - p_{\packetCenter}\one}{p_0}\bigg)\ket\psi = 0 .
+\]
+把两个常数项移到右边，左边恰好是 $\op a\ket\psi$，而右边只需一个复数 $\alpha = x_{\packetCenter}/(2x_0) + \i p_{\packetCenter}/(2p_0)$ 就能同时给出初始位置和动量的均值。
 
 \begin{definition}{相干态}{qm-coherent-state}
     湮灭算符$\op{a}$的归一化右本征态称为相干态(coherent state)：
@@ -287,7 +305,7 @@ $c_{n+1} = \alpha c_n/\sqrt{n + 1}$，从而 $c_n = c_0\alpha^n/\sqrt{n!}$。归
     \ket{\alpha} = \e^{-\abs{\alpha}^2/2}\sum_{n=0}^\infty\frac{\alpha^n}{\sqrt{n!}}\ket{n}.
 \end{equation}
 
-对数算符 $\op{N}$ 的测量给出整数读数 $n$。由展开系数可求得各读数的概率 $p_n$ 及其均值和方差，
+测量数算符 $\op N$ 时，得到整数 $n$ 的概率 $p_n$ 就是展开系数 $c_n$ 的模平方。由此可求得振动量子数的均值和方差，
 \begin{subequations}
     \begin{alignat}{1}
         p_n &= \e^{-\abs{\alpha}^2}\frac{\abs{\alpha}^{2n}}{n!},\\
@@ -299,13 +317,13 @@ $c_{n+1} = \alpha c_n/\sqrt{n + 1}$，从而 $c_n = c_0\alpha^n/\sqrt{n!}$。归
     \braket{\beta}{\alpha}
     = \exp\Bigp{-\frac{\abs{\alpha}^2 + \abs{\beta}^2}{2} + \beta\conj\alpha}.
 \end{equation}
-其模为 $\exp(-\abs{\alpha - \beta}^2/2)$，不同相干态有有限的重叠。它们是湮灭算符 $\op{a}$ 的本征态，$\op{a}\adjoint$ 是相应的产生算符。
+其模为 $\exp(-\abs{\alpha - \beta}^2/2)$，只要两个相干态的参数有限，它们就不可能正交。
 
-演化到$t$时刻，
+把第 $n$ 个分量乘以相位因子 $\e^{-\i(n+1/2)\omega t}$ 后，$\alpha^n$ 与其中的 $\e^{-\i n\omega t}$ 合成 $(\alpha\e^{-\i\omega t})^n$。因此演化后的态仍是相干态，
 \begin{equation}
     \e^{-\i \op{H}t/\hbar}\ket{\alpha} = \e^{-\i\omega t/2}\ket{\alpha\e^{-\i\omega t}}.
 \end{equation}
-因此
+由 $\op X = x_0(\op a + \op a\adjoint)$ 以及 $\op P = -\i p_0(\op a - \op a\adjoint)$ 算得
 \begin{subequations}
     \begin{gather}
         \ave{\op{X}} = 2x_0\Re(\alpha\e^{-\i\omega t}),\\
@@ -313,12 +331,11 @@ $c_{n+1} = \alpha c_n/\sqrt{n + 1}$，从而 $c_n = c_0\alpha^n/\sqrt{n!}$。归
     \end{gather}
 \end{subequations}
 平均值沿经典振动轨迹运动，方差不随时间变化。
-当 $\abs{\alpha} \gg 1$ 时，振幅相对于零点涨落很大；相对涨落随之减小，均值呈现经典振荡。
+波包中心的振幅为 $2x_0\abs{\alpha}$，而位置标准差始终为 $x_0$。当 $\abs{\alpha} \gg 1$ 时，与振动幅度相比，波包就显得很窄。
 
 \section{黑体辐射与Planck分布}
 \label{sec:planck}
-空腔壁不断吸收和发射辐射。达到热平衡后，腔壁温度决定了从小孔射出的辐射谱。怎样用量子谐振子的能级求出这个频谱？
-每个电磁驻波模式相当于一个谐振子。温度决定一个模式的平均热能，把同一频段内所有模式的平均热能相加，就得到这个频段储存的辐射能量。
+空腔中每个电磁驻波模式都相当于一个谐振子。在热平衡下，模式的平均热能由它的频率和腔壁温度决定。把同一频段内所有模式的平均热能相加，就得到这个频段储存的辐射能量。
 
 \subsection{空腔辐射谱与经典能量均分}
 \label{ss:blackbody-experiment}
@@ -331,7 +348,14 @@ $c_{n+1} = \alpha c_n/\sqrt{n + 1}$，从而 $c_n = c_0\alpha^n/\sqrt{n!}$。归
 
 1899 年，Lummer 与 Pringsheim 发现，在短波段符合实验的 Wien 辐射公式到了长波段便偏离实测值。
 1900 年，Rubens 与 Kurlbaum 选定远红外波长后改变温度，测得在高温下该波段的辐射强度近似正比于绝对温度\cite{history}。
-对每个温度，辐射谱都在某一频率达到峰值，在更高频率处逐渐减弱。温度升高时，总辐射功率增大，谱峰移向高频。经典电磁场也有一组腔模式，
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.65\linewidth]{figures/blackbody.pdf}
+    \caption{不同温度下的黑体谱辐亮度 $B_\lambda$ 随波长的变化。与最高温度的曲线相比，Wien近似适用于短波一侧，Rayleigh--Jeans近似适用于长波一侧。}
+    \label{fig:planck-wavelength}
+\end{figure}
+
+图\ref{fig:planck-wavelength}按波长画出了稍后要推导的热平衡谱。若按等宽的频率区间测量，对每个温度，辐射谱也都在某一频率达到峰值，在更高频率处逐渐减弱。温度升高时，总辐射功率增大，谱峰移向高频。经典电磁场也有一组腔模式，
 但若对每个二次模式采用能量均分，每个模式平均具有$\kB T$的热能。
 由于高频模式的数量密度随$\nu^2$增加，
 经典能量密度谱也随$\nu^2$增长，对全部频率积分就会发散。
@@ -347,11 +371,11 @@ Maxwell 方程给这个振幅与弹簧位移同样的简谐振动方程。将这
 电磁场可与壁交换能量。按热平衡的 Boltzmann 权重，
 能量为 $E_n$ 的每个微观态具有正比于 $\exp[-E_n/(\kB T)]$ 的概率。
 因此相邻占据数的概率比为 $p_{n+1}/p_n = \exp[-h\nu/(\kB T)]$，
-零点能在这个比值里抵消。所有占据数的概率相加必须为一，得到
+零点能在这个比值里抵消。记逆温度参数 $\beta = 1/(\kB T)$，其中 $\kB$ 为 Boltzmann 常数。
+由归一化条件 $\textstyle\sum_{n=0}^\infty p_n = 1$ 得到
 \begin{equation}
-    p_n = (1 - \e^{-\beta h\nu})\e^{-n\beta h\nu},\qquad\beta = \frac1{\kB T}.
+    p_n = (1 - \e^{-\beta h\nu})\e^{-n\beta h\nu}.
 \end{equation}
-$\beta$是逆温度参数，$\kB$为Boltzmann常数。
 令$q = \e^{-\beta h\nu}$，有限正温度下$0 < q < 1$。
 以真空能为能量零点，配分函数(partition function) $Z$ 为所有权重相加所得的几何级数。
 各能级概率为 $p_n = q^n/Z$。把几何级数求和，再对 $q$ 求导，可得
@@ -367,26 +391,53 @@ $\beta$是逆温度参数，$\kB$为Boltzmann常数。
 \end{equation}
 热平衡辐射的光子数可变，其化学势(chemical potential)为零。单模式的热能相对真空取值，等于 $h\nu\bar n$。
 
+\begin{example}{谐振子热态的平均能量}{qm-oscillator-thermal-energy}
+    角频率为 $\omega$ 的谐振子与温度为 $T$ 的热库平衡。分别以势阱底和基态能量为零点，求平均能量及其在 $T\to 0$ 时的极限。两种约定给出的热容有何关系？
+
+    \begin{solution}
+    记 $\beta = 1/(\kB T)$。从势阱底计，$E_n = \hbar\omega(n + 1/2)$，
+    配分函数和平均能量为
+    \begin{subequations}
+        \begin{alignat}{1}
+            Z &= \sum_{n=0}^{\infty}\e^{-\beta\hbar\omega(n+1/2)}
+                = \frac{\e^{-\beta\hbar\omega/2}}
+                    {1 - \e^{-\beta\hbar\omega}},\\
+            \ave{\op{H}} &= -\pv{\ln Z}{\beta}
+                = \frac{\hbar\omega}{2}
+                    + \frac{\hbar\omega}{\e^{\beta\hbar\omega} - 1}.
+        \end{alignat}
+    \end{subequations}
+    以真空为能量零点时，$\op{H}' = \op{H} - \hbar\omega\one/2$。各态的 Boltzmann 权重与配分函数都乘以 $\exp(\beta\hbar\omega/2)$，归一化概率因而相同，热容和跃迁概率也相同。
+    当 $T \to 0$ 时，平均占据数 $\bar n \to 0$，以阱底为零点的平均能量趋于 $\hbar\omega/2$；以基态为零点的平均能量 $\hbar\omega\bar n$ 趋于零。此时热辐射通量也趋于零。
+    \end{solution}
+\end{example}
+
 \subsection{模式计数与辐射量}
 \label{ss:radiation-density}
 
-为求大空腔中的模式密度，取边长为 $L$ 的立方盒并施加周期边界条件。波矢(wave vector)的分量满足 $k_i = 2\pi n_i/L$，其中 $n_i$ 为整数，每个格点在三维波矢空间占据体积 $(2\pi/L)^3$。
-将半径 $k$、厚度 $\d k$ 的球壳体积 $4\pi k^2\d k$ 除以格点体积，就得到这一层的波矢数。整个球壳已经包含相反的传播方向，每个波矢还有两种横向偏振。计入偏振，再除以盒子体积 $L^3$ 并换成单位频率间隔，得到模式密度
+现在知道一个模式平均有多少热能了。要与探测器测得的功率比较，还得数出它所选频段内共有多少个模式。取边长为 $L$ 的立方盒并施加周期边界条件。波矢(wave vector)的分量满足 $k_i = 2\pi n_i/L$，其中 $n_i$ 为整数，每个格点在三维波矢空间占据体积 $(2\pi/L)^3$。
+将半径 $k$、厚度 $\d k$ 的球壳体积 $4\pi k^2\d k$ 除以格点体积，就得到这一层的波矢数。整个球壳已经包含相反的传播方向，每个波矢还有两种横向偏振。计入偏振，再除以盒子体积 $L^3$，就得到单位体积内这一层的模式数。
+利用 $k = 2\pi\nu/c$ 换成单位频率间隔，得到模式密度
 \begin{equation}
     g(\nu) = 2\frac{4\pi k^2}{(2\pi)^3}\frac{\d k}{\nd\nu}
-    = \frac{8\pi\nu^2}{c^3},\qquad k = \frac{2\pi\nu}{c}.
+    = \frac{8\pi\nu^2}{c^3}.
 \end{equation}
 单位体积、单位频率间隔内的能量称为能量密度谱(spectral energy density) $u_\nu$，其值等于模式密度 $g(\nu)$ 乘以单模式的平均热能 $h\nu\bar n$。
 
-各向同性时，每单位立体角分得 $u_\nu/(4\pi)$，乘以光速即得谱辐亮度(spectral radiance) $B_\nu$。两种谱的表达式为
-\begin{subequations}
+各向同性时，每单位立体角分得 $u_\nu/(4\pi)$，乘以光速即得谱辐亮度(spectral radiance) $B_\nu$。
+\begin{law*}{Planck黑体辐射定律}
+温度为 $T$ 的黑体在热平衡时，其能量密度谱和谱辐亮度满足
+\begin{subequations}\label{eq:qm-planck-frequency}
     \begin{align}
         u_\nu &= \frac{8\pi h\nu^3}{c^3}\frac1{\e^{h\nu/(\kB T)} - 1},\\
         B_\nu &= \frac{c}{4\pi}u_\nu.
     \end{align}
 \end{subequations}
+\end{law*}
 $B_\nu$的单位是$\unit{\watt\per\metre\squared\per\steradian\per\hertz}$。
-它不同于单位面积的出射通量(radiant exitance)；各向同性黑体在向外半球积分给出
+要求单位面积的出射通量(radiant exitance)，须将谱辐亮度按出射方向和频率积分。
+\begin{law*}{Stefan--Boltzmann定律}
+各向同性黑体向外半球发出的总功率除以表面积，得到出射通量
 \begin{subequations}
     \begin{align}
         M &= \pi\intRplus B_\nu\d\nu
@@ -394,6 +445,7 @@ $B_\nu$的单位是$\unit{\watt\per\metre\squared\per\steradian\per\hertz}$。
         \sigma &= \frac{2\pi^5\kB^4}{15h^3c^2}.
     \end{align}
 \end{subequations}
+\end{law*}
 
 上式的几何因子来自辐亮度的定义：
 $B_\nu\cos\theta\d\Omega\d\nu$是单位面积向方向$(\theta,\phi)$发出的功率。
@@ -419,37 +471,38 @@ $B_\nu\cos\theta\d\Omega\d\nu$是单位面积向方向$(\theta,\phi)$发出的�
 
 低频$h\nu \ll \kB T$恢复每模式$\kB T$的经典结果，高频受指数抑制。
 
-同一小段光谱用频率或波长表示时，所含的辐射功率相同，故 $B_\lambda\,\d\lambda = B_\nu\,\abs{\d\nu}$。代入 $\nu = c/\lambda$ 得
+同一小段光谱用频率或波长表示时，所含的辐射功率相同，故 $B_\lambda \d\lambda = B_\nu\,\abs{\d\nu}$。在频率谱公式\eqref{eq:qm-planck-frequency}中代入 $\nu = c/\lambda$，并乘以 $\abs{\d\nu/\nd\lambda} = c/\lambda^2$，得到
 \begin{equation}
     B_\lambda = B_\nu(c/\lambda)\frac{c}{\lambda^2}
     = \frac{2hc^2}{\lambda^5}\frac1{\e^{hc/(\lambda\kB T)} - 1}.
 \end{equation}
-取 $x = hc/(\lambda\kB T)$，$B_\lambda$ 的极值条件为 $x = 5(1 - \e^{-x})$。代入正根 $x_\lambda = 4.965114\ldots$，得到 Wien 位移定律
+取 $x = hc/(\lambda\kB T)$，$B_\lambda$ 的极值条件为 $x = 5(1 - \e^{-x})$，其正根为 $x_\lambda = 4.965114\ldots$。
+\begin{law*}{Wien位移定律}
+黑体单位波长的谱辐亮度在波长 $\lambda_{\max}$ 处达到峰值，该波长与温度的乘积为常数，
 \begin{equation}
     \lambda_{\max}T = \frac{hc}{x_\lambda\kB}
        \simeq \qty{2.898e-3}{\metre\kelvin}.
 \end{equation}
+\end{law*}
 升温使峰值移向短波（图\ref{fig:planck-wavelength}）。
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=.65\linewidth]{figures/blackbody.pdf}
-    \caption{不同温度下的黑体谱辐亮度 $B_\lambda$ 随波长的变化。与最高温度的曲线相比，Wien近似适用于短波一侧，Rayleigh--Jeans近似适用于长波一侧。}
-    \label{fig:planck-wavelength}
-\end{figure}
-若改求 $B_\nu$ 的峰值，无量纲变量 $x = h\nu/(\kB T)$ 满足 $x = 3(1 - \e^{-x})$。从频率谱换成波长谱时，Jacobian也随波长变化，两种谱密度的峰值波长与峰值频率应分别由相应的极值条件确定。
+
+若改求 $B_\nu$ 的峰值，无量纲变量 $x = h\nu/(\kB T)$ 满足 $x = 3(1 - \e^{-x})$。由于换算因子 $c/\lambda^2$ 随波长变化，把频率谱的峰值频率代入 $\lambda = c/\nu$，得到的波长通常不在波长谱的峰顶。
 这些公式要求热平衡和黑体吸收发射条件，非平衡激光没有Planck分布。
 
 \section{光子计数与反关联}
 \label{sec:photoncount}
-热辐射谱给出各频段的平均能量。弱相干光和低重复率的单光子源都能给出稀疏计数，怎样知道光子是否成对到达？
+弱激光和单光子源的平均计数率可以相同。弱激光却可能在同一时间窗内送来两个光子，使分束器两端的探测器同时响应。
 \phantomsection\label{exp:qm-photon-anticorrelation}
-1986 年，Grangier、Roger 与 Aspect 利用原子级联跃迁先后发出的两个光子。探测到第一个光子时打开计数窗口，让第二个光子进入分束器。两端的探测器分别记录单计数，若在同一窗口内两端都点击，就记为一次符合(coincidence)\cite{grangier}。
+1986 年，Grangier、Roger 与 Aspect 用原子级联跃迁发出的第一个光子触发计时，让第二个光子进入分束器。若两端在同一时间窗内都记录到光子，就记一次符合(coincidence)\cite{grangier}。
 
-一次触发后，两路各自点击的概率记为 $p_1,p_2$，符合概率记为 $p_{12}$。
-在低效率、背景可忽略且时间窗一致时，$p_{12}/(p_1p_2)$ 消去效率和分束比，给出归一化二阶关联。
-若该比值小于一，符合少于独立点击的预期，称为反关联(anticorrelation)。实验中反关联最明显的一组数据给出 $p_{12}/(p_1p_2) = 0.18 \pm 0.06$\cite{grangier}。
+记每次触发后两端各自的探测概率为 $p_1,p_2$，符合概率为 $p_{12}$。若两端独立，便有 $p_{12} = p_1p_2$。实验测得的比值 $p_{12}/(p_1p_2)$ 最低为 $0.18 \pm 0.06$\cite{grangier}。这种 $p_{12} < p_1p_2$ 的现象称为反关联(anticorrelation)。
 
-理想光电探测的单次计数率正比于平均光子数 $\ave{\op{a}\adjoint\op{a}}$。
+\begin{figure}[htbp]
+    \centering\tikzfigure{heralded-coincidence}
+    \caption{用级联跃迁的第一个光子触发计时。每个时间窗内分别记录两路是否有计数。图中的四个窗口只演示计数方法，最后一列有一次符合。}
+    \label{fig:qm-heralded}
+\end{figure}
+在图\ref{fig:qm-heralded}中，设同一时间窗内有 $n$ 个光子入射。第一台探测器若吸收了其中一个，第二台就只能吸收其余 $n - 1$ 个中的一个，共有 $n(n - 1)$ 种配对。探测效率低且背景可忽略时，单路计数概率正比于 $\ave{\op N}$，符合概率正比于 $\ave{\op N(\op N - \one)}$。取比值 $p_{12}/(p_1p_2)$ 可消去分束比和探测效率。
 \begin{definition}{单模式的零延迟二阶关联}{qm-photon-correlation}
     对平均光子数 $\ave{\op{N}} > 0$ 的单个模式，归一化零延迟二阶关联函数(second-order correlation function)为
     \begin{equation}
@@ -457,7 +510,7 @@ $B_\nu\cos\theta\d\Omega\d\nu$是单位面积向方向$(\theta,\phi)$发出的�
         = \frac{\ave{\op{N}(\op{N} - \one)}}{\ave{\op{N}}^2}.
     \end{equation}
 \end{definition}
-模式中有 $n$ 个光子时，吸收第一个光子后还剩 $n - 1$ 个。连续吸收两次的计数率正比于 $n(n - 1)$，所以分子取这个乘积的平均值。分母用平均光子数的平方给出两次独立探测的计数基准。
+式中两个 $\op a$ 依次作用在 $\ket n$ 上，系数为 $\sqrt{n(n - 1)}$，模平方恰好是上述计数因子。
 
 在含有 $n \geq 1$ 个光子的数态 $\ket{n}$ 中，测量 $\op{N}$ 总是得到 $n$，故 $g^{(2)}(0) = 1 - 1/n$。
 对 $\alpha \ne 0$ 的相干态，连续两次用 $\op{a}\ket{\alpha} = \alpha\ket{\alpha}$ 得分子 $\abs{\alpha}^4$，与分母相等，故比值为一。
@@ -467,29 +520,9 @@ $B_\nu\cos\theta\d\Omega\d\nu$是单位面积向方向$(\theta,\phi)$发出的�
     = (1 - q)q^2\dv[2]{}q\frac1{1 - q}
     = \frac{2q^2}{(1 - q)^2} = 2\bar n^2.
 \end{equation}
-$\ket{1}$不能在理想分束后触发两个单光子吸收探测器的同次符合；
-经典正随机强度则由$\ave{I^2} \geq \ave{I}^2$给出$g^{(2)}(0) \geq 1$。
-实验判别反关联需控制暗计数、多光子成分、时间窗和背景\cite{grangier}。
-弱相干光即使平均光子数很小，仍给出 $g^{(2)}(0) = 1$。
-
-\begin{example}[unbreakable]{谐振子热态的平均能量}{qm-oscillator-thermal-energy}
-    角频率为 $\omega$ 的谐振子与温度为 $T$ 的热库平衡。分别以势阱底和基态能量为零点，求平均能量及其在 $T\to 0$ 时的极限。两种约定给出的热容有何关系？
-
-    \par\smallskip\textbf{解}\quad 记 $\beta = 1/(\kB T)$。从势阱底计，$E_n = \hbar\omega(n + 1/2)$，
-    配分函数和平均能量为
-    \begin{subequations}
-        \begin{alignat}{1}
-            Z &= \sum_{n=0}^{\infty}\e^{-\beta\hbar\omega(n+1/2)}
-                = \frac{\e^{-\beta\hbar\omega/2}}
-                    {1 - \e^{-\beta\hbar\omega}},\\
-            \ave{\op{H}} &= -\pv{\ln Z}{\beta}
-                = \frac{\hbar\omega}{2}
-                    + \frac{\hbar\omega}{\e^{\beta\hbar\omega} - 1}.
-        \end{alignat}
-    \end{subequations}
-    以真空为能量零点时，$\op{H}' = \op{H} - \hbar\omega\one/2$。各态的 Boltzmann 权重与配分函数都乘以 $\exp(\beta\hbar\omega/2)$，归一化概率因而相同，热容和跃迁概率也相同。
-    当 $T \to 0$ 时，平均占据数 $\bar n \to 0$，以阱底为零点的平均能量趋于 $\hbar\omega/2$；以基态为零点的平均能量 $\hbar\omega\bar n$ 趋于零。此时热辐射通量也趋于零。
-\end{example}
+单光子只能在一端被吸收，故理想的单光子源没有符合计数。
+若用随时间随机变化的经典光强 $I$ 来描述这束光，由 $\ave{I^2} \geq \ave{I}^2$ 可知 $g^{(2)}(0) = \ave{I^2}/\ave{I}^2 \geq 1$。
+实验中还须控制暗计数、多光子成分、时间窗和背景\cite{grangier}。
 
 \reading{Hermite 多项式的权函数与归一化可查\href{https://dlmf.nist.gov/18.3}{NIST 数学函数手册第18.3节}。
     光子的热占据见 Feynman 第 III 卷第 4 章\cite{feynman4}。下一章用升降算符求角动量谱。}

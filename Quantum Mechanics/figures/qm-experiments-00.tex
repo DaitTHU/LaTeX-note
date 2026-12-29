@@ -1,0 +1,114 @@
+% 光电管伏安特性示意。固定频率，只改变光强。
+% OpenStax, University Physics III, §6.2, Fig. 6.9.
+\begin{tikzpicture}[>=Latex,color=ink]
+    \label{photoelectric-current}
+    \draw[->] (-2.4,0) -- (4.75,0) node[below left] {$U/\unit{V}$};
+    \draw[->] (0,0) -- (0,3.55) node[left] {光电流 $I$};
+    \node[below] at (0,0) {$0$};
+    \foreach \scaleI/\tint/\power in {1/specMinus/较强光,.48/specPi/较弱光}{
+        \begin{scope}[yscale=\scaleI]
+            \draw[\tint!55,dashed] (0,2.87) -- (3.05,2.87);
+            \draw[\tint,line width=1.05pt] (-1.84,0)
+                .. controls (-1.13,0) and (-.83,1.02) .. (0,1.86)
+                .. controls (.86,2.73) and (1.72,2.87) .. (3.05,2.87)
+                -- (4.45,2.87) node[above left] {\power};
+        \end{scope}
+    }
+    \fill (-1.84,0) circle (1.45pt) node[below] {$-V_{\stopping}$};
+\end{tikzpicture}
+
+% A. H. Compton, Phys. Rev. 22, 409 (1923), Figs. 3,4.
+% 原图横轴是方解石掠射角。此处以波长位移作图，峰位按自由电子近似计算。
+\begin{tikzpicture}[>=Latex,color=ink,x=2.15cm]
+    \label{compton-spectra}
+    \draw[specMinus!60,dashed] (0,-.25) -- (0,4.56) node[above,specMinus] {原波长};
+    \node[anchor=west,specPlus] at (1.45,4.82) {长波峰};
+    \draw[specPlus,line width=1pt] (1.2,4.82) -- (1.45,4.82);
+    \node at (-.88,4.82) {散射角};
+    \node[rotate=90] at (-1.41,2.17) {相对强度};
+    \foreach \row/\angleS/\shiftS/\heightL/\heightR in {
+        3.14/45/0.71/1.17/.65,1.72/90/2.43/.79/.97,.3/135/4.14/.48/1.12}{
+        \begin{scope}[yshift=\row cm]
+            \node at (-.88,.44) {$\angleS^\circ$};
+            \draw[ink!38] (-.44,0) -- (4.86,0);
+            \foreach \pos/\htS/\wdS/\tint in {0/\heightL/.99/specMinus,\shiftS/\heightR/1.42/specPlus}{
+                \begin{scope}[shift={(\pos,0)},xscale=\wdS,yscale=\htS]
+                    \path[draw=\tint,line width=.9pt,fill=\tint!11] (-.31,0)
+                        .. controls (-.09,0) and (-.105,1) .. (0,1)
+                        .. controls (.105,1) and (.09,0) .. (.31,0);
+                \end{scope}
+            }
+            \draw[specPlus!65,densely dashed] (\shiftS,0) -- (\shiftS,\heightR);
+            \node[right=3mm,specPlus] at (\shiftS,\heightR) {$\shiftS$};
+        \end{scope}
+    }
+    \draw[->] (-.44,-.25) -- (4.88,-.25) node[below left=5mm and 0mm] {$(\lambda' - \lambda)/\unit{pm}$};
+    \foreach \tick in {0,1,2,3,4}
+        \draw (\tick,-.25) -- ++(0,-.07) node[below] {$\tick$};
+\end{tikzpicture}
+
+% Erhart et al., Nat. Phys. 8, 185 (2012). 逻辑上的两次分析与理论曲线。
+\begin{tikzpicture}[>=Latex,color=ink]
+    \label{neutron-sequence}
+    \begin{scope}
+        \node at (1.36,3.47) {第一次测量};
+        \node at (4.89,3.47) {第二次测量};
+        \foreach \base in {0,3.53}{
+            \begin{scope}[xshift=\base cm]
+                \draw[ink!35,densely dashed] (2.35,0) arc (0:90:2.35);
+                \draw[->] (-.19,0) -- (2.72,0) node[right] {$x$};
+                \draw[->] (0,-.17) -- (0,2.77) node[above] {$y$};
+            \end{scope}
+        }
+        \draw[specMinus,very thick,->] (0,0) -- (35:2.35) node[above right,fill=white,inner sep=1pt] {$\op\sigma_\phi$};
+        \draw[specMinus,->] (.85,0) arc (0:35:.85);
+        \node[specMinus] at (17.5:1.17) {$\phi$};
+        \draw[specPi,very thick,->] (3.53,0) -- ++(0,2.35) node[right=2mm,fill=white,inner sep=1pt] {$\op\sigma_y$};
+        \node[below] at (1.36,-.12) {分析轴可转动};
+        \node[below] at (4.89,-.12) {分析轴固定};
+    \end{scope}
+    \begin{scope}[shift={(7.89,0)},x=.06cm,y=2.05cm]
+        \draw[->] (0,0) -- (100,0) node[right] {$\phi$};
+        \draw[->] (0,0) -- (0,1.68);
+        \foreach \yy/\lab in {1/1,1.41421/{\sqrt2}}{
+            \draw[ink!25,dashed] (0,\yy) -- (90,\yy);
+            \node[left] at (0,\yy) {$\lab$};
+        }
+        \foreach \xx in {0,30,60,90}
+            \draw (\xx,0) -- ++(0,-.04) node[below] {$\xx^\circ$};
+        \draw[specMinus,very thick,domain=0:90,samples=60] plot (\x,{2*sin(\x/2)});
+        \draw[specPi,very thick,domain=0:90,samples=60] plot (\x,{sqrt(2)*cos(\x)});
+        \node[specMinus] at (22,.74) {误差 $\epsilon(A)$};
+        \node[specPi] at (40,1.54) {扰动 $\eta(B)$};
+    \end{scope}
+\end{tikzpicture}
+
+% 同一批模拟电子的前 20、200、2000 个落点。用固定种子对 cos^2 作拒绝抽样。
+\begin{tikzpicture}[color=ink]
+    \label{electron-buildup}
+    \pgfmathsetseed{198904}
+    \foreach \dx/\total in {0/20,4.8/200,9.6/2000}{
+        \fill[specNight] (\dx,0) rectangle ++(4.52,2.25);
+        \node[below] at (\dx+2.26,0) {$N = \total$};}
+    \newcount\qmHits
+    \qmHits=0
+    \loop
+        \pgfmathsetmacro{\hitX}{rnd}
+        \pgfmathparse{rnd < cos(900*\hitX)^2}
+        \ifnum\pgfmathresult=1\relax
+            \advance\qmHits by 1
+            \pgfmathsetmacro{\hitY}{rnd}
+            \pgfmathsetlengthmacro{\posX}{(4.44*\hitX+.04)*1cm}
+            \pgfmathsetlengthmacro{\posY}{(2.17*\hitY+.04)*1cm}
+            \pgfsetfillcolor{specCyan!45!white}
+            \pgfpathcircle{\pgfpoint{\posX+9.6cm}{\posY}}{.51pt}
+            \ifnum\qmHits<201\relax
+                \pgfpathcircle{\pgfpoint{\posX+4.8cm}{\posY}}{.51pt}
+            \fi
+            \ifnum\qmHits<21\relax
+                \pgfpathcircle{\pgfpoint{\posX}{\posY}}{.51pt}
+            \fi
+            \pgfusepath{fill}
+        \fi
+    \ifnum\qmHits<2000\repeat
+\end{tikzpicture}

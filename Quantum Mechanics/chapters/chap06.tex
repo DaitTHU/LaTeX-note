@@ -1,35 +1,35 @@
 \chapter{氢原子}
 \label{ch:hydrogen}
 
-氢原子的放电光谱中有一组分立的发射线，称为 Balmer 系列。这些谱线对应的跃迁有同一个下能级。上能级越接近电离阈值，谱线就越密，波长趋近一个短波极限。
-电子与原子核之间的 Coulomb 相互作用为何给出与 $1/n^2$ 成比例的束缚能量？具有不同角动量的态又为何可以同能？
+把氢放电管发出的光分开，从红光往紫光看，最先能辨认出红、青、蓝紫、紫四条亮线。再往短波方向看，谱线越来越密。1885 年，\phantomsection\label{exp:qm-balmer}Balmer 根据 Ångström 的测量，发现把这四条线依次编为 $n = 3,4,5,6$，它们的波数 $1/\lambda$ 就都正比于 $1/2^2 - 1/n^2$\cite{history}。为什么整数的平方会出现在波长公式里？
+\begin{figure}[htbp]
+    \centering\tikzfigure{balmer-lines}
+    \caption{上图是氕的 Balmer 系列，数字标出谱线的编号，虚线标出约 $\qty{364.71}{nm}$ 的系限。下图放大红线附近的波段，比较氘和氕。线位按本章的约化质量模型计算，采用真空波长。绪论中约 $\qty{656.3}{nm}$ 的红线标的是空气波长。近紫外用紫色示意，亮度不表示强度。}
+    \label{fig:balmer-lines}
+\end{figure}
 
-取电子与核相距无穷远、相对动能为零时的能量为零，束缚态的内部能量就为负。
-设某一系列的下能级为 $E_\final$。每条谱线的光子能量都是上下能级之差，当上能级趋于零时，极限光子能量就是 $-E_\final$，即从该下能级电离所需的能量。
-换用核质量更大的氘，同一跃迁的波长还会发生微小变化。这一位移可以用来检验计算中是否计入了核的运动。
+放大红线附近的波段，还能看到一条很弱的谱线。1931 年，\href{https://www.nobelprize.org/uploads/2018/06/urey-lecture.pdf}{Urey 和 Murphy} 在红线的短波一侧测到这条线，两线相隔约 $\qty{0.179}{nm}$。氢有不同的同位素，通常占绝大多数的是氕（$\nuclide{1}{H}$），这条弱线来自氘（$\nuclide{2}{H}$，也写作 $\chem{D}$）。两种原子都只有一个电子，核电荷也相同，原子核的质量却相差近一倍。
 
 \section{两体运动的约化}
-角动量代数给出了同一多重态的取向数。求谱线的波长还需要确定能级差。
-对氢原子，束缚来自电子和原子核之间的静电吸引。分离质心动能后，
-两者的相对运动决定原子的内部能级。
-
-把原子核视为电荷$Ze$、质量$M$的点粒子，电子质量为$m_\electron$。
-忽略自旋、相对论和辐射修正，记约化质量(reduced mass)为$\mu$、Coulomb耦合常数为$\kappa$：
+若原子核固定，电子在两种原子中受到的 Coulomb 力完全相同，模型就预言两条线重合。实际上电子吸引原子核，质量较小的氕核比氘核更容易加速。要算出这项差别，先把整个原子的质心运动和电子相对核的运动分开。
+\begin{model}{氢样原子的非相对论 Coulomb 模型}
+把单电子原子的核视为电荷 $Ze$、质量 $M$ 的点粒子，电子质量为 $m_\electron$。只考虑电子和核之间的 Coulomb 吸引，忽略自旋、相对论和辐射修正。在质心系中，两者的动量方向相反、大小相等，记这个大小为 $p$。两份动能相加，得到 $p^2/(2m_\electron) + p^2/(2M)$。将总动能写成单个粒子的动能 $p^2/(2\mu)$，其中 $\mu$ 称为相对运动的\textbf{约化质量}（reduced mass）。再把势能写成 $-\kappa/r$，其中 $r$ 为电子与核的距离。比较动能和势能的系数，得到
 \begin{equation}
     \mu = \frac{m_\electron M}{m_\electron + M},\qquad
     \kappa = \frac{Ze^2}{4\pi\varepsilon_0}.
 \end{equation}
+\end{model}
 
 电子和核的位置算符与动量算符分别记为
 $(\opbm{X}_\electron,\opbm{P}_\electron)$与$(\opbm{X}_\nucleus,\opbm{P}_\nucleus)$。
-定义质心(center of mass)和相对变量
+两体约化与《经典力学》的质心分解相同。这里还须变换共轭动量，使各自由度保持正则对易关系。定义质心(center of mass)和相对变量
 \begin{subequations}\label{eq:cm-relative}
-    \begin{alignat}{2}
+    \begin{align}
         \opbm{X}_{\CM} &= \frac{m_\electron\opbm{X}_\electron + M\opbm{X}_\nucleus}{m_\electron + M},
-        &\quad \opbm{X} &= \opbm{X}_\electron - \opbm{X}_\nucleus,\\
+        & \opbm{X} &= \opbm{X}_\electron - \opbm{X}_\nucleus,\\
         \opbm{P}_{\CM} &= \opbm{P}_\electron + \opbm{P}_\nucleus,
-        &\quad \opbm{P} &= \frac{M\opbm{P}_\electron - m_\electron\opbm{P}_\nucleus}{m_\electron + M}.
-    \end{alignat}
+        & \opbm{P} &= \frac{M\opbm{P}_\electron - m_\electron\opbm{P}_\nucleus}{m_\electron + M}.
+    \end{align}
 \end{subequations}
 这些变量满足两组相互独立的正则对易关系。
 动量的逆变换为
@@ -39,33 +39,27 @@ $(\opbm{X}_\electron,\opbm{P}_\electron)$与$(\opbm{X}_\nucleus,\opbm{P}_\nucleu
         \opbm{P}_\nucleus &= \frac{M}{m_\electron + M}\opbm{P}_{\CM} - \opbm{P}.
     \end{alignat}
 \end{subequations}
-代入动能，两项交叉项分别为
-$+\opbm{P}_{\CM} \cdot \opbm{P}/(m_\electron + M)$和它的负值，因而消去。
+代入电子和核的动能，两个交叉项 $\pm\opbm{P}_{\CM} \cdot \opbm{P}/(m_\electron + M)$ 恰好抵消。即使质心在运动，相对动量平方的系数仍是 $1/(2\mu)$。核越重，$\mu$ 越接近电子质量。
 
-余下的平方项给出
+记电子与核的距离算符为 $\op R = \abs{\opbm X}$。加上势能后，总 Hamilton 算符分成质心动能和相对运动的 Hamilton 算符两部分，
 \begin{subequations}
     \begin{align}
         \op{H}_\tot &= \frac{\opbm{P}_{\CM}^2}{2(m_\electron + M)} + \op{H},\\
-        \op{H} &= \frac{\opbm{P}^2}{2\mu} - \kappa\op{R}^{-1},
-        \quad \op{R} = \abs{\opbm{X}}.
+        \op{H} &= \frac{\opbm{P}^2}{2\mu} - \kappa\op{R}^{-1}.
     \end{align}
 \end{subequations}
-记 $r = \abs{\bm r}$、$\psi(\bm r) = \braket{\bm r}{\psi}$。三个位置分量在同一表象中各乘对应的坐标，距离算符 $\abs{\opbm X}$ 由普通函数 $\bm r \mapsto \abs{\bm r}$ 构造，即 $\mel{\bm r}{\op R}{\psi} = r\psi(\bm r)$。
-$\op R\inv$ 由 $r > 0$ 上的数值函数 $r \mapsto 1/r$ 定义，也写作 $1/\op R$。原点的单点取值不影响该算符。只有 $\psi(\bm r)/r$ 平方可积的态才属于它的定义域，此时 Coulomb 势能项的位置振幅是 $-\kappa\psi(\bm r)/r$。
-自由质心的连续能谱与内部能级属于不同自由度。
-后面$E$专指相对运动(relative motion)能量，零点取无穷远电离阈值(ionization threshold)。
-点核模型只含 Coulomb 吸引势，径向解在原点取正则分支（\secref{sec:hydrogen-radial}）。
+在相对位置表象中，记 $\psi(\bm r) = \braket{\bm r}{\psi}$、$r = \abs{\bm r}$。位置算符的三个分量分别使波函数乘以相应的坐标，距离算符 $\op R$ 则使波函数乘以 $r$，即 $\mel{\bm r}{\op R}{\psi} = r\psi(\bm r)$。
+类似地，$\op R\inv$（也写作 $1/\op R$）使波函数乘以 $1/r$，所以 Coulomb 势能项为 $-\kappa\psi(\bm r)/r$。原点这一个点上的取值不影响积分，但原点附近的行为很重要。只有 $\psi(\bm r)/r$ 平方可积，$\ket\psi$ 才属于 $\op R\inv$ 的定义域。
+
+质心可以自由运动，动能可以连续取值。以下 $E$ 专指相对运动(relative motion)的能量，取电离阈值(ionization threshold)为零。点核模型中只考虑 Coulomb 吸引势，径向方程的解在原点取正则分支（\secref{sec:hydrogen-radial}）。
 
 \section{氢样原子的基态波函数与特征半径}
 \label{sec:hydrogen-1s}
-相对运动的一个可观测量是电子到原子核的距离。若探测器只记录距离，球对称束缚态的读数将如何分布？
-Coulomb 势具有球对称性，可以先求振幅只依赖距离的定态。
-径向方程同时确定波函数的衰减长度和能量。
+氢原子处于基态时，反复测量电子到核的距离，得到的数值并不固定。我们用径向概率密度的峰值位置来衡量原子的大小。
 
-球对称态的位置振幅为 $\psi(\bm r) = f(r)$。要计算动能项 $\mel{\bm r}{\opbm P^2}{\psi}/(2\mu) = -\hbar^2\laplacian f/(2\mu)$，可以利用球对称性。
-梯度沿径向，穿过半径 $r$ 球面的梯度通量是 $4\pi r^2 f'(r)$。
-在薄壳的内、外表面取通量差，再除以壳体积 $4\pi r^2\d r$，
-得 $\laplacian f = (r^2 f')'/r^2 = f'' + 2f'/r$。定态方程因此写作
+Coulomb 势具有球对称性。先找一个波函数只依赖距离的定态，写成 $\psi(\bm r) = f(r)$。动能项为 $\mel{\bm r}{\opbm P^2}{\psi}/(2\mu) = -\hbar^2\laplacian f/(2\mu)$。
+为求 $\laplacian f$，取内、外半径分别为 $r$ 和 $r + \d r$ 的薄球壳。由于 $\grad f$ 沿径向，它穿过半径为 $r$ 的球面向外的通量是 $4\pi r^2 f'(r)$。
+由散度定理，外球面与内球面的通量之差除以壳体积 $4\pi r^2\d r$，在厚度趋于零时就得到 $\laplacian f = (r^2 f')'/r^2 = f'' + 2f'/r$。因此定态方程为
 \begin{equation}
     -\frac{\hbar^2}{2\mu}\biggp{f'' + \frac{2}{r}f'} - \frac{\kappa}{r}f = Ef.
 \end{equation}
@@ -75,8 +69,7 @@ Coulomb 势具有球对称性，可以先求振幅只依赖距离的定态。
     E = -\frac{\hbar^2}{2\mu a^2} +
         \frac{1}{r}\biggp{\frac{\hbar^2}{\mu a} - \kappa}.
 \]
-同一个定态在各处必须有相同的 $E$，所以 $1/r$ 的系数必须为零。
-此条件使指数函数在所有 $r > 0$ 处都满足径向方程，同时确定了长度 $a_Z$ 和能量。
+左边的能量本征值 $E$ 与位置无关，所以右边 $1/r$ 的系数必须为零。由此求出衰减长度 $a$，记为 $a_Z$。余下的常数项就是能量，
 \begin{subequations}\label{eq:hydrogen-1s-scale}
     \begin{align}
         a_Z &= \frac{\hbar^2}{\mu\kappa},\\
@@ -85,51 +78,48 @@ Coulomb 势具有球对称性，可以先求振幅只依赖距离的定态。
 \end{subequations}
 对氢取无限重核极限，$Z = 1$、$\mu = m_\electron$，此时的 $a_Z$ 就是 Bohr 半径 $a_0 = 4\pi\varepsilon_0\hbar^2/(m_\electron e^2)$。
 
-取 $C$ 为正实数，球壳上的归一化条件给出
+为求归一化常数 $C$，把空间分成厚度为 $\d r$ 的同心球壳，对各球壳内的概率求和。取 $C$ 为正实数，便有
 \[
     4\pi C^2\intRplus r^2\e^{-2r/a_Z}\d r = \pi a_Z^3 C^2 = 1 \implies C = \frac1{\sqrt{\pi a_Z^3}}.
 \]
-可得
+这个球对称态记作 $1\orbitalS$，其中 $\orbitalS$ 表示轨道角动量量子数 $\ell = 0$。它的波函数为
 \begin{equation}
     \psi_{1\orbitalS}(\bm r) = \frac{\e^{-r/a_Z}}{\sqrt{\pi a_Z^3}}.
 \end{equation}
-在空间中取相同的小体积，核附近找到电子的概率最大，因为那里 $\abs{\psi_{1\orbitalS}}^2$ 最大。若只记录电子到核的距离，就要计入整个球壳。
-半径在 $[r,r + \d r]$ 内的概率为 $4\pi r^2\abs{\psi_{1\orbitalS}}^2\d r$。对 $r^2\e^{-2r/a_Z}$ 求导，可知径向概率密度在 $r = a_Z$ 处最大。
-这个态称为 $1\orbitalS$，其中正体字母 $\orbitalS$ 表示轨道角动量 $\ell = 0$。
+比较体积相同的各个小区域，核附近找到电子的概率最大，因为那里 $\abs{\psi_{1\orbitalS}}^2$ 最大。
+若只测距离，就要比较厚度相同的球壳。电子到核的距离在 $[r,r + \d r]$ 内的概率为 $4\pi r^2\abs{\psi_{1\orbitalS}}^2\d r$。半径越大，球壳体积越大，波函数的模却越小。对 $r^2\e^{-2r/a_Z}$ 求导可知，径向概率密度在 $r = a_Z$ 处最大。
 
-\subsection{电子为什么不会落入原子核}
+\subsection{基态能量下界与原子稳定性}
 \label{ss:qm-atomic-stability}
 若把电子当作绕固定核做圆周运动的经典点电荷，它有向心加速度，按经典电动力学就会辐射。
 圆轨道的机械能为 $-\kappa/(2r)$，以辐射缓慢损失能量时，轨道半径会逐渐缩小。
-在波动力学里，可用 $\psi_s(\bm r) = s^{3/2}\psi(s\bm r)$ 把一个波包的宽度压缩到原来的 $1/s$ 倍，其中 $s > 1$。
-体积元缩小到 $1/s^3$ 倍，恰好抵消概率密度中的 $s^3$，总概率仍为一。
-每求一次空间导数就多出一个因子 $s$，因此动能期望增至 $s^2$ 倍，Coulomb 吸引能的绝对值只增至 $s$ 倍。压缩得足够紧时，动能代价占主导。
+在量子力学中，让电子更靠近原子核，相当于把波包向原点压缩。取 $s > 1$，令 $\psi_s(\bm r) = s^{3/2}\psi(s\bm r)$，波包的宽度就缩小到原来的 $1/s$。
+相应的体积元缩小到原来的 $1/s^3$，恰好抵消概率密度中的 $s^3$，总概率仍为一。
+每求一次空间导数就多出一个因子 $s$，所以平均动能增至原来的 $s^2$ 倍。距离缩短到原来的 $1/s$，Coulomb 势能的绝对值只增至原来的 $s$ 倍。因此，压缩到一定程度后，继续压缩反而会使总能量升高。
 
-允许波函数同时改变形状，还能找到比 $1\orbitalS$ 更低的能量吗？
+上面的估计只比较了形状相同、宽度不同的波包。要证明 $1\orbitalS$ 态的能量最低，还须给任意形状的波包找出同一个能量下界。
 记 $\bm n = \bm r/r$。展开下面的平方，交叉项含 $\bm n \cdot \grad\abs{\psi}^2$。
 利用 $\div\bm n = 2/r$ 分部积分，并代入 $\hbar^2/(\mu a_Z) = \kappa$，对动能均值有限的归一化态得到
 \begin{equation}
     \ave{\op H} - E_{1\orbitalS}
     = \frac{\hbar^2}{2\mu}\int_{\RR^3}
-      \biggabs{\grad\psi + \frac{\bm n}{a_Z}\psi}^2\,\d^3 r \geq 0 .
+      \biggabs{\grad\psi + \frac{\bm n}{a_Z}\psi}^2 \d^3 r \geq 0 .
     \label{eq:qm-hydrogen-energy-bound}
 \end{equation}
 $\psi_{1\orbitalS}$ 满足 $\grad\psi_{1\orbitalS} = -\bm n\psi_{1\orbitalS}/a_Z$，恰好达到下界。\footnote{分部积分可先取光滑且紧支撑的波函数。若从积分区挖去半径 $\epsilon$ 的小球，球面项随 $\epsilon^2$ 趋零。再用这类波函数逼近动能有限的态，即得同一下界。}
 基态随时间只积累整体相位，其概率密度静止，径向概率流为零。耦合到辐射场后，激发态可跃迁到较低能级并发射光子。
 孤立原子处于基态时，没有更低的电子能级可供这样的跃迁。自发发射的速率在\chapref{ch:transitions}由原子与场的联合态求出。
 
-核本身能否束缚是另一个尺度上的问题。本章只把核的质量和电荷作为输入。
-在由多个核子组成的核内，核子之间有短程核力，质子之间还有电斥力。氘核只有一个质子和一个中子，可以单独看出核力的束缚作用。
+电子受原子核的电场束缚。原子核内部的质子之间有电斥力，核子之间的短程核力则能使它们结合。氘核只有一个质子和一个中子，可以单独看出核力的束缚作用。
 氘核的静能比自由质子和自由中子的静能之和低约 $\qty{2.22}{MeV}$，把它们拆开至少要补足这份结合能\cite{deuteron-binding}。
 判断某个核是否会自发衰变，还要比较符合守恒律的各个末态的总能量。例如氚核束缚着一个质子和两个中子，仍可通过弱相互作用衰变为氦-3 核、电子和电子反中微子。
 核的结合能和衰变能分别见《核辐射物理及探测学》的「原子核的结合能」和「$\beta$ 衰变」。
 
 \section{Coulomb问题的守恒量}
-球对称解给出了一个能量值，还没有说明不同角分布的激发态为什么可能同能。
-普通中心势(central potential)使角动量守恒，旋转能联系同一 $\ell$ 中的不同投影态，但保持轨道角动量量子数 $\ell$。
-要从对称性解释氢原子更高的简并度，需要寻找能够联系不同 $\ell$ 的守恒量。
+对于任何中心势(central potential)，把一个定态旋转后，能量和轨道角动量量子数 $\ell$ 都不变。因此旋转对称性可以解释同一 $\ell$ 下不同磁量子数 $m$ 的态为何简并。
+氢原子还有一个特点，例如 $2\orbitalS$ 和 $2\orbitalP$ 态的 $\ell$ 不同，在 Coulomb 模型中能量却相同。要从对称性解释这种简并，还得找一个能把不同 $\ell$ 的态联系起来的守恒量。
 
-这个守恒量可以从经典反平方力找出来。令 $\bm n = \bm r/r$，把速度分成径向和横向两部分，
+经典 Kepler 轨道给了一个提示。角动量固定了椭圆所在的平面，平面内的近核点方向却还没有确定。反平方力下椭圆不进动，指向近核点的向量也能用来构造守恒量。令 $\bm n = \bm r/r$，把速度分成径向和横向两部分，
 $\bm v_\perp = \bm v - (\bm v \cdot \bm n)\bm n$，于是 $\dotbm{n} = \bm v_\perp/r$。
 在力 $\dotbm{p} = -\kappa\bm n/r^2$ 下，$\bm L = \bm r \times \mu\bm v$ 守恒。
 利用 $\bm n \times \bm L = -\mu r\bm v_\perp$ 可得
@@ -138,8 +128,8 @@ $\bm v_\perp = \bm v - (\bm v \cdot \bm n)\bm n$，于是 $\dotbm{n} = \bm v_\pe
        = -\frac{\kappa}{\mu r^2}\bm n \times \bm L
        = \kappa\dotbm{n}.
 \]
-两边作差就得到守恒的 $\bm p \times \bm L/\mu - \kappa\bm n$。
-由数值函数 $\bm n(\bm r) = \bm r/r$ 逐分量构造方向算符 $\opbm n = \bm n(\opbm X)$。在位置表象中，第 $i$ 个分量的乘数是径向与第 $i$ 根坐标轴夹角的余弦，
+两边作差就得到守恒的 $\bm p \times \bm L/\mu - \kappa\bm n$。在椭圆的近核点，$\bm p$ 垂直于 $\bm r$，上式沿径向，大小为 $\kappa$ 乘以离心率。
+由径向单位矢量 $\bm n(\bm r) = \bm r/r$ 逐分量构造方向算符 $\opbm n = \bm n(\opbm X)$。在位置表象中，第 $i$ 个分量使波函数乘以径向与第 $i$ 根坐标轴夹角的余弦，
 \[
     \mel{\bm r}{\op n_i}{\psi} = \frac{r_i}{r}\,\psi(\bm r),\qquad r > 0.
 \]
@@ -243,11 +233,9 @@ $\p_j n_i = \delta_{ij}/r - r_i r_j/r^3$、$\laplacian n_i = -2r_i/r^3$（$r > 0
 动能与Coulomb势的两组贡献逐项相消，说明$\opbm{A}$确实把同能态联系起来。
 
 \section{束缚谱的代数推导}
-$\opbm A$ 和 $\opbm L$ 的各分量均保持能量本征子空间。
-在能量为 $E$ 的子空间内，$[\op{A}_i,\op{A}_j]$ 中 $\epsilon_{ijk}\op{L}_k$ 的系数为常数 $-2\i\hbar E/\mu$。
-对于束缚态，这个性质使求能谱的问题可以归结为两个角动量的合成。
+要从守恒量求能级，可以借用上一章的角动量谱。困难在于 $\opbm A$ 自己不满足角动量的对易关系。它的两个分量对易后，得到的是 $\opbm L$ 的分量，系数还含有能量。
 
-在固定负能量$E < 0$的子空间，定义
+因为 $\opbm A$ 和 $\opbm L$ 都不改变能量，先在同一个能量 $E < 0$ 的子空间内计算。此时 $[\op A_i,\op A_j]$ 中 $\i\hbar\epsilon_{ijk}\op L_k$ 前的因子是正数 $-2E/\mu$。把每个 $\op A_i$ 除以这个因子的平方根，就能把它消去。这样缩放后，两个同类分量对易给出 $\opbm L$，两个异类分量对易给出缩放后的向量。取和与差，便有希望得到两套各自封闭的角动量。令
 \begin{subequations}
     \begin{align}
         \opbm{D} &= \sqrt{-\frac\mu{2E}}\opbm{A},\\
@@ -256,9 +244,7 @@ $\opbm A$ 和 $\opbm L$ 的各分量均保持能量本征子空间。
 \end{subequations}
 此处$\opbm{D}$有角动量量纲。
 
-由于$[\op{H},\op{A}_i] = 0$，$\op{A}_i$把固定$E$子空间映到自身，
-而 $\op{H}$ 在这个子空间中作用为 $E\one$。
-由缩放定义，三组对易关系变为
+在这个子空间内，三组对易关系变为
 \begin{subequations}
     \begin{alignat}{1}
         [\op{L}_i,\op{L}_j] &= \i\hbar\epsilon_{ijk}\op{L}_k,\\
@@ -334,13 +320,19 @@ $4j(j + 1) + 1 = (2j + 1)^2$：
     \caption{非相对论氢原子的前四层束缚态。纵向按 $-1/n^2$ 排列，横向按轨道角动量分列。红、青箭头各举一个 Balmer 通道：$3\orbitalP \to 2\orbitalS$ 对应 $\atomH_\upalpha$，$4\orbitalD \to 2\orbitalP$ 对应 $\atomH_\upbeta$。}\label{fig:hydrogen-levels}
 \end{figure}
 标准 Coulomb 问题的束缚态(bound state)记为 $\ket{n,\ell,m}$。三个标签依次给出同一个轨道态的能量、轨道角动量平方和 $z$ 投影的量子数。
-位置与动量的矩阵元可结合这些量子数和算符恒等式进一步求取。
-$E \geq 0$的连续谱也不适用上述两个紧致角动量代数。
+上面的证明要求 $E < 0$，因为定义 $\opbm D$ 时要乘以 $\sqrt{-\mu/(2E)}$。在电离阈值 $E = 0$ 处这个因子发散，$E > 0$ 时它也不再是实数，因而不能照搬上面合成两个角动量的做法。
+
+\begin{example}{中心势的能级简并}{qm-central-potential-degeneracy}
+    忽略自旋，设粒子在中心势中运动。旋转对称性对给定 $\ell$ 的束缚能级有什么要求？氢原子同一主量子数 $n$ 的空间态为何可以具有更高的简并度？
+    \begin{solution}
+    旋转只联系同一 $\ell$ 下的 $2\ell + 1$ 个 $m$ 态。Coulomb 问题的 Runge--Lenz 矢量分量 $\op{A}_i$ 还联系不同 $\ell$，两个角动量代数使 $\ell = 0,\ldots,n - 1$ 的各多重态具有同一能量。将它们的维数相加，得到 $n^2$ 个空间态。
+    \end{solution}
+\end{example}
 
 \section{Rydberg 公式与同位素位移}
 \label{sec:qm-rydberg-lines}
 光谱仪测量波长。选取一对允许跃迁的能级，将能量差换算为光子波长，就可以把预测与观测逐线比较。
-把氢换成氘时，核电荷相同，约化质量却变了；比较两种原子的同一条谱线，就能单独检验两体约化留下的质量因子。
+把氕换成氘时，核电荷相同，约化质量却变了。比较两种原子的同一条谱线，就能检验跃迁频率是否正比于约化质量。
 
 记发射前、后原子的主量子数分别为 $n_\initial,n_\final$，其中 $n_\final < n_\initial$。忽略光子反冲和高阶修正时，发射线的波长满足
 \begin{equation}
@@ -352,61 +344,58 @@ $E \geq 0$的连续谱也不适用上述两个紧致角动量代数。
 \end{equation}
 而考虑无限重核极限$\mu = m_\electron$时，得到$R_\infty = \qty{10973731.568157}{m^{-1}}$。
 
-1885 年，\phantomsection\label{exp:qm-balmer}Balmer 根据 Ångström 对四条氢谱线的测量，找到了一个能给出这四个波长的经验公式\cite{history}。
-在能级图\ref{fig:hydrogen-levels}中，这四条线对应 $n_\initial = 3,4,5,6$ 到 $n_\final = 2$ 的跃迁。上能级依次升高并趋近电离阈值，图\ref{fig:balmer-lines}中的谱线逐渐变密。令 $n_\initial \to \infty$ 就得到这一系列的短波极限。
+现在可以解释章首的整数了。Balmer 系列共用下能级 $n_\final = 2$，最初的四个编号 $3,4,5,6$ 正是上能级的主量子数。图\ref{fig:hydrogen-levels}的红、青箭头各给出前两条线的一种跃迁。令 $n_\initial \to \infty$，上能级趋于电离阈值，光子能量趋于 $-E_2$，所以图\ref{fig:balmer-lines}中的谱线愈来愈密。系限处的光子能量恰好够把一个处在 $n = 2$ 的原子电离。
 
-\begin{figure}[htbp]
-    \centering\tikzfigure{balmer-lines}
-    \caption{氢的 Balmer 发射线（真空波长）。数字标出初态 $n_\initial$，红线 $\atomH_\upalpha$ 和青线 $\atomH_\upbeta$ 对应图\ref{fig:hydrogen-levels}中的同色箭头；左侧虚线标出约 $\qty{365}{nm}$ 的系限。}\label{fig:balmer-lines}
-\end{figure}
 每条谱线都可用来测定 $R_M$。将实测波数 $1/\lambda$ 除以 $Z^2(1/n_\final^2 - 1/n_\initial^2)$，对给定的核电荷和质量，不同谱线应给出相同的值。
 
 \begin{example}{同位素谱线的质量依赖}{qm-isotope}
     两个氢样离子的核电荷数均为 $Z$，核质量分别为 $M_1,M_2$。忽略光子反冲和精细结构，求同一电子跃迁的频率比。以无限重核时的频率 $\nu_\infty$ 为参照，求同位素频移对 $m_\electron/M_i$ 的一阶近似，并判断哪条谱线的波长较短。
-    \par\smallskip\textbf{解}\quad
-    固定初末态后，跃迁频率正比于电子与原子核的约化质量，故
+    \begin{solution}
+    固定初末态后，跃迁频率正比于电子与原子核的约化质量。把约化质量写成核质量 $M$ 的函数，便有
     \begin{equation}
-        \frac{\nu(M_2)}{\nu(M_1)}
-        = \frac{\mu(M_2)}{\mu(M_1)},
-        \qquad
-        \mu(M) = \frac{m_\electron}{1 + m_\electron/M}.
+        \begin{aligned}
+            \mu(M) &= \frac{m_\electron}{1 + m_\electron/M},\\
+            \frac{\nu(M_2)}{\nu(M_1)} &= \frac{\mu(M_2)}{\mu(M_1)}.
+        \end{aligned}
     \end{equation}
-    在$M \gg m_\electron$时展开分母，
+    在 $M \gg m_\electron$ 时对 $\mu(M)$ 作一阶展开，
     \begin{equation}
         \frac{\nu(M_2) - \nu(M_1)}{\nu_\infty}
         \simeq m_\electron\biggp{\frac1{M_1} - \frac1{M_2}}.
     \end{equation}
     因而较重同位素的频率更高、波长更短。
     这个质量依赖由质心分离产生，不需要改变电子电荷或Coulomb耦合。
+    \end{solution}
 \end{example}
 
-有限核质量通过约化质量改变 $R_M$，产生同位素位移(isotope shift)。
+有限核质量通过约化质量改变 $R_M$，产生同位素位移(isotope shift)。例如，取\href{https://physics.nist.gov/cuu/Constants/Table/allascii.txt}{CODATA 的核与电子质量比}，质子约为电子的 $1836.15$ 倍，氘核约为 $3670.48$ 倍。对 $n_\initial = 3 \to n_\final = 2$ 的红线，算出的真空波长分别为 $\qty{656.47}{nm}$ 和 $\qty{656.29}{nm}$。氘线在氕线的短波一侧，间距约为 $\qty{0.18}{nm}$，与章首的测量相符。
 精密谱还包括吸收发射时的整体反冲、精细结构、超精细结构、核大小和辐射修正。
 谱线强弱则需要\chapref{ch:transitions}的跃迁矩阵元。
 
-\subsectionstar{旧量子论为什么算对氢谱，又在哪里失效}
+\subsectionstar{旧量子论的氢原子能谱及其局限}
 \label{ss:qm-old-quantum}
 单凭氢的谱线位置，能判断电子在原子里怎样运动吗？在波动力学建立以前，Bohr 已用圆轨道模型得到了 Rydberg 公式\cite{bohrlecture}。
 设电子与核相距 $r$，相对运动的速率为 $v$。Coulomb 吸引力提供向心加速度，故 $\mu v^2/r = \kappa/r^2$。
 在经典力学中，圆轨道的角动量大小 $L = \mu vr$ 可以连续取值。Bohr 假定原子可以在一组特定轨道上运动而不辐射，
 允许的圆轨道满足 $L = n\hbar$，$n = 1,2,\ldots$。消去 $v$ 后，半径与能量分别为
 \begin{equation}
-    r_n = \frac{L^2}{\mu\kappa} = n^2a_Z,\qquad
-    E_n = \frac{\mu v^2}{2} - \frac{\kappa}{r_n}
-       = -\frac{\kappa}{2r_n} = -\frac{\mu\kappa^2}{2\hbar^2 n^2}.
+    \begin{aligned}
+        r_n &= \frac{L^2}{\mu\kappa} = n^2a_Z,\\
+        E_n &= \frac{\mu v^2}{2} - \frac{\kappa}{r_n} = -\frac{\kappa}{2r_n} = -\frac{\mu\kappa^2}{2\hbar^2 n^2}.
+    \end{aligned}
 \end{equation}
 模型还假定原子从高能轨道跃迁到低能轨道时，辐射频率满足 $h\nu = E_{n_\initial} - E_{n_\final}$。
 代入上式就得到本节的谱线波长，连同 $R_M$ 对约化质量的依赖。
 
-Sommerfeld 为什么引入椭圆？同一个 Coulomb 力已经允许椭圆形的经典束缚轨道。
+Coulomb 力还允许椭圆形的束缚轨道。把圆轨道推广到椭圆后，就能在同一能量下比较角动量不同的运动。
 设椭圆的半长轴为 $a$、离心率为 $\varepsilon$，Kepler 问题给出 $E = -\kappa/(2a)$ 和 $L^2 = \mu\kappa a(1 - \varepsilon^2)$。
 固定 $a$ 而减小 $L$，轨道就变得更扁，能量保持不变。Sommerfeld 对每个独立周期施加了量子条件\cite{sommerfeld1916}。
 在轨道平面取极坐标，沿运动方向量取方位角 $\varphi$，其共轭动量就是 $L$。径向动量 $p_r = \mu\dot r$ 在近核点与远核点处各变号一次。两个条件分别为
 \begin{subequations}\label{eq:qm-bohr-sommerfeld-actions}
-    \begin{alignat}{2}
-        \oint L\,\d\varphi &= 2\pi L = kh, & \quad k &= 1,2,\ldots,\\
-        \oint p_r\,\d r &= n_rh, & n_r &= 0,1,\ldots .
-    \end{alignat}
+    \begin{align}
+        \oint L \d\varphi &= 2\pi L = kh, & k &= 1,2,\ldots,\\
+        \oint p_r \d r &= n_rh, & n_r &= 0,1,\ldots .
+    \end{align}
 \end{subequations}
 两个积分相加就是沿椭圆一周的动量积分。设周期为 $\mathcal T$，动能为 $T$。
 利用 $\d(\bm r \cdot \bm p)/\d t = 2T + V$ 在一周内的均值为零，可得 $\ave T = -E$。
@@ -432,7 +421,7 @@ Sommerfeld 为什么引入椭圆？同一个 Coulomb 力已经允许椭圆形的
 在基态，两种预言甚至可以用半径直接比较。Bohr 圆轨道给出确定的半径 $a_Z$ 和角动量 $\hbar$。
 \secref{sec:hydrogen-1s}的 $1\orbitalS$ 态是球对称的，轨道角动量为零。对其径向概率密度积分，测得的核与电子距离 $R$ 小于 $a_Z$ 的概率为
 \[
-    \P(R < a_Z) = \int_0^{a_Z}\frac{4r^2}{a_Z^3}\e^{-2r/a_Z}\,\d r
+    \P(R < a_Z) = \int_0^{a_Z}\frac{4r^2}{a_Z^3}\e^{-2r/a_Z} \d r
              = 1 - 5\e^{-2} \simeq 0.32 .
 \]
 固定半径的轨道给这个事件的概率是零。波动力学中的 $a_Z$ 是径向概率密度的峰值位置。
@@ -444,25 +433,23 @@ Sommerfeld 为什么引入椭圆？同一个 Coulomb 力已经允许椭圆形的
 旧模型所得的最低阶能移与\chapref{ch:relativity}的式\eqref{eq:fine}在取 $k = j + 1/2$ 时相合。旧模型的 $k$ 标记经典轨道的角动量，
 现代的 $j$ 标记电子轨道角动量与自旋合成的总角动量。在 Dirac 理论的低速展开中，相对论动能、自旋轨道耦合和 Darwin 项共同给出这一能移。
 
-谱线的强弱又提供了一个独立检验。忽略精细结构时，从 $2\orbitalS$ 和 $2\orbitalP$ 回到 $1\orbitalS$ 的能量差相同，
-两个过程都满足同一个单光子能量条件。要预言哪条谱线有强度，现代理论用波函数求辐射的电偶极矩阵元。
+谱线的强弱也能检验理论。在非相对论 Coulomb 模型中，$2\orbitalS$ 和 $2\orbitalP$ 的能量相同。仅凭能量守恒，无法判断哪种态更容易发射光子回到 $1\orbitalS$。要比较两种跃迁的电偶极辐射强度，还需用波函数计算电偶极矩阵元。
 $2\orbitalS$ 与 $1\orbitalS$ 都具有偶宇称，电偶极算符在空间反演下变号，因此两态间的矩阵元为零。
 $2\orbitalP$ 具有奇宇称，到 $1\orbitalS$ 有非零矩阵元（\tabref{tab:hydrogen-dipole-z}）。
 相应地，在隔离良好、无外场混合的氢原子中，$2\orbitalP$ 能迅速发射一个光子，而亚稳的 $2\orbitalS$ 主要通过较慢的双光子过程回到基态。
-\ssecref{ss:lamb-experiment}的原子束实验正是用这两种态不同的存活率作读出\cite{lamb}。
+\ssecref{ss:lamb-experiment}的原子束实验就利用了这个寿命差别。将 $2\orbitalS$ 态的原子转到 $2\orbitalP$ 态，能以激发态飞到探测器的原子就会减少\cite{lamb}。
 
 作用量也能从波函数的相位求出。对在光滑势阱中往返的粒子，在两个转折点匹配波函数得到的量子化条件\eqref{eq:qm-wkb-bound}可写成
 \[
-    \oint p\,\d q \simeq \bigp{n + 1/2}h,
+    \oint p \d q \simeq \bigp{n + 1/2}h,
     \qquad n = 0,1,\ldots.
 \]
-多出的半整数记录了波在两端转向时积累的相位。当 $n$ 很大时，它只占总作用量的一小部分，旧量子条件由此有了半经典适用范围。
+这里的 $1/2$ 来自波函数在两个转折点处的相位变化。当 $n$ 很大时，略去这一项引起的相对误差很小。
 氢基态能量的精确相合则已由上面的 Coulomb 径向条件单独检验。
 
 \subsection{对应原理与高激发态的谱线}
 \label{ss:qm-correspondence}
-氢原子的发射谱给出一种可以定量比较的经典极限。制备主量子数很大的态，选择一条从 $n$ 到 $n-1$ 的允许跃迁。
-谱线的角频率与同一能量下经典电子绕核的角频率有多接近？忽略反冲和精细结构，用 Coulomb 能谱得
+取主量子数很大的氢原子，比较 $n \to n-1$ 跃迁的谱线频率和同一初始能量下经典轨道的绕行频率。忽略反冲和精细结构，由 Coulomb 能谱得到跃迁角频率
 \begin{equation}\label{eq:qm-correspondence-frequency}
     \omega_{n\to n-1} = \frac{E_n - E_{n-1}}{\hbar}
        = \frac{\mu\kappa^2}{2\hbar^3}
@@ -476,16 +463,20 @@ $2\orbitalP$ 具有奇宇称，到 $1\orbitalS$ 有非零矩阵元（\tabref{tab
         = \frac{n(2n - 1)}{2(n - 1)^2} \longrightarrow 1 .
 \]
 若主量子数相差固定的正整数 $k$，相同的展开给出 $\omega_{n\to n-k}/\omega_{\keplerLabel} \to k$。
-在这个大作用量、固定跃迁级差的极限中，辐射频率趋近经典周期运动的相应谐波频率。这就是 Bohr 对应原理在谱线频率上的含义\cite{bohrlecture}。
+也就是说，固定 $k$，让 $n$ 逐渐增大，谱线频率与经典轨道第 $k$ 次谐波频率之比就趋于一。这就是 Bohr 对应原理在谱线频率上的含义\cite{bohrlecture}。
 预言这条线的强度还需计算跃迁矩阵元。若实验跟踪的是波包的中心，恢复经典运动方程则须考察力在波包宽度内的变化，见\thmref{thm:qm-ehrenfest}。
 
 \section{径向波函数与节点}
 \label{sec:hydrogen-radial}
-光谱给出了能量。若在同一能级制备不同的轨道角动量，测到的电子与核之间的距离有何不同？
-对一般轨道态 $\ket\psi$，在每个半径 $r$ 处把位置振幅按球谐函数展开，
-\begin{equation}\label{eq:qm-orbital-angular-expansion}
-    \braket{\bm r}{\psi} = \sum_{\ell,m} F_{\ell m}(r)Y_{\ell m}(\theta,\phi).
-\end{equation}
+在 Coulomb 模型中，$2\orbitalS$ 和 $2\orbitalP$ 态能量相同，电子到核的距离分布却不同。要比较这些分布，先把波函数的径向部分与角向部分分开。
+对一般轨道态 $\ket\psi$，固定半径 $r$ 后，位置波函数 $\psi(r,\Omega)$ 就是方向 $\Omega$ 的函数。利用式\eqref{eq:qm-spherical-harmonic-inner-product}可按球谐函数展开，并逐项求出系数：
+\begin{subequations}
+    \begin{align}
+        \braket{\bm r}{\psi} &= \sum_{\ell,m} F_{\ell m}(r)Y_{\ell m}(\theta,\phi),
+            \label{eq:qm-orbital-angular-expansion}\\
+        F_{\ell m}(r) &= \inp{Y_{\ell m}}{\psi(r,\cdot)}_{S^2}.
+    \end{align}
+\end{subequations}
 中心势的 $\op H$ 与 $\opbm L^2,\op L_z$ 都对易，因此不同 $(\ell,m)$ 分量各自演化。
 若制备三者的共同本征态 $\ket{n,\ell,m}$，位置振幅就只含一个角向分量，
 \begin{equation}\label{eq:qm-hydrogen-position-amplitude}
@@ -524,12 +515,12 @@ $2\orbitalP$ 具有奇宇称，到 $1\orbitalS$ 有非零矩阵元（\tabref{tab
 \begin{equation}
     L_q^{(s)}(x) = \frac{x^{-s}\e^x}{q!}\dd[q]{x}\bigp{\e^{-x}x^{q+s}}.
 \end{equation}
-固定 $s$ 时，不同次数的多项式在权 $x^s\e^{-x}$ 下正交，平方范数为 $h_q = (q + s)!/q!$。
+固定 $s$ 时，不同次数的多项式在半轴 $x > 0$ 上按权函数 $w(x) = x^s\e^{-x}$ 正交，平方范数为 $h_q = (q + s)!/q!$。
 径向归一化的积分中多一个 $x$ 因子。三项递推中 $xL_q^{(s)}$ 沿 $L_q^{(s)}$ 的系数是 $2q + s + 1$，
 其余项与 $L_q^{(s)}$ 正交，故径向归一化用到的积分为
 \begin{equation}\label{eq:qm-laguerre-normalization-integral}
     \intRplus x^{s+1}\e^{-x}\bigb{L_q^{(s)}(x)}^2\d x
-       = (2q + s + 1)h_q .
+       = \inp{L_q^{(s)}}{xL_q^{(s)}}_w = (2q + s + 1)h_q .
 \end{equation}
 写成 $x = 2r/(na_Z)$，并取原点附近径向振幅为正，归一化径向波函数为
 \begin{equation}
@@ -563,7 +554,7 @@ $1\orbitalS$ 态的体概率密度从原点向外按指数衰减。乘上球壳�
 \subsectionstar{径向动量与径向积分测度}
 \label{ss:qm-radial-momentum}
 用 $R(r)$ 描述径向运动时，球壳概率为 $\abs{R(r)}^2r^2\d r$。改用 $u(r) = rR(r)$ 后，同一概率写成 $\abs{u(r)}^2\d r$。
-同一个径向动量在这两种写法下怎样作用？
+因子 $r$ 随位置变化，径向动量在这两种表示下的微分表达式也随之改变。
 
 将动量沿径向投影时，方向算符 $\opbm n$ 与动量 $\opbm P$ 的作用次序影响结果。取两种次序的平均，定义径向动量
 \begin{equation}\label{eq:qm-radial-momentum}
@@ -589,18 +580,21 @@ Coulomb 问题的能量由二阶径向方程\eqref{eq:hydrogen-radial}及原点�
 \begin{example}{方向余弦算符与乘积的定义域}{qm-direction-cosine-domain}
     设 $a > 0$，归一化波函数在 $0 < r < a$ 内为 $\psi(\bm r) = C/r$，球外为零。方向余弦算符 $\op n_i$ 和乘积 $\op X_i\op R\inv$ 都能作用于这个态吗？它们在哪些态上作用相同？
 
-    \par\smallskip\textbf{解}\quad 球壳体积元给出 $\norm\psi^2 = 4\pi\abs C^2 a = 1$。方向余弦满足 $\abs{r_i/r} \leq 1$，所以 $\op n_i$ 对每个平方可积的态都有定义。乘积的第一步要求 $\psi/r$ 平方可积，而本题中
+    \begin{solution}
+    球壳体积元给出 $\norm\psi^2 = 4\pi\abs C^2 a = 1$。方向余弦满足 $\abs{r_i/r} \leq 1$，所以 $\op n_i$ 对每个平方可积的态都有定义。乘积的第一步要求 $\psi/r$ 平方可积，而本题中
     \[
         \int_{\RR^3}\Bigabs{\frac{\psi(\bm r)}{r}}^2 \d^3 r
         = 4\pi\abs C^2 \int_0^a \frac{\d r}{r^2} = \infty .
     \]
     对属于 $\Dom(\op R\inv)$ 的任意态 $\ket\phi$，将其位置振幅先除以 $r$ 再乘以 $r_i$，所得 $(r_i/r)\phi(\bm r)$ 仍平方可积。因此乘积在这个域上与 $\op n_i$ 一致，而 $\op n_i$ 给出了它在整个态空间上的有界延拓。
+    \end{solution}
 \end{example}
 
 \begin{example}{氢原子基态的逆半径平方均值}{qm-hydrogen-inverse-radius-domain}
     在固定核近似下，氢原子基态 $\ket{1\orbitalS}$ 的位置振幅为 $\psi_{1\orbitalS}(\bm r) = \e^{-r/a_0}/(\pi a_0^3)^{1/2}$。求 $\ave{\op R^{-2}}$，并判断基态是否属于 $\op R^{-2}$ 的定义域。
 
-    \par\smallskip\textbf{解}\quad 半径落在球壳内的概率为 $4\pi r^2\abs{\psi_{1\orbitalS}}^2\d r$。求均值时以 $1/r^2$ 加权，它恰好消去体积元中的 $r^2$，得到
+    \begin{solution}
+在半径为 $r$、厚度为 $\d r$ 的球壳内找到电子的概率为 $4\pi r^2\abs{\psi_{1\orbitalS}}^2\d r$。求 $1/r^2$ 的均值时，因子 $1/r^2$ 恰好与体积元中的 $r^2$ 抵消，得到
     \[
         \ave{\op R^{-2}} = \norm{\op R\inv\ket{1\orbitalS}}^2
         = \frac{4}{a_0^3}\int_0^\infty \e^{-2r/a_0}\d r
@@ -608,28 +602,23 @@ Coulomb 问题的能量由二阶径向方程\eqref{eq:hydrogen-radial}及原点�
     \]
     检查 $\psi_{1\orbitalS}/r^2$ 的平方范数时，径向被积函数变为 $4\pi\abs{\psi_{1\orbitalS}}^2/r^2$。由于 $\psi_{1\orbitalS}(\bm 0) \ne 0$，积分在原点发散。
     所以基态属于 $\op R^{-2}$ 的二次型域，却在它的算符定义域之外。这里的均值按式\eqref{eq:qm-energy-form-mean}理解，取正算符 $\op R^{-2}$ 的平方根 $\op R\inv$ 即可。
+    \end{solution}
 \end{example}
 
 \subsection{能量与速度的尺度}
-利用Hellmann--Feynman关系（见\thmref{thm:qm-hellmann-feynman}及其证明）对$\kappa$求导，
-\begin{subequations}
-    \begin{align}
-        -\ave{\op{R}^{-1}} &= \pv{E_n}{\kappa}
-        = -\frac{\mu\kappa}{\hbar^2n^2},\\
-        \ave{\op{R}^{-1}} &= \frac1{a_Zn^2}.
-    \end{align}
-\end{subequations}
-要分别求动能和势能的均值，先考虑 $\op H = \op T + \op V$，其中 $\op T = \opbm P^2/(2\mu)$、$\op V = V(\opbm X)$。引入缩放生成元
+核电荷越大，电子受到的吸引越强。要检验非相对论近似是否仍然可靠，可以把电子的方均根速率与光速作比较。求方均根速率需要知道平均动能，而能谱只给出总能量。下面利用定态中动能与势能的关系把两者分开。
+
+在经典力学里，$\bm r \cdot \bm p$ 的时间导数是 $2T + \bm r \cdot \bm F$，恰好同时含有动能和力。量子力学里，位置和动量不对易，取两种次序的平均，使所得算符对称。对 $\op H = \op T + \op V$，其中 $\op T = \opbm P^2/(2\mu)$、$\op V = V(\opbm X)$，取缩放生成元
 \begin{equation}
     \op G = \frac12(\opbm X \cdot \opbm P + \opbm P \cdot \opbm X).
 \end{equation}
 由正则对易关系可得
 \begin{subequations}
-    \begin{alignat}{2}
+    \begin{align}
         [\op G,\op X_i] &= -\i\hbar\op X_i,
-        &\quad [\op G,\op P_i] &= \i\hbar\op P_i,\\
+        & [\op G,\op P_i] &= \i\hbar\op P_i,\\
         \frac{\i}{\hbar}[\op H,\op G] &= 2\op T - \opbm X \cdot (\grad V)(\opbm X).
-    \end{alignat}
+    \end{align}
 \end{subequations}
 第二式中，动能含两个动量因子，展开 $[\op T,\op G]$ 时，每个因子都贡献 $-\i\hbar\op T$。势能与各 $\op X_i$ 对易，故只需对 $\op G$ 中的动量因子使用 $[\op V,\op P_i] = \i\hbar(\p_i V)(\opbm X)$（式\eqref{eq:qm-momentum-position-function}）。
 
@@ -654,14 +643,19 @@ $\op G$ 在 Schrödinger 绘景中不显含时间。若能在期望值内对态�
     \ave{\op T} = -E_n,\qquad \ave{\op V} = 2E_n .
 \end{equation}
 
-由此典型速度$(\ave{\opbm{P}^2})^{1/2}/\mu = Z\alpha c/n$，
-非相对论近似的自然控制参数便是$Z\alpha/n$，对于低能级通常要求$Z\alpha \ll 1$。
+由此算出相对运动的方均根速率为 $\sqrt{\ave{\opbm{P}^2}}/\mu = Z\alpha c/n$。要忽略相对论修正，这个速率应远小于光速，即 $Z\alpha/n \ll 1$。对基态，这就要求 $Z\alpha \ll 1$。
 
-\begin{example}{中心势的能级简并}{qm-central-potential-degeneracy}
-    忽略自旋，设粒子在中心势中运动。旋转对称性对给定 $\ell$ 的束缚能级有什么要求？氢原子同一主量子数 $n$ 的空间态为何可以具有更高的简并度？
-    \par\smallskip\textbf{解}\quad
-    旋转只联系同一 $\ell$ 下的 $2\ell + 1$ 个 $m$ 态。Coulomb 问题的 Runge--Lenz 矢量分量 $\op{A}_i$ 还联系不同 $\ell$，两个角动量代数使 $\ell = 0,\ldots,n - 1$ 的各多重态具有同一能量。将它们的维数相加，得到 $n^2$ 个空间态。
-\end{example}
+还可以独立检验势能的结果。$\op V = -\kappa/\op R$，所以 $\ave{\op V} = 2E_n$ 预言 $\ave{\op R^{-1}} = -2E_n/\kappa$。
+直接对能谱使用下一章的 Hellmann--Feynman 关系（见\thmref{thm:qm-hellmann-feynman}及其证明）对$\kappa$求导，
+\begin{subequations}
+    \begin{align}
+        -\ave{\op{R}^{-1}} &= \pv{E_n}{\kappa}
+        = -\frac{\mu\kappa}{\hbar^2n^2},\\
+        \ave{\op{R}^{-1}} &= \frac1{a_Zn^2}.
+    \end{align}
+\end{subequations}
+这与位力定理给出的结果相同。
+
 \reading{Coulomb额外对称性参照Runge--Lenz代数资料\cite{runge}；
     径向波函数的一般式见 \href{https://dlmf.nist.gov/18.39.E37}{NIST 数学函数手册式18.39.37}。
     空间波函数、非相对论能谱及其精细结构修正可对照 MIT 8.06 讲义 2 第 2.1 至 2.4 节\cite{mitfine}。下一章以已知能谱为起点，计算加入微扰后能级怎样移动或分裂。}

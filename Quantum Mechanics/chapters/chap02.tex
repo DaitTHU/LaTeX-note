@@ -3,14 +3,13 @@
 
 \section{离散谱与投影测量}
 
-自旋分析器的每个出口既有读数，又能制备一个确定的自旋态。能量测量也给出读数，
-但两个不同的原子态可能有相同的能量，仪器只亮起同一盏指示灯。
-要把自旋实验的方法推广到能量、位置等可观测量，需要先确定哪些态对应同一读数，
-以及筛出这个读数后，再测别的量会得到什么。谱投影把每个读数与相应的整组态联系起来。
+只让 $+z$ 束从自旋分析器中通过，我们就知道了原子的自旋态。若只让能量为 $E$ 的原子通过，能确定它们的态吗？
+设想一束原子，忽略外磁场和自旋与其他自由度的耦合。此时 $+z$ 和 $-z$ 两种自旋态的能量相同。只测能量，既分不出这两种态，也分不出它们的各种叠加态。即使能量计每次都给出同一个读数，把这束原子送进 $x$ 分析器，两出口的计数比例仍取决于原先怎样制备自旋。
+因此，遇到同一读数对应几个态的情况，既要算出得到这个读数的概率，还得弄清楚测量后哪些分量保留了下来。
 
 \subsection{态空间、本征值与谱投影}
-以两个出口为例，内积 $\braket{\phi}{\psi} = \phi_+\conj\psi_+ + \phi_-\conj\psi_-$ 可以由两列系数逐项相乘求和。
-增加出口数目时，仍然可以如此取分量、算振幅。本书的内积对右侧线性、对左侧共轭线性。
+先看怎样找出入射态中属于某一读数的分量。第一章用内积求出了入射态在一个出口上的振幅。在自旋的 $z$ 基中，求两个态的内积时，先把左边一列的各个分量取复共轭，再与右边一列的相应分量逐项相乘、求和，得到 $\braket{\phi}{\psi} = \phi_+\conj\psi_+ + \phi_-\conj\psi_-$。
+分量更多时，算法相同。因此内积对右侧线性、对左侧共轭线性，与《线性代数》复内积 $u^\dagger v$ 的约定相同。
 态空间 $\HH$ 是复 Hilbert 空间，即带有内积、并且在范数 $\norm\psi = \sqrt{\braket{\psi}{\psi}}$ 下完备的复向量空间。%
 \footnote{有限维内积空间自动完备。\ssecref{ss:qm-regularity}用波包的逼近说明，在无限维时为什么需要这个条件。}
 右矢 $\ket\psi$ 是 $\HH$ 中的向量。给定 $\ket\phi$，对应的左矢 $\bra\phi$ 是把每个 $\ket\psi$ 映为复数 $\braket{\phi}{\psi}$ 的线性映射。
@@ -25,9 +24,8 @@
 \begin{equation}
     \mel{\phi}{\op{A}}{\psi} = \sum_{mn}\braket{\phi}{m}\mel{m}{\op{A}}{n}\braket{n}{\psi}.
 \end{equation}
-第一章的矩阵给每一列系数指定一列新的系数。一般地，线性算符 $\op{A}$ 把线性子空间 $\Dom(\op A) \subseteq \HH$ 中的向量映入 $\HH$，并保持线性组合。
-这里 $\Dom(\op A)$ 称为定义域。例如对一个波函数求导，导数能否作为态空间中的向量，需要另行检查。
-在有限维空间里，可以让矩阵作用于所有向量。
+第一章中，一个自旋算符的矩阵可以乘任意一个两分量列向量。若用求导表示算符的作用，就要先检查波函数是否可导、导数是否仍属于态空间。
+一般地，线性算符 $\op A$ 把子空间 $\Dom(\op A) \subseteq \HH$ 中的向量映入 $\HH$，并保持线性组合。这个子空间称为 $\op A$ 的定义域。有限维空间中的矩阵可取整个空间为定义域。
 
 图\ref{fig:sg-filters}(a)中，筛出的 $+z$ 束再进入同向分析器，每次都读到 $+\hbar/2$。若改为保留 $-z$ 束，同向复测就总读到 $-\hbar/2$。
 第一章用这两个读数分别给两个出口的投影加权，所得自旋算符对两种制备态的作用为
@@ -58,8 +56,8 @@
 \end{definition}
 
 \begin{corollary}
-    谱投影自伴$\op{\Pi}_a\adjoint = \op{\Pi}_a$，且投影的投影等于自身$\op{\Pi}_a^2 = \op{\Pi}_a$。
-    不同本征值的投影正交$\op{\Pi}_a\op{\Pi}_b = 0$。
+谱投影满足 $\op\Pi_a\adjoint = \op\Pi_a$。已经筛出读数为 $a$ 的分量后，再筛一次不改变结果，即 $\op\Pi_a^2 = \op\Pi_a$。
+若 $a \ne b$，两个本征子空间相互正交，故 $\op\Pi_a\op\Pi_b = 0$。
 \end{corollary}
 
 \begin{corollary}[有限维自伴算符的谱分解]
@@ -100,12 +98,12 @@
 
 \subsectionstar{从测量概率的一致性到 Born 规则}
 \label{ss:qm-born-consistency}
-各出口的概率之和等于一。还要加上什么条件，才能推出每个出口的概率都等于相应振幅的模平方？
+各出口的概率之和等于一。要从这个条件推出 Born 规则，还得比较同一个出口在不同测量中的概率。
 
 设归一化纯态在三个出口基矢上的分量分别为 $c_1,c_2,c_3$。记 $s_i = \abs{c_i}^2$，
 则 $s_1 + s_2 + s_3 = 1$ 是向量长度的几何恒等式。先把出口概率写成未知的 $f(s_i)$。
 这一步假定，在任一制备和任一分析基中，每个出口的概率只依赖自己分量的大小，而且遵循同一个函数。$\sqrt{s}$ 和 $s^2$ 都是只依赖 $s$ 的函数，还须检验它们能否使每组出口的概率之和都等于一。
-若把粒子制备在第一个出口对应的基态，它就必定从第一个出口出来。三个出口的分量依次为 $1,0,0$，故 $f(1) = 1$、$f(0) = 0$。
+若把粒子制备在第一个出口对应的基矢所表示的态，它就必定从第一个出口出来。三个出口的分量依次为 $1,0,0$，故 $f(1) = 1$、$f(0) = 0$。
 
 保持第三个出口固定，只改变前两个出口的分析基。令第一个新基矢沿态在这二维子空间内的投影方向，第二个分量便为零。
 转动前的三个模平方为 $(x,y,1 - x - y)$，转动后为 $(x + y,0,1 - x - y)$。对两组互斥读数，总概率都应为一。两式相减得到
@@ -116,11 +114,11 @@
 又因概率非负，$f(y) - f(x) = f(y - x) \geq 0$（$y \geq x$）。用上下两侧的有理数夹住任意 $s \in [0,1]$，便有 $f(s) = s$。
 所以在这些条件下，出口概率恰好是 $\abs{c_i}^2$。
 
-为什么不能把 $\abs{c_i}^4$ 除以所有出口的四次方之和，重新归一化？例如三个模平方原为 $(1/2,1/2,0)$，
-只在后两个出口之间转动分析基，使它们变为 $(1/2,1/4,1/4)$。按这个候选规则，第一个出口的概率会从 $1/2$ 升到 $2/3$，
-尽管它的投影和入射态均未改变。这正说明同一出口在不同完整测量中给出相同概率，是比单次测量的总概率为一更强的要求。
+若把各出口的 $\abs{c_i}^4$ 除以所有出口的四次方之和，总概率也等于一。问题在于，改动别的出口就会影响第一个出口的概率。
+例如，三个分量的模平方原为 $(1/2,1/2,0)$。保持入射态和第一个基矢不变，只转动其余两个基矢，使三个模平方变为 $(1/2,1/4,1/4)$。按四次方的规则，第一个出口的概率就从 $1/2$ 升到了 $2/3$。
+可见，要求同一出口在不同的完整测量中给出相同的概率，比要求各次测量的总概率为一更强。
 
-能否连一开始的函数形式 $f(s_i)$ 也不预设？固定一种制备，定义从正交投影到 $[0,1]$ 的函数 $w$，给每个投影 $\op\Pi$ 指定一个概率 $w(\op\Pi)$，
+把这种一致性直接当作假设，就不必预先把概率写成 $f(s_i)$。固定粒子的制备方法，定义从正交投影到 $[0,1]$ 的函数 $w$，给每个投影 $\op\Pi$ 指定一个概率 $w(\op\Pi)$，
 并要求同一投影在任何包含它的完整测量中都取相同的概率。这项物理假设称为投影概率的非情境性。
 再要求 $w(\one) = 1$，并且合并两个互相正交的出口时，概率按互斥事件相加，即
 \begin{equation}\label{eq:qm-additive-projection-probability}
@@ -133,7 +131,7 @@
 \end{equation}
 这个算符称为密度算符。定理对实、复 Hilbert 空间均成立，因此采用复振幅仍是另一项物理选择。
 
-现在把制备与归一化态矢 $\ket\psi$ 联系起来，要求检验该态的一维投影 $\op\Pi_\psi = \ketbra{\psi}{\psi}$ 必定通过，
+若粒子处于归一化态 $\ket\psi$，用同一个态的投影 $\op\Pi_\psi = \ketbra{\psi}{\psi}$ 筛选时，通过率应为一，
 即 $w(\op\Pi_\psi) = 1$。于是 $\mel{\psi}{\op\rho}{\psi} = 1$。由于 $\op\rho$ 的本征值非负且总和为一，
 只有当 $\ket\psi$ 属于本征值 $1$ 的子空间时，期望值才能达到一。其余本征值都为零，故 $\op\rho = \op\Pi_\psi$。
 对任一归一化分析态 $\ket a$，这就给出
@@ -142,7 +140,7 @@
     = \abs{\braket{a}{\psi}}^2 .
 \]
 
-为什么要限定维数？在二维空间中，每个一维投影只有一个正交补。以 $\ket{+z}$ 的制备为例，
+Gleason 定理要求空间的维数至少为三。在二维空间中，每个一维投影只有一个正交补。以 $\ket{+z}$ 的制备为例，
 若在方向 $\bm n$ 的自旋分析器上试取正端概率 $(1 + n_z^3)/2$，其中 $n_z$ 是该方向的 $z$ 分量，
 反向出口的概率就是 $(1 - n_z^3)/2$。这组连续的概率在每一对出口上都归一，并且在 $+z$ 方向给出确定读数。
 但将分析器转过 $60^\circ$ 时，它预言正端通过率为 $9/16$，第一章的 Born 规则给出 $3/4$。
@@ -153,7 +151,7 @@
 
 在同样制备的$N$个系统上各测量一次$\op{A}$，记录读数$a$出现的次数$N_a$。
 相对频率$N_a/N$逼近$p_a$。用每个读数乘以它的相对频率后求和，所得样本平均逼近期望值。
-若读数的方差有限，增加独立制备的次数会减小样本平均的标准差。单次读数仍服从同一制备态的分布，仪器的分辨率由标定给出。
+若读数的方差有限，增加独立制备的次数会减小样本平均的标准差。这样能把均值估得更准，单次测量的读数分布和仪器本身的分辨率都不变。
 
 \begin{definition}{测量的期望值与标准差}{qm-measurement-moments}
     在离散读数的分布 $p_a$ 中，期望值(expectation value)和方差(variance)分别为
@@ -178,7 +176,8 @@
 \begin{example}{自旋涨落与平均值的精度}{qm-spin-sampling}
     把 $N$ 个自旋 $1/2$ 粒子独立制备在 $\ket{+z}$ 态，对每个粒子测一次 $\op S_x$。求单次读数的均值和方差，以及 $N$ 次读数的平均值的标准差。
 
-    \par\smallskip\textbf{解}\quad 两个读数 $\pm\hbar/2$ 的概率各为 $1/2$，故
+    \begin{solution}
+    两个读数 $\pm\hbar/2$ 的概率各为 $1/2$，故
     \begin{equation}
         \ave{\op{S}_x} = 0,
         \qquad
@@ -193,12 +192,14 @@
     \end{equation}
     这里独立性使不同次测量之间的协方差为零。
     样本平均的标准差为 $\hbar/(2\sqrt N)$，单次读数的标准差仍是 $\hbar/2$。
+    \end{solution}
 \end{example}
 
-\subsection{仪器怎样记录测量结果}
+\subsection{测量耦合与指针态}
 \label{ss:measurement-record}
 
-同一读数可以对应几个正交态。若仪器能区分这些态，它们就会留下不同的指针记录。要判断测后哪些分量还能干涉，须同时跟踪粒子和指针的状态。设指针初态为 $\ket{D_0}$，读数 $a$ 对应指针态 $\ket{D_a}$。
+设有两台能量计，屏幕上都只显示能量。第一台对同一能量的不同自旋态作出完全相同的响应。第二台在内部还记录了自旋沿 $z$ 的正负，只是没有把它显示出来。若送入的都是 $+x$ 束，测完能量再测 $x$，两台仪器都能让原子全部从 $+x$ 出口出来吗？
+这要看两个 $z$ 分量还能否在 $-x$ 出口相消。为此须同时描述粒子和仪器上留下的记录。设指针初态为 $\ket{D_0}$，读数 $a$ 对应指针态 $\ket{D_a}$。
 例如粒子有两个出口 $+,-$，指针有两种读数 $\leftLabel,\rightLabel$。把粒子出口作行、指针读数作列，联合制备的四个振幅就排成下表。
 \[
    \begin{array}{c|cc}
@@ -230,17 +231,14 @@
     (\one_{\syslabel} \otimes \op{A}_{\detlabel})(\ket{s} \otimes \ket{D}) = \ket{s} \otimes (\op{A}_{\detlabel}\ket{D}).
 \]
 对多个乘积态的叠加，按线性把这一式用到每一项。只写 $\op{A}_{\detlabel}$ 作用在联合态上时，默认它代表 $\one_{\syslabel} \otimes \op{A}_{\detlabel}$。
-只作用于粒子的算符则写成 $\op{A}_{\syslabel} \otimes \one_{\detlabel}$。测量还要求仪器的输出依赖粒子的输入，
-必须让两者耦合，才能从同一个初始指针态产生不同读数。
+只作用于粒子的算符则写成 $\op{A}_{\syslabel} \otimes \one_{\detlabel}$。指针每次都从同一位置出发。若它只按自身的规律运动，最终读数就与粒子的状态无关。要记录粒子的信息，必须让粒子与指针相互作用。
 
 取一种在记录读数时保留各本征态的理想测量，其耦合可写成
 \begin{equation}
     \op{U}\bigp{\ket{a,\mu} \otimes \ket{D_0}}
     = \ket{a,\mu} \otimes \ket{D_a}.
 \end{equation}
-这里$\mu$标记同一读数内仪器没有区分的自由度。
-不同读数的指针态应正交，$\braket{D_a}{D_b} = \delta_{ab}$，
-从而理想读出可以把它们完全区分。
+这里 $\mu$ 用来区分读数同为 $a$ 的不同本征态，指针的最终位置只取决于 $a$。为了能准确区分不同读数，相应的指针态必须正交，即 $\braket{D_a}{D_b} = \delta_{ab}$。
 
 将初态在 $\ket{a,\mu}$ 基中展开，由 $\op{U}$ 的线性和谱投影的定义，
 \begin{equation}
@@ -257,7 +255,8 @@ $c_1\ket{1} \otimes \ket{D_1} + c_2\ket{2} \otimes \ket{D_2}$。
     在正交归一基中，$\op{A} = a(\ketbra{1}{1} + \ketbra{2}{2}) + b\ketbra{3}{3}$，其中 $a \ne b$。初态为归一化的 $c_1\ket{1} + c_2\ket{2} + c_3\ket{3}$。
     对 $\op A$ 作理想投影测量，求得到 $a$ 的概率与相应的测后态。若仪器还分辨了标签 $1,2$ 再丢弃标签，怎样用后续测量区分这两种操作？
 
-    \par\smallskip\textbf{解}\quad 测得 $a$ 的概率是 $\abs{c_1}^2 + \abs{c_2}^2$。若此概率非零，代入式\eqref{eq:luders-update}得到
+    \begin{solution}
+    测得 $a$ 的概率是 $\abs{c_1}^2 + \abs{c_2}^2$。若此概率非零，代入式\eqref{eq:luders-update}得到
     \begin{equation}
         \ket{\psi_a} =
         \frac{c_1\ket{1} + c_2\ket{2}}{\sqrt{\abs{c_1}^2 + \abs{c_2}^2}}.
@@ -269,20 +268,21 @@ $c_1\ket{1} \otimes \ket{D_1} + c_2\ket{2} \otimes \ket{D_2}$。
     $(\ket{1} + \ket{2})/\sqrt2$ 筛选。上式给出的态必定通过；
     若两个标签已被分别记录，$\ket{1}$ 束和 $\ket{2}$ 束对此筛选各有一半通过率，
     混在一起仍只有一半通过。
+    \end{solution}
 \end{example}
 
 \begin{remark}[相同读数下的仪器分辨能力]
     简并本征值 $a$ 标记整个本征子空间。理想 Lüders 测量保留属于 $a$ 的各分量之间的相对相位。
-    若仪器把内部标签也记录下来，只向实验者显示 $a$，随后干涉的计数仍会受到这份记录的影响。
+    对本小节开头的两台能量计，把 $\ket 1,\ket 2$ 换成 $\ket{+z},\ket{-z}$，例题的筛选就成了测 $+x$。第一台测后仍全部通过，第二台即使从未显示过自旋记录，也只有一半通过。
     \secref{sec:povm}将处理仪器扰动和有限分辨率。
 \end{remark}
 
 \section{连续谱}
 \label{sec:continuous}
-自旋分析器的两个出口各有确定的读数；换成位置探测器，一个像素收到的粒子却可能落在一整段长度内。
-若把像素做得越来越窄，用什么量还能比较同一制备下的两次位置测量？设各像素宽 $\Delta x$，第 $j$ 个收集到 $N_j$ 次，总数为 $N$。
-当计数充分时，$N_j/N$ 估计这一格的概率；水平轴若按长度画，每根直方柱的高度应取
-$N_j/(N\Delta x)$，这样柱的面积才等于该格的概率。若概率密度在一格内近似常量，
+位置探测器的每个像素覆盖一段区间。观察同一束粒子时，像素越窄，每个像素平均收到的粒子就越少。比较不同探测器测出的位置分布时，要把每格的计数比例换算成单位长度上的概率。
+设像素宽度为 $\D x$，总共探测到 $N$ 个粒子，其中 $N_j$ 个落在第 $j$ 格。用 $N_j/N$ 估计粒子落入这一格的概率。
+画直方图时，若横轴表示位置，每根柱子的高度应取
+$N_j/(N\D x)$，这样柱的面积才等于该格的概率。若概率密度在一格内近似常量，
 把这一格平分后，每个小格的概率约减半，直方柱高度近似保持原值。
 
 \subsection{位置算符与波函数}
@@ -293,7 +293,7 @@ $N_j/(N\Delta x)$，这样柱的面积才等于该格的概率。若概率密度
 \end{equation}
 这样的 $\ket x$ 称为广义本征态。它们可以像离散基矢一样用来展开态。离散情形用 Kronecker 符号在求和中选出一个分量：
 $\braket{n}{n'} = \delta_{nn'}$。
-连续情形用 Dirac $\delta$ 分布在积分中取出指定位置的函数值。设 $f$ 为光滑试验函数，则
+《数学物理方法》的广义函数以试验函数上的作用定义。连续情形用 Dirac $\delta$ 分布在积分中取出指定位置的函数值。设 $f$ 为光滑试验函数，则
 \begin{equation}\label{eq:qm-delta-sifting}
     \sum_j\delta_{ij}c_j = c_i,
     \quad \longleftrightarrow \quad
@@ -304,10 +304,7 @@ $\braket{n}{n'} = \delta_{nn'}$。
     \label{eq:qm-position-basis}
     \braket{x}{x'} = \delta(x - x').
 \end{equation}
-对应的，
-与离散基的完备关系
-$\textstyle \sum_n \ketbra{n}{n} = \one$
-类似，位置基的完备关系为
+把离散基的完备关系 $\textstyle \sum_n \ketbra{n}{n} = \one$ 中的求和换成对位置的积分，就得到
 \begin{equation}
     \label{eq:qm-position-completeness}
     \int_\RR\d x\,\ketbra{x}{x} = \one.
@@ -320,11 +317,16 @@ $\textstyle \sum_n \ketbra{n}{n} = \one$
     \end{equation}
 \end{definition}
 
-\begin{corollary}[波函数的归一化]
-    若 $\ket\psi$ 已归一化，在内积中插入式\eqref{eq:qm-position-completeness}，得到
+\begin{corollary}[波函数的内积与归一化]
+    在两个态的内积中插入式\eqref{eq:qm-position-completeness}，便得到位置波函数的内积
+    \begin{equation}\label{eq:qm-position-inner-product}
+        \braket{\phi}{\psi}
+        = \int_\RR \braket{\phi}{x}\braket{x}{\psi}\d x
+        = \int_\RR \phi(x)\conj\psi(x)\d x .
+    \end{equation}
+    对归一化态 $\ket\psi$ 取 $\ket\phi = \ket\psi$，就有
     \begin{equation}\label{eq:qm-position-normalization}
         1 = \braket{\psi}{\psi}
-        = \int_\RR \braket{\psi}{x}\braket{x}{\psi}\d x
         = \int_\RR \abs{\psi(x)}^2\d x .
     \end{equation}
 \end{corollary}
@@ -343,8 +345,7 @@ $\textstyle \sum_n \ketbra{n}{n} = \one$
 % 下标 $X$ 指明测量的是位置。换成只接受某段动量的探测器，所求的就是相应动量区间的谱投影在制备态中的期望值。
 % 这个期望值可以在任意表象中计算。选用动量基，就能直接对接受区间内的动量概率密度积分。
 
-位置算符 $\op X$ 作用于一般态 $\ket\psi$ 后得到的右矢 $\op X\ket\psi$ 是什么？
-类似得到波函数 $\braket{x}{\psi} = \psi(x)$ 的处理，我们考虑 $\op X\ket\psi$ 在位置基中的分量 $\mel{x}{\op X}{\psi}$。
+位置算符作用后，新向量 $\op X\ket\psi$ 在位置基中的分量为 $\mel{x}{\op X}{\psi}$。
 由本征方程 $\op X\ket x = x\ket x$ 和 $\op X$ 的自伴性可得
 \begin{equation}
     \mel{x}{\op X}{\psi} = x\braket{x}{\psi} = x\psi(x).
@@ -355,28 +356,29 @@ $\textstyle \sum_n \ketbra{n}{n} = \one$
 
 \subsection{动量算符}
 \label{ss:momentum-position}
-表示粒子沿 $x$ 轴的动量这一可观测量的算符称为\emph{动量算符}，记作 $\op P$。
-用 $p$ 标记可能的动量读数，相应的广义本征态 $\ket{p}$ 满足
+两个波包即使有完全相同的位置分布，也可能沿相反的方向运动。例如，给相同的实 Gauss 包络分别乘上 $\e^{\i kx}$ 和 $\e^{-\i kx}$，位置概率密度丝毫不变，两个波包的相位却沿相反的方向增长。区分这两种运动要看相位随位置的变化。
+
+在\secref{sec:interference}的镍单晶实验中，加速电压给出了电子的动量大小，衍射峰的位置和晶体结构给出了波长。由 de Broglie 关系，波长为 $\lambda$ 的平面波对应的动量大小是 $h/\lambda$。用带符号的波数 $k$ 区分两个传播方向，非零波数对应的波长为 $\lambda = 2\pi/\abs{k}$，于是 $p = \hbar k$。把一个波包分解成不同波数的平面波，就能逐一找出相应的动量分量。
+
+用 $\op P$ 表示粒子沿 $x$ 轴的\emph{动量算符}。用 $p$ 标记可能的动量读数，相应的广义本征态 $\ket{p}$ 满足
 \begin{equation}
     \op P\ket{p} = p\ket{p}.
 \end{equation}
 要求 $\op P\ket\psi$ 的位置分量，先要知道动量确定的态 $\ket p$ 在位置基中有哪些分量 $\braket{x}{p}$。
 
-在一维自由空间，可以把波包分解成平面波。以下推导先用 Gauss 波包一类光滑、迅速衰减的波包，\ssecref{ss:qm-regularity}说明如何放宽这个条件。
-用带符号的波数 $k$ 标记每个分量，$k$ 的正负区分传播方向，非零波数对应的波长为 $\lambda = 2\pi/\abs{k}$。
+以下先考虑一维自由空间中光滑、迅速衰减的波包，如 Gauss 波包。\ssecref{ss:qm-regularity}说明如何放宽这个条件。
 采用对称的 Fourier 变换约定，波数态的位置波函数为 $\braket{x}{k} = \e^{\i kx}/\sqrt{2\pi}$，这是为了保证归一化
 \begin{equation}
     \braket{k}{k'} = \int_\RR\d x\,\braket{k}{x}\braket{x}{k'}
-    = \frac{1}{2\pi}\int_\RR\d x\,\e^{-\i (k-k')x}
+    = \frac{1}{2\pi}\int_\RR\d x \e^{-\i (k-k')x}
     = \delta(k - k').
 \end{equation}
-要从 $\psi(x)$ 中取出这个分量，就与它的复共轭 $\braket{k}{x}$ 做积分，得到波数表象的振幅
+把 $\psi(x)$ 乘以平面波的复共轭 $\braket{k}{x}$ 再对位置积分，就得到波数为 $k$ 的分量
 \begin{equation}
     \braket{k}{\psi} = \int_\RR\d x\,\braket{k}{x}\braket{x}{\psi} = \frac{1}{\sqrt{2\pi}}\int_\RR\d x\,\psi(x)\e^{-\i kx}.
 \end{equation}
-怎样知道波数为 $k$ 的分量对应动量 $p$？在\secref{sec:interference}的电子衍射实验中，加速电压给出电子的动量大小，衍射峰的位置与已知晶面间距给出波长。
-本节以这两种测量所检验的 de Broglie 关系 $p = \hbar k$ 为物理出发点，
-为了满足归一化条件 $\braket{p}{p'} = \delta(p - p')$，动量本征态的位置波函数确定为
+现在把横轴从波数换成动量。由 $p = \hbar k$，积分元变为 $\d p = \hbar \d k$。
+同一段波数范围和相应的动量范围应有相同的概率，故振幅要除以 $\sqrt{\hbar}$。这样归一化的动量态满足 $\braket{p}{p'} = \delta(p - p')$，其位置波函数为
 \begin{equation}
     \braket{x}{p} = \frac{1}{\sqrt{\hbar}}\bigeval{\braket{x}{k}}_{k=p/\hbar}
     = \frac{\e^{\i px/\hbar}}{\sqrt{2\pi\hbar}}.
@@ -403,15 +405,18 @@ $\textstyle \sum_n \ketbra{n}{n} = \one$
     一个自由粒子在 $\abs{p} < p_0$ 内的动量振幅为常数 $C$，其余处为零，$p_0 > 0$。
     一台探测器接受 $-p_0/2 \leq p \leq p_0/2$ 的粒子。重复制备后，通过的比例是多少？
 
-    \par\smallskip\textbf{解}\quad 归一化要求 $2p_0\abs{C}^2 = 1$，故密度为 $1/(2p_0)$。
+    \begin{solution}
+    归一化要求 $2p_0\abs{C}^2 = 1$，故密度为 $1/(2p_0)$。
     接受窗口的宽度为 $p_0$，由式\eqref{eq:qm-momentum-measurement}对该窗口积分，得到 $p_0/(2p_0) = 1/2$。
     在窗口内继续缩小宽度，概率随宽度成比例减小，密度保持不变。
+    \end{solution}
 \end{example}
 
 \begin{example}{位置与动量的 Gauss 波包}{qm-gaussian-wavepacket}
     粒子的位置波函数为 $\psi(x) \propto \exp[-x^2/(4\sigma^2)]$，其中 $\sigma > 0$。求位置和动量读数的概率密度，以及两种读数的标准差之积。
 
-    \par\smallskip\textbf{解}\quad 将位置波函数代入 Fourier 积分，动量振幅正比于 $\exp(-\sigma^2p^2/\hbar^2)$。将两个振幅分别取模平方并归一化，得到
+    \begin{solution}
+    将位置波函数代入 Fourier 积分，动量振幅正比于 $\exp(-\sigma^2p^2/\hbar^2)$。将两个振幅分别取模平方并归一化，得到
     \begin{subequations}\label{eq:qm-gaussian-conjugate-densities}
         \begin{align}
             \abs{\psi(x)}^2 &= \frac{\e^{-x^2/(2\sigma^2)}}{\sqrt{2\pi}\,\sigma},\\
@@ -419,6 +424,7 @@ $\textstyle \sum_n \ketbra{n}{n} = \one$
         \end{align}
     \end{subequations}
     与标准 Gauss 密度比较指数的二次项，可读出 $\Delta X = \sigma$、$\Delta P = \hbar/(2\sigma)$。把位置分布压窄会使动量分布展宽，这一族波包的宽度乘积始终为 $\Delta X\Delta P = \hbar/2$。
+    \end{solution}
 \end{example}
 
 \paragraph{动量算符在两种表象中的作用}
@@ -443,7 +449,8 @@ $\textstyle \sum_n \ketbra{n}{n} = \one$
     \label{eq:momentum-position}
 \end{equation}
 
-用 $\op X$ 和 $\op P$ 在位置表象中的作用规则，可以体现 $\op X\op P \neq \op P\op X$。对前面选取的光滑波包，
+前面算出的 Gauss 波包有一个特点，位置分布越窄，动量分布就越宽。要判断这是否只是 Gauss 形状的巧合，下一节将把两种读数的涨落同算符的对易子联系起来。
+这里先比较两种次序。在位置表象中，先乘以 $x$ 再求导，求导时会多出一项。对前面选取的光滑波包，
 \begin{equation}\label{eq:canonical-position-momentum}
     \mel{x}{[\op X,\op P]}{\psi}
     = -\i\hbar x\psi'(x) + \i\hbar\bigp{x\psi(x)}'
@@ -456,9 +463,8 @@ $\textstyle \sum_n \ketbra{n}{n} = \one$
 这个算符关系不依赖具体表象。\chapref{ch:angular}从 Weyl 关系的指数形式作算符推导。
 
 \section{可观测量的相容性与不确定关系}
-能否换一种波包形状，使位置与动量的标准差之积小于 $\hbar/2$？先回到可以逐个计数的自旋测量。沿 $z$ 筛出的原子，重复测 $\op{S}_z$ 有确定的结果，改测 $\op{S}_x$ 却有涨落。
-把同一种制备分成两批，各测一个量，两批读数的标准差能否同时任意小？
-第一章的自旋投影说明哪些出口会被保留。一般地，谱投影可以用来判断哪些量能一起精确测量，态的内积则给出两个标准差应当满足的不等式。
+能否换一种波包形状，使位置与动量的标准差之积小于 $\hbar/2$？类似的限制也出现在自旋测量中。沿 $z$ 筛出的原子，重复测 $\op{S}_z$ 有确定的结果，改测 $\op{S}_x$ 却有涨落。
+这里比较的是同样制备的两批粒子，每批只测一个量。先用谱投影判断哪些量能一起精确测量，再利用态的内积求出两个标准差之积的下界。
 
 \subsection{对易性与共同本征基}
 设在同一系统上测量 $A$ 和 $B$。用读数给共同本征态加上标签 $\ket{a,b}$，表示
@@ -469,7 +475,7 @@ $\textstyle \sum_n \ketbra{n}{n} = \one$
     \end{align}
 \end{subequations}
 这里的逗号分隔同一态的两个读数，这两个量也可以都属于同一个粒子。若这对读数仍然简并，可再加一个标签 $\mu$，写作 $\ket{a,b,\mu}$。
-若能选出这样的正交归一基，就能把任意制备展开在共同基里，直接求出两种读数的联合概率。怎样事先判断有无这样的基？
+若能选出这样的正交归一基，就能把任意制备展开在共同基里，直接求出两种读数的联合概率。在有限维空间中，计算两个算符的对易子就能判断这样的基是否存在。
 \begin{theorem}{对易与共同本征基}{qm-compatible}
     有限维空间上，两个自伴算符 $\op A,\op B$ 满足 $[\op A,\op B] = 0$，当且仅当存在由它们的共同本征向量组成的正交归一基。
 \end{theorem}
@@ -498,8 +504,9 @@ $\textstyle \sum_n \ketbra{n}{n} = \one$
 \end{remark}
 
 \subsection{测量涨落与不确定关系}
-现在分两批测量，在同一归一化态 $\ket\psi$ 上分别求 $A,B$ 的读数分布。按\dfnref{dfn:qm-measurement-moments}，
-用大写 $\Delta A$ 表示 $A$ 的标准差，用小写 $\delta\op A$ 表示从算符中减去均值后的算符。对离散读数，
+现在分两批测量，在同一归一化态 $\ket\psi$ 上分别求 $A,B$ 的读数分布。
+要给两个标准差的乘积找一个下界，可以把它们写成两个向量的长度，再考察这两个向量的内积。为此，对每一个读数先减去均值。
+按\dfnref{dfn:qm-measurement-moments}，用大写 $\Delta A$ 表示 $A$ 的标准差，用小写 $\delta\op A$ 表示从算符中减去均值后的算符。对离散读数，
 \begin{subequations}\label{eq:qm-operator-fluctuation}
     \begin{align}
         \delta\op A &= \op A - \ave{\op A}\one,\\
@@ -565,7 +572,7 @@ $\textstyle \sum_n \ketbra{n}{n} = \one$
 对光滑且迅速衰减的波包，把正则对易关系\eqref{eq:canonical-position-momentum}代入 Robertson 不等式即可。对一般的有限方差波包，$x\psi$ 和弱导数 $\psi'$ 都平方可积（见\ssecref{ss:qm-regularity}）。
 令 $g(x) = x\abs{\psi(x)}^2$。$g$ 和 $g' = \abs{\psi}^2 + 2x\Re(\psi\conj\psi')$ 都绝对可积，故 $g$ 在两端趋于零。对 $g'$ 在全轴上积分，利用波函数的归一化，对位置和动量的两个涨落态便有
 \[
-    \Im\braket{u}{v} = -\hbar\,\Re\int_\RR x\psi\conj(x)\psi'(x)\d x = \frac{\hbar}{2} .
+    \Im\braket{u}{v} = -\hbar \Re\int_\RR x\psi\conj(x)\psi'(x)\d x = \frac{\hbar}{2} .
 \]
 由 Cauchy--Schwarz 不等式，$\Delta X\Delta P \geq \abs{\braket{u}{v}} \geq \hbar/2$。
 \begin{corollary}
@@ -576,28 +583,41 @@ $\textstyle \sum_n \ketbra{n}{n} = \one$
     这个下界取决于制备态，在 $\ave{\op{S}_z} = 0$ 时为零。
 \end{corollary}
 
-时间在此是外部参数，并无普适的自伴时间算符$\op{T}$满足$[\op{T},\op{H}] = \i\hbar\one$。
-对不显含时间的 $\op A$，式\eqref{eq:heisenberg}给出 $\abs{\d\ave{\op A}/\nd t} = \abs{\ave{[\op H,\op A]}}/\hbar$。将它代入 $\op A$ 与 $\op H$ 的 Robertson 不等式，若均值的变化率非零，得到
+能量的涨落还限制了平均读数变化的快慢。把 $\ket{+z}$ 束送入沿 $x$ 方向的磁场，再测 $z$。改变粒子在场中停留的时间，两个出口的计数差也会改变。取当前的标准差除以平均读数变化率的绝对值，得到一个时间尺度。若变化率保持不变，经过这段时间，平均读数就会改变一个标准差。
+这里的时间是实验者调节的外部参数，并无普适的自伴时间算符$\op{T}$满足$[\op{T},\op{H}] = \i\hbar\one$。
+对不显含时间的 $\op A$，式\eqref{eq:heisenberg}给出 $\abs{\d\ave{\op A}/\nd t} = \abs{\ave{[\op H,\op A]}}/\hbar$。
+当均值的变化率非零时，记上述时间尺度为 $\tau_A$。由 $\op A$ 与 $\op H$ 的 Robertson 不等式得到
 \begin{equation}
-    \tau_A\Delta H \geq \frac\hbar2,\qquad
-    \tau_A := \frac{\Delta A}{\abs{\d\ave{\op{A}}/\nd t}},
+    \begin{aligned}
+        \tau_A &:= \frac{\Delta A}{\abs{\d\ave{\op A}/\nd t}},\\
+        \tau_A \Delta H &\geq \frac{\hbar}{2}.
+    \end{aligned}
 \end{equation}
-$\tau_A$ 表示按当前变化率估算，均值改变一个标准差所需的时间。
+因此能量分布越窄，时间尺度 $\tau_A$ 的下限就越长。
 
 \subsection{测量仪器的误差与扰动}
 \label{ss:qm-error-disturbance}
-同样制备两束 $\ket{+z}$ 中子，分别用理想分析器测 $\op\sigma_x$ 和 $\op\sigma_y$，两束都给出各半的正、负读数。
-即使分析器完全准确，两个标准差也都是 1。这正是式\eqref{eq:qm-robertson-inequality}讨论的制备涨落。
-现在让中子依次通过两台仪器。第一台要读出 $A$，它有多准确？中子经过它以后，原先的 $B$ 受到多大扰动？
-这两个问题还需要知道第一台仪器怎样与中子耦合。
+把两束中子都制备在 $\ket{+z}$ 态，一束测 $\op\sigma_x$，另一束测 $\op\sigma_y$。即使两台分析器完全准确，每束的正、负读数仍各占一半，标准差都是 1。式\eqref{eq:qm-robertson-inequality}描述的正是这种涨落。
+若让同一束中子依次通过两台仪器，情况就不同了。以 $\ket{+y}$ 束为例，直接测 $y$ 只会得到正读数。先测一次 $x$，保留两种结果的全部中子，再测 $y$，却有一半得到负读数。第一台仪器即使准确地测出了 $x$ 分量，也扰动了随后对 $y$ 分量的测量。
+
+2012 年，\phantomsection\label{exp:qm-neutron-disturbance}Erhart 等用中子自旋实验研究了这种扰动\cite{erhart-neutron}。第一台仪器的目标是测 $\op A = \op\sigma_x$，第二台测 $\op B = \op\sigma_y$。把第一台的分析轴从 $x$ 逐渐转向 $y$，它测 $x$ 就越来越不准，第二台却越来越接近直接测 $y$ 的结果（图\ref{fig:qm-neutron-sequence}）。
+
+\begin{figure}[htbp]
+    \centering\tikzfigure{neutron-sequence}
+    \caption{中子自旋的顺序测量。左边两图在同一 $xy$ 坐标系中标出两次测量的方向。右图是理想投影测量模型给出的误差和扰动，入射态为 $\ket{+z}$。}
+    \label{fig:qm-neutron-sequence}
+\end{figure}
+
+如果只看 $\ket{+z}$ 束在第二台的计数，无论第一台在 $xy$ 平面内朝哪个方向，正负读数都各占一半。单凭这个比例无法判断第一台造成了多大扰动。
+Erhart 等在每个角度 $\phi$ 下分别制备 $+z$、$-z$、$+x$、$+y$ 四束中子，记录两次读数为 $++,+-,-+,--$ 的次数。要看出另外三种制备的用处，先得明确误差和扰动各比较哪两个量。
 
 沿用\ssecref{ss:measurement-record}的指针模型，记系统与指针的初态为 $\ket{\Psi} = \ket\psi\otimes\ket{D_0}$，
 第一台仪器的耦合为 $\op U$，指针算符 $\op M$ 的刻度与 $A$ 相同。
-为在同一个初态中比较输入与输出，记 $\op A_{\incoming} = \op A\otimes\one$、$\op B_{\incoming} = \op B\otimes\one$，并将输出算符拉回输入端，
-\[
-    \op M_{\outgoing} = \op U\adjoint(\one\otimes\op M)\op U,\qquad
-    \op B_{\outgoing} = \op U\adjoint(\op B\otimes\one)\op U .
-\]
+耦合前，两个可观测量在联合空间中表示为 $\op A_{\incoming} = \op A\otimes\one$、$\op B_{\incoming} = \op B\otimes\one$。为直接在初态 $\ket\Psi$ 上计算耦合后的指针读数和 $B$ 的统计量，把演化写进算符中，
+\begin{align*}
+    \op M_{\outgoing} &= \op U\adjoint(\one\otimes\op M)\op U,\\
+    \op B_{\outgoing} &= \op U\adjoint(\op B\otimes\one)\op U.
+\end{align*}
 Ozawa 用差算符在联合初态中的均方根定义测量误差 $\epsilon(A)$ 和扰动 $\eta(B)$\cite{ozawa-noise}，
 \begin{subequations}
     \begin{align}
@@ -605,19 +625,17 @@ Ozawa 用差算符在联合初态中的均方根定义测量误差 $\epsilon(A)$
         \eta(B) &= \norm{(\op B_{\outgoing} - \op B_{\incoming})\ket{\Psi}}.
     \end{align}
 \end{subequations}
-两项分别比较指针与目标量、耦合前后的同一个量。差算符的平方含有交叉项，实验上可借助若干种输入制备重建这些项。
+第一式比较指针读数与原来要测的 $A$，第二式比较耦合前后的 $B$。展开差算符的平方会出现交叉项，实验上可以通过改变入射中子的自旋态来测定这些项。
 在有关方差和对易子均有定义时，这组定义给出
 \begin{equation}\label{eq:qm-ozawa}
     \epsilon(A)\eta(B) + \epsilon(A)\Delta B + \Delta A\,\eta(B)
         \ge \frac12\bigabs{\mel{\psi}{[\op A,\op B]}{\psi}} .
 \end{equation}
-其由来可从输出端看出。指针与系统的 $B$ 作用在不同因子上，故 $[\op M_{\outgoing},\op B_{\outgoing}] = 0$。
-将两者各写成输入算符加上相应差算符并展开，输入对易子便等于其余三个对易子之和的负值。
-对各项用三角不等式和 Robertson 不等式，再用差算符的均方根估计其标准差，即得式\eqref{eq:qm-ozawa}。
+指针算符只作用于指针，$\op B$ 只作用于中子，两者对易。用同一个 $\op U$ 变换后，它们仍满足 $[\op M_{\outgoing},\op B_{\outgoing}] = 0$。
+把两个输出算符分别写成输入算符与差算符之和，展开这个对易子便得到四项。把 $[\op A_{\incoming},\op B_{\incoming}]$ 移到等式另一侧，对两侧取期望和绝对值。
+对余下三项用三角不等式和 Robertson 不等式，再利用标准差不超过均方根，即得式\eqref{eq:qm-ozawa}。
 
-2012 年，\phantomsection\label{exp:qm-neutron-disturbance}Erhart 等用两台中子自旋分析器分别估计第一台的测量误差及其对后续测量的扰动\cite{erhart-neutron}。目标为 $\op A = \op\sigma_x$、$\op B = \op\sigma_y$。
-第一台的轴可在 $xy$ 平面转动，实际沿 $\op\sigma_\phi = \op\sigma_x\cos\phi + \op\sigma_y\sin\phi$ 作理想投影测量，
-第二台始终沿 $y$ 读出。记第一台的两个投影为 $\op\Pi_\pm = (\one \pm \op\sigma_\phi)/2$。
+回到图\ref{fig:qm-neutron-sequence}。第一台实际测量的算符为 $\op\sigma_\phi = \op\sigma_x\cos\phi + \op\sigma_y\sin\phi$，两个出口对应的投影为 $\op\Pi_\pm = (\one \pm \op\sigma_\phi)/2$。
 对于保留各出口本征态的仪器，输出 $s$ 对应的未归一化态是 $\op\Pi_s\ket\psi$。
 在各指针出口分别取分量后，误差平方为 $\norm{(\op\sigma_\phi - \op\sigma_x)\ket\psi}^2$，
 扰动平方为 $\textstyle\sum_{s=\pm}\norm{[\op\Pi_s,\op\sigma_y]\ket\psi}^2$。
@@ -625,14 +643,14 @@ Ozawa 用差算符在联合初态中的均方根定义测量误差 $\epsilon(A)$
 \[
     \epsilon(A) = 2\sin(\phi/2),\qquad \eta(B) = \sqrt{2}\cos\phi .
 \]
-在 $\phi = 0$ 处，第一台准确测 $A$，误差与扰动的乘积为零，而输入对易子给出的右端为 1。
-此时式\eqref{eq:qm-ozawa}左端仍有 $\Delta A\,\eta(B) = \sqrt{2}$。
-实验对每个选定的 $\phi$ 分别制备 $+z,-z,+x,+y$ 四束，记录每种制备下两台分析器的四种正负组合计数。
-这些计数重建出 $\ket{+z}$ 输入的误差和扰动，显示只留乘积项的下界可以被突破，三项之和与上述关系相符。
+在 $\phi = 0$ 处，第一台仪器准确测量 $A$，所以 $\epsilon(A)\eta(B) = 0$，而式\eqref{eq:qm-ozawa}右端等于 1。若左端只保留误差与扰动的乘积，不等式就不成立。计入 $\Delta A\,\eta(B) = \sqrt{2}$ 后，不等式仍成立。
+
+可以用辅助制备态的计数核对这两条曲线。在理想模型中，入射 $\ket{+x}$ 时第一台读到负号的概率为 $\sin^2(\phi/2)$，恰好是 $\epsilon(A)^2/4$。入射 $\ket{+y}$ 时，第一台读到正、负号的概率分别为 $(1 \pm \sin\phi)/2$。沿两条路径接着测 $y$，读到负号的条件概率分别为 $(1 \mp \sin\phi)/2$。把两条路径的概率相加，得到第二台读到负号的总概率 $\cos^2\phi/2 = \eta(B)^2/4$。
+Erhart 等由四种制备下的计数求出 $\ket{+z}$ 态的误差和扰动，发现两者的乘积可以小于式\eqref{eq:qm-ozawa}右端，而左端三项之和仍满足不等式。
 
 \sectionstar{算符的定义域、边界条件与谱}
 \label{sec:selfadjoint}
-在直线上，式\eqref{eq:momentum-position}用位置波函数的一阶导数表示动量的作用。要让结果仍是态空间中的向量，哪些波包可以求导？若粒子只能沿环运动，还要给出怎样的边界条件？这些条件决定算符的作用和可能的测量读数。
+在直线上，式\eqref{eq:momentum-position}用位置波函数的一阶导数表示动量的作用。有些波包本身平方可积，求导后却得不到态空间中的向量。若粒子沿环运动，还得规定波函数绕一周后怎样接回起点。即使微分表达式相同，边界条件不同，允许的动量读数也会不同。
 
 \subsectionstar{波包与算符的定义域}
 \label{ss:qm-regularity}
@@ -656,7 +674,7 @@ Ozawa 用差算符在联合初态中的均方根定义测量误差 $\epsilon(A)$
 这也是差商 $[\psi(x-a)-\psi(x)]/a$ 在 $a \to 0$ 时按平方可积范数收敛到 $-\psi'$ 的条件，第三章将用这一变化率解释动量怎样生成平移。
 
 \paragraph{矩形波包与动量截断}
-哪些平方可积的态没有平方可积的弱导数？先看整条实线上的矩形波包。它在宽为 $L$ 的区间内振幅处处相同，直接作 Fourier 变换得
+整条实线上的矩形波包在宽为 $L$ 的区间内振幅处处相同，在两端突然降为零。端点的跳跃会影响大动量分量的衰减。直接作 Fourier 变换得
 \begin{subequations}\label{eq:qm-rectangular-packet-fourier}
     \begin{align}
         \psi(x) &=
@@ -714,7 +732,6 @@ Ozawa 用差算符在联合初态中的均方根定义测量误差 $\epsilon(A)$
 
 所以撤墙瞬间的平均动能有限，该态却超出了自由 Hamilton 算符的定义域。\ssecref{ss:qm-spectral-functions}将用能量分布的一阶矩和二阶矩区分这两个条件。
 
-\Needspace{7\baselineskip}
 上面用位置波函数的导数和动量波函数的积分描述了同一个定义域。一般地，换表象时向量、算符和定义域按同一次变换一起改写。
 \begin{definition}{态空间的表象}{qm-representation}
     为态空间 $\HH$ 选定一种表象，就是选定一个容纳分量的具体 Hilbert 空间 $\mathcal K$ 和一个幺正（酉）同构 $U\colon \HH \to \mathcal K$。这意味着 $U$ 是保持内积的线性双射。
@@ -726,7 +743,7 @@ Ozawa 用差算符在联合初态中的均方根定义测量误差 $\epsilon(A)$
 \subsectionstar{边界条件与自伴性}
 \label{ss:qm-boundary-selfadjoint}
 把长为 $L$ 的环在一点展开，用 $0 \le x \le L$ 标记位置。式\eqref{eq:momentum-position}中的一阶导数仍给出动量在区间内部的作用。两端怎样相接，还需写入定义域。
-判断一种边界条件是否给出自伴算符，要先求出它的伴随。
+若把展开的环误当成两端都有硬墙的线段，令波函数在两端都为零，连普通周期边界条件下处处等幅的零动量态都会被排除。要检验动量算符是否自伴，须看它与伴随算符的微分表达式和定义域是否分别相同。
 
 \begin{definition}{算符的伴随}{qm-adjoint}
     对稠密定义的$\op{A}$，若存在$\ket{\eta} \in \HH$使
@@ -744,9 +761,9 @@ $\abs{\mel{\phi}{\op A}{\psi}} \le C_\phi\norm{\psi}$。这时称 $\ket\psi \map
     对稠密定义的 $\op A$，取任意 $\ket\phi,\ket\psi \in \Dom(\op A)$。对称性与自伴性的条件分别为
     \begin{subequations}
         \begin{align}
-            \op A\text{ 对称}\quad &\Longleftrightarrow\quad
+            \op A\text{ 对称} &\Longleftrightarrow
                 \mel{\phi}{\op A}{\psi} = \mel{\psi}{\op A}{\phi}\conj,\\
-            \op A\text{ 自伴}\quad &\Longleftrightarrow\quad
+            \op A\text{ 自伴} &\Longleftrightarrow
                 \op A\text{ 对称且 }\Dom(\op A) = \Dom(\op A\adjoint).
         \end{align}
     \end{subequations}
@@ -754,7 +771,7 @@ $\abs{\mel{\phi}{\op A}{\psi}} \le C_\phi\norm{\psi}$。这时称 $\ket\psi \map
 \end{definition}
 \begin{remark}
     有些物理教材将对称(symmetric)也叫 Hermitian，本书在无穷维情形用“对称”避免混淆。
-    对称性约束已有的本征值为实，却不足以保证完整的自伴谱理论和唯一的幺正时间演化。
+若对称算符有本征值，这些本征值一定是实数。但只知道 Hamilton 算符对称，还不能断定它能唯一确定系统的幺正时间演化。
     若对称算符的闭包自伴，就称原算符本质自伴(essentially self-adjoint)。此时这个闭包是它唯一的自伴扩张。
 \end{remark}
 
@@ -787,7 +804,7 @@ $\abs{\mel{\phi}{\op A}{\psi}} \le C_\phi\norm{\psi}$。这时称 $\ket\psi \map
 \label{ss:qm-spectral-functions}
 自旋的一个出口、环上的一个动量本征值、位置探测器的一组像素，都可以用“读数落在集合 $B$ 内”来描述。
 记相应的投影为 $\op\Pi_A(B)$。全体读数的投影是 $\one$，互不相交的读数集合对应正交投影；
-可数多个这样的集合取并集时，各投影之和作用于任一向量，按范数收敛到并集的投影。这样的投影族称为投影值测度(projection-valued measure, PVM)。
+把任一态矢投影到这些互不相交的集合上，再将所得向量相加，等价于直接投影到并集上。有可数无穷多项时，向量的部分和按范数收敛。这样的投影族称为投影值测度(projection-valued measure, PVM)。
 
 \begin{theorem}{自伴算符的谱定理}{qm-spectral-theorem}
     每个自伴算符 $\op{A}$ 唯一确定实轴上的投影值测度 $\op{\Pi}_A$，使 $\op{A}$ 在其定义域上等于谱积分
@@ -799,7 +816,7 @@ $\abs{\mel{\phi}{\op A}{\psi}} \le C_\phi\norm{\psi}$。这时称 $\ket\psi \map
 若有无限多个这样的本征值，写 $\op A\ket\psi$ 的展开时须有 $\ket\psi \in \Dom(\op A)$，各部分和按向量范数收敛。
 对归一化态 $\ket\psi$，记 $\mu_\psi(B) = \mel{\psi}{\op\Pi_A(B)}{\psi}$，即 Born 规则给出的读数落在 $B$ 内的概率。
 有限维时，对一个给定矩阵，所有单位向量经它作用后的长度都有共同的上界。在无限维空间，一个算符若没有这样的有限上界，就称为无界算符(unbounded operator)。
-此时计算二阶矩可用 $\|\op A\ket\psi\|^2$。若写成矩阵元 $\mel{\psi}{\op A^2}{\psi}$，还要保证能对 $\op A\ket\psi$ 再作用一次 $\op A$。
+只要 $\ket\psi \in \Dom(\op A)$，读数的二阶矩就等于 $\|\op A\ket\psi\|^2$。若写成矩阵元 $\mel{\psi}{\op A^2}{\psi}$，还要保证能对 $\op A\ket\psi$ 再作用一次 $\op A$。
 
 如果把读数 $a$ 换算成 $f(a)$，可以用同一个谱投影构造相应的算符 $f(\op A)$。这个方法称为谱函数演算，适用于定义在 $\op A$ 的谱上的 Borel 可测标量函数 $f$。它也给出了新算符的定义域\cite{teschl-forms}，
 \begin{subequations}\label{eq:qm-spectral-functional-calculus}
@@ -821,12 +838,12 @@ $\abs{\mel{\phi}{\op A}{\psi}} \le C_\phi\norm{\psi}$。这时称 $\ket\psi \map
 再取固定的实数 $a$，其量纲为长度，令 $f(p) = \e^{-\i ap/\hbar}$。$f(\op P)$ 在动量表象中将每个分量乘以 $f(p)$。这个乘数的模处处为 $1$，所以前面的矩形波包也属于 $f(\op P)$ 的定义域。
 若把标量指数的 Taylor 级数逐项改写为 $\op P$ 的幂，一次项就需要 $\op P\ket\psi$，而矩形波包没有平方可积的一阶弱导数。第三章将用这个相位写出空间平移。
 
-有些映射本来就以算符为输入。例如，有限维空间的迹把矩阵映为数，量子信道 $\mathcal E$ 把输入的密度算符映为新的密度算符（\dfnref{dfn:qm-cptp}）。这些映射各有自己的定义。
+遇到作用于算符的映射，不能一概套用谱函数演算。例如，有限维空间的迹把矩阵映为数，量子信道 $\mathcal E$ 把输入的密度算符映为新的密度算符（\dfnref{dfn:qm-cptp}）。它们都有各自的计算规则。
 
 \paragraph{平均能量与能量算符的定义域}
 在谱函数演算中取 $\op A = \op H$，就能解释\ssecref{ss:qm-regularity}的撤墙例子。先取能谱非负的自伴算符 $\op H$，如自由 Hamilton 算符 $\op H_0$。此时 $\mu_\psi$ 是能量读数的概率分布。若一阶矩有限，平均能量为
 \begin{equation}
-    \ave{\op H} = \int_{[0,\infty)} E\,\d\mu_\psi(E)
+    \ave{\op H} = \int_{[0,\infty)} E \d\mu_\psi(E)
         = \norm{\op H^{1/2}\ket\psi}^2 .
     \label{eq:qm-energy-form-mean}
 \end{equation}
@@ -836,7 +853,7 @@ $\abs{\mel{\phi}{\op A}{\psi}} \le C_\phi\norm{\psi}$。这时称 $\ket\psi \map
 \begin{equation}
     \ket\psi \in \Dom(\op H)
         \quad\Longleftrightarrow\quad
-        \int_{[0,\infty)} E^2\,\d\mu_\psi(E) < \infty .
+        \int_{[0,\infty)} E^2 \d\mu_\psi(E) < \infty .
     \label{eq:qm-energy-operator-domain}
 \end{equation}
 在这个域内，$\mel{\psi}{\op H}{\psi}$ 就是 $\ket\psi$ 与 $\op H\ket\psi$ 的内积。

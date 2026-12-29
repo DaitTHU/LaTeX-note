@@ -1,0 +1,172 @@
+% 第 3 至 5 章，实验装置、读数及其比较。图均在印刷大小下绘制。
+\begin{tikzpicture}[>=Latex,color=ink]
+    \label{ramsey-scan}
+    \foreach \base/\delay/\spacing in {1.55/1/1,0/2/0.5}{
+        \begin{scope}[shift={(0,\base)},x=3.9cm,y=.93cm]
+            \foreach \f in {-1,-.5,0,.5,1}{
+                \draw[ink!27,densely dotted] (\f,0) -- (\f,1);}
+            \draw[ink!32,densely dashed] (-1.28,.5) -- (1.28,.5);
+            \draw[->] (-1.28,0) -- (1.33,0);
+            \draw[->] (-1.28,0) node[left] {$0$} -- (-1.28,1.24) node[left] {$P_+$};
+            \node[left] at (-1.28,1) {$1$};
+            \draw[curve,very thick] plot[domain=-1.26:1.26,samples=181] (\x,{(1+cos(360*\delay*\x))/2});
+            \draw[specPlus,thin] (0,1.03) -- (0,1.35) (\spacing,1.03) -- (\spacing,1.35);
+            \draw[specPlus,<->] (0,1.25) -- (\spacing,1.25)
+                node[midway,fill=white,inner sep=1pt] {$\qty{\spacing}{kHz}$};
+            \fill[specPlus] ({.25/\delay},.5) circle[radius=2.2pt];
+            \node[right] at (1.35,.63) {$T = \qty{\delay}{ms}$};
+        \end{scope}}
+    \foreach \f in {-1,-0.5,0,0.5,1}
+        \draw ({3.9*\f},0) -- ++(0,-.07) node[below] {$\f$};
+    \node[below] at (0,-.44) {失谐 $\Delta/(2\pi)\,/\,\unit{kHz}$};
+\end{tikzpicture}
+
+% NH3 取 ApJ 694, 29 (2009) 表 4，ND3 取 Phys. Rev. A 66, 032501 (2002) 图 2。
+% 左图在 23.65 GHz 起算，避免在 TeX 里对很接近的频率做减法。
+\begin{tikzpicture}[>=Latex,color=ink]
+    \label{ammonia-lines}
+    \node at (3.1,2.32) {普通氨的三条吸收线};
+    \spectralBand{0}{6.2}{.44}{.84}
+    \foreach \offset/\j in {.0444955/1,.0726333/2,.2201292/3}{
+        \emissionLine{24.8*\offset}{.44}{.84}{specCyan}
+        \draw[ink!52] ({24.8*\offset},1.30) -- ({24.8*\offset+.33*(2*\j-3)},1.64)
+            node[above,ink,inner sep=1.2pt] {$(\j,\j)$};}
+    \draw[->] (0,.37) -- (6.38,.37);
+    \foreach \offset/\tick in {0/23.65,.05/23.70,.10/23.75,.15/23.80,.20/23.85,.25/23.90}
+        \draw ({24.8*\offset},.37) -- ++(0,-.09) node[below] {$\tick$};
+    \node at (3.1,-.38) {$\nu/\unit{GHz}$};
+    \draw[ink!20] (7,-.34) -- (7,2.42);
+    \begin{scope}[xshift=8cm]
+        \node at (2.92,2.32) {同一组转动量子数 $(1,1)$};
+        \foreach \freqval/\y/\isotope/\tone/\side in {23.6945/1.22/H/specCyan/right,1.589/.44/D/specGold/left}{
+            \spectralBand{0}{5.85}{\y}{.66}
+            \emissionLine{.225*\freqval}{\y}{.66}{\tone}
+            \node[white,\side=8pt] at ({5.85-.225*\freqval},{\y+.33}) {$\chem{N\isotope_3}$};
+            \node[\tone!45!white,\side=38pt] at ({5.85-.225*\freqval},{\y+.33}) {$\nu = \qty{\freqval}{GHz}$};}
+        \draw[->] (0,.37) -- (6.0,.37);
+        \foreach \freq in {0,5,...,25}
+            \draw ({.225*\freq},.37) -- ++(0,-.09) node[below] {$\freq$};
+        \node at (2.92,-.38) {$\nu/\unit{GHz}$};
+    \end{scope}
+\end{tikzpicture}
+
+% NIST SP 821 的 12C16O 基频带 P(7)...P(1), R(0)...R(6)。
+% 以 2114 cm^-1 为横坐标起点，各暗线位置按表，伪彩色示意透过谱。
+\begin{tikzpicture}[>=Latex,color=ink]
+    \label{co-band}
+    \node at (4.35,2.64) {透过一氧化碳的红外光};
+    \shade[left color=specPlus!80,right color=orange!55,middle color=specGold!95]
+        (0,.75) rectangle (8.7,1.79);
+    \foreach \w in {2115.629,2119.681,2123.699,2127.682,2131.632,2135.546,2139.426,
+                    2147.081,2150.856,2154.596,2158.300,2161.968,2165.601,2169.198}{
+        \foreach \lw/\opac in {6/.09,4/.21,2.5/.54,1.4/.94}
+           \draw[specNight,opacity=\opac,line width=\lw pt] ({.15*(\w-2114)},.75) -- ++(0,1.04);}
+    \draw[ink,thick,densely dashed] (4.391,.72) -- (4.391,1.96) node[above,inner sep=1pt] {$2143.3$};
+    \node at (1.91,2.07) {转动能减少};
+    \node at (6.79,2.07) {转动能增加};
+    \draw[->] (0,.63) -- (8.91,.63);
+    \foreach \w in {2120,2130,...,2170}
+        \draw ({.15*(\w-2114)},.63) -- ++(0,-.09) node[below] {$\w$};
+    \node at (4.35,-.20) {波数 $\widetilde\nu/\unit{\per\centi\metre}$};
+    \draw[ink!24] (9.38,-.22) -- (9.38,2.91);
+    \begin{scope}[xshift=10.42cm]
+        \foreach \h/\n in {0/0,1.35/1,2.683/2}
+            \draw[ink,thick] (0,\h) node[left] {$n = \n$} -- (3.16,\h);
+        \draw[specPi,very thick,->] (.51,.03) -- (.51,1.32)
+            node[midway,right=3pt] {$\qty{2143.3}{\per\centi\metre}$};
+        \draw[specPlus,very thick,->] (.51,1.38) -- (.51,2.65)
+            node[midway,right=3pt] {$\qty{2116.8}{\per\centi\metre}$};
+    \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}[>=Latex,color=ink,
+    detector/.style={draw=ink,fill=matrixpale!50,inner sep=4pt},
+    photon/.style={thick,->,specMinus}]
+    \label{heralded-coincidence}
+    \node[detector] (source) at (0,0) {级联光源};
+    \node[detector] (herald) at (0,1.72) {触发探测器};
+    \node[detector] (one) at (2.75,1.72) {探测器 1};
+    \node[detector] (two) at (5,0) {探测器 2};
+    \draw[photon,specPlus] (source) -- node[left] {光子一} (herald);
+    \draw[photon] (source) -- node[below] {光子二} (2.75,0);
+    \draw[photon] (2.75,0) -- (one);
+    \draw[photon] (2.75,0) -- (two);
+    \draw[specPi,very thick,dashed] (2.32,-.43) -- (3.18,.43);
+    \node[specPi] at (3.58,-.39) {分束器};
+    \node[detector] (gate) at (5,1.72) {计时器};
+    \draw[->] (herald) -- ++(0,.84) -| (gate);
+    \draw[->] (one) -- (gate);
+    \draw[->] (two) -- (gate);
+    \draw[ink!30] (6.35,-.57) -- (6.35,2.67);
+    \begin{scope}[xshift=8.25cm]
+        \foreach \t in {.36,1.68,3.00,4.32}
+            \fill[specGold!20] (\t,-.08) rectangle ++(.83,2.26);
+        \foreach \y/\lab in {1.66/触发,.84/探测器 1,0/探测器 2}
+            \draw[ink!60] (0,\y) node[left,ink] {\lab} -- (5.48,\y);
+        \foreach \t in {.36,1.68,3.00,4.32}
+            \draw[specPlus,thick] (\t,1.66) -- ++(0,.41) -- ++(.10,0) -- ++(0,-.41);
+        \foreach \t/\y in {.75/.84,2.11/0,4.71/.84,4.83/0}
+            \draw[specMinus,thick] (\t,\y) -- ++(0,.41) -- ++(.10,0) -- ++(0,-.41);
+        \node at (.78,2.48) {时间窗};
+        \draw[->] (0,-.27) -- (5.48,-.27) node[right] {$t$};
+        \draw[specPi] (4.32,-.08) rectangle ++(.83,1.41);
+        \node[specPi] at (4.74,2.48) {符合};
+    \end{scope}
+\end{tikzpicture}
+
+% 中子自旋旋转。理想等臂，未另加两臂相位差，探测器不分析自旋。
+\begin{tikzpicture}[>=Latex,color=ink]
+    \label{spinor-fringes}
+    \draw[ink,->] (-.5,1.28) node[left] {中子} -- (.46,1.28);
+    \draw[matrixnavy,thick] (.46,1.28) -- (1.52,2.34) -- (3.88,2.34) -- (4.94,1.28);
+    \draw[curve,thick] (.46,1.28) -- (1.52,.22) -- (3.88,.22) -- (4.94,1.28);
+    \fill[ink] (.46,1.28) circle (1.8pt) (4.94,1.28) circle (1.8pt);
+    \filldraw[draw=specMinus,fill=specMinus!7] (1.87,1.85) rectangle (3.53,2.85);
+    \foreach \x in {2.15,2.70,3.25} \draw[specMinus,thick,->] (\x,1.98) -- ++(0,.71);
+    \node[above] at (2.70,2.85) {自旋转过 $\theta$};
+    \node[curve,below] at (2.70,.22) {参考臂};
+    \draw[->] (4.94,1.28) -- (5.60,1.28) node[right,draw=ink,fill=ink!5] {计数};
+    \begin{scope}[xshift=7.65cm,x=1.30cm,y=2.5cm]
+        \draw[->] (0,0) -- (4.46,0) node[right] {$\theta$};
+        \draw[->] (0,0) -- (0,1.25) node[above] {$P$};
+        \foreach \v/\lab in {0/0,1/\pi,2/2\pi,3/3\pi,4/4\pi}{
+            \draw[ink!27,densely dotted] (\v,0) -- (\v,1);
+            \node[below] at (\v,-.035) {$\lab$};}
+        \draw[ink!26,dashed] (0,.5) node[left,ink] {$1/2$} -- (4,.5);
+        \node[left] at (0,1) {$1$};
+        \draw[specMinus,very thick] plot[domain=0:4,samples=121] (\x,{.5+.5*cos(90*\x)});
+        \foreach \x/\y/\lab in {0/1/亮,2/0/暗,4/1/亮}{
+            \fill[specPlus] (\x,\y) circle[radius=2pt];}
+        \node[specPlus,above] at (2,.06) {暗};
+        \node[specPlus,above] at (4,1) {亮};
+    \end{scope}
+\end{tikzpicture}
+
+% 分子束聚焦与失焦，路径只示意两段梯度场的功能，参见 Rabi 等 (1939) 图 1。
+\begin{tikzpicture}[>=Latex,color=ink]
+    \label{rabi-refocus}
+    \foreach \x/\lab/\tone in {1.45/分束/specMinus,3.81/射频场/specPi,6.17/聚焦/specMinus}{
+        \fill[\tone!9] (\x-.81,.10) rectangle ++(1.62,2.04);
+        \node[above,\tone] at (\x,2.14) {\lab};}
+    \node[left] at (0,1.44) {分子源};
+    \draw[curve,very thick,->] (0,1.44) -- (.64,1.696)
+        .. controls (1.18,1.912) and (1.72,1.954) .. (2.26,1.821)
+        -- (5.36,1.059)
+        .. controls (5.90,.926) and (6.44,.968) .. (6.98,1.184) -- (7.62,1.44);
+    \node[right,draw=ink,fill=ink!4] at (7.63,1.44) {探测器};
+    \draw[specPlus,dashed,very thick,->] (3.81,1.44) -- (5.36,1.059)
+         .. controls (5.90,.926) and (6.44,.754) .. (6.98,.538) -- (7.88,.178);
+    \node[curve] at (6.17,1.75) {未跃迁};
+    \draw[curve,->] (6.17,1.50) -- (6.17,1.10);
+    \node[right,specPlus] at (7.85,.17) {已跃迁};
+    \draw[->,specPi,thick] (3.81,2.08) -- (3.81,1.49);
+    \node[right,specPi] at (3.81,1.88) {$\nu$};
+    \begin{scope}[shift={(9.63,0)}]
+        \draw[->] (0,0) -- (4.12,0) node[right] {$B$};
+        \draw[->] (0,0) -- (0,2.28) node[above] {探测器计数};
+        \draw[dashed,ink!45] (1.95,0) -- (1.95,2.03);
+        \draw[specMinus,very thick] plot[domain=0:3.94,samples=101] (\x,{1.91-1.43*exp(-6*(\x-1.95)^2)});
+        \node[above,inner sep=1pt] at (1.95,2.07) {共振};
+        \node[below] at (1.95,0) {$\D E(B) = h\nu$};
+    \end{scope}
+\end{tikzpicture}

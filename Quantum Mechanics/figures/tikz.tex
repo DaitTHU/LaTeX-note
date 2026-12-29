@@ -25,6 +25,30 @@
     radiation/.default=3mm
 }
 
+% 光谱条共用厘米坐标，线心取理论频移或表列波长。
+% 叠加半透明窄线绘制亮芯与光晕，不编码跃迁强度。
+\definecolor{specNight}{HTML}{090F20}
+\definecolor{specSlate}{HTML}{18243A}
+\definecolor{specRed}{HTML}{FF3938}
+\definecolor{specGold}{HTML}{FFC32F}
+\definecolor{specGreen}{HTML}{44F092}
+\definecolor{specCyan}{HTML}{20DBF5}
+\definecolor{specBlue}{HTML}{557AFF}
+\definecolor{specViolet}{HTML}{9675FF}
+\definecolor{specUV}{HTML}{B18AFB}
+\definecolor{specPi}{HTML}{116F73}
+\definecolor{specMinus}{HTML}{365BA2}
+\definecolor{specPlus}{HTML}{AD4934}
+\newcommand*{\spectralBand}[4]{%
+    \shade[top color=specNight,bottom color=specNight,middle color=specSlate]
+        (#1,#3) rectangle (#2,{#3+#4});}
+\newcommand*{\emissionLine}[5][1]{%
+    \begin{scope}[shift={({#2},{#3})}]
+        \foreach \width/\strength in {15/.035,11/.055,8/.09,6/.13,4/.20,2.7/.36,1.65/.92}{
+            \draw[#5,opacity=\strength,line width={#1*\width*1pt}] (0,0) -- (0,#4);}
+        \draw[#5!42!white,line width={#1*.56pt}] (0,0) -- (0,#4);
+    \end{scope}}
+
 % Blackbody models and spectra (Izaak Neutelings, March 2019).
 \tikzstyle{cavity radiation}=[-{Latex[length=2,width=1.5]},red!95!black!50,opacity=0.7,very thin,decorate,
                        decoration={snake,amplitude=0.7,segment length=2,post length=2}]
@@ -120,6 +144,34 @@
 \begin{document}
 
 % 绪论
+% NIST Handbook, Strong Lines of H I / He I，空气中波长，单位 nm。
+% 选取部分可见线，未分辨的精细结构只标一次。
+\begin{tikzpicture}[>=Latex,color=ink]
+    \label{atomic-spectra}
+    \def\airpos#1{((#1)-380)/25}
+    \foreach \yy/\atom in {1.18/氢,0/氦}{
+        \spectralBand{0}{13.2}{\yy}{1.01}
+        \node[left] at (-.16,\yy+.505) {\atom};
+    }
+    \foreach \wave/\tint in {388.90/specViolet,397.01/specViolet,410.17/specViolet,
+        434.05/specBlue,486.13/specCyan,656.28/specRed}{
+        \emissionLine{\airpos{\wave}}{1.18}{1.01}{\tint}
+    }
+    \foreach \wave/\tint in {388.86/specViolet,396.47/specViolet,402.62/specViolet,
+        412.08/specViolet,438.79/specBlue,447.15/specBlue,471.31/specCyan!55!specBlue,
+        492.19/specCyan,501.57/specGreen,504.77/specGreen,587.56/specGold,
+        667.82/specRed,706.52/specRed}{
+        \emissionLine{\airpos{\wave}}{0}{1.01}{\tint}
+    }
+    \foreach \wave in {410.2,434.0,486.1,656.3}{
+        \draw[ink!55] ({\airpos{\wave}},2.19) -- ++(0,.14) node[above,ink] {$\wave$};}
+    \foreach \wave in {447.1,501.6,587.6,667.8}{
+        \draw[ink!55] ({\airpos{\wave}},0) -- ++(0,-.14) node[below,ink] {$\wave$};}
+    \draw[->] (0,-.75) -- (13.39,-.75) node[right] {$\lambda/\unit{nm}$};
+    \foreach \wave in {400,450,...,700}{
+        \draw ({\airpos{\wave}},-.75) -- ++(0,-.12) node[below] {$\wave$};}
+\end{tikzpicture}
+
 \begin{tikzpicture}[scale=1.3,>=Latex,beam/.style={teal!75!black,thick,->}]
     \label{photoelectric-cell}
     \def\gap{3.8} \def\plate{.58} \def\wall{.44} \def\wireY{-1.65}
@@ -128,7 +180,7 @@
     \draw[rounded corners,black!50] (-\wall,-\plate-\wall) rectangle (\gap+\wall,\plate+\wall);
     \foreach \electrode in {K,C}{
         \draw[very thick] ($(\electrode)+(0,-\plate)$) -- ($(\electrode)+(0,\plate)$)
-            node[above] {$\mathrm{\electrode}$};
+            node[above] {$\electrodeLabel{\electrode}$};
     }
     \draw[radiation,shortwave] (\gap/3,\plate+2*\wall) node[right] {$h\nu$} -- (K);
     \draw[beam] (\wall,0) -- node[above] {$\electron^-$} (\gap-\wall,0);
@@ -158,14 +210,14 @@
     \def\gridX{3.5} \def\collectorX{5.1} \def\plate{.68} \def\wall{.46}
     \draw[rounded corners,black!50] (-\wall,-\plate-\wall) rectangle (\collectorX+\wall,\plate+\wall);
     \foreach \pos/\name/\potential in {0/K/0,\gridX/G/U,\collectorX/C/{U-U_{\retarding}}}{
-        \node[above] at (\pos,\plate) {$\mathrm{\name}$};
+        \node[above] at (\pos,\plate) {$\electrodeLabel{\name}$};
         \node[below] at (\pos,-\plate-\wall) {$\potential$};
     }
     \draw[very thick] (0,-\plate) -- (0,\plate);
     \draw[thick,densely dotted] (\gridX,-\plate) -- (\gridX,\plate);
     \draw[very thick] (\collectorX,-\plate) -- (\collectorX,\plate);
     \draw[beam] (\wall,0) -- node[above] {$\electron^-$} (\gridX-\wall,0);
-    \node[below] at (\gridX/2,0) {$\mathrm{Hg}$};
+    \node[below] at (\gridX/2,0) {$\chem{Hg}$};
     \draw[beam] (\gridX+\wall,0) -- (\collectorX-\wall,0);
     \node[draw,circle,inner sep=2pt] (meter) at (\collectorX+3*\wall,0) {A};
     \draw (\collectorX,0) -- (meter.west);
@@ -223,9 +275,11 @@
     \foreach \src/\upper/\lower/\lowerstyle in
         {finala/100/0/empty port,finalb/50/50/occupied port}{
         \draw[beam,->] ($(\src.east)+(0,.12)$) -- ++(.62,.4) -- ++(.46,0)
-            node[right,text=black] {$+z\quad\upper\%$};
+            node[right,text=black] (plus) {$+z$};
+        \node[right] at (plus.east) {$\upper\%$};
         \draw[\lowerstyle] ($(\src.east)+(0,-.12)$) -- ++(.62,-.4) -- ++(.46,0)
-            node[right,text=black] {$-z\quad\lower\%$};
+            node[right,text=black] (minus) {$-z$};
+        \node[right] at (minus.east) {$\lower\%$};
     }
 \end{tikzpicture}
 
@@ -447,16 +501,16 @@
         \draw[curve,thick] (-2.12,.72) -- (2.12,.72);
         \draw[shortwave,thick,dashed] (-2.25,1.16) -- (2.25,1.16);
         \draw[<->] (2.57,.72) -- (2.57,1.16);
-        \node[right] at (2.60,.94) {$2J$};
-        \foreach \level/\value/\parity in {.72/{E_+=E_0-J}/对称,1.16/{E_-=E_0+J}/反对称}
-            \node[right] at (3.22,\level) {$\value$（\parity）};
+        \node[right] at (2.60,.94) {$h\nu_0$};
+        \node[right,curve] at (3.52,.72) {对称态};
+        \node[right,shortwave] at (3.52,1.16) {反对称态};
     \end{scope}
     % 氢三角形的中心是局部原点。整体绕 Ha 与中心的连线转半圈，N 换向，Hb、Hc 换位。
     \draw[ink!35] (4.12,-.52) -- (4.12,-2.55);
     \foreach \center/\heightN/\upperH/\lowerH/\showaxis/\description in {
-        -2.58/-.68/b/c/1/{左阱 $\ket{\leftLabel}$},
+        -2.58/-.68/b/c/1/{左阱 $q < 0$},
         0/0/b/c/0/{四核共面},
-        2.58/.68/b/c/0/{右阱 $\ket{\rightLabel}$},
+        2.58/.68/b/c/0/{右阱 $q > 0$},
         5.98/.68/c/b/1/{左阱构型整体转 $180^\circ$}}{
         \begin{scope}[shift={(\center,-1.43)}]
             \coordinate (N) at (0,\heightN);
@@ -470,8 +524,8 @@
                 \fill[longwave] (0,0) circle[radius=1.3pt];
             \fi
             \foreach \atom/\tag in {Ha/a,Hupper/\upperH,Hlower/\lowerH}
-                \node[fill=white,inner sep=.5pt] at (\atom) {$\mathrm{H_{\tag}}$};
-            \node[fill=white,inner sep=.7pt,text=curve] at (N) {$\mathrm N$};
+                \node[fill=white,inner sep=.5pt] at (\atom) {$\chem{H_{\tag}}$};
+            \node[fill=white,inner sep=.7pt,text=curve] at (N) {$\chem{N}$};
             \node[below] at (0,-.86) {\description};
         \end{scope}
     }
@@ -701,14 +755,69 @@
 \fill[teal!75!black] (0,\momentumScale) circle (1.6pt);
 \end{tikzpicture}
 
-\begin{tikzpicture}[scale=1.3,>=Latex,color=ink,level/.style={ink,thick},signal/.style={teal!75!black,thick},guide/.style={ink!45,densely dashed}]
+\begin{tikzpicture}[>=Latex,color=ink,
+    level/.style={draw=ink!60,line width=.46pt},
+    transition/.style={-{Latex[length=2mm,width=1.45mm]},line width=.9pt,
+        preaction={draw=white,line width=1.7pt}}]
     \label{zeeman-triplet}
-\def\col{2.05} \def\halfwidth{.68} \def\excited{2.2} \def\split{.42}
-\draw[level] (-\col-\halfwidth,0) -- (\col+\halfwidth,0) node[right] {$j_\lo = 0$};
-\foreach \m/\pol in {-1/\sigma^-,0/\pi,1/\sigma^+}{
-    \draw[level] (\m*\col-\halfwidth,\excited+\m*\split) -- ++(2*\halfwidth,0) node[midway,above] {$m_\hi = \m$};
-    \draw[signal,->] (\m*\col,\excited+\m*\split) -- node[right] {$\pol$} (\m*\col,0);
-}
+    % 镉 643.8 nm，按 m_hi - m_lo 分列。磁能差每单位占 0.43 cm。
+    \def\lowerLevel{.52} \def\upperLevel{3.24} \def\step{.43} \def\gap{3.12}
+    \foreach \base/\numlevels/\term/\side in {3.24/2/\termD/\hi,.52/1/\termP/\lo}{
+        \node[left] at (-6.14,\base) {$ {}^1\term_{\numlevels}$};
+        \draw[ink,very thick] (-6.10,\base) -- (-5.38,\base);
+        \foreach \m in {-\numlevels,...,\numlevels}{
+            \draw[ink!32] (-5.38,\base) -- (-4.34,\base+\m*\step);
+            \draw[level] (-4.34,\base+\m*\step) -- (4.34,\base+\m*\step);
+            \node[right] at (4.42,\base+\m*\step) {$m_{\side} = \ifnum\m>0 +\fi\m$};
+        }
+    }
+    \node at (-5.76,4.64) {$B = 0$};
+    \node at (0,4.64) {$B > 0$};
+    \draw[ink!35] (-4.34,4.64) -- (-.75,4.64) (.75,4.64) -- (4.34,4.64);
+    \foreach \q/\channel/\tint in {-1/\sigma^-/specMinus,0/\pi/specPi,1/\sigma^+/specPlus}{
+        \foreach \m in {-1,0,1}{
+            \pgfmathsetmacro{\xx}{\gap*\q+.56*\m}
+            \draw[transition,\tint] (\xx,{\upperLevel+(\m+\q)*\step}) -- (\xx,\lowerLevel+\m*\step);
+            \fill[\tint] (\xx,{\upperLevel+(\m+\q)*\step}) circle (1.35pt);
+        }
+        \draw[\tint,line width=.6pt] (\gap*\q-.79,-.12) -- ++(0,-.13) -- ++(1.58,0) -- ++(0,.13);
+        \node[text=\tint] at (\gap*\q,-.54) {$\channel$};
+    }
+    \spectralBand{-4.68}{4.68}{-1.50}{.67}
+    \spectralBand{-4.68}{4.68}{-2.19}{.50}
+    \node[left] at (-4.82,-1.165) {$B > 0$};
+    \node[left] at (-4.82,-1.94) {$B = 0$};
+    \emissionLine{0}{-2.19}{.50}{specRed}
+    \foreach \q/\lab in {-1/{\nu_0 - \nuB},0/{\nu_0},1/{\nu_0 + \nuB}}{
+        \emissionLine{\gap*\q}{-1.50}{.67}{specRed}
+        \draw[ink!65] (\gap*\q,-2.24) -- ++(0,-.13) node[below,ink] {$\lab$};
+    }
+    \draw[->] (-4.68,-2.24) -- (4.95,-2.24) node[right] {$\nu$};
+\end{tikzpicture}
+
+\begin{tikzpicture}[>=Latex,color=ink]
+    \label{zeeman-comparison}
+    % 各行分别减去本线的零场频率。三行采用同一频移标度。
+    \foreach \yy/\species/\wavelength in
+        {4.24/{\chem{Cd}}/643.8,2.12/{\chem{Na}\ \sodiumD_1}/589.6,0/{\chem{Na}\ \sodiumD_2}/589.0}{
+        \spectralBand{-6}{6}{\yy}{.86}
+        \node[left] at (-6.14,\yy+.64) {$\species$};
+        \node[left] at (-6.14,\yy+.20) {$\wavelength\,\unit{nm}$};
+        \draw[white!42!specNight,densely dashed] (0,\yy+.04) -- (0,\yy+.82);
+    }
+    % 每个横坐标步长对应三分之一个正常间距。
+    \foreach \yy/\tint/\lines in {
+        4.24/specRed/{-3/-1/\sigma^-/specMinus,0/0/\pi/specPi,3/1/\sigma^+/specPlus},
+        2.12/specGold/{-4/{-4/3}/\sigma^-/specMinus,-2/{-2/3}/\pi/specPi,2/{2/3}/\pi/specPi,4/{4/3}/\sigma^+/specPlus},
+        0/specGold/{-5/{-5/3}/\sigma^-/specMinus,-3/-1/\sigma^-/specMinus,-1/{-1/3}/\pi/specPi,1/{1/3}/\pi/specPi,3/1/\sigma^+/specPlus,5/{5/3}/\sigma^+/specPlus}}{
+        \foreach \xpos/\lab/\channel/\tone in \lines{
+            \emissionLine{\xpos}{\yy}{.86}{\tint}
+            \node[text=\tone] at (\xpos,\yy+1.14) {$\channel$};
+            \node at (\xpos,\yy-.30) {$\lab$};
+        }
+    }
+    \draw[->,ink!70] (-6,-.72) -- (6,-.72);
+    \node[fill=white,inner xsep=8pt] at (0,-.72) {频移 $(\nu - \nu_0)/\nuB$};
 \end{tikzpicture}
 
 \begin{tikzpicture}[x=.55cm,y=-.55cm,/pgfplots/colormap name=matrix sequential]
@@ -752,8 +861,8 @@
 \begin{tikzpicture}[>=Latex,color=ink,level/.style={ink,thick},signal/.style={teal!75!black,thick},guide/.style={ink!45,densely dashed}]
     \label{hydrogen-levels}
 \def\binding{5.4} \def\column{1.45} \def\halfline{.52}
-\foreach \ell/\orb in {0/s,1/p,2/d,3/f}{
-    \node at (\ell*\column,.42) {$\mathrm{\orb}$};
+\foreach \ell/\orb in {0/\orbitalS,1/\orbitalP,2/\orbitalD,3/\orbitalF}{
+    \node at (\ell*\column,.42) {$\orb$};
     \foreach \n in {1,...,4}{\ifnum\n>\ell
         \draw[level] (\ell*\column-\halfline,-\binding/\n^2) -- ++(2*\halfline,0);
     \fi}
@@ -767,35 +876,50 @@
 }
 \end{tikzpicture}
 
-\begin{tikzpicture}[scale=1.1,>=Latex,color=ink,level/.style={ink,thick},signal/.style={teal!75!black,thick},guide/.style={ink!45,densely dashed}]
+\begin{tikzpicture}[>=Latex,color=ink]
     \label{balmer-lines}
-\def\rydberg{0.0109678} \def\start{350} \def\stop{680} \def\axiswidth{10}
-\def\lineheight{.72} \def\stripheight{1.15}
-\pgfmathdeclarefunction{pos}{1}{\pgfmathparse{(#1-\start)*\axiswidth/(\stop-\start)}}
-\fill[ink!6] (0,0) rectangle (\axiswidth,\stripheight);
-\foreach \n in {3,...,14}{
-    \pgfmathsetmacro{\wave}{1/(\rydberg*(1/4-1/\n^2))}
-    \colorlet{linecolor}{violet!75!black}
-    \ifnum\n=3 \colorlet{linecolor}{balmerAlpha}\fi
-    \ifnum\n=4 \colorlet{linecolor}{balmerBeta}\fi
-    \ifnum\n=5 \colorlet{linecolor}{blue!70!black}\fi
-    \draw[linecolor,thick] ({pos(\wave)},0) -- ++(0,\lineheight);
-    \ifnum\n<7 \node[above] at ({pos(\wave)},\lineheight) {$\n$};\fi
-}
-\draw[guide] ({pos(4/\rydberg)},0) -- ++(0,\stripheight) node[above,ink] {$n_\initial \to \infty$};
-\draw[->] (0,0) -- (\axiswidth,0) node[right] {$\lambda/\unit{nm}$};
-\foreach \tick in {400,450,...,650}\draw ({pos(\tick)},0) -- ++(0,-.09) node[below] {$\tick$};
+    % 真空波长按 R_M = R_inf/(1 + m_e/M) 计算，避免 PGF 定点数先求极小波数再取倒数。
+    \def\balpos#1{((#1)-350)/25}
+    \spectralBand{0}{13.2}{0}{1.05}
+    \foreach \wave/\tint/\numberlab in {656.4696/specRed/3,486.2738/specCyan/4,434.1730/specBlue/5,410.2935/specViolet/6}{
+        \emissionLine{\balpos{\wave}}{0}{1.05}{\tint}
+        \node[above] at ({\balpos{\wave}},1.05) {$\numberlab$};
+    }
+    \foreach \wave in {397.1236,389.0190,383.6511,379.9014,377.1739,375.1255,373.5467,372.3034,
+            371.3063,370.4943,369.8240,369.2642,368.7917,368.3892,368.0436,367.7445,367.4840,367.2557}{
+        \emissionLine[.46]{\balpos{\wave}}{0}{1.05}{specUV}
+    }
+    \draw[densely dashed,white] ({\balpos{364.7053}},0) -- ++(0,1.05);
+    \node[above] at ({\balpos{364.7053}},1.05) {$n_\initial \to \infty$};
+    \draw[->] (0,-.07) -- (13.39,-.07) node[right] {$\lambda/\unit{nm}$};
+    \foreach \wave in {350,400,...,600}{
+        \draw ({\balpos{\wave}},-.07) -- ++(0,-.12) node[below] {$\wave$};}
+    \draw ({\balpos{650}},-.07) -- ++(0,-.12) node[below left,xshift=4pt] {$650$};
+    % 单独放大 n = 3 → 2，氘与氕的线心分别为 656.2910 和 656.4696 nm。
+    \draw[white,thin] ({\balpos{656.4696}-.18},.04) rectangle ++(.36,.97);
+    \draw[ink!45] ({\balpos{656.4696}-.18},0) -- ++(.13,-.85) -- (4.20,-.85) -- (4.20,-1.30)
+        ({\balpos{656.4696}+.18},0) -- (13.2,-1.30);
+    \node[align=left,anchor=west] at (.10,-1.77) {$n_\initial = 3 \to 2$\\同位素位移};
+    \spectralBand{4.20}{13.20}{-2.22}{.92}
+    \def\zoompos#1{4.20+25*((#1)-656.20)}
+    \foreach \wave/\isotope in {656.2910/氘,656.4696/氕}{
+        \emissionLine{\zoompos{\wave}}{-2.22}{.92}{specRed}
+        \node[white,left] at ({\zoompos{\wave}-.13},-1.76) {\isotope};
+    }
+    \draw[->] (4.20,-2.29) -- (13.39,-2.29) node[right] {$\lambda/\unit{nm}$};
+    \foreach \wave in {656.2,656.3,656.4,656.5}{
+        \draw ({\zoompos{\wave}},-2.29) -- ++(0,-.12) node[below] {$\wave$};}
 \end{tikzpicture}
 
 % 第 8 章
 \begin{tikzpicture}[scale=1.2,color=ink,amplitude/.style={-{Latex[length=2mm]},line width=1pt,draw=amplitude}]
     \label{transition-phasors}
-    \node[anchor=west] at (-.03,2.20) {$\Delta E = 0$};
+    \node[anchor=west] at (-.03,2.20) {$\D E = 0$};
     \foreach \step in {0,...,5}{
         \draw[amplitude] (.72*\step,1.79) -- ++(.72,0);
     }
     \node[anchor=west] at (-.03,1.32)
-        {$\bigabs{\sum_j\Delta c_j} = 6\abs{\Delta c_1}$};
+        {$\bigabs{\sum_j\D c_j} = 6\abs{\D c_1}$};
 
     \coordinate (start) at (.38,.34);
     \coordinate (tip) at (start);
@@ -803,8 +927,34 @@
         \draw[amplitude] (tip) -- ++(\angle:.69) coordinate (tip);
     }
     \fill[ink] (start) circle (1.3pt);
-    \node[anchor=west] at (1.66,.16) {$|\Delta E|t/\hbar = 2\pi$};
-    \node[anchor=west] at (1.66,-.46) {$\sum_j\Delta c_j = 0$};
+    \node[anchor=west] at (1.66,.16) {$|\D E|t/\hbar = 2\pi$};
+    \node[anchor=west] at (1.66,-.46) {$\sum_j\D c_j = 0$};
+\end{tikzpicture}
+
+\begin{tikzpicture}[>=Latex,color=ink]
+    \label{lifetime-line}
+    % 取 u = (omega - omega_eg)/Gamma，谱带按与曲线相同的 Lorentz 线形着色。
+    \def\gammaX{2.2}
+    \def\peak{2.90}
+    \fill[specPi!8] (-5.5,0) -- plot[domain=-2.5:2.5,samples=121]
+        ({\gammaX*\x},{\peak/(1+4*\x*\x)}) -- (5.5,0) -- cycle;
+    \draw[specPi,very thick] plot[domain=-2.5:2.5,samples=121]
+        ({\gammaX*\x},{\peak/(1+4*\x*\x)});
+    \draw[->] (-5.50,0) -- (-5.50,3.20) node[right] {$I/I_{\max}$};
+    \foreach \yy/\tick in {1/1,.5/{1/2}}{
+        \draw[ink!45,densely dashed] (-5.50,{\peak*\yy}) node[left,ink] {$\tick$} -- (0,{\peak*\yy});}
+    \draw[ink!55,densely dashed] (0,0) -- (0,\peak);
+    \foreach \sgn in {-1,1}{
+        \draw[ink!60,densely dashed] (\sgn*1.1,0) -- ++(0,1.45);
+        \fill[specPi] (\sgn*1.1,1.45) circle (1.6pt);}
+    \draw[<->,ink] (-1.08,1.45) -- (1.08,1.45) node[midway,fill=specPi!8] {$\Gamma$};
+    \fill[specNight] (-5.5,-.57) rectangle (5.5,0);
+    \foreach \i in {-110,...,110}{
+        \pgfmathsetmacro{\weight}{100/(1+(\i/22)^2)}
+        \fill[specCyan!\weight!specNight] ({.05*\i-.026},-.57) rectangle ++(.052,.57);}
+    \draw[->] (-5.52,-.63) -- (5.74,-.63) node[right] {$\omega - \omega_{\excitedstate\groundstate}$};
+    \foreach \tick/\lab in {-2/{-2\Gamma},-1/{-\Gamma},-.5/{-\Gamma/2},0/0,.5/{\Gamma/2},1/\Gamma,2/{2\Gamma}}{
+        \draw (\gammaX*\tick,-.63) -- ++(0,-.11) node[below] {$\lab$};}
 \end{tikzpicture}
 
 % 第 9 章
@@ -911,7 +1061,7 @@
 \begin{tikzpicture}[scale=1.25,>=Latex,station/.style={draw,fill=blue!8,minimum width=1.5cm},detector/.style={draw,rounded corners,fill=black!8}]
     \label{bell-pair}
     \def\arm{2.5} \def\readout{1.7} \def\split{0.65}
-    \node[draw,circle,fill=orange!20] (source) at (0,0) {$\mathrm{S}$};
+    \node[draw,circle,fill=orange!20] (source) at (0,0) {$\sourceLabel$};
     \foreach \side/\name/\settings in {-1/Alice/{a,a'},1/Bob/{b,b'}}{
         \node[station,label=above:\name] (analyzer) at (\side*\arm,0) {$\settings$};
         \draw[->,thick] (source) -- (analyzer);
@@ -932,7 +1082,7 @@
 \draw[->,thick] (-\beamlength,0) -- node[above] {$j_{\rm in}$} (0,0);
 \draw[signal,->] (0,0) -- (\angleout:\distance);
 \draw[ink,very thick] (\angleout-\aperture:\distance) arc[start angle=\angleout-\aperture,end angle=\angleout+\aperture,radius=\distance];
-\node[right] at (\angleout:\distance) {$\Delta\Omega$};
+\node[right] at (\angleout:\distance) {$\D\Omega$};
 \draw (0:\distance/3) arc[start angle=0,end angle=\angleout,radius=\distance/3];
 \node at (\angleout/2:\distance/2.3) {$\theta$}; \fill (0,0) circle (2.4pt);
 \end{tikzpicture}
@@ -1011,8 +1161,24 @@
     \draw[radiation=4.5mm,longwave] (mw) -- (drive);
     \node[below=\driveGap cm of drive] (decay) {$2\orbitalP \to 1\orbitalS$};
     \draw[->] (drive) -- (decay);
-    \node[right=\drift cm of decay] (uv) {$\upgamma_{\mathrm{UV}}$};
+    \node[right=\drift cm of decay] (uv) {$\upgamma_{\ultraviolet}$};
     \draw[radiation,shortwave] (decay) -- (uv);
+\end{tikzpicture}
+
+\begin{tikzpicture}[>=Latex,color=ink]
+    \label{lyman-doublet}
+    % 零场 Lyman alpha，以低频线为原点，1 cm 对应 1.5 GHz。
+    \def\fsGap{10.94928/1.5}
+    \spectralBand{-2.0}{9.35}{0}{.90}
+    \foreach \xx/\jj in {0/{1/2},\fsGap/{3/2}}{
+        \emissionLine{\xx}{0}{.9}{specUV}
+        \node[above] at ({\xx},.92) {$2\orbitalP_{\jj} \to 1\orbitalS_{1/2}$};
+    }
+    \draw[<->,white] (.09,.45) -- ({\fsGap-.09},.45);
+    \node[white,fill=specSlate,inner sep=3pt] at ({.5*\fsGap},.45) {$\qty{10.95}{GHz}$};
+    \draw[->] (-2,-.07) -- (9.53,-.07) node[right] {$(\nu - \nu_{1/2})/\unit{GHz}$};
+    \foreach \tick in {-2,0,...,12}
+        \draw ({\tick/1.5},-.07) -- ++(0,-.1) node[below] {$\tick$};
 \end{tikzpicture}
 
 % 黑体辐射补充图
@@ -1605,7 +1771,6 @@
 \begin{tikzpicture}
     \label{blackbody-colors}
 
-  \def\tick#1#2{\draw[thick] (#1+.08) --++ (0,-.16) node[below=-2pt] {\strut #2};}
   \def\ticka#1#2{\draw[thick] (#1+.08) --++ (0,-.16) node[above=2pt] {\strut #2};}
 
   %   i  TEMPERATURE  RGB COLOR
@@ -1628,16 +1793,9 @@
 
   \shade[shading=blackbody,shading angle=-90] (0,0) rectangle (10,1);
   \draw[->,thick] (-0.2,0) -- (10.8,0) node[right] {$T/\unit{K}$};
-  \tick{0,0}{ 900}
-  \tick{10/11*1,0}{1000}
-  \tick{10/11*2,0}{2000}
-  \tick{10/11*3,0}{3000}
-  \tick{10/11*4,0}{4000}
-  \tick{10/11*5,0}{5000}
-  \tick{10/11*6.5,0}{6500}
-  \tick{10/11*8,0}{8000}
-  \tick{10/11*10,0}{10000\,\,}
-  \tick{10,0}{\,40000}
+  \foreach \pos/\temp in {0/900,1/1000,2/2000,3/3000,4/4000,5/5000,6.5/6500,8/8000,10/10000,11/40000} {
+    \draw[thick] (10/11*\pos,.08) -- ++(0,-.16) node[below,font=\small,inner sep=1pt] {\temp};
+  }
 
   % EXAMPLES
   \ticka{10/11*1.0,1}{\strut lava}
@@ -1669,4 +1827,9 @@
     \draw[->] (d.east) -- (both.west);
 \end{tikzpicture}
 
+\input{qm-experiments-00.tex}
+\input{qm-experiments-03.tex}
+
+\input{qm-experiments-07.tex}
+\input{qm-experiments-11.tex}
 \end{document}

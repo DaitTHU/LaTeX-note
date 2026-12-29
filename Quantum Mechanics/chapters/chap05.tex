@@ -3,13 +3,11 @@
 
 \section{连续对称性与守恒量}
 
-谐振子每升高一级，振动能量就增加一份 $\hbar\omega$。原子束通过磁场时也出现离散的读数，但这次读数还取决于磁体朝向。
-要把沿 $z$ 轴的测量与转过一个角度后的测量联系起来，先要知道怎样转动一个量子态。
-空间波函数对无穷小旋转的响应给出轨道角动量；体系的旋转对称性决定相应分量是否守恒。
+在 Stern--Gerlach 实验中，固定分析器，改变自旋制备方向与分析器轴线的夹角，两个出口的计数比例就会随之改变。要算出这个比例，先得知道制备装置转过给定角度后，入射态怎样改变。
 
-把一个无自旋粒子的制备绕 $z$ 轴转过小角度 $\epsilon$，探测器的位置固定。
-转动后在方位角 $\phi$ 读到的振幅，等于原来在 $\phi - \epsilon$ 处的振幅。
-记转动后的态为 $\ket{\psi_\epsilon} = \op U(\epsilon)\ket\psi$。暂时省略半径和极角，对它的位置振幅作一阶展开，
+先看无自旋粒子。波包在空间中怎样转动是已知的，由此可以求出作用在态上的旋转算符。把制备波包的装置绕 $z$ 轴转过小角度 $\epsilon$，探测器的位置固定。
+转动后，方位角 $\phi$ 处的波函数就等于转动前 $\phi - \epsilon$ 处的波函数。
+记转动后的态为 $\ket{\psi_\epsilon} = \op U(\epsilon)\ket\psi$。暂时省略半径和极角，对位置振幅作一阶展开，
 \begin{equation}
     \psi_\epsilon(\phi) = \psi(\phi - \epsilon)
         = \psi(\phi) - \epsilon\,\p_\phi\psi(\phi) + \bigo(\epsilon^2).
@@ -31,10 +29,12 @@
     \implies [\op G,\op H] = 0
     \implies \dd t\ave{\op G} = 0 .
 \end{equation}
-这个对称性还使演化保持 $\op{G}$ 的各个谱子空间，因而 $\op{G}$ 的整个测量概率分布守恒。
+若初态在 $\op G$ 的某个本征子空间中，演化后它仍留在这个子空间。更一般地，对任意初态，测得 $G$ 落在任一给定区间内的概率都不随时间改变。
 若生成元本身含时，正确条件是$\p_t\op{G} + (\i/\hbar)[\op{H},\op{G}] = 0$。
 
 \paragraph{从 Weyl 关系求正则对易子}
+给波包一个动量增量 $\hbar\bm b$，各个平面波的波矢就都增加 $\bm b$，相当于给位置振幅乘上 $\e^{\i\bm b\cdot\bm r}$。这个相位因子随位置变化，因此在平移波包之前或之后乘上它，结果会有差别。
+
 式\eqref{eq:qm-translation-generator}给出一维平移的相位。推广到三维，令 $\op T(\bm a) = \exp(-\i\bm a \cdot \opbm P/\hbar)$，再令 $\op W(\bm b) = \exp(\i\bm b \cdot \opbm X)$，其中 $\bm b$ 的量纲是长度的倒数。
 在位置表象中，$\op T(\bm a)$ 将波包整体平移位移 $\bm a$，$\op W(\bm b)$ 在各位置乘以 $\e^{\i\bm b\cdot\bm r}$。
 先平移再乘相位，与先乘相位再平移，分别给出 $\e^{\i\bm b\cdot\bm r}\psi(\bm r - \bm a)$ 和 $\e^{\i\bm b\cdot(\bm r-\bm a)}\psi(\bm r-\bm a)$。
@@ -50,7 +50,7 @@
 \begin{equation}\label{eq:qm-translated-position}
     \op T(\bm a)\adjoint\opbm X \op T(\bm a) = \opbm X + \bm a\,\one .
 \end{equation}
-这也给出如何用平移前的态求平移后的位置均值，对左边的算符在原态上求期望即可（\dfnref{dfn:qm-pictures}）。
+在原态上取期望，可知平移后的位置均值等于原来的均值加上 $\bm a$（\dfnref{dfn:qm-pictures}）。
 再在 $\bm a = \bm 0$ 处对 $a_j$ 求导，左边第 $i$ 个分量给出 $-(\i/\hbar)[\op X_i,\op P_j]\ket\psi$，右边给出 $\delta_{ij}\ket\psi$。这就在共同定义域上得到三维的正则对易关系
 \begin{equation}
     [\op X_i,\op P_j] = \i\hbar\delta_{ij}\one.
@@ -59,7 +59,9 @@
 
 若体系沿某方向平移时 Hamilton 算符不变，该方向的动量分量便守恒。
 
-绕 $\bm n$ 轴旋转用 $\op R(\bm n,\theta) = \exp(-\i\theta\bm n \cdot \opbm J/\hbar)$ 表示。旋转生成元的各分量满足
+回到原子束。把轨道和自旋一起转动时，生成元要同时改变空间波函数和自旋分量。两次转动若绕不同的轴，交换顺序通常会改变结果。例如，先把 $+z$ 绕 $x$ 轴转 $90^\circ$，再绕 $y$ 轴转 $90^\circ$，结果指向 $-y$。交换顺序则指向 $+x$。
+
+把三个坐标轴对应的生成元合记为 $\opbm J$。绕单位矢量 $\bm n$ 旋转用 $\op R(\bm n,\theta) = \exp(-\i\theta\bm n \cdot \opbm J/\hbar)$ 表示。旋转生成元的各分量满足
 \begin{equation}
     [\op{J}_i,\op{J}_j] = \i\hbar\epsilon_{ijk}\op{J}_k.
     \label{eq:Jalgebra}
@@ -84,16 +86,17 @@
 
 \section{角动量谱}
 
-知道角动量产生旋转以后，可以回到束流实验：给定角动量的大小，沿一个选定的轴究竟能分出几束？
-确定束数要找出在同一大小下有哪些允许的投影。为此先找能同时有确定值的两个量，再考察怎样从一个投影态走到另一个。
+在 Stern--Gerlach 实验中，基态银原子束沿磁场梯度分成两束。对磁矩正比于角动量的原子，沿 $z$ 轴能分辨的束数取决于角动量的 $z$ 分量有几个允许值。要在给定角动量大小时列出这些值，先要证明这两个量可以同时确定。
 
 角动量(angular momentum)算符 $\opbm{J}$ 的平方是标量算符 $\opbm{J}^2 = \op{J}_x^2 + \op{J}_y^2 + \op{J}_z^2$。由式\eqref{eq:Jalgebra}，
 \begin{equation}
     [\opbm{J}^2,\op{J}_i]
     = \sum_k\bigp{\op{J}_k[\op{J}_k,\op{J}_i] + [\op{J}_k,\op{J}_i]\op{J}_k} = 0,
 \end{equation}
-因为反对称的$\epsilon_{kil}$与关于$k,l$对称的算符组合缩并为零。
+最后一步把 $[\op J_k,\op J_i]$ 换成 $\i\hbar\epsilon_{kil}\op J_l$。互换 $k,l$ 时，$\epsilon_{kil}$ 变号，而 $\op J_k\op J_l + \op J_l\op J_k$ 不变，故求和时各项两两抵消。
 在每个有限维角动量多重态中，由\thmref{thm:qm-compatible}可选用 $\opbm J^2$ 和 $\op J_z$ 的共同本征基。每个基矢都可以用这两个量的确定读数来标记。
+
+在谐振子问题中，产生算符与 $\op N$ 的对易子正比于产生算符本身，因而它能把 $n$ 提高一级。要逐级改变角动量的投影，可以寻找与 $\op J_z$ 有类似对易关系的算符。这里 $[\op J_z,\op J_x] = \i\hbar\op J_y$，$[\op J_z,\op J_y] = -\i\hbar\op J_x$，两者各自都做不到。取 $\op J_x \pm \i\op J_y$，对易的结果就正比于原来的组合。
 
 \begin{definition}{角动量量子数与升降算符}{qm-angular-labels}
     用无量纲数$\lambda,m$暂记共同本征值：
@@ -149,7 +152,7 @@ $\lambda - m(m \pm 1)$最终会变负，因此升降链必须在两端终止。
 由于$a \geq b$，第二个因子为正，故$b = -a$。
 记$a = j \geq 0$，便有$\lambda = j(j + 1)$。
 从 $-j$ 升到 $j$ 共走 $2j$ 步，每步使 $m$ 增加一，故 $2j$ 必为非负整数。
-所得各态的线性组合在三个角动量分量作用下仍留在这条升降链内；不可约性保证这条链已给出整个多重态。
+对这些态的任意线性组合，作用 $\op J_z$ 或 $\op J_\pm$，结果仍可用这些态表示。它们张成的子空间因此在三个角动量分量的作用下都保持不变。由不可约性，这就是整个多重态。
 \end{proof}
 
 \begin{corollary}
@@ -168,16 +171,35 @@ $\lambda - m(m \pm 1)$最终会变负，因此升降链必须在两端终止。
     \label{fig:qm-angular-momentum-matrices}
 \end{figure}
 
-普通三维位置自由度的轨道角动量(orbital angular momentum)只有整数$\ell$，
-因为标量位置态上的$2\pi$旋转为恒等。单电子轨道用小写正体字母 $\orbitalS,\orbitalP,\orbitalD,\orbitalF$ 依次标记 $\ell = 0,1,2,3$。
-自旋量子数 $s$ 可以是半整数。
-自旋$1/2$的$2\pi$旋转给出$-\one$；若只旋转干涉仪的一条支路，这个相对符号可以被读出。
+把一个标量波函数绕任意轴转一整圈，波函数处处恢复原值。因此轨道角动量(orbital angular momentum)的量子数 $\ell$ 只能是整数。单电子轨道用小写正体字母 $\orbitalS,\orbitalP,\orbitalD,\orbitalF$ 依次标记 $\ell = 0,1,2,3$。
+
+\paragraph{转一圈与转两圈}
+只用自旋分析器，转过 $2\pi$ 后各出口的概率都恢复了原值。要检验态矢是否变了符号，可以让它和未经转动的态干涉。1975 年，\href{https://doi.org/10.1016/0375-9601(75)90798-7}{Rauch 等人}把慢中子束相干地分成两路，用磁场控制自旋的相对转角。干涉计数随转角振荡，周期为 $4\pi$。
+\begin{figure}[htbp]
+    \centering\tikzfigure{spinor-fringes}
+    \caption{中子干涉仪的两条路径与理想计数曲线。磁场使一路的自旋相对另一路转过 $\theta$。选取零场时两路相长的出口，转一圈变暗，转两圈重新变亮。}
+    \label{fig:qm-spinor}
+\end{figure}
+
+中子的自旋量子数是 $1/2$。取磁场为 $z$ 轴方向，转角 $\theta$ 使两种自旋分量分别乘以 $\e^{\mp\i\theta/2}$。转过 $2\pi$ 时二者都乘以 $-1$。这个负号对单独一路是整体相位，对两路却是 $\pi$ 的相位差。图\ref{fig:qm-spinor}中，若分束、合束都平衡，每种自旋分量在所选出口的概率都是
+\[
+    P = \bigg|\frac{1 + \e^{\mp\i\theta/2}}{2}\bigg|^2
+      = \frac{1 + \cos(\theta/2)}{2} .
+\]
+因此即使用未偏振的中子束，也能看到同样的周期。
 
 在图\ref{fig:angular-projection}所示的 $\opbm{L}^2,\op{L}_z$ 共同本征态中，横向分量仍有量子涨落。
 \begin{figure}[htbp]
     \centering\tikzfigure{angular-projection}
     \caption{$\ell = 2$ 时球半径为 $\sqrt{6}\hbar$，五条纬圈的高度对应五个 $\op{L}_z$ 本征值。点线标出 $m = 1$ 态的轴向投影，其读数为 $m\hbar = \hbar$。}\label{fig:angular-projection}
 \end{figure}
+
+\begin{example}{旋转对称体系的基态}{qm-rotational-ground-multiplet}
+    某体系的 Hamilton 算符在任意空间旋转下不变。若基态有确定的总角动量量子数 $j$，这个对称性对其简并度有何要求？仅凭旋转对称性能否确定 $j$？
+    \begin{solution}
+    同一 $j$ 多重态内的 $m = -j,\ldots,j$ 能量相同，故基态至少有 $2j + 1$ 个线性无关的态。哪个 $j$ 多重态能量最低，取决于具体的 Hamilton 算符、粒子统计和边界条件。
+    \end{solution}
+\end{example}
 
 \subsection{轨道角动量的方向波函数}
 \label{ss:qm-spherical-harmonics}
@@ -231,14 +253,16 @@ $\lambda - m(m \pm 1)$最终会变负，因此升降链必须在两端终止。
     P_\ell(x) = \frac{1}{2^\ell\ell!}\dd[\ell]{x}(x^2 - 1)^\ell .
 \end{equation}
 负投影的方向振幅满足 $Y_{\ell,-m} = (-1)^m Y_{\ell m}\conj$。
-沿整个方位角积分得到 $2\pi\delta_{mm'}$；固定 $m$ 后，极角积分给出不同 $\ell$ 的正交性。两者合起来有
-\begin{equation}
-    \int_{S^2}Y_{\ell m}\conj Y_{\ell' m'}\d\Omega = \delta_{\ell\ell'}\delta_{mm'}.
+在单位球面 $S^2$ 上，两方向波函数的内积取立体角测度 $\d\Omega = \sin\theta \d\theta \d\phi$。沿方位角积分得到 $2\pi\delta_{mm'}$，固定 $m$ 后，极角积分给出不同 $\ell$ 的正交性。因此
+\begin{equation}\label{eq:qm-spherical-harmonic-inner-product}
+    \inp{Y_{\ell m}}{Y_{\ell' m'}}_{S^2}
+    = \int_{S^2}Y_{\ell m}\conj Y_{\ell' m'}\d\Omega
+    = \delta_{\ell\ell'}\delta_{mm'}.
 \end{equation}
 
 \begin{example}{轨道角动量的联合测量}{qm-cartesian-angular-readout}
     一个无自旋粒子的归一化波函数为 $\psi(\bm r) = x^2 f(r)$，其中 $r = \abs{\bm r}$。同时测量 $\opbm L^2$ 和 $\op L_z$ 会得到哪几对读数，各有多大概率？若只保留测得 $L_z = 0$ 的粒子，再测得 $L^2 = 6\hbar^2$ 的概率是多少？
-    \par\smallskip\textbf{解}\quad
+    \begin{solution}
     把 $r^2$ 并入径向因子，角向因子便是 $(x/r)^2 = \sin^2\theta\cos^2\phi$。把 $\cos^2\phi$ 拆成 $(1 + \cos 2\phi)/2$，只会出现 $m = 0,\pm2$。其中与 $\phi$ 无关的部分还要按 $\ell$ 分开。用 $P_2(u) = (3u^2 - 1)/2$ 可得
     \[
         \sin^2\theta\cos^2\phi
@@ -251,10 +275,11 @@ $\lambda - m(m \pm 1)$最终会变负，因此升降链必须在两端终止。
     \]
     因此 $(L^2,L_z) = (0,0)$ 的概率为 $5/9$，$(6\hbar^2,0)$ 的概率为 $1/9$，$(6\hbar^2,\pm2\hbar)$ 的两个结果各占 $1/6$。
     单独筛选 $L_z = 0$ 时，两种不同 $\ell$ 的正交分量都通过，总概率为 $5/9 + 1/9 = 2/3$。在通过的粒子中再测得 $L^2 = 6\hbar^2$ 的概率为 $(1/9)/(2/3) = 1/6$。
+    \end{solution}
 \end{example}
 
 \section{角动量合成}
-原子的轨道角动量与自旋都参与整体旋转。若分别测量它们沿 $z$ 轴的投影，把两个读数相加就得到总投影。仅凭这个和能否确定总角动量的大小？先看两个自旋 $1/2$ 的例子。
+原子的轨道角动量与自旋都参与整体旋转。若分别测量它们沿 $z$ 轴的投影，把两个读数相加就得到总投影。同一个总投影却可以对应不同的总角动量。两个自旋 $1/2$ 的合成就能说明这一点。
 
 设有两个可区分的自旋，各自的 $z$ 分析器给出 $\up$ 或 $\dn$。
 按第一个、第二个自旋的次序记录，两台分析器可以给出 $(\up,\up),(\up,\dn),(\dn,\up),(\dn,\dn)$ 四种结果。
@@ -265,7 +290,43 @@ $\braket{a',b'}{a,b} = \braket{a'}{a}\braket{b'}{b}$。
 在联合空间里，$\op{J}_{1z}$ 简写 $\op{J}_{1z} \otimes \one_2$，$\op{J}_{2z}$ 简写 $\one_1 \otimes \op{J}_{2z}$。
 分别作用于两个因子的算符可以交换作用次序，因此它们对易。
 例如 $\ket{\up,\dn}$ 给出的总投影为 $\hbar/2 - \hbar/2 = 0$。
-态 $\ket{\dn,\up}$ 的总投影也是零。这两个乘积态张成的子空间中，哪些线性组合同时具有确定的总角动量平方 $\opbm J^2$？
+态 $\ket{\dn,\up}$ 的总投影也是零。要区分总角动量的大小，需要在这两个态张成的子空间内对角化 $\opbm J^2$。
+把两个自旋一起转动，生成元为 $\opbm J = \opbm S_1 + \opbm S_2$。以下用 $\ket{j,m}_J$ 标记总角动量平方和总投影的共同本征态，角标 $J$ 提醒我们这两个标签都描述总角动量。
+
+\begin{example}{两个自旋的总角动量}{qm-two-spins}
+    两个可区分粒子的自旋均为 $1/2$。求总角动量平方和总投影的共同本征态，用两个自旋的 $z$ 投影乘积基表示。
+    \begin{solution}
+    对两个自旋$1/2$，总磁量子数$m = 1$只有一个态$\ket{\up,\up}$，
+    故它是$j = 1$的最高态。
+    用$\op{J}_- = \op{S}_{1-} + \op{S}_{2-}$作用，
+    \[
+        \op{J}_-\ket{\up,\up}
+        = \hbar\bigp{\ket{\dn,\up} + \ket{\up,\dn}}
+        = \hbar\sqrt2\ket{1,0}_J.
+    \]
+    再下降一次得到$\ket{1,-1}_J = \ket{\dn,\dn}$。
+    $m = 0$子空间中与$\ket{1,0}_J$正交的归一化态
+    $(\ket{\up,\dn} - \ket{\dn,\up})/\sqrt2$
+    受 $\op J_+$ 或 $\op J_-$ 作用后都得到零向量。它既是最高态也是最低态，故 $j = 0$。
+    \end{solution}
+\end{example}
+
+把这四个总角动量本征态用乘积基展开，得到
+\begin{subequations}
+    \begin{align}
+        \ket{1,1}_J &= \ket{\up,\up}, & \ket{1,-1}_J &= \ket{\dn,\dn},\\
+        \ket{1,0}_J &= \frac{\ket{\up,\dn} + \ket{\dn,\up}}{\sqrt2},
+            & \ket{0,0}_J &= \frac{\ket{\up,\dn} - \ket{\dn,\up}}{\sqrt2}.
+    \end{align}
+\end{subequations}
+前三个是三重态(triplet)，最后一个是单态(singlet)。例如 $\ket{1,0}_J$ 的两个数给出确定的 $j = 1,m = 0$。若分别测两个自旋的 $z$ 投影，$(\up,\dn)$ 和 $(\dn,\up)$ 各有一半概率。
+
+同样是两个自旋一上一下，相对正负号决定了总角动量的大小。若两粒子的相互作用依赖于自旋的相对取向，这个区别也会反映在能量上。
+借助$\opbm{J}_1 \cdot \opbm{J}_2 = (\opbm{J}^2 - \opbm{J}_1^2 - \opbm{J}_2^2)/2$，
+交换模型$\op{H} = (A/\hbar^2)\opbm{S}_1 \cdot \opbm{S}_2$的三重态能量为$A/4$、单态为$-3A/4$。这里 $A$ 是有能量量纲的耦合常数。
+因此交换耦合把四维自旋空间分成三重态与单态两个能量子空间。
+
+在上例中，$m = 0$ 的子空间有两维。从 $m = 1$ 降下来的三重态只占其中一维，与它正交的那一维就是单态。对任意 $j_1,j_2$，比较相邻投影子空间的维数，也能数出每一种总角动量出现几次。
 \begin{theorem}{两个角动量的合成}{qm-angular-addition}
     固定两个子系统的角动量量子数 $j_1,j_2$，取各自一个不可约多重态。
     在其张量积空间中，总角动量 $\opbm{J} = \opbm{J}_1 + \opbm{J}_2$ 的量子数依次为
@@ -281,10 +342,12 @@ $\braket{a',b'}{a,b} = \braket{a'}{a}\braket{b'}{b}$。
     $m_2$ 只能从 $m - j_1$ 取到 $j_2$，于是 $d_m = j_1 + j_2 - m + 1$。
     超过最高投影后 $d_m = 0$。
 
-    从最高投影态开始逐次下降，取走一整个多重态；其正交补仍在各 $\op{J}_i$ 作用下封闭，可继续作同样的分解。
+从最高投影态开始逐次作用降低算符，先找出一个完整的多重态。各 $\op J_i$ 都自伴，所以它们也把与这个多重态正交的向量映回正交补。在正交补里重复这一步，就能找出其余多重态。
     每个 $j \geq m + 1$ 的多重态各给 $d_m$ 和 $d_{m+1}$ 贡献一个态，只有 $j = m$ 的多重态仅给前者贡献一个。
     所以 $j = m$ 的出现次数是 $d_m - d_{m+1}$。代入各投影态的数目，这个差在 $j_1 - j_2 \leq m \leq j_1 + j_2$ 时为一，在更小的 $m$ 处为零。
 \end{proof}
+
+知道哪些 $j$ 可以出现，还不能预言每种结果的概率。例如把 $\ket{\up,\dn}$ 写成 $\ket{1,0}_J$ 和 $\ket{0,0}_J$ 的叠加时，两个振幅都是 $1/\sqrt2$，所以测得 $j = 1$ 和 $j = 0$ 的概率各为一半。其他角动量也需要这样一张换基系数表。
 
 \begin{definition}{Clebsch--Gordan系数}{qm-cg}
     固定 $j_1,j_2$ 后，分别测量两个角动量的 $z$ 投影，得到非耦合基(uncoupled basis)，
@@ -300,168 +363,160 @@ $\braket{a',b'}{a,b} = \braket{a'}{a}\braket{b'}{b}$。
         = \bigbraket{m_1,m_2}{j_1,j_2;j,m}.
     \end{equation}
     只有$m = m_1 + m_2$的系数可能非零。
-    同时列出两组基时，用 $\ket{j,m}_J$ 简记耦合态，角标 $J$ 表明两个标签都描述总角动量。
+    固定 $j_1,j_2$ 时仍可用 $\ket{j,m}_J$ 简记耦合态。
 \end{definition}
 
-\begin{example}{两个自旋的耦合基}{qm-two-spins}
-    两个可区分粒子的自旋均为 $1/2$。求总角动量平方和总投影的共同本征态，用两个自旋的 $z$ 投影乘积基表示。
-    \par\smallskip\textbf{解}\quad
-    对两个自旋$1/2$，总磁量子数$m = 1$只有一个态$\ket{\up,\up}$，
-    故它是$j = 1$的最高态。
-    用$\op{J}_- = \op{S}_{1-} + \op{S}_{2-}$作用，
-    \[
-        \op{J}_-\ket{\up,\up}
-        = \hbar\bigp{\ket{\dn,\up} + \ket{\up,\dn}}
-        = \hbar\sqrt2\ket{1,0}_J.
-    \]
-    再下降一次得到$\ket{1,-1}_J = \ket{\dn,\dn}$。
-    $m = 0$子空间中与$\ket{1,0}_J$正交的归一化态
-    $(\ket{\up,\dn} - \ket{\dn,\up})/\sqrt2$
-    被$\op{J}_+$和$\op{J}_-$同时湮灭，因此$j = 0$。
-\end{example}
-
-把这四个耦合基矢用乘积基展开，得到
-\begin{subequations}
-    \begin{alignat}{1}
-        \ket{1,1}_J &= \ket{\up,\up},\qquad \ket{1,-1}_J = \ket{\dn,\dn},\\
-        \ket{1,0}_J &= \frac{\ket{\up,\dn} + \ket{\dn,\up}}{\sqrt2},\qquad
-            \ket{0,0}_J = \frac{\ket{\up,\dn} - \ket{\dn,\up}}{\sqrt2}.
-    \end{alignat}
-\end{subequations}
-前三个是三重态(triplet)，最后一个是单态(singlet)。例如 $\ket{1,0}_J$ 的两个数给出确定的 $j = 1,m = 0$。若分别测两个自旋的 $z$ 投影，$(\up,\dn)$ 和 $(\dn,\up)$ 各有一半概率。
 附录\ref{app:cg}把这四个态的系数整理成表，并列出轨道角动量与自旋 $1/2$ 耦合时的系数。
-借助$\opbm{J}_1 \cdot \opbm{J}_2 = (\opbm{J}^2 - \opbm{J}_1^2 - \opbm{J}_2^2)/2$，
-交换模型$\op{H} = (A/\hbar^2)\opbm{S}_1 \cdot \opbm{S}_2$的三重态能量为$A/4$、单态为$-3A/4$。这里 $A$ 是有能量量纲的耦合常数。
-因此交换耦合把四维自旋空间分成三重态与单态两个能量子空间。
 
 \section{Zeeman效应}
 \label{sec:zeeman}
-轨道和自旋合成后，给定 $j$ 的各个 $m_j$ 在零场中可以同能。外加磁场选定了一根轴，
-沿轴的磁矩投影不同，原子与场的相互作用能也不同。于是原来的一条谱线能够分裂成几条。
-要预言光谱仪上各条线的位置，必须把发光前、后两个能级各自的磁能变化都算进去。
+从垂直于磁场的方向观察，镉的一条红线在磁场中分裂成三条。换成钠灯，两条黄线却分别分裂成四条和六条。同样是磁场使能级分裂，为什么光谱仪上看到的线数不同？
 
-\subsection{磁场中的光谱测量}
-\label{ss:zeeman-experiment}
-
-1896 年，Zeeman 把发出钠黄光的火焰放在电磁铁两极之间。接通电流时，原先清晰的两条黄色 D 线都变宽了\cite{zeemanlecture}。
-当分裂成分之间的间距小于光谱仪的分辨限时，它们叠成一条较宽的线。分辨出各成分后，可从频移求出跃迁能量差随磁场的变化，还可通过偏振分析区分磁量子数变化不同的跃迁。
-
-光谱仪测得谱线频率 $\nu$。发出频率为 $\nu$ 的光子时，原子失去能量 $h\nu$，这就是上、下能级之差。
-用下标 $\hi$ 和 $\lo$ 分别标记上、下能级。若它们的零场能量为 $E_\hi^{(0)}$ 和 $E_\lo^{(0)}$，则无场频率为
-$\nu_0 = (E_\hi^{(0)} - E_\lo^{(0)})/h$。
-加场后某一允许跃迁的频率为
+用下标 $\hi,\lo$ 分别标记上、下能级，零场频率为 $\nu_0 = (E_\hi^{(0)} - E_\lo^{(0)})/h$。加场后，磁量子数为 $m$ 的子态能量改变 $\D E(m,B)$。光子能量等于初、末态的能量差，故
 \begin{equation}
     \nu_{m_\hi,m_\lo}(B)
-    = \nu_0 + \frac{\Delta E_\hi(m_\hi,B) - \Delta E_\lo(m_\lo,B)}h.
+    = \nu_0 + \frac{\D E_\hi(m_\hi,B) - \D E_\lo(m_\lo,B)}h.
     \label{eq:zeeman-line}
 \end{equation}
-求谱线位置，先分别求上、下能级的磁子态能量，再按允许跃迁配对取能量差。
+若两个子态的能量升高了同样多，谱线就留在原处。
 
-\subsection{磁矩与弱场能移}
+\subsection{正常 Zeeman 效应}
+\label{ss:zeeman-normal}
+
+先看镉的 $\qty{643.8}{nm}$ 红线。上、下能级的电子总自旋都是零，磁矩只来自电子的轨道运动。
+
+轨道磁矩与角动量的比例可以从经典电流环算出。电子以速率 $u$ 沿半径为 $r$ 的圆周运动，形成的电流大小为 $eu/(2\pi r)$。乘以圆面积，得到磁矩大小 $eur/2$。轨道角动量大小为 $m_\electron ur$，两者之比为 $e/(2m_\electron) = \muB/\hbar$。电子带负电，磁矩与角动量方向相反。把各电子的贡献相加，取磁场沿 $z$ 轴，得
+\begin{equation}
+    \begin{aligned}
+        \op\mu_{L,z} &= -\muB\frac{\op L_z}{\hbar},\\
+        \op H_{\zeemanLabel} &= -\op\mu_{L,z} B.
+    \end{aligned}
+    \label{eq:qm-orbital-zeeman}
+\end{equation}
+这里 $\opbm J = \opbm L$，所以磁量子数为 $m$ 的子态在磁场中的能移为 $\D E = m\muB B$。上、下能级都分裂成等间距的子态，而且两组的间距相同，都是 $\muB B$。
+
+电偶极跃迁要求 $m_\hi - m_\lo$ 只能取 $0,\pm1$，下一节将从角动量守恒说明这一点。把差为零的成分记作 $\pi$，差为 $+1,-1$ 的成分分别记作 $\sigma^+,\sigma^-$。令 $\nuB = \muB B/h$。把两个能移代入式\eqref{eq:zeeman-line}得
+\begin{equation}
+    \nu_{m_\hi,m_\lo} - \nu_0
+    = (m_\hi - m_\lo)\nuB
+    \in \bigB{-\nuB, 0, \nuB} .
+    \label{eq:qm-normal-triplet}
+\end{equation}
+这样，一条谱线就分裂成等间距的三条，称为\textbf{正常 Zeeman 效应}。测出相邻两条线的频率差和磁场强度，就能求出 Bohr 磁子 $\muB$，也就检验了式\eqref{eq:qm-orbital-zeeman}中的比例系数。
+
+图\ref{fig:zeeman-triplet}标出了镉红线的两个能级。原子光谱项写作 ${}^{2S+1}L_J$，其中 $L,S,J$ 分别是电子的总轨道角动量、总自旋和总角动量量子数。$L = 0,1,2,3$ 依次用正体字母 $\termS,\termP,\termD,\termF$ 表示。镉红线的上能级 ${}^1\termD_2$ 有五个磁子态，下能级 ${}^1\termP_1$ 有三个。例如，$m_\lo = 0$ 可由 $m_\hi = -1,0,1$ 跃迁而来。其余两个下态也各有三种来源。九种跃迁按 $m_\hi - m_\lo$ 分成三组，每组对应一个频率。
+
+\begin{figure}[htbp]
+    \centering\tikzfigure{zeeman-triplet}
+    \caption{镉红线的九种跃迁。每组的三支箭头等长，对应同一条谱线。磁分裂已放大，箭头颜色区分跃迁组。下方比较加场前后横向观察到的光谱。}
+    \label{fig:zeeman-triplet}
+\end{figure}
+
+横向观察时，把偏振片的透光轴调到平行于磁场，只能看到中间的 $\pi$ 线。转过 $90^\circ$，就只剩两侧的 $\sigma$ 线。若沿磁场观察，沿场振荡的电偶极子不向这个方向辐射，因而看不到 $\pi$ 线，两条 $\sigma$ 线则呈旋向相反的圆偏振。
+
+\subsection{反常 Zeeman 效应}
+\label{ss:zeeman-experiment}
+\label{ss:zeeman-lines}
+
+1896 年，Zeeman 把发出钠黄光的火焰放在电磁铁两极之间。接通电流，两条黄色 D 线都变宽了\cite{zeemanlecture}。当相邻成分的间距小于光谱仪的分辨限时，多条线就会叠成一条宽线。
+
+钠的两条 $\sodiumD$ 线在零场就已经分开。两次跃迁都落到 $3\orbitalS\,{}^2\termS_{1/2}$，上能级却不同。$\sodiumD_1$ 线来自 $3\orbitalP\,{}^2\termP_{1/2}$，$\sodiumD_2$ 线来自 $3\orbitalP\,{}^2\termP_{3/2}$。两个上能级的能量差称为精细结构间隔 $\Delta_{\finestructure}$。以下假定 $\muB B \ll \Delta_{\finestructure}$，忽略核自旋，只讨论电子能级的线性分裂。
+
+\begin{figure}[htbp]
+    \centering\tikzfigure{zeeman-comparison}
+    \caption{横向观察的理想发射谱。左侧是各线的空气波长。频移以 $\nuB$ 为单位，每行的零点都是该线的零场频率。亮度、线宽仅作示意。}
+    \label{fig:qm-zeeman-spectra}
+\end{figure}
+
+透光轴平行于磁场时，镉的 $\pi$ 线留在原处，钠的 $\pi$ 线却分居零点两侧（图\ref{fig:qm-zeeman-spectra}）。这说明即使 $m_\hi = m_\lo$，上下态的能移也不同。这种偏离正常三重线的现象称为\textbf{反常 Zeeman 效应}。
+
+\begin{example}{由钠的 \texorpdfstring{$\sodiumD_1$}{D1} 线求电子自旋磁矩}{qm-zeeman-doublet}
+    $\sodiumD_1$ 线的上、下能级各有 $m = \pm 1/2$ 两个子态。从 $m_\hi = +1/2$ 发出的 $\pi$ 和 $\sigma^+$ 线的频移分别为 $-2\nuB/3$ 和 $4\nuB/3$。求两个能级各自的磁子态间距和电子的自旋磁矩因子 $g_{\spin}$。
+
+    \begin{solution}
+    $\pi$ 跃迁终止于 $m_\lo = +1/2$，$\sigma^+$ 跃迁终止于 $m_\lo = -1/2$。将两个光子的能量相减，共同的初态能量消去，得到
+    \[
+        E_\lo(+1/2) - E_\lo(-1/2)
+        = h(\nu_{\sigma^+} - \nu_\pi) = 2\muB B .
+    \]
+    钠原子的闭壳层不贡献角动量，$3\orbitalS$ 价电子的轨道角动量又为零。由式\eqref{eq:electron-spin-moment}，下能级的间距就是 $g_{\spin}\muB B$，故这组频移给出 $g_{\spin} = 2$。
+
+    再取落到 $m_\lo = -1/2$ 的两条线。由图\ref{fig:qm-zeeman-spectra}，另一条 $\pi$ 线的频移为 $2\nuB/3$。消去共同的末态能量，得
+    \[
+        E_\hi(+1/2) - E_\hi(-1/2)
+        = h\bigp{4\nuB/3 - 2\nuB/3} = \frac23\muB B .
+    \]
+    上能级的间距只有下能级的三分之一。
+    \end{solution}
+\end{example}
+
+\subsection{从磁子态间距到 Landé 因子}
 \label{ss:zeeman-weak}
 
-固定原子核近似下，电子磁矩及线性磁相互作用为
+由钠的 $\sodiumD_1$ 线可见，同一磁场中，$3\orbitalP_{1/2}$ 和 $3\orbitalS_{1/2}$ 的磁子态间距分别为 $2\muB B/3$ 和 $2\muB B$。一般地，$m_j$ 每增加 $1$，能量就改变 $g_J\muB B$。系数 $g_J$ 称为该能级的 \textbf{Landé 因子}。即使电子的自旋磁矩因子 $g_{\spin}$ 不变，轨道与自旋的合成方式不同，$g_J$ 也会不同。
+
+1921--1923 年间，Landé 用这样的因子整理了反常 Zeeman 光谱。当时他把碱金属原子看成一个价电子和一个带角动量的原子实。为了符合实验，原子实的磁矩与角动量之比得取电子轨道运动相应比值的两倍。后来 Pauli 指出闭壳层的总角动量为零，碱金属光谱的双重结构来自价电子本身。1925 年，Uhlenbeck 和 Goudsmit 提出电子自旋假说，才把这个因子 $2$ 与电子自旋联系起来。
+
+下面用角动量合成来计算 $g_J$。对闭壳层外只有一个价电子的原子，光谱项中的 $L,S,J$ 分别等于这个电子的 $\ell,s,j$。固定原子核，把轨道磁矩与自旋磁矩相加，得到
 \begin{subequations}
+    \label{eq:qm-zeeman-interaction}
     \begin{align}
         \opbm{\mu} &= -\frac{\muB}{\hbar}(\opbm{L} + g_{\spin}\opbm{S}),\\
         \op{H}_{\zeemanLabel} &= \frac{\muB B}{\hbar}(\op{L}_z + g_{\spin}\op{S}_z).
+            \label{eq:qm-zeeman-hamiltonian}
     \end{align}
 \end{subequations}
-这里$g_{\spin} \simeq 2$为最低阶电子自旋因子，精密实验还需反常磁矩修正。
-设零场能级已被自旋轨道作用按$j$分开，且Zeeman能远小于相邻$j$能级间隔。
-在量子数 $\ell,s,j$ 固定且 $j > 0$ 的子空间，旋转对称性(rotational symmetry)要求$\opbm{\mu}$的投影正比于$\opbm{J}$。
+若 $g_{\spin} = 1$，括号中的两个分量就合成 $\op J_z$，又会得到正常的三重线。实际的 $g_{\spin} \simeq 2$，自旋在总角动量方向上的投影便会影响间距。
 
-令 $\op\Pi_j$ 投影到固定 $\ell,s,j$ 的多重态，用比例系数 $g_J$ 表示上述投影关系，
+弱场下，先忽略磁场对不同 $j$ 能级的混合。令 $\op\Pi_j$ 投影到 $\ell,s,j$ 和其余量子数都固定、只有 $m_j$ 不同的多重态，取 $j > 0$。磁矩和角动量都是矢量算符。由下一节的 Wigner--Eckart 定理，在这个多重态中两者的矩阵元对磁量子数的依赖相同，只差一个常数因子，
 \begin{equation}
     \op\Pi_j(\opbm L + g_{\spin}\opbm S)\op\Pi_j = g_J\op\Pi_j\opbm J\op\Pi_j .
 \end{equation}
-因为$\opbm{L} + g_{\spin}\opbm{S} = \opbm{J} + (g_{\spin} - 1)\opbm{S}$，
-点乘$\opbm{J}$并在$\ket{j,m_j}$中取期望，得到
+把 $\opbm L + g_{\spin}\opbm S$ 写成 $\opbm J + (g_{\spin} - 1)\opbm S$，再将等式两边与 $\opbm J$ 点乘。$\opbm J$ 的各分量都不改变 $j$，也不改变其余固定的量子数，因此点乘时夹在 $\opbm S$ 与 $\opbm J$ 之间的投影可以去掉。由 $\opbm L = \opbm J - \opbm S$ 两边平方得
+\[
+    \opbm S \cdot \opbm J = \frac12(\opbm J^2 + \opbm S^2 - \opbm L^2).
+\]
+代入点乘后的等式，在 $\ket{j,m_j}$ 中取期望，得到
 \[
     g_J\hbar^2j(j + 1)
     = \hbar^2j(j + 1)
     + (g_{\spin} - 1)\frac{\hbar^2}{2}
     \bigb{j(j + 1) + s(s + 1) - \ell(\ell + 1)}.
 \]
-
-该投影关系也可从角动量合成看出：
-在固定$\ell,s,j$的一个不可约子空间内，矢量算符的三个分量
-与$\op{J}_x,\op{J}_y,\op{J}_z$具有相同的旋转变换关系，差别只剩一个与$m_j$无关的系数。
-将$\opbm{S} \cdot \opbm{J} = (\opbm{J}^2 + \opbm{S}^2 - \opbm{L}^2)/2$代入后，
-除以$\hbar^2j(j + 1)$便得到
+除以 $\hbar^2j(j + 1)$ 就得到 $g_J$。再用 $\op J_z$ 的本征值 $\hbar m_j$ 求出一阶能移，
 \begin{subequations}
     \begin{align}
-        g_J &= 1 + (g_{\spin} - 1)\frac{j(j + 1) + s(s + 1) - \ell(\ell + 1)}{2j(j + 1)},\\
-        \Delta E &= \muB B g_Jm_j.
+        g_J &= 1 + (g_{\spin} - 1)\frac{j(j + 1) + s(s + 1) - \ell(\ell + 1)}{2j(j + 1)},\label{eq:qm-lande-factor}\\
+        \D E &= \muB B g_J m_j.\label{eq:qm-zeeman-shift}
     \end{align}
 \end{subequations}
+若 $\ell = 0$、$j = s > 0$，则 $g_J = g_{\spin}$，这正是\ssecref{ss:sg-moment}中银原子基态的情形。对孤立的 $j = 0$ 能级，无须计算 $g_J$，旋转对称性要求磁矩的期望值为零，因而没有一阶能移。
 
-这里$g_J$称为Landé因子，$m_j$是$\op{J}_z/\hbar$的本征值。
-上述 $g_J$ 公式适用于 $j > 0$。非简并的 $j = 0$ 态由旋转对称性给出零磁矩，一阶能移为零。
-\subsection{谱线分裂与偏振}
-\label{ss:zeeman-lines}
-
-将上下能级的线性能移代入式\eqref{eq:zeeman-line}，得
-\begin{equation}
-    \nu_{m_\hi,m_\lo}
-    = \nu_0 + \frac{\muB B}{h}
-        \bigp{g_\hi m_\hi - g_\lo m_\lo}.
-\end{equation}
-在电偶极近似中，允许的磁量子数差为$m_\hi - m_\lo = 0,\pm1$。
-差为零的跃迁称为$\pi$成分，差为$\pm1$的称为$\sigma$成分。
-沿磁场方向观察时，$\pi$偶极沿观察方向不辐射，
-两个$\sigma$成分对应相反的圆偏振；
-垂直磁场观察时，$\pi$与$\sigma$成分呈相互正交的线偏振。
-偏振分析由此提供了独立于频移的跃迁标签。
-
-对于 $s = 0$，磁矩只含轨道项，$\op J_z = \op L_z$，各磁子态的一阶能移都是 $\muB Bm_j$。这也包含 $j = 0$ 时唯一的 $m_j = 0$ 态。因此
+\paragraph{由钠的 $\sodiumD_1$ 线预言 $\sodiumD_2$ 线的分裂}
+把从 $\sodiumD_1$ 线求得的 $g_{\spin} = 2$ 代入式\eqref{eq:qm-lande-factor}。两个 $3\orbitalP$ 能级的 $\ell = 1$、$s = 1/2$ 相同，取 $j = 1/2,3/2$ 分别得到
+\begin{subequations}
+    \begin{align}
+        g_{1/2}(3\orbitalP) &= 1 + \frac{3/4 + 3/4 - 2}{2(3/4)} = \frac23,\\
+        g_{3/2}(3\orbitalP) &= 1 + \frac{15/4 + 3/4 - 2}{2(15/4)} = \frac43.
+    \end{align}
+\end{subequations}
+第一个值与 $\sodiumD_1$ 光谱给出的上态间距相符。用第二个值和共同下能级的 $g_\lo = 2$，就能预言 $\sodiumD_2$ 的各条线落在哪里。由式\eqref{eq:zeeman-line}和式\eqref{eq:qm-zeeman-shift}，
 \begin{equation}
     \nu_{m_\hi,m_\lo} - \nu_0
-    = \frac{\muB B}{h}(m_\hi - m_\lo)
-    \in \BigB{0,\ \frac{\muB B}{h},\  -\frac{\muB B}{h}}.
+    = \nuB(g_\hi m_\hi - g_\lo m_\lo).
+    \label{eq:qm-zeeman-frequency}
 \end{equation}
-多组不同$m_\hi,m_\lo$可能具有同一个频移，
-所以即使原子有多个磁子态，正常Zeeman效应仍形成三个频率组（图\ref{fig:zeeman-triplet}）。
-各组总强度则应把落在该组内的跃迁按初态布居加权求和。
-\begin{figure}[htbp]
-    \centering\tikzfigure{zeeman-triplet}
-    \caption{正常 Zeeman 三重线：从 $j_\hi = 1$ 的三个磁子态向同一 $j_\lo = 0$ 态发射。横向分列三个通道，箭头的高度对应光子能量；图中放大了磁分裂。}\label{fig:zeeman-triplet}
-\end{figure}
-
-\begin{example}{双重态谱线的 Zeeman 分裂}{qm-zeeman-doublet}
-    一个闭壳层外有一个价电子的原子处于弱磁场 $B$ 中。对于电偶极跃迁 $\,{}^2\termP_{1/2} \to {}^2\termS_{1/2}$，忽略核自旋并取 $g_{\spin} = 2$。求各个 $\pi$ 和 $\sigma$ 成分相对于零场谱线的频移，以及不同频率的数目。
-    \par\smallskip\textbf{解}\quad
-    在光谱项上标出总角动量后，能级记为 ${}^{2S+1}L_J$。中间按总轨道角动量量子数 $L = 0,1,2,3$ 依次填入大写正体字母 $\termS,\termP,\termD,\termF$。
-    左上角是由总自旋量子数 $S$ 决定的多重度 $2S + 1$，右下角是总角动量量子数 $J$。
-    闭壳层不贡献角动量，故 $L = \ell$、$S = s = 1/2$、$J = j$。
-    代入Landé公式，得到
-    \begin{subequations}
-        \begin{alignat}{2}
-            g_\hi &= 1 + \frac{3/4 + 3/4 - 2}{2(3/4)}
-                = \frac23,
-            &\quad m_\hi &= \pm\frac12,\\*
-            g_\lo &= 1 + \frac{3/4 + 3/4}{2(3/4)}
-                = 2,
-            &\quad m_\lo &= \pm\frac12.
-        \end{alignat}
-    \end{subequations}
-    两个$\pi$跃迁满足$m_\hi = m_\lo$，频移为$\mp2\muB B/(3h)$；
-    两个$\sigma$跃迁连接相反的$m$，频移为$\pm4\muB B/(3h)$。
-    四种允许跃迁对应四个不同的上下能级差，形成四条谱线。
-    四个频率的强度还取决于磁子态布居、偏振和角动量耦合系数。
-\end{example}
-
-若零场相邻$j$多重态的间距为$\Delta_\mathrm{fs}$，
-上述投影计算要求磁混合矩阵元远小于这个间距。
-磁场增加到两者可比时，$\opbm{J}^2$不再近似守恒，
-应在共同的固定$m_j$子空间内对角化自旋轨道项与Zeeman项的和。
+先看落到 $m_\lo = +1/2$ 的三种跃迁。上态 $m_\hi = -1/2, +1/2, +3/2$ 依次给出 $-5\nuB/3,-\nuB/3,+\nuB$。把上下态的磁量子数同时反号，就得到另三条线，频移也反号。六个频率各不相同，正好对应图\ref{fig:qm-zeeman-spectra}的最下一行。谱线的相对强度还取决于初态布居、观察方向和跃迁矩阵元。
 
 \subsectionstar{Paschen--Back极限}
 
+上述弱场近似要求连接不同 $j$ 态的磁相互作用矩阵元远小于 $\Delta_{\finestructure}$。两者可比时，$\opbm J^2$ 不再近似守恒，但沿磁场的投影仍然守恒。此时应把 $m_j$ 相同而 $j$ 不同的态放在一起，将自旋轨道项与 Zeeman 项之和对角化。
+
 当 Zeeman 能量远大于自旋轨道劈裂，而正比于 $B^2$ 的抗磁能移仍可忽略时，轨道与自旋可分别按 $m_\ell,m_s$ 标记。在这个 Paschen--Back 极限，乘积态 $\ket{\ell,m_\ell} \otimes \ket{s,m_s}$ 的磁能移为
 \begin{equation}
-    \Delta E \simeq \muB B(m_\ell + g_{\spin} m_s).
+    \D E \simeq \muB B(m_\ell + g_{\spin} m_s).
 \end{equation}
+电偶极跃迁保持 $m_s$ 不变。把上下态的磁能移相减，自旋项就消去了。只保留随 $B$ 线性增大的主项，谱线又分成间距为 $\nuB$ 的三组。
 
 \section{宇称与选择定则}
 列出磁场中全部能级后，若把上、下能级任意配对，会预言出实验中看不到的线。
@@ -509,6 +564,8 @@ $M = \mel{j',m'}{\op{T}_q^{(k)}}{j,m}$。利用 $\op J_z$ 的自伴性以及两�
 \]
 所以只有 $m' = m + q$ 时 $M$ 才可能非零。例如电场沿 $z$ 轴线偏振时，光只耦合到 $\op{d}_0 = \op{d}_z$，吸收光子后 $m' = m$。若电场垂直于 $z$ 轴，则可激发 $m' = m \pm 1$ 的跃迁。
 
+磁场中镉红线的九种跃迁共有一对上、下多重态。由于旋转可以把同一多重态中磁量子数不同的态联系起来，这九个跃迁矩阵元只需做一次独立的计算。各支矩阵元的相对大小可以从角动量合成的系数表中读出。
+
 \begin{theorem}{Wigner--Eckart定理}{qm-wigner-eckart}
     对秩$k$的不可约球张量，其角动量矩阵元可以分解为
     \begin{equation}
@@ -525,8 +582,8 @@ $C^{j'm'}_{jm,kq}$ 是将 $j$ 和 $k$ 合成 $j'$ 的系数，采用\dfnref{dfn:
 其一般证明可参照Littlejohn的讲义，比较公式时需统一约化矩阵元的归一化约定\cite{littlejohnwe}。
 三角规则(triangle rule) $\abs{j - k} \leq j' \leq j + k$和$m' = m + q$来自角动量合成。
 对电偶极$\opbm{d}$，$k = 1$且宇称为奇，因此必须改变宇称，
-$\Delta j = 0,\pm1$但$0 \leftrightarrow 0$禁止，$\Delta m = 0,\pm1$。
-角动量选择定则筛出允许通道；允许通道的跃迁强度还取决于径向积分，它也可能为零。
+$\D j = 0,\pm1$但$0 \leftrightarrow 0$禁止，$\D m = 0,\pm1$。
+即使满足这些选择定则，跃迁也未必发生。例如，径向积分为零时，电偶极矩阵元仍然为零。
 
 宇称选择规则也可直接检查。若
 $\op{\mathcal P}\ket{i} = \pi_i\ket{i}$、$\op{\mathcal P}\ket{f} = \pi_f\ket{f}$，其中$\pi_i,\pi_f = \pm1$，
@@ -549,9 +606,9 @@ $\op{\mathcal P}\ket{i} = \pi_i\ket{i}$、$\op{\mathcal P}\ket{f} = \pi_f\ket{f}
 \end{figure}
 
 \sectionstar{时间反演与Kramers简并}
-空间反演能迫使某些跃迁的强度为零。回到零磁场，还可以问另一个光谱问题：
-即使原子周围的环境破坏了旋转对称性，半整数自旋的能级为何仍可能成对出现？
-将一次运动反向播放时，角动量变号。若反向运动服从同一个 Hamilton 算符，就能用它寻找同能的伙伴。
+晶体中原子周围的电场可以破坏旋转对称性，使原本简并的能级分裂。对总角动量为半整数的系统，只要时间反演对称性仍然成立，每个能级就至少保留二重简并。与原态同能的另一个态可以通过时间反演得到。
+
+时间反演保持位置不变，使动量反号，因而 $[\op X,\op P]$ 也要变号。要让等式 $[\op X,\op P] = \i\hbar\one$ 仍成立，时间反演还得把 $\i$ 变成 $-\i$。这就要求它对系数取复共轭。
 
 \begin{definition}{反幺正变换与时间反演}{qm-time-reversal}
     反幺正(antiunitary)变换 $\op{\Theta}$ 是共轭线性的双射。任取两态，记 $\ket{u'} = \op\Theta\ket u$、$\ket{v'} = \op\Theta\ket v$，其内积满足 $\braket{u'}{v'} = \braket{v}{u}$。
@@ -579,11 +636,7 @@ $\op{\mathcal P}\ket{i} = \pi_i\ket{i}$、$\op{\mathcal P}\ket{f} = \pi_f\ket{f}
 
 整个实验作时间反演时，外磁场也随之反向；固定外磁场通常破坏时间反演对称性。
 
-\begin{example}{旋转对称体系的基态}{qm-rotational-ground-multiplet}
-    某体系的 Hamilton 算符在任意空间旋转下不变。若基态有确定的总角动量量子数 $j$，这个对称性对其简并度有何要求？仅凭旋转对称性能否确定 $j$？
-    \par\smallskip\textbf{解}\quad
-    同一 $j$ 多重态内的 $m = -j,\ldots,j$ 能量相同，故基态至少有 $2j + 1$ 个线性无关的态。哪个 $j$ 多重态能量最低，取决于具体的 Hamilton 算符、粒子统计和边界条件。
-\end{example}
-\reading{角动量的升降与合成可参见 MIT 8.05 讲义 9、10 及 Feynman 第 III 卷第 18 章\cite{mitangular,feynman18}。
-    球坐标下的梯度与 Laplacian 可查《电动力学》卷附录“曲线坐标系”，球谐函数的相位与归一化见\href{https://dlmf.nist.gov/14.30}{NIST 数学函数手册第14.30节}。
-    下一章讨论氢原子中主量子数相同、轨道角动量不同的态为何可以同能。}
+\reading{角动量合成见 MIT 8.05 讲义 9、10 和 Feynman 第 III 卷第 18 章\cite{mitangular,feynman18}。镉红线见\href{https://www.niser.ac.in/sps/assets/files/msc/Zeeman_effect_manual_2024_v2.pdf}{NISER 实验讲义}和\href{https://www.physics.utoronto.ca/~phy293lab/zeeman.pdf}{多伦多大学实验讲义}，钠 D 线见\href{https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable3_a.htm}{NIST 谱线表}和\href{https://steck.us/alkalidata/sodiumnumbers.pdf}{Steck 手册}。
+    自旋的发现见\href{https://doi.org/10.1002/ntls.20210068}{Landé 因子史}、\href{https://www.nobelprize.org/uploads/2018/06/pauli-lecture.pdf}{Pauli 演讲}及\href{https://doi.org/10.1038/117264a0}{Uhlenbeck 与 Goudsmit 的论文}。
+    球坐标公式见《电动力学》附录，球谐函数见\href{https://dlmf.nist.gov/14.30}{DLMF §14.30}。
+    下一章讨论氢原子的能级简并。}

@@ -3,22 +3,17 @@
 
 \section{约化动力学与量子信道}
 
-上一章用干涉条纹的位置读出相位，前提是两路振幅还能相干叠加。实际把原子制备成叠加态，
-延长等待时间，还会看到 Ramsey 条纹的对比度下降。若把同种原子制备到激发态，寿命测量记录的激发态比例也会下降，
-两种衰减的速率可以不同。若要用同一模型解释两组读数，需要确定光子离开后，仅测量原子还能获得哪些信息。
+在 Ramsey 实验中，把原子制备成两个能级的叠加态，等待得越久，干涉条纹的对比度往往越低。若把同种原子都制备在激发态，等待一段时间后，仍处于激发态的原子也越来越少。为什么条纹对比度和激发态布居的衰减速率可以不同？
 
-从封闭总系统出发，可以保留概率守恒而只观测其中一部分。
-开放系统(open quantum system)与外部自由度交换能量或信息。
-把关心的自由度记为系统$\syslabel$，未逐项观测的自由度记为环境(environment) $\envlabel$。
-系统的状态是联合密度算符对环境的部分迹，
-$\op{\rho}_{\syslabel} = \tr_{\envlabel}\op{\rho}_{\sysenv}$。
-例如发光原子是$\syslabel$，逸出到各个方向的辐射模式组成$\envlabel$。
+原子发光时，辐射场带走了能量，也带走了有关原子状态的信息。要计算只测量原子时的结果，可以先把原子和辐射场作为一个封闭系统，求出它们的联合态，再对辐射场取部分迹。
+
+一般地，把要研究的部分记为系统 $\syslabel$，其余部分记为环境(environment) $\envlabel$。能与环境交换能量或信息的系统称为开放系统(open quantum system)。已知联合密度算符 $\op{\rho}_{\sysenv}$，系统的约化密度算符就是 $\op{\rho}_{\syslabel} = \tr_{\envlabel}\op{\rho}_{\sysenv}$。在上例中，原子是系统，向各个方向传播的辐射场是环境。
 
 \begin{example}{自发发射的光子计数与原子态}{qm-amplitude-damping}
     设辐射场最初处于真空态 $\ket{0}_{\envlabel}$，发射一个光子后的归一化场态记为 $\ket{1}_{\envlabel}$。
     按原子、辐射场的顺序写乘积基，例如 $\ket{\excitedstate,0} = \ket{\excitedstate}_{\syslabel} \otimes \ket{0}_{\envlabel}$ 表示原子在激发态而场中没有光子。
-    在一次演化区间内，以$p \in [0,1]$表示激发态发射的概率。
-    联合演化在相关初态子空间上为
+    若原子起初处于激发态，设它在这段时间内发射一个光子的概率为 $p \in [0,1]$。
+    辐射场起初没有光子，故只需给出原子分别从基态和激发态出发时的演化，
     \begin{subequations}
         \begin{alignat}{1}
             \ket{\groundstate,0} &\longmapsto \ket{\groundstate,0},\\
@@ -29,7 +24,8 @@ $\op{\rho}_{\syslabel} = \tr_{\envlabel}\op{\rho}_{\sysenv}$。
     设原子的初态为 $a\ket{\groundstate} + b\ket{\excitedstate}$，其中 $\abs{a}^2 + \abs{b}^2 = 1$。
     求记录零个或一个光子的概率，再求不读取光子记录时任意原子初态的演化。
 
-    \par\smallskip\textbf{解}\quad 两个输出仍正交归一，因此可扩充为整个联合空间上的幺正变换。根据线性叠加，等候结束后的联合态为
+    \begin{solution}
+    两个输出仍正交归一，因此可扩充为整个联合空间上的幺正变换。根据线性叠加，等候结束后的联合态为
     \begin{equation}
         \bigp{a\ket{\groundstate}_{\syslabel} + \sqrt{1 - p}\,b\ket{\excitedstate}_{\syslabel}} \otimes \ket{0}_{\envlabel}
             + \sqrt p\,b\ket{\groundstate}_{\syslabel} \otimes \ket{1}_{\envlabel} .
@@ -40,9 +36,10 @@ $\op{\rho}_{\syslabel} = \tr_{\envlabel}\op{\rho}_{\sysenv}$。
 
     将原子初态记为 $\ket\psi$。按光子数取出的两个原子矢量都线性依赖于初态，可以分别写成 $\op K_0\ket\psi$、$\op K_1\ket\psi$，其中
     \begin{equation}
-        \op{K}_0 = \ketbra{\groundstate}{\groundstate} + \sqrt{1 - p}\ketbra{\excitedstate}{\excitedstate},
-        \qquad
-        \op{K}_1 = \sqrt p\ketbra{\groundstate}{\excitedstate}.
+        \begin{aligned}
+            \op{K}_0 &= \ketbra{\groundstate}{\groundstate} + \sqrt{1 - p}\ketbra{\excitedstate}{\excitedstate},\\
+            \op{K}_1 &= \sqrt p\ketbra{\groundstate}{\excitedstate}.
+        \end{aligned}
     \end{equation}
     若只测量原子，各条光子记录所对应的条件态应按记录概率加权。
     条件态的归一化分母与权重相消。以 $(\ket{\groundstate},\ket{\excitedstate})$ 为有序基，把两种记录的贡献相加，
@@ -55,10 +52,11 @@ $\op{\rho}_{\syslabel} = \tr_{\envlabel}\op{\rho}_{\sysenv}$。
             \end{pmatrix}.
         \end{alignedat}
     \end{equation}
-    激发态布居变为原来的 $1 - p$ 倍。只有零光子分支同时保留了基态和激发态的振幅，其中基态振幅不变，激发态振幅乘上 $\sqrt{1 - p}$，所以两态间的非对角元也乘上 $\sqrt{1 - p}$。
+    激发态布居变为原来的 $1 - p$ 倍。只有未发射光子时，原子才可能同时具有基态和激发态的振幅，其中基态振幅不变，激发态振幅乘上 $\sqrt{1 - p}$，所以两态间的非对角元也乘上 $\sqrt{1 - p}$。
     初态为$\ket{\excitedstate}$时，约化态为
     $(1 - p)\ketbra{\excitedstate}{\excitedstate} + p\ketbra{\groundstate}{\groundstate}$；
     混合来自系统与光子的关联，联合态仍是纯态。
+    \end{solution}
 \end{example}
 
 例题中，忽略光子读数相当于在光子数基中对辐射场取部分迹。换成其他环境，也可以任选一组环境的正交归一基来计算系统的约化态。
@@ -90,16 +88,16 @@ $\op{K}_\alpha$ 称为 Kraus 算符，作用在系统空间上。给定系统矢
 
 若 $\op{\rho}_{\envlabel}$ 是混合态，取其正交本征态 $\ket{e_j}$，以本征值 $w_j$ 为各初始环境态的权重。
 将权重吸收到 $\op{K}_{\alpha j} = \sqrt{w_j}\bra{\alpha}\op{U}\ket{e_j}$ 中，仍得到上述形式。
-这个作用于任意 $\op{\rho}_{\syslabel}$ 的映射来自固定环境态的乘积制备。若初态包含系统与环境的关联，预测演化还须指定这些关联。
+上面的推导假定，原子无论处于什么初态，环境总是独立地制备在同一个态上。若系统与环境起初就有关联，仅知道各自的初态还不够，还须知道它们之间的关联。
 
 \begin{definition}{完全正迹保持映射}{qm-cptp}
-    用线性映射 $\mathcal E$ 描述装置对系统 $\syslabel$ 的作用。映射以算符为输入，有限维时定义在整个矩阵空间上，描述态时输入的是其中的密度算符 $\op\rho$。若对所有输入态都有 $\tr\mathcal E(\op\rho) = \tr\op\rho$，则称 $\mathcal E$ 迹保持(trace-preserving)。
+    设装置把系统 $\syslabel$ 的初态 $\op\rho$ 变为 $\mathcal E(\op\rho)$。在有限维空间中，$\mathcal E$ 线性地作用于所有矩阵。若对任意输入态都有 $\tr\mathcal E(\op\rho) = \tr\op\rho$，则称 $\mathcal E$ 迹保持(trace-preserving)。
 
-    设一对纠缠粒子中只有 $\syslabel$ 经过装置。引入装置外的粒子作为辅助系统 $\ancilla$，是为了检验只操作 $\syslabel$ 后，两者的联合测量概率仍为非负。
+    若 $\syslabel$ 与装置外的辅助粒子 $\ancilla$ 纠缠，即使只有 $\syslabel$ 经过装置，联合测量的概率也必须非负。
 
-    在 $\ancilla$ 上，恒等算符 $\one_{\ancilla}$ 作用于态矢量，$\one_{\ancilla}\ket a = \ket a$。相应的恒等映射 $\id_{\ancilla}$ 作用于算符，$\id_{\ancilla}(\op X) = \one_{\ancilla}\op X\one_{\ancilla}\adjoint = \op X$。
-    联合密度算符由 $\mathcal E \otimes \id_{\ancilla}$ 演化。若对任意辅助系统 $\ancilla$，该映射都把正算符映为正算符，则称 $\mathcal E$ 完全正(completely positive)。
-    完全正且迹保持的映射称为量子信道(quantum channel)，简写为 CPTP 映射。
+    在 $\ancilla$ 上，恒等算符作用于态矢，$\one_{\ancilla}\ket a = \ket a$。恒等映射作用于算符，$\id_{\ancilla}(\op X) = \one_{\ancilla}\op X\one_{\ancilla}\adjoint = \op X$。
+    若对任意辅助系统 $\ancilla$，联合演化 $\mathcal E \otimes \id_{\ancilla}$ 都把正算符映为正算符，就称 $\mathcal E$ 完全正(completely positive)。
+    完全正且迹保持的映射（CPTP 映射）称为量子信道(quantum channel)。
 \end{definition}
 
 \begin{theorem}{Kraus算符和的完全正性与保迹条件}{qm-kraus-trace}
@@ -127,13 +125,13 @@ $\op{K}_\alpha$ 称为 Kraus 算符，作用在系统空间上。给定系统矢
     \end{subequations}
     因此加入任意辅助空间后仍保持正性。
 \end{proof}
-取部分迹后，环境携带的路径或发射信息无法仅从原子读出。由系统与环境关联引起的局部相干衰减称为退相干(decoherence)，
-在干涉实验中表现为可见度下降。对光子记录求平均得到约化态，保留某个记录则得到对应的条件态。
+在自发发射的例子中，若保留光子计数记录，每种结果对应一个原子的条件态。若只测原子，就要按各种记录的概率取平均。此时原子密度矩阵的非对角元会减小。
+系统与环境发生关联后，单独观察系统时看到的相干性减弱，这种现象称为退相干(decoherence)。在干涉实验中，它表现为条纹可见度下降。
 
 \subsection{Schrödinger的猫与宏观记录的相干性}
 \label{ss:qm-schrodinger-cat}
 1935 年，Schrödinger 设想把放射源、探测器和一只猫关在箱内。探测器一旦记录到衰变，就触发使猫死亡的装置。选定等待时间，使发生衰变的概率为一半\cite{schrodinger-cat}。
-若把衰变和随后放大信号的整个过程都按量子力学演化，开箱只查猫的死活，能否知道两种结果之间曾有相干？
+反复做这个实验，只统计开箱时猫的死活，能否区分相干叠加和随机混合？
 
 先考虑一个理想化的封闭模型。用 $\ket{C_0}$ 表示“未衰变、探测器未触发、猫活着”，用 $\ket{C_1}$ 表示“已衰变、探测器已触发、猫死了”。它们是整个箱子的两个正交态，衰变产物也计入相应分支。
 若初态为纯态，演化保持相干，选取分支的相位约定，可把末态写成 $\ket{C_+}$。另设一种制备，每次以相等概率随机选取一个分支。两种制备分别为
@@ -149,17 +147,17 @@ $\op{K}_\alpha$ 称为 Kraus 算符，作用在系统空间上。给定系统矢
 实际箱子会与环境交换光子和热量。设两个分支分别留下归一化的环境记录 $\ket{e_0},\ket{e_1}$，于是联合态的两项变成 $\ket{C_0}\otimes\ket{e_0}$ 和 $\ket{C_1}\otimes\ket{e_1}$，振幅仍各为 $1/\sqrt2$。
 对环境取迹后，箱子的非对角元变成
 \begin{equation}\label{eq:qm-cat-coherence}
-    \mel{C_0}{\op\rho_{\mathrm{box}}}{C_1} = \frac12\braket{e_1}{e_0}.
+    \mel{C_0}{\op\rho_{\boxLabel}}{C_1} = \frac12\braket{e_1}{e_0}.
 \end{equation}
-环境记录越容易区分，箱子里能读出的干涉就越弱，即使箱盖一直关着也是如此。退相干解释了两种宏观记录之间的干涉为何难以观察。对环境取迹给出的是重复开箱的结果分布，单次开箱得到哪一项仍须按测量规则处理。
+环境的两个态越容易区分，内积的模就越小。若它们正交，即使一直没有人开箱，只测箱内系统也无法区分相干叠加与随机混合。这解释了为什么很难观察到两种宏观状态之间的干涉。约化密度算符给出的是反复做实验时各种结果的概率，不能预言某一次开箱会看到什么。
 
-怎样在可控的装置上检验这样的叠加？2023 年，\phantomsection\label{exp:qm-bild-cat}Bild 等用有效质量约 \qty{16}{\micro\gram} 的一个机械振动模式制备了两种相反振荡相位的叠加\cite{mechanical-cat}。
-他们用脉冲在振动的相空间中施加已知位移，再把振动量子数（声子数）的奇偶性映射到超导比特的两个读数。重复测量，用偶数与奇数的计数之差除以总数，经读出校准即可估计平均奇偶性。
+在机械振子的实验中，可以通过干涉条纹区分相干叠加和随机混合。2023 年，\phantomsection\label{exp:qm-bild-cat}Bild 等选取一个有效质量约为 \qty{16}{\micro\gram} 的机械振动模式，让它处于两个振动态的叠加态。这两种振动的相位相差 $\pi$\cite{mechanical-cat}。
+他们用脉冲在振动的相空间中施加已知位移，再用一个超导比特测量振动量子数（声子数）的奇偶性。比特的两种读数分别对应偶数和奇数。重复测量，用偶数与奇数的计数之差除以总数，经读出校准即可估计平均奇偶性。
 逐点扫描位移，便得到振动态的相空间图（Wigner 函数）。实验看到了两团分开的信号，也看到了两团之间正负交替的条纹。随机混合这两个振荡分量会保留两团信号，却会消去它们的干涉条纹。这就是实验辨认机械振动猫态的依据。
 
 \section{Lindblad生成元与无记忆演化}
 
-上节的信道给出原子等待一段时间后的状态。现在把等待分成两段。若第一段发出的光会返回原子，
+本章开头的自发发射模型给出原子等待一段时间后的状态。现在把等待分成两段。若第一段发出的光会返回原子，
 第二段的演化就可能受早先的发射影响。若环境记忆可以忽略且外部条件保持恒定，只需给定当前的原子态，便可用同一演化规则预测它在下一时段的状态。
 在这个条件下，一条微分方程足以描述整条衰减曲线。
 
@@ -182,11 +180,11 @@ $\op{K}_\alpha$ 称为 Kraus 算符，作用在系统空间上。给定系统矢
 \end{equation}
 若$p(0) = 0$且随时间连续，该乘法关系给出
 $1 - p(t) = \e^{-\Gamma t}$，其中$\Gamma \geq 0$。
-具体说，设激发态在一个短的时间段 $\Delta t$ 内有 $\Gamma\Delta t + o(\Delta t)$ 的概率发射。
-到 $t$ 时仍激发的比例记为 $s(t)$，则 $s(t + \Delta t) = s(t)[1 - \Gamma\Delta t + o(\Delta t)]$。
-移项除以 $\Delta t$ 就得到 $\dot s = -\Gamma s$，以 $s(0) = 1$ 积分便是上述指数律。
+具体说，设激发态在一个短的时间段 $\D t$ 内有 $\Gamma\D t + o(\D t)$ 的概率发射。
+到 $t$ 时仍激发的比例记为 $s(t)$，则 $s(t + \D t) = s(t)[1 - \Gamma\D t + o(\D t)]$。
+移项除以 $\D t$ 就得到 $\dot s = -\Gamma s$，以 $s(0) = 1$ 积分便是上述指数律。
 振幅阻尼信道同时把失去的激发布居转移给基态，保持总概率为一。
-有限环境发生复现时，未发射比例一般不满足这个乘法关系。
+例如，若原子能重新吸收先前发出的光子，激发态的概率就可能回升，上述乘法关系通常也就不再成立。
 
 \begin{theorem}{有限维GKSL生成元}{qm-gksl}
     有限维系统的连续、时间齐次完全正迹保持半群，其生成元可写为
@@ -203,11 +201,11 @@ GKSL 是 Gorini、Kossakowski、Sudarshan 与 Lindblad 的姓氏缩写。
 本书将速率平方根吸收到$\op{L}_\mu$中，其量纲为时间$^{-1/2}$。
 这一有限维分类定理的证明见文献\cite{manzano}。
 
-从短时 Kraus 算符可看清反对易项的来历。先将各通道的贡献合写成算符
+在很短的时间 $\d t$ 内，若跃迁率有限，跃迁概率就与 $\d t$ 成正比。概率要用振幅的模平方来算，所以跃迁算符的首项正比于 $\sqrt{\d t}$。分给跃迁通道的概率，还要从无跃迁通道扣除。记
 \[
     \op{C} = \sum_\mu \op{L}_\mu\adjoint \op{L}_\mu .
 \]
-保留无跃迁算符的一阶项和跃迁算符的最低阶项，取
+为使所有结果的概率之和在一阶近似下仍等于 $1$，$\op K_0\adjoint\op K_0$ 中要出现 $-\op C\d t$。让 $\op K_0$ 及其伴随各给出一半，取
 \begin{subequations}
     \begin{align}
         \op{K}_0 &= \one - \biggp{\frac{\i \op{H}_\eff}\hbar + \frac{\op{C}}{2}}\d t,\\
@@ -236,20 +234,21 @@ GKSL 是 Gorini、Kossakowski、Sudarshan 与 Lindblad 的姓氏缩写。
 无跃迁项中 $\op{C}$ 的系数恰好使一阶概率变化相消。
 具体的$\op{H}_\eff$和$\op{L}_\mu$由系统与环境的耦合及以下近似确定。
 
-微观推导通常先假定系统与环境弱耦合，采用 Born 近似。再要求环境关联时间远短于系统弛豫(relaxation)时间，采用 Markov 近似。
-随后对可分辨的不同跃迁频率作长期平均，即久期近似(secular approximation)；也可以使用其他保证完全正性的受控极限。
-这些是不同步骤。强耦合、结构化谱和长期记忆可能导致非Markov动力学；
-未经久期处理的Redfield方程也不自动保持正性\cite{manzano}。
+从原子和环境的相互作用出发，通常要分几步才能得到这样的主方程。首先，若耦合很弱，可在计算环境对原子的影响时，把环境的状态近似看成不变，这里用的是 Born 近似。
+若环境中的关联消失得很快，在这段时间内原子还来不及明显弛豫(relaxation)，就可以用原子的当前状态代替它不久前的状态，这里用的是 Markov 近似。若环境的频谱中有很窄的峰，关联可能持续很久，这一步就要重新检验。
+最后，若两个跃迁的频率相差足够大，在原子明显弛豫之前，随差频振荡的项已能平均到接近零。略去这些项称为久期近似(secular approximation)。只作前两步得到的 Redfield 方程不一定保持密度算符的正性\cite{manzano}。
 
 \section{布居弛豫与退相干}
-同一条主方程怎样给出寿命实验和 Ramsey 实验各自测到的衰减时间？
-原子发射一个光子会减少激发态的数目，能级间相位的随机变化则可以在布居不变时使条纹变淡。
-把这两种过程分别代入上节的主方程，便能分别跟踪激发态的概率和条纹的对比度。
+把原子分成两组。第一组全部激发，等待时间 $T$，测量还有多少原子留在激发态。第二组先用脉冲制备等幅叠加态，也等候 $T$，再扫描第二个脉冲的相位，记录 Ramsey 条纹的峰谷差。逐次延长 $T$，就可以比较激发态布居和条纹对比度的衰减速率。
+
+一个原子发射光子回到基态，会改变激发态的数目。若外界扰动只让各个原子积累的相位有了差别，激发态的数目可以不变，条纹却会变淡。下面分别算出这两种过程对布居和相干的影响。
 
 设 $\op{H} = \hbar\omega_0\ketbra{\excitedstate}{\excitedstate}$，$\ket{\groundstate}$ 为基态。零温自发发射和纯退相干(pure dephasing)分别取跳跃算符
 \begin{equation}
-    \op{L}_1 = \sqrt{\Gamma}\ketbra{\groundstate}{\excitedstate},\qquad
-    \op{L}_\upphi = \sqrt{\frac{\gamma_\upphi}{2}}\,\op{\sigma}_z .
+    \begin{aligned}
+        \op{L}_1 &= \sqrt{\Gamma}\ketbra{\groundstate}{\excitedstate},\\
+        \op{L}_\upphi &= \sqrt{\frac{\gamma_\upphi}{2}}\,\op{\sigma}_z.
+    \end{aligned}
 \end{equation}
 其中 $\Gamma$ 是自发发射率，$\gamma_\upphi$ 是纯退相干率。
 
@@ -264,12 +263,9 @@ $\op{\sigma}_z = \ketbra{\excitedstate}{\excitedstate} - \ketbra{\groundstate}{\
         \mathcal D_\upphi(\op{\rho}) &= \frac{\gamma_\upphi}{2}(\op{\sigma}_z\op{\rho}\op{\sigma}_z - \op{\rho}).
     \end{alignat}
 \end{subequations}
-第一式的馈入项只增加$\rho_{\groundstate\groundstate}$，
-反对易项在$\excitedstate\excitedstate$元贡献$-\Gamma\rho_{\excitedstate\excitedstate}$，
-在$\excitedstate\groundstate$元贡献$-\Gamma\rho_{\excitedstate\groundstate}/2$。
-第二式对对角元为零，对$\excitedstate\groundstate$元贡献$-\gamma_\upphi\rho_{\excitedstate\groundstate}$。
-
-直接代入矩阵元得
+第一式的第一项只增加基态布居 $\rho_{\groundstate\groundstate}$。反对易子中的两项对激发态布居的贡献相等，相加得 $-\Gamma\rho_{\excitedstate\excitedstate}$。计算非对角元时，只有其中一项非零，得到 $-\Gamma\rho_{\excitedstate\groundstate}/2$。
+在第二式中，左右各乘一次 $\op\sigma_z$ 保持对角元不变，却使非对角元反号。因此纯退相干只给非对角元的变化率增加 $-\gamma_\upphi\rho_{\excitedstate\groundstate}$ 这一项。
+再计入 Hamilton 算符引起的相位变化，得到
 \begin{subequations}
     \begin{alignat}{1}
         \dot\rho_{\excitedstate\excitedstate} &= -\Gamma\rho_{\excitedstate\excitedstate},\\
@@ -284,8 +280,10 @@ $\op{\sigma}_z = \ketbra{\excitedstate}{\excitedstate} - \ketbra{\groundstate}{\
 读出上述两个微分方程的衰减率，得到这个零温两态模型中的关系
 \begin{subequations}
     \begin{gather}
-        T_1 = \Gamma^{-1},\qquad
-        T_2^{-1} = \frac1{2T_1} + \gamma_\upphi,\\
+        \begin{aligned}
+            T_1^{-1} &= \Gamma,\\
+            T_2^{-1} &= \frac1{2T_1} + \gamma_\upphi,
+        \end{aligned}\\
         T_2 \leq 2T_1.
     \end{gather}
 \end{subequations}
@@ -310,20 +308,32 @@ $\op{\sigma}_z = \ketbra{\excitedstate}{\excitedstate} - \ketbra{\groundstate}{\
 有热激发时需再加$\sqrt{\Gamma_{\up}}\ket{\excitedstate}\bra{\groundstate}$，
 布居弛豫率变为$\Gamma_\downarrow + \Gamma_{\up}$，平衡布居由两率之比决定。
 
-在 Ramsey 实验中，用第一个 $\pi/2$ 脉冲将基态制备成两能级的等幅叠加。自由演化 $T$ 后，第二个 $\pi/2$ 脉冲把相对相位转化为布居差。两个脉冲均理想时，一个输出端的概率为
+第二组原子的 Ramsey 条纹给出了测量 $T_2$ 的方法。沿用\secref{sec:ramsey}的约定，在驱动旋转系中，第一脉冲将原子制备成 $\ket{+x}$。记驱动角频率为 $\omega$，失谐为 $\Delta = \omega_0 - \omega$。等候 $T$ 后，旋转系中的非对角元为
+\[
+    \rho_{\excitedstate\groundstate}^{\rot}(T)
+    = \frac12 \e^{-T/T_2}\e^{-\i\Delta T}.
+\]
+第二个脉冲选择的分析态为 $\ket{+\chi} = (\ket{\excitedstate} + \e^{\i\chi}\ket{\groundstate})/\sqrt2$。两项布居之和始终为 $1$，所以它们合起来只给出固定的背景。理想脉冲下的探测概率为
 \begin{equation}
-    P_+(T) = \frac12[1 + \e^{-T/T_2}\cos(\Delta T + \phi_0)] .
+    \begin{aligned}
+        P_+(T,\chi)
+        &= \mel{+\chi}{\op\rho^{\rot}(T)}{+\chi}
+         = \frac12 + \Re\bigb{\e^{\i\chi}\rho_{\excitedstate\groundstate}^{\rot}(T)}\\
+        &= \frac12[1 + \e^{-T/T_2}\cos(\Delta T - \chi)].
+    \end{aligned}
 \end{equation}
-其中 $\Delta$ 为失谐角频率，$\phi_0$ 由两次脉冲的相对相位和所选输出端决定。固定 $T$，扫描第二个脉冲的相位，条纹的对比度为 $\e^{-T/T_2}$。
-静态失谐分布的系综平均还会引入$T_2^*$；其包络未必指数，且可被自旋回波部分恢复。
-回波可用来区分静态失谐引起的相位散布与不可逆的相干衰减。
+固定 $T$ 扫描 $\chi$，最大概率与最小概率之和为 $1$，两者之差就是条纹对比度 $\e^{-T/T_2}$。若只有自发发射，条纹对比度降至初值的 $1/\e$ 要经过 $2T_1$。
+不同原子所处的磁场若略有差别，各自的失谐就不同。即使每个原子的失谐都不随时间改变，它们积累的相位也会逐渐分散，使整束原子的条纹对比度下降得更快。通常用 $T_2^*$ 表示这种情况下测得的相干时间，衰减包络未必是指数函数。
+
+1950 年，\href{https://doi.org/10.1103/PhysRev.80.580}{Hahn} 在液体核磁共振实验中发现，射频脉冲结束后，已经衰减的感应信号又出现了。这个信号称为自旋回波（spin echo）。如果相位分散只源于各个自旋的进动快慢不同，就可以用一个脉冲让相位超前的自旋落到后面。这些自旋仍然进动得快，经过同样长的时间，恰好追上其余自旋。
 
 \begin{example}{静态失谐的自由感应与自旋回波}{qm-spin-echo}
     设每个粒子的附加失谐$\delta$在一次实验内固定，
     不同粒子的$\delta$服从均值为零、标准差为$\sigma_\delta$的 Gauss 分布。
     求自由等待 $T$ 后的系综相干因子，再比较在 $T/2$ 时绕 $x$ 轴加理想 $\pi$ 脉冲的情形。
 
-    \par\smallskip\textbf{解}\quad 自由等待 $T$ 后的系综相干含因子
+    \begin{solution}
+    自由等待 $T$ 后的系综相干因子为
     \begin{equation}
         \intR
         \frac{\e^{-\delta^2/(2\sigma_\delta^2)}}{\sqrt{2\pi}\sigma_\delta}
@@ -340,19 +350,31 @@ $\op{\sigma}_z = \ketbra{\excitedstate}{\excitedstate} - \ketbra{\groundstate}{\
         \e^{-\i\delta T\op{\sigma}_z/4}
         = \op{R}_x(\pi).
     \end{equation}
-    固定失谐的相位因而被消去，末端适当读出可恢复对比度。
-    在两半段之间变化的噪声及真实能量弛豫通常不能这样完全消除。
+    取初始自旋沿 $+x$。在 $T/2$ 时，绕 $x$ 轴转过 $\pi$ 使每个自旋的横向方位角由 $\delta T/2$ 变为 $-\delta T/2$，各自的进动角速度仍为 $\delta$。再经过 $T/2$，每个自旋都转回 $+x$ 方向。图\ref{fig:spin-echo-rephasing}中，脉冲刚结束时对比度还很低，回波出现在时刻 $T$。
+    若前后两段的失谐不同，抵消就不完全。若另有上述主方程描述的弛豫和纯退相干，两段中的相干衰减因子仍要相乘，时刻 $T$ 的对比度只能恢复到 $\e^{-T/T_2}$。
+    \end{solution}
 \end{example}
+\begin{figure}[htbp]
+    \centering\tikzfigure{spin-echo-rephasing}
+    \caption{静态失谐引起的相位分散和理想自旋回波。上排从 $+z$ 方向看，青、黑、红三支箭头分别代表正、零、负失谐的自旋。下图按 Gauss 分布取平均，取 $\sigma_\delta T = 4$，忽略其他退相干过程。虚线是省去中间脉冲时的对比度。}\label{fig:spin-echo-rephasing}
+\end{figure}
 
 \section{量子跳跃}
-在寿命实验中，把许多次制备的结果平均起来，便得到激发态布居的衰减曲线。若连续监测单个原子发出的光，探测到光子和暂时没有探测到光子这两种记录，会怎样改变我们对原子状态的预测？
+1986 年，\href{https://doi.org/10.1103/PhysRevLett.56.2797}{Nagourney、Sandberg 和 Dehmelt} 监测阱中单个 $\chem{Ba}^+$ 离子的荧光。离子在激光驱动下反复吸收和发射光子。偶尔，连续的荧光突然中断，隔了一段时间又重新出现。离子进入了寿命很长的亚稳态，暂时无法参与原来的吸收和发射循环，荧光记录中就出现一段暗期。
+
+\begin{figure}[htbp]
+    \centering\tikzfigure{ion-dark-time}
+    \caption{单个离子的荧光计数示意，每格代表同样长的一段时间。箭头所指的一格处在亮期，计数恰好为零。连续很多格几乎没有光子，才是离子进入亚稳态的迹象。图中未计背景。}
+    \label{fig:qm-ion-dark}
+\end{figure}
+判断图\ref{fig:qm-ion-dark}中的暗期需要看一段时间内的计数。单独一个很短的时间间隔里，即使离子仍在发光，也可能碰巧没有光子到达探测器。先研究最简单的两能级自发发射模型，看看记录到一个光子与没有记录到光子分别怎样改变对原子态的预测。
 
 \begin{definition}{光子计数下的量子跳跃}{qm-photon-jump}
-    在理想光子计数中，某一发射通道的点击所引起的条件态突变称为量子跳跃(quantum jump)。
+    连续监测原子发出的光时，探测器每记录到一个光子，根据探测记录推断的原子态就会发生突变。这种突变称为量子跳跃(quantum jump)。
     对以 $\op{L}_1$ 表示的通道，短时间 $\d t$ 内的点击概率（取一阶）和点击后的态分别为
     \begin{subequations}
         \begin{align}
-            p_1 &= \d t\,\tr(\op{L}_1\adjoint \op{L}_1\op{\rho}),\\
+            p_1 &= \d t \tr(\op{L}_1\adjoint \op{L}_1\op{\rho}),\\
             \op{\rho}_1 &= \frac{\op{L}_1\op{\rho} \op{L}_1\adjoint}{\tr(\op{L}_1\adjoint \op{L}_1\op{\rho})}\quad(p_1 > 0).
         \end{align}
     \end{subequations}
@@ -362,10 +384,18 @@ $\op{\sigma}_z = \ketbra{\excitedstate}{\excitedstate} - \ketbra{\groundstate}{\
 探测效率不足时，“没有计数”还可能表示已经发射、但光子漏检。
 计算这组记录的条件态时，需要将未发射与漏检两种可能按概率合并。
 
+\begin{example}{原子衰变中的概率守恒}{qm-decay-trace}
+    一批原子起初都处于激发态，此后只发生自发发射。描述全部原子的密度算符的迹随时间怎样变化？若只保留尚未发射光子的原子，又不重新归一化，所得算符的迹是什么？
+
+    \begin{solution}
+    每个发射光子的原子都从激发态转到基态。激发态的概率减少多少，基态的概率就增加多少，因此总迹始终为一。
+    若只保留尚未发射光子的原子，迹就是未发射的概率。在上面的指数衰减模型中，它等于 $\e^{-\Gamma t}$。
+    \end{solution}
+\end{example}
+
 \sectionstar{短时演化与量子Zeno效应}
-光子计数等待发射自行发生。若改为周期性测量系统是否仍处于初态，每次测量的结果还决定了下一时段的初态。
-缩短测量间隔会怎样影响生存概率，取决于单次演化中离开初态的概率如何随时间增长。
-这里要回到封闭系统的幺正演化，考察指数衰减模型尚未分辨的时间尺度。
+上节的探测器在原子发光时计数。现在改做另一种实验，每隔一段时间就测量一次系统是否还在初态。如果测得仍在初态，下一段演化又从同一个态开始。
+若在任意短的时间内，初态生存概率都严格服从指数律 $\e^{-\Gamma t}$，把总时间 $t$ 等分成 $N$ 段，连续 $N$ 次都测到初态的概率仍是 $(\e^{-\Gamma t/N})^N = \e^{-\Gamma t}$。要判断频繁测量能否抑制跃迁，关键是看极短时间内的生存概率是否真的服从指数律。为此，我们从封闭系统的幺正演化算起。
 
 令 $\op{H}$ 为不显含时间的自伴 Hamilton 算符。对归一化初态 $\ket{\Psi}$，生存振幅(survival amplitude) $A(t)$ 是演化后的态在原态方向上的分量。它是复数，由下列矩阵元给出，
 \begin{equation}\label{eq:qm-survival-amplitude}
@@ -398,11 +428,6 @@ $\op{\sigma}_z = \ketbra{\excitedstate}{\excitedstate} - \ketbra{\groundstate}{\
 \end{corollary}
 实际能达到的生存概率还取决于每次测量的持续时间、带宽与反馈。
 
-\begin{example}{原子衰变中的概率守恒}{qm-decay-trace}
-    激发态布居随时间衰减。比较全系综密度算符的迹与只保留尚未发射原子的未归一化密度算符的迹。
-
-    \par\smallskip\textbf{解}\quad 激发态失去的布居由跳跃项馈入基态，两者的迹变化相消，总迹保持为一。若只保留尚未发射的子系综，其未归一化态的迹给出该记录的概率。
-\end{example}
 \section{量子纠错与逻辑比特的存储}
 \label{sec:qm-error-correction}
 要保存供\secref{sec:qm-deutsch-query}那样的量子电路继续使用的态，两基态的相对相位也得保留下来。
@@ -431,19 +456,20 @@ $\op{\sigma}_z = \ketbra{\excitedstate}{\excitedstate} - \ketbra{\groundstate}{\
 若每轮各位独立地以概率 $p$ 翻转，且编码、校验和恢复都理想，两位同时翻转会被当成余下一位出错，
 三位全翻则完全通过校验。因此一次恢复后发生逻辑翻转的概率为
 \[
-    p_{\mathrm L} = 3p^2(1 - p) + p^3 .
+    p_{\logical} = 3p^2(1 - p) + p^3 .
 \]
-小 $p$ 时逻辑错误从 $p^2$ 阶才出现。真实装置中校验门和读出也会出错，扩大编码是否仍能降低错误率，需要比较不同规模的逻辑存储实验。
+当 $p$ 很小时，逻辑翻转的概率约为 $3p^2$，远小于单个比特的翻转概率 $p$。实际装置中的校验门和测量也会出错。用更多物理比特来存储同一个逻辑比特，通常也要做更多次校验。比较不同规模的编码时，要把校验引入的错误一起算进去。
 
-\paragraph{表面码实验实际存住了什么}
-表面码把数据比特排成二维阵列，用辅助比特反复读取局部 Pauli 乘积的奇偶性，同时校验比特翻转和相位翻转。
-码距 $d$ 是能在编码子空间中改变逻辑信息而通过全部理想校验的 Pauli 算符所涉及的最少数据比特数。
-2024 年，\phantomsection\label{exp:qm-surface-memory}Google Quantum AI 等在线报告了这一存储实验\cite{surface-memory}。他们分别制备逻辑 $\op Z$ 或逻辑 $\op X$ 的本征态，运行若干轮校验，再在制备基中读出逻辑值。
-解码器利用历轮校验记录推断纠正值。将纠正后的读数与已知输入比较，就能统计不同时长下的逻辑错误比例，再拟合每一轮的逻辑错误率。
+\paragraph{表面码存储实验}
+表面码把数据比特排成二维阵列，用辅助比特反复测量相邻几个数据比特的 Pauli 算符的乘积，同时检验比特翻转和相位翻转。
+有些 Pauli 错误的组合能改变存储的逻辑态，却通过所有理想校验。在所有这样的组合中，出错的数据比特数的最小值称为码距 $d$。
 
-在实验比较的 $d = 3,5,7$ 三种编码上，使用神经网络解码器时，码距每增加 2，每轮逻辑错误率的压低因子为 $2.14 \pm 0.02$。
-码距为 7 的存储使用 101 个物理比特，每轮逻辑错误率为 $(0.143 \pm 0.003)\%$。
-逻辑比特翻转会改变 $\op Z$ 本征态的读数，相位翻转会改变 $\op X$ 本征态的读数。分别在这两组基中制备和读出，就能检验存储期间对两类错误的保护。运行算法时还需测量逻辑门本身的误差。
+2024 年，\phantomsection\label{exp:qm-surface-memory}Google Quantum AI 等报告了一项表面码存储实验\cite{surface-memory}。他们先把逻辑比特制备在 $\op Z$ 的本征态上，经过若干轮校验后再测 $\op Z$。另做一组实验，制备和测量都改用 $\op X$。前一组能发现逻辑比特翻转，后一组能发现逻辑相位翻转。
+解码器根据历轮校验记录判断最后的测量结果是否需要翻转。把纠正后的结果与已知初值比较，就能统计不同存储时间下的错误比例，再拟合出每轮的逻辑错误率。
+
+实验比较了 $d = 3,5,7$ 三种编码。使用神经网络解码器时，码距每增加 2，每轮逻辑错误率就约减半。把增加码距前的错误率除以增加后的错误率，测得的比值为 $2.14 \pm 0.02$。
+码距为 7 时，存储一个逻辑比特用了 101 个物理比特，每轮逻辑错误率为 $(0.143 \pm 0.003)\%$。
+这些结果反映的是存储期间的错误。要判断运行算法时的可靠性，还需测量逻辑门本身的误差。
 
 \reading{完全正映射与 GKSL 主方程的推导见 Manzano 的教学综述\cite{manzano}。
     最后一章回到精密光谱，说明非相对论单粒子理论何时必须扩展。}

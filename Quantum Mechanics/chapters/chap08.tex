@@ -2,12 +2,10 @@
 \label{ch:transitions}
 
 \section{有限时间的跃迁振幅}
-静电场中的能移决定了光谱探针的共振频率。用频率、偏振已知的光脉冲照射一批原子，脉冲结束后可测量各能级的布居。
-即使两组原子的能级差相同，激发概率也可能不同。它取决于驱动在各个时刻产生的跃迁振幅及其相对相位。
+用同一束光照射原子，脉冲持续的时间增加一倍，跃迁到激发态的原子数也会增加一倍吗？即使光的频率和偏振都不变，不同时刻产生的跃迁振幅也可能相长或相消。
 
-理论中的末态概率可以与探测器计数直接联系。
-若每次有 $N_i$ 个原子制备在态 $\ket{i}$，探测器识别态 $\ket{f}$ 的效率为 $\eta_f$，
-背景计数为$N_\bg$，则平均计数为
+设每次将 $N_i$ 个原子制备在态 $\ket i$，脉冲结束后，每个原子跃迁到 $\ket f$ 的概率为 $P_{i\to f}$。
+若探测器识别 $\ket f$ 态原子的效率为 $\eta_f$，平均背景计数为 $N_\bg$，则平均计数为
 \begin{equation}
     \ave{N_\detection} = \eta_f N_i P_{i\to f} + N_\bg.
 \end{equation}
@@ -49,7 +47,8 @@ $c_n(t) = \braket{n}{\psi_{\picI}(t)}$。将态方程左乘 $\bra{f}$ 得到
 \end{equation}
 在较早的 $t_2$，相互作用将 $\ket i$ 连接到中间态 $\ket n$，在较晚的 $t_1$ 再将 $\ket n$ 连接到 $\ket f$。通向同一 $\ket f$ 的各个中间态都对振幅有贡献。
 
-取与初态正交的末态 $\ket f$。若矩阵元 $V_{fi}$ 在 $[0,t]$ 内近似恒定，一阶振幅的模平方给出跃迁概率的最低阶近似
+要看清脉冲时长对计数的影响，先把作用限制在 $[0,t]$ 内，取与初态正交的一个末态 $\ket f$。先算矩阵元 $V_{fi}$ 在这段时间内恒定的情形。对光脉冲，还要把光场本身的振荡相位乘进去。
+一阶振幅的模平方给出跃迁概率的最低阶近似
 \begin{equation}
     P_{i\to f}(t) \simeq \frac{4\abs{V_{fi}}^2}{(E_f - E_i)^2}
     \sin^2\frac{(E_f - E_i)t}{2\hbar}.
@@ -72,8 +71,11 @@ $c_n(t) = \braket{n}{\psi_{\picI}(t)}$。将态方程左乘 $\bra{f}$ 得到
 当$E_f = E_i$时，直接对常数振幅积分，得到共振概率$\abs{V_{fi}}^2t^2/\hbar^2$，与式\eqref{eq:finitetrans}的连续极限一致。
 这个峰也可用波的叠加来理解。将作用时间分成相同的小段，每段贡献的振幅大小相同，
 相邻两段的相位相差 $\omega_{fi}\d t$。共振时各段同相相加；
-若整个时间内相位恰好转过一周，前半段的每个小振幅都在后半段找到一个相反的伙伴，
+若总相位恰好转过一周，前半段任一时刻与半个脉冲时长之后的振幅贡献大小相等、方向相反，
 总振幅为零。这就是图\ref{fig:finite-time-line}中第一个零点 $\abs{E_f - E_i}t/\hbar = 2\pi$ 的来源。
+
+现在回到照射原子的实验。设光脉冲的包络为矩形，频率接近吸收共振，只保留矩阵元中缓慢积累振幅的一项 $W_{fi}\e^{-\i\omega t'}$。两个相位因子相乘得到 $\e^{\i(\omega_{fi} - \omega)t'}$。因此在式\eqref{eq:finitetrans}中只需把 $V_{fi}$ 换成 $W_{fi}$，把 $E_f - E_i$ 换成 $E_f - E_i - \hbar\omega$。
+在共振处，若脉冲加长一倍后跃迁概率仍很小，同一末态扣除背景后的平均计数就增至原来的四倍。若原来有 $\abs{\omega_{fi} - \omega}t = \pi$，脉冲加长一倍后相位正好转过一周，这一阶振幅反而降为零。
 \begin{figure}[htbp]
     \centering
     \begin{minipage}[c]{.38\linewidth}
@@ -82,21 +84,22 @@ $c_n(t) = \braket{n}{\psi_{\picI}(t)}$。将态方程左乘 $\bra{f}$ 得到
     \begin{minipage}[c]{.56\linewidth}
         \centering\includegraphics[width=\linewidth]{figures/finite_time_line.pdf}
     \end{minipage}
-    \caption{左：每支箭头给出六等分时间段中的一段所贡献的复振幅，首尾相接后从起点到终点读出总振幅。右：两条线共用参考时间 $t_0$ 和概率单位 $(\abs{V_{fi}}t_0/\hbar)^2$，可直接比较峰高与第一零点的位置。}
+    \caption{左图把作用时间分成六等份，每个箭头表示一段时间内产生的复振幅。箭头首尾相接，从第一个箭头的起点指向最后一个箭头终点的向量就是总振幅。右图用同一参考时间 $t_0$ 和概率单位 $(\abs{V_{fi}}t_0/\hbar)^2$ 比较两条曲线的峰高和第一零点。}
     \label{fig:finite-time-line}
 \end{figure}
 
-\begin{example}{曲率脉冲引起的谐振子跃迁}{qm-curvature-pulse}
-    一维谐振子质量为 $m$、角频率为 $\omega$，在遥远的过去处于基态。保持阱中心不动，给弹簧系数加上脉冲
+\begin{example}{弹簧劲度短暂改变时的跃迁}{qm-curvature-pulse}
+    一维谐振子质量为 $m$、角频率为 $\omega$，在脉冲到来前处于基态。保持平衡位置不动，让弹簧的劲度系数随时间短暂增大，增量为
     $\delta k(t) = J\e^{-\abs{t}/\tau}/(2\tau)$，其中 $J > 0$ 是固定的脉冲面积，$J/(m\omega) \ll 1$。
     脉冲过去后，哪个激发态有非零的一阶振幅？求其跃迁概率的最低阶，并判断在相同面积下拉长脉冲的效果。
 
-    \par\smallskip\textbf{解}\quad 改变弹簧系数给出 $\op V(t) = \delta k(t)\op X^2/2$。
+    \begin{solution}
+    相应的微扰为 $\op V(t) = \delta k(t)\op X^2/2$。
     令 $x_0 = \sqrt{\hbar/(2m\omega)}$，用 $\op X = x_0(\op a + \op a\adjoint)$ 得
     $\op X^2\ket 0 = x_0^2(\ket 0 + \sqrt2\ket 2)$。
     唯一有一阶振幅的激发态是 $\ket 2$，所以时间积分取驱动在 $2\omega$ 处的 Fourier 分量。利用脉冲关于 $t=0$ 对称，得到
     \[
-        \intR \delta k(t)\,\e^{2\i\omega t}\d t
+        \intR \delta k(t) \e^{2\i\omega t}\d t
         = \frac{J}{\tau}\int_0^\infty \e^{-t/\tau}\cos(2\omega t)\d t
         = \frac{J}{1 + 4\omega^2\tau^2}.
     \]
@@ -106,6 +109,7 @@ $c_n(t) = \braket{n}{\psi_{\picI}(t)}$。将态方程左乘 $\bra{f}$ 得到
         \frac{1}{(1 + 4\omega^2\tau^2)^2}.
     \]
     拉长脉冲会抑制 $2\omega$ 分量。同一脉冲在任意时刻都保持空间宇称，所以到奇数能级的跃迁在各阶都为零。
+    \end{solution}
 \end{example}
 
 \section{Fermi黄金规则}
@@ -120,23 +124,21 @@ $c_n(t) = \braket{n}{\psi_{\picI}(t)}$。将态方程左乘 $\bra{f}$ 得到
 \end{definition}
 对于光滑的准连续末态分布，将式\eqref{eq:finitetrans}对末态求和用到分布极限
 \begin{equation}
-    \frac{4\sin^2(\Delta E\,t/2\hbar)}{t(\Delta E)^2}
+    \frac{4\sin^2(\D E\,t/2\hbar)}{t(\D E)^2}
     \xrightarrow[t\to\infty]{\text{分布}}
-    \frac{2\pi}{\hbar}\delta(\Delta E).
+    \frac{2\pi}{\hbar}\delta(\D E).
 \end{equation}
 
-该式的含义是对末态能量积分后的渐近关系。
-令$F(\Delta E)$为随能量缓慢变化的态密度与矩阵元组合，
-换元$x = \Delta E\,t/(2\hbar)$：
+要理解这个极限，需先对末态能量积分。把末态密度乘以跃迁矩阵元的模平方，记为 $F(\D E)$，并假设它在共振峰内变化很小。令 $x = \D E\,t/(2\hbar)$，得到
 \begin{equation}
     \begin{alignedat}{1}
-        \intR\d\Delta E\,
-        F(\Delta E)\frac{4\sin^2(\Delta E\,t/2\hbar)}{(\Delta E)^2} &= \frac{2t}{\hbar}\intR\d x\,
+        \intR\d\D E\,
+        F(\D E)\frac{4\sin^2(\D E\,t/2\hbar)}{(\D E)^2} &= \frac{2t}{\hbar}\intR\d x\,
             F(2\hbar x/t)\frac{\sin^2x}{x^2}\\
         &\simeq \frac{2\pi t}{\hbar}F(0).
     \end{alignedat}
 \end{equation}
-最后一步用到了 $(\sin x/x)^2$ 在整个实轴上的积分等于 $\pi$。
+随着 $t$ 增大，$(\sin x/x)^2$ 的主要贡献来自 $F(2\hbar x/t)$ 近似等于 $F(0)$ 的范围。将 $F(0)$ 提出后，剩下的积分等于 $\pi$。
 因此总跃迁概率在这个时间范围内正比于$t$；
 将系数记为 $\Gamma_{i\to F}$，即单位时间的跃迁概率，便得到 Fermi 黄金规则
 \begin{equation}
@@ -148,15 +150,13 @@ $c_n(t) = \braket{n}{\psi_{\picI}(t)}$。将态方程左乘 $\bra{f}$ 得到
 \begin{equation}
     \Gamma_{i\to F} = \frac{2\pi}{\hbar}\abs{V_{fi}}^2\rho_\final(E_i).
 \end{equation}
-各简并态或偏振通道可显式求和，也可在矩阵元相同时将其重数计入 $\rho_\final$；每个末态计数一次。
+各简并态或偏振通道可显式求和，也可在矩阵元相同时将其重数计入 $\rho_\final$；每个末态计数一次。《核辐射物理及探测学》用此式计算 $\beta$ 谱时，电子与中微子共同构成一个末态，实验指定电子的动量区间，再对相容的中微子态求和。
 
 作用时间为 $t$ 时，跃迁概率随末态能量变化的共振峰宽度约为 $\hbar/t$，峰高正比于 $t^2$。将峰内各末态的概率相加，总概率因而正比于 $t$。
-若态密度与矩阵元在能量尺度$W$上才有显著变化，
-就要求$\hbar/t \ll W$，才能把它们移出中心区积分。
-若相关末态的离散间隔为$\delta E$，又要求$\delta E \ll \hbar/t$，
-才能把求和当作连续积分。
+把求和换成积分时，共振峰内要有许多末态。若相邻末态的能量间隔为 $\delta E$，便要求 $\delta E \ll \hbar/t$。
+另一方面，为了把态密度和矩阵元都近似取为峰中心的值，峰又要足够窄。若能量改变 $W$ 时态密度或矩阵元才有显著变化，便要求 $\hbar/t \ll W$。
 
-\begin{method}{检验黄金规则的时间窗口}{qm-golden-window}
+\begin{method}{黄金规则适用的时间范围}{qm-golden-window}
     \label{dfn:qm-golden-window}
     对弱耦合、准连续末态，把观测时长 $t$ 与以下三个时间尺度作比较。黄金规则要求
     \begin{equation}
@@ -168,10 +168,8 @@ $c_n(t) = \braket{n}{\psi_{\picI}(t)}$。将态方程左乘 $\bra{f}$ 得到
     $t \ll 1/\Gamma$ 保证离开初态的总概率仍远小于一，$t \ll \hbar/\delta E$ 保证共振峰内仍包含许多末态。
 \end{method}
 
-连续谱极限使$\delta E \to 0$，但初态耗尽仍需另行处理。
-线性概率 $P = \Gamma t$ 适用于初态耗尽很小的阶段；指数衰减来自进一步的弱耦合动力学近似。
-孤立共振两态没有足够多的末态供积分平均，
-其相干往返由Rabi振荡描述。
+即使末态形成连续谱，$\delta E \to 0$，也不能把 $P = \Gamma t$ 一直用下去。当相当一部分原子已经离开初态时，就得考虑初态布居的减少。进一步作弱耦合近似，才可得到指数衰减。
+若只有一个末态与初态共振，根本无法把求和近似为积分。此时布居会在两个态之间来回振荡，即 Rabi 振荡。
 
 对$\op{V}(t) = \op{W}\e^{-\i\omega t} + \op{W}\adjoint\e^{\i\omega t}$，吸收项的守恒条件变为
 $E_f - E_i = \hbar\omega$；受激发射(stimulated emission)项为$E_f - E_i = -\hbar\omega$。
@@ -199,7 +197,8 @@ $E_f - E_i = \hbar\omega$；受激发射(stimulated emission)项为$E_f - E_i = 
 \begin{example}{简谐电场中的吸收与受激发射}{qm-dipole-drive-components}
     用峰值为 $E_0$ 的线偏振场 $E_0\cos\omega t$ 驱动跃迁。求共振吸收分量的场幅，并指出向下跃迁时哪个分量共振。
 
-    \par\smallskip\textbf{解}\quad 沿给定偏振定义 $\op{d}_\epsilon = \opbm d \cdot \bm\epsilon$。
+    \begin{solution}
+    沿给定偏振定义 $\op{d}_\epsilon = \opbm d \cdot \bm\epsilon$。
     相互作用为
     \begin{equation}
         \op{V}(t) = -E_0\op{d}_\epsilon\cos\omega t
@@ -215,24 +214,26 @@ $E_f - E_i = \hbar\omega$；受激发射(stimulated emission)项为$E_f - E_i = 
     \end{equation}
     吸收时 $\omega \simeq \omega_{fi} > 0$，第一项缓慢积累，第二项快速振荡。式\eqref{eq:dipole-absorption-matrix-element}中的共振矩阵元因而只含一半场幅，取模平方后跃迁率带有因子 $1/4$。
     向下跃迁时 $\omega \simeq -\omega_{fi}$，由第二项共振产生受激发射。
+    \end{solution}
 \end{example}
 
 将偶极矩按式\eqref{eq:dipole-spherical-components}分成三个球分量。在忽略自旋混合的单电子中心场中，角动量与宇称条件给出
 \begin{equation}
-    \Delta\ell = \pm1,\quad\Delta m = 0,\pm1,\quad\Delta s = \Delta m_s = 0.
+    \D\ell = \pm1,\quad\D m = 0,\pm1,\quad\D s = \D m_s = 0.
 \end{equation}
 有自旋轨道耦合时，需将轨道与自旋合成为总角动量，按总角动量量子数 $j,m_j$ 的选择定则与相应耦合系数求矩阵元。
-“禁戒”通常指某个近似阶数下的矩阵元为零；磁偶极、电四极、混合态或多光子过程仍可能产生弱线。
+“电偶极禁戒”指电偶极矩阵元为零。实验中仍有可能看到一条弱线，例如原子可以通过磁偶极、电四极或多光子过程跃迁。外场若使不同宇称的态发生混合，也可能使原本为零的电偶极矩阵元变为非零。
 
 以氢的 $1\orbitalS$ 为初态，用沿 $z$ 线偏振的弱光照射，频率调到 $n = 1$ 与 $n = 2$ 的能量差除以 $h$。
-在忽略自旋和精细结构的模型中，$n = 2$ 的四个空间态同能，实验能激发其中哪一个？
+在忽略自旋和精细结构的模型中，$n = 2$ 的四个空间态同能。单靠频率无法区分它们，光的偏振却能选出特定的末态。
 初态有 $\ell = m = 0$，电偶极跃迁要求末态有 $\ell = 1$。沿 $z$ 的场只耦合 $\op d_0$，保持 $m = 0$，于是只剩下 $2\orbitalP,m = 0$ 通道。
-要求这个通道的吸收强度，可以在位置表象中计算偶极矩阵元。由 $\mel{\bm r}{\op d_z}{i} = -er\cos\theta\,\braket{\bm r}{i}$，矩阵元的角向因子是
+要求这个通道的吸收强度，可以在位置表象中计算偶极矩阵元。由 $\mel{\bm r}{\op d_z}{i} = -er\cos\theta\,\braket{\bm r}{i}$，需要把 $\cos\theta\,Y_{00}$ 投影到末态的角向波函数上。将 $Y_{00} = 1/\sqrt{4\pi}$ 与 $Y_{10} = \sqrt{3/(4\pi)}\cos\theta$ 代入式\eqref{eq:qm-spherical-harmonic-inner-product}，便得到矩阵元的角向因子
 \[
-    \int Y_{\ell m}\conj(\theta,\phi)\cos\theta\,Y_{00}(\theta,\phi)\d\Omega .
+    \inp{Y_{\ell m}}{\cos\theta\,Y_{00}}_{S^2}
+    = \frac{\inp{Y_{\ell m}}{Y_{10}}_{S^2}}{\sqrt3}
+    = \frac{\delta_{\ell 1}\delta_{m0}}{\sqrt3}.
 \]
-由\chapref{ch:hydrogen}的 $Y_{00} = 1/\sqrt{4\pi}$、$Y_{10} = \sqrt{3/(4\pi)}\cos\theta$，
-有 $\cos\theta\,Y_{00} = Y_{10}/\sqrt3$。用球谐函数的正交性得到各末态的角向积分，见\tabref{tab:hydrogen-dipole-z}。
+\tabref{tab:hydrogen-dipole-z}列出各末态的结果。
 \begin{table}[htbp]
     \centering
     \caption{沿 $z$ 线偏振的光从 $1\orbitalS$ 激发氢原子时，$n = 2$ 各末态的角向积分。}
@@ -263,7 +264,7 @@ $R_{10} = 2a_Z^{-3/2}\e^{-\rho}$、$R_{21} = a_Z^{-3/2}\rho\e^{-\rho/2}/\sqrt{24
 这里 $\op Z$ 是位置算符的 $z$ 分量。最后一步令 $x = 3\rho/2$ 并分部积分四次，积分值为 $4!(2/3)^5$。
 此长度乘上 $-e$ 就是跃迁偶极矩；模平方乘以 $E_0^2/4$ 给出吸收振幅公式所需的 $\abs{W_{fi}}^2$。
 
-除单条谱线的跃迁偶极矩外，所有通道的带权总和也受到约束。
+从基态出发，把每个位置矩阵元的模平方乘以相应的跃迁能量，再对全部末态求和，结果与势能的形状无关。从这个总和里扣掉已算出的几条谱线的贡献，就能知道其余跃迁还占多少振子强度。
 \begin{theorem}{单粒子振子强度求和规则}{qm-oscillator-strength}
     对局域势 $\op{H} = \op{P}^2/(2m) + V(\op{X})$ 的归一化能量本征态 $\ket{i}$，
     在下列对易子矩阵元存在、谱求和收敛时，位置矩阵元满足
@@ -292,27 +293,28 @@ $R_{10} = 2a_Z^{-3/2}\e^{-\rho}$、$R_{21} = a_Z^{-3/2}\rho\e^{-\rho/2}/\sqrt{24
 这是振子强度(oscillator strength)求和规则的一维形式。截断求和时，未计入的末态贡献构成剩余强度。
 
 \section{自发发射}
-给定经典光场后，原子的吸收强度由外场与跃迁偶极矩共同决定。将原子用短脉冲制备到激发态，
-撤去驱动后仍可探测到荧光。每个末态同时指定原子的末能级和光子的模式。
-对各模式的自发发射率求和，就能用同一跃迁偶极矩计算激发态寿命。
-
-寿命实验记录关掉驱动后延迟 $t$ 处的荧光。
+用短光脉冲把原子激发后，关掉光源，探测器仍会收到荧光。重复这个实验，每次都从关掉光源的时刻开始计时，按光子到达的时刻把它们分到等宽的时间窗里。越往后，每个时间窗内的平均光子数越少。荧光计数下降的快慢反映了激发态的寿命。
 设关掉驱动时有 $N_\excitedstate(0)$ 个原子处于激发态，记其中每个原子在 $t$ 时仍处于激发态的概率为 $P_\excitedstate(t)$。从 $\excitedstate$ 态到 $\groundstate$ 态的自发发射率 $A_{\excitedstate\to\groundstate}$ 称为 Einstein $A$ 系数，量纲为时间的倒数。
-在短计数窗 $\d t$ 内，该通道的平均探测数为
+用滤光片选出这条谱线，设探测效率为 $\eta_\groundstate$。在 $t$ 到 $t + \d t$ 的短计数窗内，扣除背景后的平均计数为
 $\eta_\groundstate N_\excitedstate(0)A_{\excitedstate\to\groundstate}P_\excitedstate(t)\d t$。
-对多个末态分别测量还能确定分支比，即该通道的发射率除以所有通道发射率之和。
-理论因此既要给出总寿命，也要给出每种光子的频率、偏振和方向分布。
+\begin{figure}[htbp]
+    \centering\tikzfigure{fluorescence-decay}
+    \caption{按到达时间统计荧光。左图将几次激发后的记录按关光时刻对齐，每个圆点代表一次光子探测。右图给出重复多次后各等宽时间窗的预期计数，相对于第一窗归一化。时间窗宽度为寿命 $\tau$ 的四分之一。}
+    \label{fig:qm-fluorescence}
+\end{figure}
+若没有其他过程补充激发态原子，各条发射线的计数率都正比于同一个 $P_\excitedstate(t)$。在指数衰减的情形下，计数率降至初值的 $1/\e$ 所用的时间就是寿命 $\tau$。例如图\ref{fig:qm-fluorescence}中，第五窗的平均计数是第一窗的 $1/\e$，所以寿命等于四个窗宽。
+对各条线的计数作探测效率校正后，还可以比较它们的分支比，即各通道的发射率占总发射率的比例。
 
 如果只给定一个经典外场，令外场为零后非简并激发态只积累相位，不会自行变成基态。
 自发发射(spontaneous emission)要研究原子与辐射场的联合态。把原子写在左边、场写在右边，发射一个光子前后的乘积态分别为
-\[
-    \ket{\excitedstate,0} = \ket{\excitedstate} \otimes \ket 0,\qquad
-    \ket{\groundstate,1_{\bm k\lambda}} = \ket{\groundstate} \otimes \ket{1_{\bm k\lambda}} .
-\]
+\begin{align*}
+    \ket{\excitedstate,0} &= \ket{\excitedstate} \otimes \ket 0,\\
+    \ket{\groundstate,1_{\bm k\lambda}} &= \ket{\groundstate} \otimes \ket{1_{\bm k\lambda}}.
+\end{align*}
 这里 $\ket 0$ 是场的真空态，$\ket{1_{\bm k\lambda}}$ 表示波矢为 $\bm k$、偏振为 $\lambda$ 的模式有一个光子，其余模式均为空。
 
 把原子置于原点附近，在电偶极近似(electric dipole approximation)中取原子处的电场。
-电场每个模式的系数可以从能量定标。
+每个模式对电场的贡献有多大，可以从这个模式的能量算出。
 对体积 $\mathcal V$ 的周期盒，先取一个线偏振行波模式，把电场在原点沿偏振方向的分量写作
 $\op{E} = \i C(\op{a} - \op{a}\adjoint)$。这个算符与谐振子的动量具有相同的形式。
 在数态 $\ket n$ 中，$\op{a}^2$ 与 $(\op{a}\adjoint)^2$ 改变占据数，因而期望为零，
@@ -355,7 +357,7 @@ $\op{a}\adjoint_{\bm k\lambda}\ket{0} = \ket{1_{\bm k\lambda}}$。
 \end{subequations}
 应用式\eqref{eq:golden}时，以大盒内的模式数把波矢求和换为积分，
 \begin{equation}\label{eq:qm-photon-mode-density}
-    \sum_{\bm k}\  \longrightarrow \ \frac{\mathcal V}{(2\pi)^3}
+    \sum_{\bm k} \longrightarrow \frac{\mathcal V}{(2\pi)^3}
     \intRplus k^2\d k\int \d\Omega .
 \end{equation}
 求和还须包括两个横向偏振。先固定方向，再对角度积分，就得到发射率中的角因子。
@@ -394,22 +396,31 @@ $\op{a}\adjoint_{\bm k\lambda}\ket{0} = \ket{1_{\bm k\lambda}}$。
 若初态含多个未分辨的磁子态，须按布居平均并对允许末态求和。腔、介质或表面会改变模式，相应的矩阵元和态密度也要重算。
 
 同一模式已有 $n$ 个光子时，吸收、发射振幅分别含 $\sqrt n$、$\sqrt{n + 1}$。发射概率中的 $n$ 项描述受激发射，余下的 1 项在真空中也保留。
-在\chapref{ch:open}的弱耦合连续环境近似下，激发布居随 $\e^{-\Gamma t}$ 衰减，极短时和极长时可偏离指数律。
+若原子与辐射场的耦合很弱，且可把能级差附近的场模式看成连续分布，可近似认为每个尚未衰变的原子在下一段 $\d t$ 内以概率 $\Gamma \d t$ 衰变。若只有辐射衰变，$\Gamma$ 就是所有末态的 $A_{\excitedstate\to\groundstate}$ 之和。于是 $\dot P_\excitedstate = -\Gamma P_\excitedstate$，解得 $P_\excitedstate(t) = \e^{-\Gamma t}$，寿命为 $1/\Gamma$。极短或极长时间内，实际的衰减可以偏离这条指数曲线（\chapref{ch:open}）。
+
+将荧光送入光谱仪，还可以测量谱线的宽度。激发态寿命越短，光振幅持续的时间越短，相应的频谱也越宽。
 
 \begin{example}{激发态寿命与自然线宽}{qm-linewidth}
     仅有寿命展宽时，$t \geq 0$ 的激发振幅为 $c_\excitedstate(t) = \e^{-\i\omega_{\excitedstate\groundstate}t-\Gamma t/2}$。
     求辐射谱线的强度分布，并分别用角频率和普通频率表示半高全宽。
 
-    \par\smallskip\textbf{解}\quad 对激发振幅作 Fourier 变换得到辐射振幅 $F(\omega)$，取模平方便得到 Lorentz 线型，
+    \begin{solution}
+    对激发振幅作 Fourier 变换得到辐射振幅 $F(\omega)$，取模平方便得到 Lorentz 线型，
     \begin{subequations}
         \begin{align}
             F(\omega) &= \intRplus \e^{\i\omega t}c_\excitedstate(t)\d t
-              = \frac1{\Gamma/2 - \i(\omega - \omega_{\excitedstate\groundstate})},\\*
+              = \frac1{\Gamma/2 - \i(\omega - \omega_{\excitedstate\groundstate})},\\
             I(\omega) &\propto \abs{F(\omega)}^2 =
             \frac1{(\omega - \omega_{\excitedstate\groundstate})^2 + (\Gamma/2)^2}.
         \end{align}
     \end{subequations}
-    在 $\omega_{\excitedstate\groundstate} \pm \Gamma/2$ 处强度为峰值的一半，故角频率的半高全宽(full width at half maximum, FWHM)为 $\Gamma$，以 \unit{Hz} 表示的频宽为 $\Gamma/(2\pi)$。
+    \begin{notecaptionblock}
+        \tikzfigure{lifetime-line}
+        \captionof{figure}{寿命展宽产生的 Lorentz 线型。下方色带按上方曲线的相对强度着色。两个半高点之间的角频率差为 $\Gamma$，激发态寿命加倍时，这个间距减半。}
+        \label{fig:qm-lifetime-line}
+    \end{notecaptionblock}
+    如图\ref{fig:qm-lifetime-line}所示，在 $\omega_{\excitedstate\groundstate} \pm \Gamma/2$ 处强度为峰值的一半，故角频率的半高全宽(full width at half maximum, FWHM)为 $\Gamma$，以 \unit{Hz} 表示的频宽为 $\Gamma/(2\pi)$。
+    \end{solution}
 \end{example}
 
 \reading{含时微扰见 MIT 8.06 讲义 4\cite{mittime}，电偶极规则见 Feynman 第 III 卷第 18 章\cite{feynman18}。下章讨论电磁势的规范选择。}

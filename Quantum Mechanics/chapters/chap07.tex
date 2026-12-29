@@ -2,9 +2,16 @@
 \label{ch:approximations}
 
 \section{非简并微扰}
-将零场光谱已知的原子置于弱外场中，谱峰会随场强变化而移动。
-以零场能量和本征态为起点，分别求出上下能级的一阶和二阶能移，便可预测频移对场强的斜率和曲率。
-先考虑孤立的非简并能级。它与相邻能级的间隔决定了外场使本征态发生混合的程度。
+上一章算出了氢原子在零外场时的谱线位置。
+1913 年，Stark 在氢原子发光的区域加上静电场，从垂直于电场的方向观察氢光谱。在当时仪器的分辨率下，他把 $\atomH_\upbeta$ 和 $\atomH_\upgamma$ 各分辨成五条线。转动检偏器，还可以把外侧两条和中间三条分开（图\ref{fig:qm-stark-polarization}）。\footnote{J. Stark，\href{https://doi.org/10.1038/092401b0}{Nature \textbf{92}, 401 (1913)}。}
+\begin{figure}[htbp]
+    \centering\tikzfigure{stark-polarization}
+    \caption{氢的 $\atomH_\upbeta$ 线在静电场中的分裂。下两行分别选出光的电场平行、垂直于外加静电场的分量。图按 Stark 最初报告的排列示意，线间距和亮度不代表测量值。}
+    \label{fig:qm-stark-polarization}
+\end{figure}
+
+$\atomH_\upbeta$ 来自 $n = 4$ 到 $n = 2$ 的跃迁。在上一章的 Coulomb 模型中，这两个能级都简并，加电场后都可能分裂。光谱仪分辨出的五条线对应五组能量差。要计算这些差，得先弄清电场怎样改变每一层的能量。
+先从孤立的非简并能级入手。即使扰动正比于场强，能移也可能从场强的二次项开始。
 
 定态微扰理论(time-independent perturbation theory)研究 $\op{H}(\lambda) = \op{H}_0 + \lambda \op{V}$。
 其中 $\op{H}_0,\op{V}$ 是算符，$\op{V}$ 具有能量量纲，$\lambda$ 是调节扰动强度的无量纲实数。
@@ -30,7 +37,7 @@
     \end{alignat}
 \end{subequations}
 
-中间归一化(intermediate normalization) $\braket{n}{n(\lambda)} = 1$固定了原态方向的系数。截断后的态还需按其范数归一化。
+微扰会使其他态混入 $\ket n$。为了看清各态混入的比例，先让 $\ket n$ 的系数始终为 $1$，即取中间归一化(intermediate normalization) $\braket{n}{n(\lambda)} = 1$。用这个态计算测量概率前，还要除以它的范数。
 一级方程
 \begin{equation}
     (\op{H}_0 - E_n^{(0)}\one)\ket{n^{(1)}} = (E_n^{(1)}\one - \op{V})\ket{n}
@@ -66,13 +73,14 @@
 取范数平方的负二分之一次幂，归一化因子便是 $1 - \lambda^2s/2 + \bigo(\lambda^3)$。
 乘上这个因子后，原态 $\ket n$ 的系数由 $1$ 减小到 $1 - \lambda^2 s/2$（保留到二阶）。与 $\ket n$ 正交的二阶分量还要由二阶方程求出。
 
-对每个 $m \ne n$，把耦合 $\abs{\lambda V_{mn}}$ 与两态的能量差相比，就得到了一级混合振幅的大小。各振幅模平方之和衡量原态以外的总权重。
-高阶级数可能是渐近展开(asymptotic expansion)。当一组能级趋于简并，应将它们一起纳入近似子空间。
+对每个 $m \ne n$，把耦合 $\abs{\lambda V_{mn}}$ 除以未扰动能级间距，就得到了一级混合振幅的大小。将这些振幅的模平方相加，就能估计此时若测量 $\op H_0$，得到其他能量的总概率。
+微扰级数有时只是渐近展开(asymptotic expansion)，多算几阶未必更准。若几个能级靠得很近，分母就会很小，此时应把这些能级放在一起处理。
 
 \begin{example}{恒力作用下的谐振子}{qm-shifted-oscillator}
     在谐振子上加恒力 $F$，总势能是 $m\omega^2 \op{X}^2/2 - F\op{X}$。求基态的一级态修正、二阶能移和平均位置，并与经典平衡位置比较。
 
-    \par\smallskip\textbf{解}\quad 把实际微扰 $\lambda \op{V}$ 取为 $-F\op{X}$。基态有 $\mel{0}{\op{X}}{0} = 0$，
+    \begin{solution}
+    把实际微扰 $\lambda \op{V}$ 取为 $-F\op{X}$。基态有 $\mel{0}{\op{X}}{0} = 0$，
     而 $\op{X}\ket{0} = x_0\ket{1}$，其中 $x_0 = \sqrt{\hbar/(2m\omega)}$。
     因此一阶能移为零；态修正与二阶能移各只剩一项：
     \begin{subequations}
@@ -90,13 +98,12 @@
             = \frac{m\omega^2}{2}\biggp{\op{X} - \frac{F}{m\omega^2}}^2
                   - \frac{F^2}{2m\omega^2}.
     \end{equation}
-    势阱平移使每一级的能量都减少同一个常数。能级间距保持 $\hbar\omega$，
-    但位置测量已能在 $F$ 的一阶读出变化。态展开要求 $\abs{\eta} \ll 1$。
+因此各能级都降低 $F^2/(2m\omega^2)$，相邻两级的间隔仍是 $\hbar\omega$。仅测跃迁频率看不出势阱移动了，测位置却能发现均值随 $F$ 线性变化。上述态矢的一阶近似要求 $\abs{\eta} \ll 1$。
+    \end{solution}
 \end{example}
 
 \section{简并、近简并与避免交叉}
-上一节的态修正含有两个能级的能量差作分母。若未扰动能量相等，即使把外场调得任意小，这个分母仍为零。
-原本重合的谱峰在弱场下如何分裂，可由各条分支在零场处的斜率刻画。求这些斜率首先需要找出外场在简并子空间中选定的线性组合。
+若两态简并，上节一阶态修正的分母就会为零。零场时，两态的任意非零线性组合都是本征态。若外场使能级分裂，当场强逐渐减到零时，每一支的本征态会趋于某个特定的线性组合。微扰展开要以这些线性组合作为零级态。
 
 设 $E_0$ 是 $\op H_0$ 的简并本征值。记 $\op\Pi$ 为投影到相应简并子空间(degenerate subspace)的正交投影算符，$\op\Pi_\perp = \one - \op\Pi$ 则投影到它的正交补。
 设 $\ket{\phi}$ 是简并子空间内待选的零级态。以 $\op\Pi$ 左乘一级方程时，$\op\Pi(\op H_0 - E_0\one) = 0$ 消去了未知的一阶态，留下
@@ -105,7 +112,7 @@
 \end{equation}
 因此先在简并子空间内对角化 $\op\Pi\op V\op\Pi$，这个较小矩阵的本征矢给出零级态，本征值给出一级能移。
 
-将精确态 $\ket{\psi}$ 分解为简并子空间内的分量 $\ket{\psi_\parallel} = \op\Pi\ket{\psi}$ 和正交补内的分量 $\ket{\psi_\perp} = \op\Pi_\perp\ket{\psi}$。
+即使两个态的一阶能移相同，二阶能移也可能不同。微扰可以先把简并态耦合到能量不同的中间态，再耦合回来。要把这部分贡献算进去，将精确态 $\ket{\psi}$ 分解为简并子空间内的分量 $\ket{\psi_\parallel} = \op\Pi\ket{\psi}$ 和正交补内的分量 $\ket{\psi_\perp} = \op\Pi_\perp\ket{\psi}$。
 由于$\op\Pi + \op\Pi_\perp = \one$、$\op\Pi\op\Pi_\perp = 0$，精确本征方程分成
 \begin{subequations}
     \begin{alignat}{1}
@@ -113,7 +120,7 @@
         \op\Pi_\perp\op{H}\op\Pi\ket{\psi_\parallel} + \op\Pi_\perp\op{H}\op\Pi_\perp\ket{\psi_\perp} &= E\ket{\psi_\perp}.
     \end{alignat}
 \end{subequations}
-在正交补上，单位算符记为 $\one_\perp$。下式的逆只在这个空间上取。若该子空间上的 Hamilton 算符自伴且 $E$ 在其谱外，逆对应谱上的标量函数 $a \mapsto 1/(E - a)$，第二式给出
+由第二式可解出 $\ket{\psi_\perp}$。记正交补上的单位算符为 $\one_\perp$，并假定 $\op\Pi_\perp\op H\op\Pi_\perp$ 在这个子空间上自伴，$E$ 不在它的谱中。这样就可以在正交补上求逆，即把谱值为 $a$ 的分量乘以 $1/(E - a)$，得到
 \begin{equation}
     \ket{\psi_\perp} = (E\one_\perp - \op\Pi_\perp\op{H}\op\Pi_\perp)^{-1}\op\Pi_\perp\op{H}\op\Pi\ket{\psi_\parallel}.
 \end{equation}
@@ -129,14 +136,14 @@
         \op\Pi_\perp\op{V}\op\Pi + \bigo(\lambda^3).
 \end{equation}
 若几个态的一阶能移相同，就在这些态张成的子空间内对角化二阶项，判断它们在二阶是否分裂。
-当两态近简并时，保留整个两态子空间。在裸态基 $\ket a,\ket b$ 中，Hamilton 矩阵 $H_2$ 及其本征值为
+若只有两个能级很接近，就在它们张成的子空间中计算。用未耦合的本征态（裸态） $\ket a,\ket b$ 作基，Hamilton 矩阵 $H_2$ 及其本征值为
 \begin{subequations}
     \begin{align}
         H_2 &= \begin{pmatrix}E_a&g\\g\conj&E_b\end{pmatrix},\\
         E_\pm &= \frac{E_a + E_b}{2} \pm \sqrt{\frac{(E_a - E_b)^2}{4} + \abs{g}^2}.
     \end{align}
 \end{subequations}
-非零耦合产生避免交叉(avoided crossing)：在$E_a = E_b$处劈裂为$2\abs{g}$（图\ref{fig:avoided-crossing}）；若对称性强制$g = 0$，两支可以相交。
+当 $g \ne 0$ 时，即使调节外参量使 $E_a = E_b$，两个本征值仍相差 $2\abs{g}$。这就是避免交叉(avoided crossing)（图\ref{fig:avoided-crossing}）。若对称性要求 $g = 0$，两条能级曲线便可以相交。
 远离交叉时，耦合使较高能级上移、较低能级下移。展开根号所得的首项能移大小为 $\abs g^2/\abs{E_a - E_b}$，与式\eqref{eq:pertsecond}一致。
 \begin{figure}[htbp]
     \centering\includegraphics[width=.60\linewidth]{figures/avoided_crossing.pdf}
@@ -147,7 +154,8 @@
 \begin{example}{远离交叉的两能级}{qm-avoided-crossing}
     两个裸能级 $E_a < E_b$ 的耦合矩阵元为 $g = \mel{a}{\op H}{b}$。当 $\abs{g} \ll \Delta = E_b - E_a$ 时，求低能支的能移和另一裸态混入的振幅，各保留最低非零阶。
 
-    \par\smallskip\textbf{解}\quad 将两能级的精确本征值按 $\abs{g}/\Delta$ 展开，得到
+    \begin{solution}
+    将两能级的精确本征值按 $\abs{g}/\Delta$ 展开，得到
     \begin{equation}
         \begin{alignedat}{1}
             E_- &= \frac{E_a + E_b}{2}
@@ -158,7 +166,8 @@
     \end{equation}
     同时本征方程的第二行给出
     $\braket{b}{-}/\braket{a}{-} \simeq -g\conj/\Delta$。
-    能移是二阶，态混合已经是一阶。
+    因此，另一裸态的振幅正比于耦合强度，能量的改变量却正比于耦合强度的平方。
+    \end{solution}
 \end{example}
 
 \begin{example}{三能级系统的简并劈裂}{qm-degenerate-dark-combination}
@@ -166,7 +175,8 @@
     微扰仅有 $\mel{e}{\op V}{a} = g$、$\mel{e}{\op V}{b} = 2g$ 及其共轭矩阵元非零，$g$ 为实数，$\abs g \ll \Delta$。
     低能双态从哪一阶开始劈裂？有没有任意 $g$ 下都精确保持零能量的态？
 
-    \par\smallskip\textbf{解}\quad 简并子空间内的微扰矩阵全为零，一级无法选定基底。考虑任意组合
+    \begin{solution}
+    简并子空间内的微扰矩阵全为零，一级无法选定基底。考虑任意组合
     $c_a\ket a + c_b\ket b$，它通向 $\ket e$ 的振幅正比于 $c_a + 2c_b$。
     因此 $\ket D = (2\ket a - \ket b)/\sqrt5$ 被 $\op V$ 消去，总 Hamilton 算符作用在它上面也给出零。
     正交组合 $\ket B = (\ket a + 2\ket b)/\sqrt5$ 与 $\ket e$ 的耦合为 $\sqrt5\,g$。
@@ -177,20 +187,18 @@
     \]
     两支因此在二阶分开。若分别对 $\ket a,\ket b$ 套非简并二阶公式，只会算到二阶矩阵的两个对角元，
     还会漏掉经同一中间态产生的非对角元 $-2g^2/\Delta$。
+    \end{solution}
 \end{example}
 
 \section{Stark效应}
 \label{sec:stark}
-静电场中的原子提供了区分简并与非简并微扰的实验例子。在弱场区，有些能级的位移正比于场强的平方，
-另一些原本重合的能级在很小的场中就线性分裂。这些静电场引起的能移称为 Stark 效应。
-判断曲线从哪一阶开始，要同时知道未扰动态的宇称，以及是否有别的态与它简并。
+图\ref{fig:qm-stark-polarization}中静电场引起的谱线移动和分裂称为 Stark 效应。逐渐增大电场，有些能级的位移近似正比于场强，另一些却正比于场强的平方。两者的区别从何而来？
 
-沿$z$的静电场$\mathcal E$给出$\op{V} = -\mathcal E \op{d}_z$。
-若零场态非简并且有确定宇称，因为$\op{d}_z$是奇算符，一阶能移为零。
-二阶则为
+取外加静电场沿 $z$ 轴，记其分量为 $\mathcal E$。电偶极矩的 $z$ 分量为 $\op d_z$，对以核为原点的氢原子有 $\op d_z = -e\op Z$。相互作用能为 $-\mathcal E\op d_z$。
+空间反演使 $\op d_z$ 反号。有确定宇称的态在 $\bm r$ 和 $-\bm r$ 处的概率密度相同，这两处对偶极矩均值的贡献恰好抵消，故 $\ave{\op d_z} = 0$。若该态非简并，一阶能移就为零。将相互作用代入式\eqref{eq:pertsecond}，保留到二阶，得
 \begin{subequations}
     \begin{align}
-        \Delta E_n &= -\frac12\alpha_n\mathcal E^2,\\
+        \D E_n &= -\frac12\alpha_n\mathcal E^2,\\
         \alpha_n &= 2\sum_{m\ne n}\frac{\abs{\mel{m}{\op{d}_z}{n}}^2}{E_m^{(0)} - E_n^{(0)}}.
     \end{align}
 \end{subequations}
@@ -206,7 +214,7 @@
 逐渐开启电场时，偶极本身从零增长到 $\alpha_n\mathcal E$。
 把每次微小的能量改变量 $-\ave{\op{d}_z}_n\d\mathcal E$ 从零场累加到终场，得到二阶能移
 \[
-    \Delta E_n^{(2)} = -\int_0^\mathcal E\alpha_n\mathcal E'\d\mathcal E'
+    \D E_n^{(2)} = -\int_0^\mathcal E\alpha_n\mathcal E'\d\mathcal E'
     = -\frac12\alpha_n\mathcal E^2 .
 \]
 把最终的诱导偶极矩乘以 $-\mathcal E$ 将得到实际二阶能移的两倍。
@@ -214,8 +222,9 @@
 若一对相反宇称态近简并，且$\mel{a}{\op{d}_z}{b} = d$，
 其有效矩阵的非对角元为$-\mathcal E d$。
 在精确简并极限，一阶能移为$\pm\abs{\mathcal E d}$，本征态成为带永久偶极(permanent dipole)的叠加。
-氢原子同一$n$壳层的相反宇称态提供了线性Stark效应的典型场景；
-真实氢中精细结构与Lamb位移已先移除部分简并，应比较场致耦合与这些能量差再选择线性或二次区间。
+以 $\atomH_\upbeta$ 的下能级 $n = 2$ 为例。只考虑 Coulomb 势并忽略自旋时，$2\orbitalS$ 和三个 $2\orbitalP$ 态简并。$\op d_z$ 不改变磁量子数 $m$，又只能连接宇称相反的态，所以它只混合 $2\orbitalS$ 和 $m = 0$ 的 $2\orbitalP$ 态。两者的叠加态一支上移、一支下移，$m = \pm1$ 的两个态在一阶仍留在原处。
+要算出整条 $\atomH_\upbeta$ 线的分裂，还须对 $n = 4$ 做同样的计算，再按偏振选出允许的跃迁。
+实际氢原子中，精细结构和 Lamb 位移已使某些能级在零场时分开。此时要把电场引起的耦合与零场能级间隔作比较。
 无限均匀静电场还允许电离，严格束缚能级变成共振(resonance)；微弱电场下的Stark展开描述寿命足够长的亚稳能级。
 
 \begin{example}{相反宇称双态的 Stark 劈裂}{qm-stark-crossover}
@@ -230,30 +239,40 @@
     \end{equation}
     求两个能级的能移，并比较 $\abs{d\mathcal E}$ 远小于和远大于 $\Delta$ 时的场强依赖。
 
-    \par\smallskip\textbf{解}\quad 解特征方程 $(\avg E - E)^2 - \Delta^2/4 - d^2\mathcal E^2 = 0$，得到
+    \begin{solution}
+    解特征方程 $(\avg E - E)^2 - \Delta^2/4 - d^2\mathcal E^2 = 0$，得到
     \begin{equation}
         E_\pm = \avg E \pm
             \sqrt{\frac{\Delta^2}{4} + d^2\mathcal E^2}.
     \end{equation}
-    两支相对各自零场能量的位移为 $\Delta E_\pm = E_\pm - (\avg E \pm \Delta/2)$。
-    当 $\abs{d\mathcal E} \ll \Delta$ 时，展开根号得 $\Delta E_\pm \simeq \pm d^2\mathcal E^2/\Delta$，其中低能支的极化率为 $\alpha = 2d^2/\Delta$。
+    两支相对各自零场能量的位移为 $\D E_\pm = E_\pm - (\avg E \pm \Delta/2)$。
+    当 $\abs{d\mathcal E} \ll \Delta$ 时，展开根号得 $\D E_\pm \simeq \pm d^2\mathcal E^2/\Delta$，其中低能支的极化率为 $\alpha = 2d^2/\Delta$。
     当$\Delta \ll \abs{d\mathcal E}$且仍未混入其他态时，
     劈裂近似为$2\abs{d\mathcal E}$。
-    同一模型在不同场强区间给出不同的表观场依赖，
-    因而“线性”或“二次”Stark效应应连同所比较的能隙说明。
+    因此，同一对能级在前一种情形下表现出二次 Stark 效应，在后一种情形下则近似表现出线性 Stark 效应。
+    \end{solution}
+\end{example}
+
+\begin{example}{微扰下的能量与态混合}{qm-energy-and-state-orders}
+    一个孤立能级的一阶能移为零，微扰还会怎样改变态和能量？若邻近还有相反宇称的能级，如何判断能否沿用同一展开？
+
+    \begin{solution}
+    微扰能使原态混入其他态的分量。即使能量的一阶修正为零，这些分量的振幅仍可能与微扰强度成正比，它们对能量的影响则从二阶开始。
+    若两个宇称相反的态之间的耦合与原来的能级间距相当，就要把两态放在一起对角化。耦合远大于原来的间距时，劈裂近似正比于耦合强度。
+    \end{solution}
 \end{example}
 
 \section{变分法}
 
-Stark 能移的微扰展开使用已知能级和偶极矩阵元。若只知道势能函数而难以求得精确本征态，还能怎样估计基态能量？
+计算 Stark 能移时，我们用到了零场的能级和本征态。即使只知道势能函数，求不出精确本征态，也能通过比较不同波函数的能量期望来估计基态能量。
 例如，可选取一族宽度连续可调的归一化波函数，计算能量期望随宽度的变化，求出其中的最小值。
 由于所有态的能量期望均受能谱下界约束，这个最小值给出了基态能量的上界。
 
 将归一化试探态 $\ket\phi$ 的能量测量分布记为 $\mu_\phi$，即 $\mu_\phi(B)$ 是能量读数落入区间 $B$ 的概率。
-\begin{theorem}[unbreakable]{变分上界}{qm-variational}
+\begin{theorem}{变分上界}{qm-variational}
     设自伴 Hamilton 算符 $\op H$ 的能谱下确界为 $E_0$。对能量均值有限的任意归一化试探态，
     \begin{equation}
-        E_{\trial} = \int E\,\d\mu_\phi(E) \geq E_0 .
+        E_{\trial} = \int E \d\mu_\phi(E) \geq E_0 .
     \end{equation}
     当$E_0$为孤立基态能量时，等号要求试探态(trial state)完全位于基态子空间。
 \end{theorem}
@@ -272,7 +291,7 @@ Stark 能移的微扰展开使用已知能级和偶极矩阵元。若只知道�
 直接变分时，应将试探态限制在与真实低能态正交的子空间。
 
 以$\op{H} = \op{P}^2/(2m) + m\omega^2\op{X}^2/2 + \lambda \op{X}^4$、$\lambda > 0$为例。
-取频率为 $\Omega > 0$ 的辅助谐振子真空 $\ket{0(\Omega)}$ 作为试探态，升降代数给出
+取角频率为 $\Omega > 0$ 的谐振子的基态 $\ket{0(\Omega)}$ 作为试探态，用升降算符计算能量期望，得
 \begin{equation}
     E_{\trial}(\Omega) = \frac{\hbar\Omega}{4}
     + \frac{\hbar\omega^2}{4\Omega}
@@ -299,13 +318,14 @@ Stark 能移的微扰展开使用已知能级和偶极矩阵元。若只知道�
 $\Omega^3 - \omega^2\Omega - 6\lambda\hbar/m^2 = 0$。
 $\lambda \to 0$时$\Omega \to \omega$，并恢复一级能移
 $3\lambda\hbar^2/(4m^2\omega^2)$。
-此例中的$\lambda$带量纲，和本章开头的无量纲记账参数不同；小量为$\lambda\hbar/(m^2\omega^3)$。
+这里 $\lambda$ 是四次势能项的系数，带有量纲。本章开头用 $\lambda$ 表示微扰的相对强弱，这里起同样作用的无量纲数是 $\lambda\hbar/(m^2\omega^3)$。
 
 \begin{example}{一维弱吸引势中束缚态的存在性}{qm-exam-weak-binding}
-    粒子在整条直线上运动，$V(x) = -\lambda U(x)$，其中 $\lambda > 0$，$U$ 非负、有界且只在有限区间内非零，积分 $S = \int_\RR U(x)\d x > 0$。
+    粒子在整条直线上运动，$V(x) = -\lambda U(x)$，其中 $\lambda > 0$，$U$ 非负、有界且只在有限区间内非零，积分 $\textstyle S = \int_\RR U(x)\d x > 0$。
     已知散射连续谱从零开始。证明无论吸引强度 $\lambda$ 多小，体系都至少有一个负能束缚态。
 
-    \par\smallskip\textbf{解}\quad 由变分上界，只要找到一个能量均值为负的归一化态即可。取宽度可变的 Gauss 波包
+    \begin{solution}
+    由变分上界，只要找到一个能量均值为负的归一化态即可。取宽度可变的 Gauss 波包
     \[
         \psi_R(x) = (\pi R^2)^{-1/4}\exp[-x^2/(2R^2)] .
     \]
@@ -316,12 +336,13 @@ $3\lambda\hbar^2/(4m^2\omega^2)$。
                    = -\frac{\lambda S}{\sqrt\pi R} + o(R^{-1}) .
     \end{align*}
     动能以 $1/R^2$ 下降，吸引势能的绝对值只以 $1/R$ 下降。对每个固定的 $\lambda > 0$，取足够大的 $R$ 就使总能量均值低于连续谱阈值，于是阱中至少有一个束缚态。
+    \end{solution}
 \end{example}
 
 \subsection{氦原子的基态与电子屏蔽}
 \label{ss:qm-helium-ground}
-氦离子 $\mathrm{He}^+$ 的一个电子束缚在电荷为 $+2e$ 的核上。加入第二个电子后，
-两个电子都受核吸引，又彼此排斥。电子云要扩展到多大，才能使总能量最低？
+氦离子 $\chem{He}^+$ 的一个电子束缚在电荷为 $+2e$ 的核上。加入第二个电子后，
+两个电子都受核吸引，又彼此排斥。电子云向外扩展时，电子间的排斥能减小，核的吸引作用也随之减弱。用变分法可以估计总能量最低时电子云的大小。
 取固定的点核，忽略相对论和辐射修正，记两电子到核的距离为 $r_1,r_2$，彼此的距离为 $r_{12} = \abs{\bm r_1 - \bm r_2}$。
 取 Bohr 半径 $a_0$ 和 Hartree 能量 $\EHartree = \hbar^2/(m_\electron a_0^2) = e^2/(4\pi\varepsilon_0 a_0)$ 为单位。
 记两电子态的空间振幅为 $\Phi(\bm r_1,\bm r_2) = \braket{\bm r_1,\bm r_2}{\Phi}$，则
@@ -331,10 +352,12 @@ $3\lambda\hbar^2/(4m^2\omega^2)$。
         + \frac{a_0}{r_{12}}\Phi .
 \end{equation}
 最后一项把两个位置变量耦合起来。先让两个电子共用一个氢样 $1\orbitalS$ 轨道，把轨道的衰减长度 $a_0/\zeta$ 作为可调参数\cite{mithelium}。
-归一化的空间试探态为
+取 $\zeta > 0$，归一化的单电子轨道及由它构成的双电子空间试探态为
 \begin{equation}\label{eq:qm-helium-product-trial}
-    \Phi_\zeta(\bm r_1,\bm r_2) = \phi_\zeta(r_1)\phi_\zeta(r_2),\qquad
-    \phi_\zeta(r) = \sqrt{\frac{\zeta^3}{\pi a_0^3}}\,\e^{-\zeta r/a_0},\qquad \zeta > 0 .
+    \begin{aligned}
+        \phi_\zeta(r) &= \sqrt{\frac{\zeta^3}{\pi a_0^3}} \e^{-\zeta r/a_0},\\
+        \Phi_\zeta(\bm r_1,\bm r_2) &= \phi_\zeta(r_1)\phi_\zeta(r_2).
+    \end{aligned}
 \end{equation}
 这个 $1\orbitalS^2$ 组态的空间因子在交换下对称，乘以反对称自旋单态
 $(\ket{\up,\dn} - \ket{\dn,\up})/\sqrt2$，总态就满足电子的交换要求（\ssecref{ss:qm-helium-exchange}）。
@@ -362,23 +385,22 @@ $(\ket{\up,\dn} - \ket{\dn,\up})/\sqrt2$，总态就满足电子的交换要求�
        = \zeta^2 - 4\zeta + \frac{5\zeta}{8}
        = \biggp{\zeta - \frac{27}{16}}^2 - \frac{729}{256}.
 \end{equation}
-最低点 $\zeta = 27/16 < 2$ 对应的电子云比 $\mathrm{He}^+$ 的 $1\orbitalS$ 轨道更宽。$\zeta$ 是描述平均屏蔽的有效核电荷数，
+最低点 $\zeta = 27/16 < 2$ 对应的电子云比 $\chem{He}^+$ 的 $1\orbitalS$ 轨道更宽。$\zeta$ 是描述平均屏蔽的有效核电荷数，
 Hamilton 算符中的实际核电荷始终是 $+2e$。乘积试探态可以调整电子云的大小，两个电子的位置概率却仍然相互独立。
-变分结果还能检验两个电子能否一起被束缚。一个电子以零动能远离原子、另一个留在 $\mathrm{He}^+$ 基态时，总能量为 $-2\EHartree$。
+变分结果还能检验两个电子能否一起被束缚。一个电子以零动能远离原子、另一个留在 $\chem{He}^+$ 基态时，总能量为 $-2\EHartree$。
 变分上界给出 $E_0 \le -729\EHartree/256$，已经低于这个第一电离阈值。
 所以在这个模型中，从基态移走一个电子至少需要 $(217/256)\EHartree \simeq \qty{23.07}{eV}$ 的能量。
 中性氦的第一电离能约为 $\qty{24.59}{eV}$\cite{nisthelium}。
 
 \section{Hellmann--Feynman关系与残差检验}
 \label{sec:hellmann}
-变分计算给出能量上界。要与谱线随外场变化的斜率比较，还需确定能量的参数导数，并判断近似态满足本征方程的精度。
-一条谱线的频率是上下能级之差除以 $h$，所以要分别求两个能级对场强的导数。对于近似态，把它和候选能量代回本征方程，两侧之差的范数给出残差的大小。
+跟踪一条 Stark 分量，逐点记录它的频率 $\nu$ 随 $\mathcal E$ 的变化。由 $h\nu = E_\hi - E_\lo$，若能把每个能级对场强的导数写成 $-\ave{\op d_z}$，就能从曲线的斜率读出两个态的电偶极矩之差。本征态也随场强改变，但只要它满足本征方程，求导时含有态矢导数的两项就会相消。
 
 \begin{theorem}{Hellmann--Feynman定理}{qm-hellmann-feynman}
     设 $\op{H}(\eta)$ 是依赖实参数 $\eta$ 的自伴 Hamilton 算符，
     $\ket{n(\eta)}$ 为选定本征值分支上可微的归一化本征态，且本征方程的各项可对 $\eta$ 求导。则
     \begin{equation}
-        \dv{E_n}{\eta} = \mel{n}{\dv{\op H}{\eta}}{n}.
+        \dv{E_n}{\eta} = \Bigmel{n}{\dv{\op H}{\eta}}{n}.
     \end{equation}
 \end{theorem}
 \begin{proof}
@@ -391,10 +413,10 @@ Hamilton 算符中的实际核电荷始终是 $+2e$。乘积试探态可以调�
 态随参数的变化项因而相消。
 \end{proof}
 
-在简并点，把 $\op H$ 对 $\eta$ 的导数限制到简并子空间并对角化，其本征值给出各能级分支在该点的斜率。
-把未经驻值优化的任意试探态代入则通常有额外的态导数项。
+例如，取 $\eta = \mathcal E$，则 $\d\op H/\nd\mathcal E = -\op d_z$。上、下能级分别应用定理，得到 $h \d\nu/\nd\mathcal E = \ave{\op d_z}_\lo - \ave{\op d_z}_\hi$。若两个态的偶极矩相同，即使能级都在移动，谱线在这一点的斜率也为零。
 
-若要检查候选态，将本征方程的两侧作差。
+在简并点，把 $\op H$ 对 $\eta$ 的导数限制到简并子空间并对角化，其本征值给出各能级分支在该点的斜率。
+若代入一般的试探态，含有 $\ket{n'}$ 的两项未必相消。检验试探态的一种办法是把它代回本征方程，比较等式两边相差多少。
 \begin{definition}{本征方程的残差}{qm-eigen-residual}
     若归一化试探态 $\ket{\phi}$ 的能量二阶矩有限，则 $\op H\ket\phi$ 是态空间中的向量。将试探态和候选能量 $E_{\trial}$ 代入本征方程，两侧之差称为残差向量(residual)。其范数
     \begin{equation}
@@ -417,8 +439,7 @@ $1 - \abs{\braket{0}{\phi}}^2 \leq \epsilon/\Delta$。
     = \int(E - E_0)\d\mu_\phi(E)
     \geq \Delta\bigp{1 - \abs{\braket{0}{\phi}}^2}.
 \end{equation}
-这把能量上界与态的重叠联系起来；
-$\epsilon/\Delta$越小，试探态落在激发态子空间的概率越小。
+例如 $\epsilon/\Delta = 0.01$ 时，测得基态能量的概率至少为 $99\%$。
 
 \begin{remark}[截断基底中的残差]
     设 $\op\Pi$ 投影到计算所保留的基矢张成的子空间，试探态满足 $\op\Pi\ket{\phi} = \ket{\phi}$。
@@ -426,10 +447,4 @@ $\epsilon/\Delta$越小，试探态落在激发态子空间的概率越小。
     $(\one - \op\Pi)\op{H}\ket{\phi}$。核验能级时，应把这部分也计入残差。
 \end{remark}
 
-\begin{example}{微扰下的能量与态混合}{qm-energy-and-state-orders}
-    一个孤立能级的一阶能移为零，微扰还会怎样改变态和能量？若邻近还有相反宇称的能级，如何判断能否沿用同一展开？
-
-    \par\smallskip\textbf{解}\quad 态混合通常已经是一阶，能量可从二阶改变。
-    若微扰与相反宇称态之间的耦合可与原能隙相比，应将两态一起对角化，此时还可能产生近线性劈裂。
-\end{example}
 \reading{简并与非简并能级的定态微扰计算可参阅 MIT 8.06 讲义 1\cite{mitpert}。下一章讨论随时间变化的外场怎样引起能级之间的跃迁。}

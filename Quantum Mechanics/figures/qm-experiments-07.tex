@@ -1,0 +1,107 @@
+% Stark, Nature 92, 401 (1913), doi:10.1038/092401b0.
+% 只示意早期实验分辨出的线组及偏振，不指定频移和强度。
+\begin{tikzpicture}[>=Latex,color=ink]
+    \label{stark-polarization}
+    \foreach \ypos/\textrow in {
+        3.06/{未加电场},2.04/{加电场},1.02/{平行偏振},0/{垂直偏振}}{
+        \spectralBand{-5.05}{5.05}{\ypos}{.78}
+        \node[left] at (-5.20,\ypos+.39) {\textrow};
+    }
+    \emissionLine{0}{3.06}{.78}{specCyan}
+    \foreach \pos in {-3.9,-1.37,0,1.37,3.9}{
+        \emissionLine{\pos}{2.04}{.78}{specCyan}
+    }
+    \foreach \pos in {-3.9,3.9}{
+        \emissionLine{\pos}{1.02}{.78}{specCyan}
+    }
+    \foreach \pos in {-1.37,0,1.37}{
+        \emissionLine{\pos}{0}{.78}{specCyan}
+    }
+    \draw[<->,line width=.9pt,specPi] (5.57,1.11) -- (5.57,1.71);
+    \draw[<->,line width=.9pt,specPi] (5.27,.39) -- (5.87,.39);
+    \draw[->,line width=.9pt,ink] (5.57,2.12) -- (5.57,2.74) node[above] {$\mathcal E$};
+    \draw[->,ink!75] (-5.05,-.11) -- (5.12,-.11) node[right,ink] {$\nu$};
+\end{tikzpicture}
+
+% 电子，q = -e。x = phi_0/(2 pi)，每周期画 120 个窄条。
+\begin{tikzpicture}[>=Latex,color=ink]
+    \label{ab-fringes}
+    \def\period{3.6}
+    \node[left] at (-1.95,3.94) {$\Phi_B/\Phi_0$};
+    \foreach \flux/\ypos/\tag in {0/2.94/0,.25/1.96/{1/4},.5/.98/{1/2},1/0/1}{
+        \node[left] at (-2.27,\ypos+.36) {$\tag$};
+        \begin{scope}
+            \clip (-1.8,\ypos) rectangle (9,\ypos+.72);
+            \foreach \k in {-1,0,...,3}{
+                \begin{scope}[shift={({(\k+\flux)*\period},\ypos)}]
+                    \foreach \n in {-60,...,59}{
+                        \pgfmathsetmacro{\tone}{50+50*cos(3*\n+1.5)}
+                        \fill[specCyan!43!white!\tone!specNight]
+                            (.03*\n,0) rectangle ++(.034,.72);
+                    }
+                \end{scope}
+            }
+        \end{scope}
+        \draw[fill=white,line width=.75pt] (\flux*\period,\ypos+.36) circle (2.35pt);
+    }
+    \draw[->] (-1.8,-.09) -- (9.24,-.09) node[right] {$\varphi_0/(2\pi)$};
+    \foreach \x/\lab in {0/0,.5/{1/2},1/1,1.5/{3/2},2/2}
+        \draw (\x*\period,-.09) -- ++(0,-.1) node[below] {$\lab$};
+\end{tikzpicture}
+
+% 与 hom-ports 的输入输出方向及正文的分束器相位约定一致。
+\begin{tikzpicture}[>=Latex,color=ink,
+    ray/.style={line width=1.05pt,-{Latex[length=2.1mm]}},
+    port/.style={draw=ink!70,rounded corners=1pt,fill=ink!3,minimum size=5.3mm}]
+    \label{hom-alternatives}
+    \foreach \x/\tag/\amp/\mode in {0/{都透射}/{-1/2}/0,4.8/{都反射}/{+1/2}/1}{
+        \begin{scope}[xshift=\x cm]
+            \node[left] at (-1.5,0) {$a$};
+            \node[below] at (0,-1.03) {$b$};
+            \node[port] (outC) at (1.63,0) {$c$};
+            \node[port] (outD) at (0,1.27) {$d$};
+            \draw[ray,specMinus] (-1.5,0) -- (-.26,0);
+            \draw[ray,specPlus] (0,-1.03) -- (0,-.26);
+            \draw[specPi,dashed,line width=1.6pt] (-.45,-.45) -- (.45,.45);
+            \ifnum\mode=0
+                \draw[ray,specMinus] (-.3,0) -- (outC);
+                \draw[ray,specPlus] (0,-.3) -- (outD);
+            \else
+                \draw[ray,specMinus] (-.3,0) -- (0,0) -- (outD);
+                \draw[ray,specPlus] (0,-.3) -- (0,0) -- (outC);
+            \fi
+            \node at (0,-1.88) {\tag\quad $\amp$};
+        \end{scope}
+    }
+    \draw[ink!45] (7.25,-1.45) -- (7.25,1.46);
+    \node at (9.33,1.24) {符合振幅};
+    \draw[ray,specMinus] (10.72,.56) -- (7.94,.56) node[midway,above] {$-1/2$};
+    \draw[ray,specPlus] (7.94,-.06) -- (10.72,-.06) node[midway,below] {$+1/2$};
+    \draw[ink!35,densely dotted] (7.94,.50) -- (7.94,0) (10.72,.50) -- (10.72,0);
+    \node at (9.33,-1.17) {$P_{1,1} = \abs{-1/2 + 1/2}^2 = 0$};
+\end{tikzpicture}
+
+\begin{tikzpicture}[>=Latex,color=ink]
+    \label{fluorescence-decay}
+    \foreach \trial/\time in {1/.14,2/.48,3/1.71,4/.73,5/2.51,6/.38}{
+        \draw[ink!25] (0,{.4*\trial}) -- (4.65,{.4*\trial});
+        \fill[specPi] ({1.5*\time},{.4*\trial}) circle[radius=2pt];}
+    \draw[->] (0,.13) -- (4.78,.13) node[right] {$t$};
+    \draw[specPlus,thick] (0,.12) -- (0,2.72) node[above] {关光};
+    \node at (2.66,2.96) {逐次记录};
+    \foreach \v/\tag in {0/0,1/\tau,2/2\tau,3/3\tau}
+        \draw ({1.5*\v},.13) -- ++(0,-.09) node[below] {$\tag$};
+    \draw[ink!27] (5.52,-.19) -- (5.52,3.13);
+    \begin{scope}[shift={(6.92,.13)},x=2.0cm,y=2.33cm]
+        \node at (1.55,1.21) {各时间窗的相对计数};
+        \foreach \n in {0,...,11}{
+            \filldraw[fill=specPi!22,draw=specPi] ({.25*\n},0) rectangle ++(.25,{exp(-.25*\n)});}
+        \filldraw[fill=specPlus!28,draw=specPlus] (1,0) rectangle (1.25,{exp(-1)});
+        \draw[->] (0,0) -- (3.22,0) node[right] {$t$};
+        \draw[->] (0,0) -- (0,1.14);
+        \draw[dashed,specPlus] (0,.36788) node[left] {$1/\e$} -- (1,.36788);
+        \node[left] at (0,1) {$1$};
+        \foreach \v/\tag in {0/0,1/\tau,2/2\tau,3/3\tau}
+            \draw (\v,0) -- ++(0,-.04) node[below] {$\tag$};
+    \end{scope}
+\end{tikzpicture}
