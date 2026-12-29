@@ -14,15 +14,39 @@
 
 ## 编译与排版检查
 
-首次构建先按[MATLAB 绘图](#matlab-绘图)生成插图，再用 XeLaTeX 和 latexmk 编译笔记。Ubuntu 的 TeX Live 包和中文字体清单见[构建工作流](.github/workflows/latex.yml)。
+在仓库根目录运行 GNU Make。各卷缩写取自 [build_notes.py](scripts/build_notes.py) 的 `NOTES`，Make 目标用小写。运行 `make help` 可列出当前课程及需要 MATLAB 插图的卷。各卷编译时会自动检查并按需生成 [MATLAB 插图](#matlab-绘图)。Ubuntu 的 TeX Live 包和中文字体清单见[构建工作流](.github/workflows/latex.yml)。
 
-从仓库根目录运行 `python3 scripts/build_notes.py QM` 可编译量子力学图册和正文。将 `QM` 换成其他课程缩写即可编译相应卷。修改共享模板或数学宏后，运行 `python3 scripts/build_notes.py` 编译所有入口。
+| 操作 | 选定课程 | 全部课程 |
+| --- | --- | --- |
+| 预览待重画脚本和原因 | `make qm-matlab-plan` | `make matlab-plan` |
+| 强制重画 MATLAB 插图 | `make qm-matlab` | `make matlab` |
+| 只编译 TikZ 图册 | `make qm-atlas` | `make atlas` |
+| 先编译图册，再编译正文 | `make qm` 或 `make qm sm ed` | `make all` |
 
-CI 分别缓存每门课的 MATLAB 插图、每份 TikZ 图册及每个笔记入口。绘图脚本或输入数据变更会重画该课程的图，共用 MATLAB 函数的变更会重画所有 MATLAB 图。TeX 根据上次编译实际读过的文件逐项核对内容，图册的 PDF 和带页码的 `.aux` 一起恢复。修改某卷的正文通常只重编该卷。新增、删除或改名构建输入时，CI 会重新建立 TeX 缓存，以识别首次出现的可选输入。构建环境更新、缓存过期或校验失败时也会重新编译相应产物。
+修改共享模板或数学宏后运行 `make all`。执行 `make archive` 会编译全部课程并将正文 PDF 打包为 `course-notes.zip`，可用 `ARCHIVE=文件名.zip` 改写输出路径。
+包含天文学图册的构建会先运行该卷的复算、生成物校验和测试，详见[天文学数据说明](Astronomy/data/README.md)。可以用 `PYTHON` 指定解释器。
+
+未安装 Make 时，可用 `python3 scripts/build_notes.py QM SM ED` 编译选定课程，省略课程缩写则编译全部。加 `--atlas-only` 只编译图册，加 `--archive course-notes.zip` 可在编译后打包。直接调用脚本会使用天文学卷现有的生成物。
+
+GitHub Actions 使用同一套 `make matlab-plan` 和 `make archive` 规则。云端通过 `MATLAB_CACHE` 指定独立的插图缓存，通过 `MATLAB_STAGE` 指定本次运行的新目录。规划时只为待更新的脚本准备输入和 `run_pending.m`，由 MathWorks 官方动作启动 MATLAB。打包时复查这批输入和全部预期输出。没有待更新项时跳过安装和绘图。普通本地构建无需设置这两个变量。
+
+CI 通过 `TEX_CACHE` 指定 TeX 缓存目录。各入口根据上次编译实际读取的文件逐项核对内容，图册和正文分别恢复同次生成的 PDF、SyncTeX 和带页码的 `.aux`。新增、删除或改名构建输入时，CI 重新建立 TeX 缓存，以识别首次出现的可选输入。
 
 编译失败时，查看出错入口旁的 `*.build.log` 获取完整命令输出，或查看 `*.log` 定位 TeX 报错。出现 `Unknown TikZ figure` 时，核对正文引用与图册中的标签，再用构建脚本按顺序重编图册和正文。Linux 上如提示缺少“㶲”等专业汉字，检查是否安装了 `fonts-noto-cjk`。
 
-打开生成的 PDF，检查修改页及相邻页的公式换行、行内公式的行距、子式编号与引用，以及图表和页眉。行内分式、行间公式编号和数学源码空格的约定见[数学宏与公式排版](mathdef_example.md)。遇到 `tcolorbox` 跨页警告时，着重检查框内文字与公式是否完整。提交源文件即可，课程 PDF、TikZ 图册和 MATLAB 插图由 CI 生成。
+每次构建正文时，[排版检查](scripts/check_layout.py)都会读取同次编译的 SyncTeX 和 `.aux`，包括本地无需重编和 CI 命中缓存的情况。提示不阻断编译和打包。终端列出源文件、行、列、印刷页和 PDF 页，GitHub Actions 将提示标在相应源码行。以下是检查旧版天文学卷时的输出。
+
+```text
+Astronomy/chapters/earth.tex:218:1: warning: AST 第 75 页（PDF 第 84 页），连续留白约占版心高度的 37%，请检查 \FloatBarrier
+```
+
+- 正文版心中连续空白达到高度的 30% 时提示。按排版盒估计图文占用，排除页眉页脚、前置页、分篇扉页和章末自然留白。优先定位到触发分页的命令，其次给出空白边缘的源码行。
+- 节、小节等标题独自落在页末时提示。单独一行的 `\paragraph` 后紧接定理、定义、例题等框时，也会提示补上引句或省去重复的标题。
+- 行内公式按实际行距检查。以本卷正文中最常见的基线间距为参照，比较同页、同宽、左端对齐的相邻行。间距增加至少 10%、行盒之间恰好只剩模板的 `\lineskip`（1 pt），并能定位到较高的行内公式时，列出实测值和常规值。单独成行的文字没有可比的相邻行时不作判断。
+- [定界符检查](scripts/math_delimiters.py)按公式结构估计尺寸。普通括号或小一档的括号包住展示样式的分式、积分、带限求和等高结构，左右大小命令不一致，或大号括号只包住单个简单符号时，提示核对。检查会区分脚标、局部数学样式和自动定界符，也识别 `\abs`、`\eval`、`\mel` 等共享宏。最终尺寸请结合嵌套关系和 PDF 判断。
+- [源码检查](scripts/tex_spacing.py)检查本卷实际载入的手写 TeX。除括注后紧接 `$...$` 或 `\(...\)` 外，还提示正文公式中的 `\!` 及 `\d`、`\e`、`\vd`、`\uvec`、`\exp`、`\tr` 前重复的 `\,`，包括源码跨行处。同一行跨页且无法区分时列出候选页，缺少映射时说明页码未定位。
+
+打开生成的 PDF，检查提示页、修改页及相邻页的公式换行、行内公式的行距、子式编号与引用，以及图表和页眉。行内分式、行间公式编号和数学源码空格的约定见[数学宏与公式排版](mathdef_example.md)。遇到 `tcolorbox` 跨页警告时，着重检查框内文字与公式是否完整。提交源文件即可，课程 PDF、TikZ 图册和 MATLAB 插图由 CI 生成。
 
 ## 插图
 
@@ -59,7 +83,11 @@ latexmk -cd -xelatex "Nuclear Radiation and Detection/figures/periodic-table.tex
 
 ### 让图表和题注同页
 
-允许浮动时，把图与 `\caption` 一起放进 `figure`，把表与 `\caption` 一起放进 `table`。在例题框内或需要原位排版时，用模板提供的 `notecaptionblock`。它用当前行宽的 `minipage` 包住整组内容，页底空间不足时整组移到下一页。
+把图与 `\caption` 一起放进 `figure`，把表与 `\caption` 一起放进 `table`。浮动体的源码放在首次讲解处附近，通常用 `[htbp]`。图表在本页放不下时，后文可以接着排。避免为当前页加 `\FloatBarrier`、`\newpage` 或固定预留若干行，正文增删后容易留下大片空白。
+
+模板会在例题、定义、定理等框前排完前文的浮动图表，并为跨页的续框保留页首。长框沿用默认的跨页设置。修改后检查图表顺序、题注和跨页处的上下文。
+
+在例题框内或需要原位排版时，用模板提供的 `notecaptionblock`。它用当前行宽的 `minipage` 包住整组内容，页底空间不足时整组移到下一页。块内的脚注随图表排，块外的脚注仍归外层正文或例题框。跨页例题中，读公式时就要用的记号宜在公式旁说明，免得读者翻到框末查脚注。
 
 ```tex
 \begin{notecaptionblock}
@@ -76,9 +104,19 @@ latexmk -cd -xelatex "Nuclear Radiation and Detection/figures/periodic-table.tex
 
 归一化的量直接标出比值，例如 $t/\tau$；概率、量子数和核子计数直接写 $P$、$n$、$Z$。度和弧度用于数值角度轴时标明所选角单位。仅示意方向的坐标箭头可以只标符号。
 
+微米的前缀 μ 和单位 m 都用正体。TikZ 图中可写 `$\lambda/\unit{\micro\metre}$`。MATLAB 内置的 LaTeX 解释器把 `\mu` 排成斜体。两幅黑体谱图和水色散图保留 LaTeX 预览，导出时用 [export_micrometre_plot](figures/matlab/export_micrometre_plot.m) 按轴标的位置、字号和颜色调用 XeLaTeX，把指定轴标中的 `\mu\mathrm{m}` 交给 `siunitx` 排版。重画这三幅图时，MATLAB 的 `system("xelatex --version")` 应能找到 XeLaTeX。
+
 ### MATLAB 绘图
 
-从仓库根目录运行以下命令，可使用仓库自带的输入一次生成全部 MATLAB 插图。
+在仓库根目录运行 `make qm` 即可完成量子力学插图的增量更新和编译。默认使用 PATH 中的 MATLAB，macOS 上若找不到命令，会尝试默认安装位置的 R2025b。可用 `make qm MATLAB=/Applications/MATLAB_R2025b.app/bin/matlab` 显式指定路径。
+
+[绘图清单](figures/matlab/figures.csv)每行对应一次脚本调用。新增脚本时填写课程目录、脚本名（不含扩展名）、全部输出文件名和额外输入。多项用 `|` 分隔。输出位于该卷 `figures/`，额外输入相对于该卷 `figures/matlab/`。例如 `Runge` 一次生成 `Runge.pdf|Rungeless.pdf`，任何一张过期都会重跑这一个脚本。
+
+构建程序按名称递归查找课程及共用目录中的 MATLAB 辅助函数。字符串中出现的函数名也可能计入。数据文件和动态拼接的函数名无法由此可靠识别，需在清单的 `inputs` 列显式列出文件。每卷 `figures/.matlab.json` 保存各脚本的输入和输出摘要。首次使用或记录丢失时重画一次。只改文件时间不会触发重画。更换本机 MATLAB 版本或字体后，可用 `make qm-matlab` 或 `make matlab` 强制刷新。
+
+构建在独立目录中绘图，脚本失败或未生成全部预期文件时保留原图。日志 `matlab.build.log` 记录 MATLAB 输出和报错栈，终端会列出涉及的课程、脚本和目标文件。CI 出错时可从 `latex-logs` 下载日志。修改构建规则后用 `make build-check` 运行增量构建测试。
+
+调试时也可以直接调用 MATLAB。
 
 ```sh
 matlab -batch "addpath('figures/matlab'); build_figures"
@@ -91,7 +129,7 @@ addpath('figures/matlab')
 run('Quantum Mechanics/figures/matlab/free_packet.m')
 ```
 
-`run` 在脚本所在目录执行，图稿写回该卷的 `figures/`，会覆盖对应的 PDF 或 PNG。部分脚本一次生成多幅图，例如数值分析的 `Runge.m` 同时输出等距节点与 Chebyshev 节点的插值对照图。新增可自动重画的插图时，把脚本加到 `figures/matlab/build_figures.m`。课程目录和各卷 `figures/` 下生成的 PDF 已加入 `.gitignore`。
+`run` 在脚本所在目录执行，图稿写回该卷的 `figures/`，会覆盖对应的 PDF 或 PNG。直接运行 MATLAB 不会更新摘要，下次 Make 构建仍会核对输出。课程目录和各卷 `figures/` 下生成的 PDF 已加入 `.gitignore`。
 
 这些脚本在基础 MATLAB R2025b 上运行。分布曲线直接计算概率质量或密度，自助抽样用 `randi` 生成有放回的抽样索引，Fermi 积分用 `integral` 计算。
 
