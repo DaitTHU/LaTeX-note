@@ -19,7 +19,7 @@
 | 统计力学 | [SM.tex](Statistical%20Mechanics/SM.tex) | 热力学与临界现象、系综与 Ising 链、量子气体和 Fermi 液体、输运与线性响应、有限温度 Green 函数 |
 | 电动力学 | [ED.tex](Electrodynamics/ED.tex) | 电磁场与边值问题、波导与辐射、Mie 散射、腔模量子化与自发发射、Casimir 力及相对论量子电动力学 |
 | 核辐射物理及探测学 | [NRD.tex](Nuclear%20Radiation%20and%20Detection/NRD.tex) | 上篇讲核结构、衰变、核反应与辐射相互作用，下篇讲气体、闪烁、半导体探测器的信号形成以及计数统计、能谱测量与中子探测 |
-| 天文学 | [AST.tex](Astronomy/AST.tex) | 天体的视运动与几何测距、行星与天体力学、恒星物理、广义相对论、星系动力学和相对论宇宙学，见[全卷大纲](Astronomy/outline.md) |
+| 天文学 | [AST.tex](Astronomy/AST.tex) | 天体的视运动与几何测距、行星与天体力学、恒星物理、广义相对论、星系动力学和相对论宇宙学 |
 
 使用旧版笔记时，可查阅[勘误](docs/errata.md)。各卷独立图册可在对应提交的 [GitHub Actions 构建](https://github.com/DaitTHU/LaTeX-note/actions/workflows/latex.yml)中下载 `supplements`（需登录 GitHub）。
 
@@ -38,7 +38,7 @@ make archive         # 编译十卷并打包为 course-notes.zip
 
 每卷先编译 TikZ 图册，再编译正文，PDF 和 SyncTeX 写在各自的主文件旁。正文编译完成后会[自动检查排版](CONTRIBUTING.md#编译与排版检查)，提示大片留白、孤立标题、行内公式撑高行距、括号尺寸和数学间距问题。单独编译图册可用 `make qm-atlas`。没有 GNU Make 时可直接使用[构建脚本](scripts/build_notes.py)。
 
-首次编译或改动图册、绘图脚本、数据后，先在仓库根目录运行该卷的 Make 命令（如 `make qm`）。只改正文时，在 VS Code 打开仓库根目录，选中课程主文件，点击 LaTeX Workshop 的绿色三角即可用 XeLaTeX 编译。打开扩展内置 PDF 预览，在正文上按住 ⌘ 点击即可跳回对应源码。从源码按 ⌘⌥J 可定位到 PDF。
+首次编译或改动图册、绘图脚本、数据后，先在仓库根目录运行该卷的 Make 命令（如 `make qm`）。只改正文时，可在 VS Code 中打开课程主文件，在 LaTeX Workshop 中选择使用 XeLaTeX 的编译方案。启用 SyncTeX 后，可在扩展内置 PDF 预览和源码之间双向跳转。
 
 单位圆盘到上半平面的共形映射图收在数学物理方法图册中，与该卷正文一起用 `make mmp` 编译。
 
