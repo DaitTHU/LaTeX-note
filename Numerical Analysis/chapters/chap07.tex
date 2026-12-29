@@ -2,8 +2,7 @@
 
 \begin{definition}
     {非线性方程(组)}{}
-    给定(非线性)光滑(smooth)映射$f:\Omega \to \FF^n$，其中$\Omega \subset \FF^n$，寻找$x \in \Omega$满足方程$f(x) = 0$，
-    称$x$是方程的根(root)。
+    设$\Omega \subset \FF^n$，给定光滑映射$f:\Omega \to \FF^n$。求解方程组$f(x) = 0$，就是在$\Omega$中找到使$f$的各个分量同时为零的$x$。这样的$x$称为方程组的根(root)。
 \end{definition}
 
 % \begin{remark}
@@ -24,8 +23,9 @@
 
 \section{非线性方程的不动点迭代法}
 
-迭代法是求解非线性代数方程的重要方法。
-其技术路线是将$f(x) = 0$的根转化为求解$\varphi(x,\ldots,x)$的不动点(fixed point)。再利用不动点迭代：
+以$x^2 = 2$为例，要求正根，可以把它改写为$x = (x + 2/x)/2$。若把等号右端记为$\varphi(x)$，所求的根$x^*$就满足$\varphi(x^*) = x^*$，即$x^*$是$\varphi$的不动点(fixed point)。取$x_0 = 1$，将每一步的结果代回右端，依次得到$3/2$、$17/12$，越来越接近$\sqrt2$。
+
+一般地，把$f(x) = 0$改写成等价的$x = \varphi(x,\ldots,x)$。若每一步利用最近的$m + 1$个近似值计算下一个近似值，迭代公式就是
 \begin{equation}
     x_{i+1} = \varphi(x_i,x_{i-1},\ldots,x_{i-m}),
 \end{equation}
@@ -55,17 +55,17 @@
 \end{theorem}
 
 \begin{proof}
-    不动点的存在性可由$\psi(x) = \varphi(x) - x$的介值定理可得，唯一性由反证法得到。
+    令$\psi(x) = \varphi(x) - x$。由$\varphi([a,b]) \subset [a,b]$，有$\psi(a) \geq 0$且$\psi(b) \leq 0$。由介值定理，$\psi$在区间内有零点$x^*$，即$\varphi(x^*) = x^*$。若有两个不同的不动点，它们的距离经过映射后应保持不变，但压缩条件要求距离严格缩小，故不动点唯一。
 
-    对于不等式，由迭代方程$x_{i+1} = \varphi(x_i)$，可得
+    每次迭代后，$x_i$与$x^*$的距离至多为原来的$L$倍，所以$x_i \to x^*$。要估计误差，还可以比较相邻两项的距离，
     \[
         \abs{x_i - x_{i+1}} = \abs{\varphi(x_{i-1}) - \varphi(x_i)} \leq L\abs{x_{i-1} - x_i},
     \]
-    对$x_i - x_{i+p}$进行裂项可得，
+    把$x_i - x_{i+p}$写成$p$个相邻项之差的和，再用三角不等式，得
     \[
         \abs{x_i - x_{i+p}} \leq \abs{x_i - x_{i+1}} + \cdots + \abs{x_{i+p-1} - x_{i+p}} \leq (1 + L + \cdots + L^{p-1})\abs{x_i - x_{i+1}}.
     \]
-    令$p \to \infty$，则$x_{i+p} = x^*$，即得。
+    令$p \to \infty$，左边趋于$\abs{x_i - x^*}$，右边的等比数列之和趋于$1/(1 - L)$。再用前面相邻两项之差的估计逐步往回推，就得到所需的不等式。
 \end{proof}
 
 \begin{corollary}
@@ -73,16 +73,16 @@
 \end{corollary}
 
 \begin{remark}
-    \thmref{thm:contraction mapping principle} 给出了$\varphi$在区间$[a,b]$上的全局收敛性。但很多情况下全局收敛性并不容易检验。由此引出$x^*$邻域上的局部收敛性概念。
+    \thmref{thm:contraction mapping principle}保证从$[a,b]$内任一点出发都能收敛。若压缩条件在整个区间上不成立，还可以问，初值足够靠近$x^*$时，迭代能否收敛到$x^*$？
 \end{remark}
 
 \begin{definition}
     {局部收敛性}{local convergence}
-    若$x^*$是$\varphi$的不动点，且存在$x^*$的邻域$U$，使得$\forall x^{(0)} \in U$，迭代序列$x^{(k+1)} = \varphi(x^{(k)}) \in U$且$x^{(k)} \to x^*$，则称$x^*$是局部收敛的(local convergence)，$U$为其局部收敛域。
+    设$\varphi(x^*) = x^*$。若在$x^*$的某个邻域$U$内任取初值$x^{(0)}$，以后各步$x^{(k+1)} = \varphi(x^{(k)})$始终留在$U$内并收敛到$x^*$，就称该迭代在$x^*$处局部收敛(local convergence)，称$U$为局部收敛域。
 \end{definition}
 
 \begin{corollary}
-    若$x^*$为$\varphi$的不动点，$\varphi$在$x^*$某个邻域$U$上连续且$\abs{\varphi'(x^*)} < 1$，则$x^*$局部收敛。
+    若$x^*$为$\varphi$的不动点，$\varphi$在$x^*$某个邻域$U$上连续且$\abs{\varphi'(x^*)} < 1$，则迭代在$x^*$处局部收敛。
 \end{corollary}
 
 \begin{definition}
@@ -125,7 +125,7 @@
 \end{theorem}
 
 \begin{proof}
-    在$x^*$上作Taylor展开，对于$x_k$，$\exists\xi \in U$介于$x_k,x^*$之间使得
+    在$x^*$处把$\varphi(x_k)$作Taylor展开。存在介于$x_k$和$x^*$之间的$\xi$，使得
     \[
         \varphi(x_k) = \varphi(x^*) + \varphi'(x^*)(x_k - x^*) + \cdots + \frac{\varphi^{(p-1)}(x^*)}{(p - 1)!}(x_k - x^*)^{p-1} + \frac{\varphi^{(p)}(\xi)}{p!}(x_k - x^*)^p,
     \]
@@ -150,7 +150,7 @@
     \[
         x^* = x_k - \frac{f(x_k)}{f'(x_k)} + \bigo(x^* - x_k)^2,
     \]
-    忽略二阶项，剩余项作为$x^*$新的近似$x_{k+1}$，可得Newton迭代法：
+    略去二阶及更高阶的误差项，用等号右边剩下的部分作为下一次近似，就得到Newton迭代公式，
     \begin{equation}
         \label{eqn:Newton iter}
         x_{k+1} = x_k - \frac{f(x_k)}{f'(x_k)}.
@@ -166,11 +166,11 @@
 \end{corollary}
 
 \begin{remark}
-    Newton法的几何解释：$f$在$x_k$处的切线
+    在点$(x_k,f(x_k))$处作曲线$y = f(x)$的切线
     \[
         y = f(x_k) + f'(x_k)(x - x_k),
     \]
-    与$x$轴的交点作为$x^*$新的近似$x_{k+1}$。
+    这条直线与$x$轴交点的横坐标就是下一次近似值$x_{k+1}$。
 \end{remark}
 
 \begin{theorem}
@@ -204,36 +204,35 @@
 \end{definition}
 
 \begin{corollary}
-    若$x^*$是$f$的$r$重根，则$\exists\xi,\eta$介于$x_k,x^*$之间使得，
+    设$x^*$是$r$重根，$r \geq 2$，且$f^{(r)}$在根附近连续。在$x^*$处分别展开$f(x_k)$和$f'(x_k)$，低阶项都为零，余项中的$\xi,\eta$介于$x_k$和$x^*$之间。因此
     \[
-        \varphi(x_k) = x_k - \frac{f(x^*) + f'(x^*)(x_k - x^*) + \cdots + f^{(r)}(\xi)(x - x^*)^r/r!}{f'(x^*) + f''(x^*)(x_k - x^*) + \cdots + f^{(r)}(\xi)(x - x^*)^r/(r - 1)!},
+        \varphi(x_k) = x_k - \frac{f^{(r)}(\xi)(x_k - x^*)^r/r!}{f^{(r)}(\eta)(x_k - x^*)^{r-1}/(r - 1)!},
     \]
     故
     \[
         \frac{x_{k+1} - x^*}{x_k - x^*} = 1 - \frac1r\frac{f^{(r)}(\xi)}{f^{(r)}(\eta)} \to 1 - \frac1r \geq \frac12.
     \]
-    Newton法变为线性收敛的！故需要对Newton法进行改进。
+    原来的Newton法此时只有线性收敛。根的重数越大，误差比$1 - 1/r$就越接近1，收敛也越慢。
 \end{corollary}
 
 \begin{theorem}
     {Newton法的改进}{}
-    若$x^*$为$f$的$r$重根，则依前文推论将Newton法\eqref{eqn:Newton iter}改进为二阶收敛的：
+    设根附近可写成$f(x) = (x - x^*)^r g(x)$，其中$g(x^*) \neq 0$，$g$二阶连续可微。若已知重数$r$，把Newton法\eqref{eqn:Newton iter}中的修正量乘以$r$，就能消去误差的一次项，恢复至少二阶收敛，
     \begin{equation}
         \label{eqn:Newton iter r-multiroot}
         x_{k+1} = x_k - r\frac{f(x_k)}{f'(x_k)},
     \end{equation}
     \tcblower
-    对
+    若不知道重数，可以先构造函数
     \begin{equation}
         u(x) := \frac{f(x)}{f'(x)},
     \end{equation}
-    使用Newton法\eqref{eqn:Newton iter}，
-    易于验证，$x^*$是$u$的单重根。
+    在$x^*$附近，上面的展开给出$u(x)/(x - x^*) \to 1/r$。补定义$u(x^*) = 0$后，有$u'(x^*) = 1/r \neq 0$，所以$x^*$是$u$的单根。再对$u$使用Newton法\eqref{eqn:Newton iter}即可。
 \end{theorem}
 
 \subsection{割线法}
 
-下面再介绍一种多步迭代方法。
+若求导的代价很高，可否用前两次已经算过的函数值来估计切线斜率？
 
 \begin{theorem}
     {割线法}{secant method}
@@ -250,49 +249,48 @@
 
 \begin{theorem}
     {割线法的收敛性}{}
-    若在根$x^*$的邻域$U(x^*,\delta) = [x^* - \delta,x^* + \delta]$上$f'(x) \neq 0$且$f \in \cont^2(U)$，若
+    设$f$在$U = [x^* - \delta,x^* + \delta]$上二阶连续可微，$f(x^*) = 0$，且$f'$在$U$上处处非零。令
     \[
         M = \frac{\max_{x\in U}\abs{f''(x)}}{2\min_{x\in U}\abs{f'(x)}} < +\infty,
     \]
-    则给定$x_0,x_1 \in U(x^*,\min(\delta,1/M))$，割线法$(1 + \phi)$阶收敛到$x^*$。
+    取不同的$x_0,x_1 \in U$，使$M\max(\abs{x_0 - x^*},\abs{x_1 - x^*}) < 1$，则割线法收敛到$x^*$。若$f''(x^*) \neq 0$且迭代没有在有限步内到达根，收敛阶为$p = (1 + \sqrt5)/2$。
 \end{theorem}
 
 \begin{proof}
     记$e_k = x_k - x^*$，则
     \[
-        e_{k+1} = e_k - \frac{f(x_i) - f(x^*)}{f[x_k,f_{k-1}]} = e_k\frac{f[x_k,x_{k-1}] - f[x_k,x^*]}{f[x_k,x_{k-1}]},
+        e_{k+1} = e_k - \frac{f(x_k) - f(x^*)}{f[x_k,x_{k-1}]}
+        = e_k\frac{f[x_k,x_{k-1}] - f[x_k,x^*]}{f[x_k,x_{k-1}]}.
     \]
-    故$\exists\xi,\eta \in U$使得
+    分子是两个一阶差商之差。把它写成二阶差商乘以$x_{k-1} - x^*$，再用差商中值定理，得
     \[
-        e_{k+1} = e_ke_{k-1}\frac{f[x_k,x_{k-1},x^*]}{f[x_k,x_{k-1}]} = e_ke_{k-1}\frac{f''(\xi)}{2f'(\eta)},
+        e_{k+1} = e_ke_{k-1}\frac{f[x_k,x_{k-1},x^*]}{f[x_k,x_{k-1}]}
+        = e_ke_{k-1}\frac{f''(\xi)}{2f'(\eta)},
     \]
-    故
+    其中$\xi,\eta$都在包含$x_{k-1},x_k,x^*$的最小区间内。记$q = M\max(\abs{e_0},\abs{e_1}) < 1$。只要前两步的误差不超过初始误差的最大值，就有
     \[
-        \abs{e_{k+1}} \leq \abs{e_k}\abs{e_{k-1}}M \leq \abs{e_k}M\min(\delta,1/M)
+        \abs{e_{k+1}} \leq M\abs{e_k}\abs{e_{k-1}} \leq q\abs{e_k}.
     \]
-    由于$e_k$至少线性收敛，故 % $\forall\epsilon>0$，$\exists N>0$足够大使得$\forall k>N$，有
-    \begin{align*}
-        \abs{e_{k+1}} &\approx \abs{e_k}\abs{e_{k-1}}M^*,\\
-        M^* &= \frac{\abs{f''(x^*)}}{2\abs{f'(x^*)}},
-    \end{align*}
-    其中$a_n \approx b_n$表示$a_n - b_n \to 0$（$n \to \infty$）。对上式取对数得到
+    因此迭代点始终留在$U$内，误差趋于零。若某步恰好到达根，就停止迭代。
+
+    再设$f''(x^*) \neq 0$，且每一步的误差都非零。由于$\xi,\eta$都趋于$x^*$，有
     \[
-        \ln(M^*\abs{e_{k+1}}) \approx \ln(M^*\abs{e_k}) + \ln(M^*\abs{e_{k-1}}),
+        \frac{\abs{e_{k+1}}}{\abs{e_k}\abs{e_{k-1}}} \to M^*
+        = \frac{\abs{f''(x^*)}}{2\abs{f'(x^*)}} > 0.
     \]
-    当$k \to \infty$时，上式变为等号，符合Fibonacci数列递推式，故阶数为$1 + \phi = (1 + \sqrt5)/2$。
+    取对数后，$u_k = \ln(M^*\abs{e_k})$满足$u_{k+1} = u_k + u_{k-1} + o(1)$。前两项之和与Fibonacci数列的递推式相同。取特征方程$p^2 = p + 1$的正根$p = (1 + \sqrt5)/2$，则
+    \[
+        u_{k+1} - p u_k = -\frac1p(u_k - p u_{k-1}) + o(1).
+    \]
+    因为$1/p < 1$，每一步都把上一步的差值缩小，再加上一个趋于零的量，所以$u_{k+1} - p u_k \to 0$。还原得$\abs{e_{k+1}}/\abs{e_k}^p \to (M^*)^{p-1}$，故收敛阶为$p$。
 \end{proof}
 
 \begin{remark}
-    Newton法与割线法比较：
-    \begin{itemize}
-        \item 割线法不用求导；
-        \item 当$x_k$接近$x^*$时舍入误差对割线法影响较大；
-        \item 割线法的效率$EI_1 = 1 + \phi$；Newton法的效率$EI_2 = 2^{1/\theta}$，其中$\theta$是计算$f'(x)$相对差分的计算量。当
-        \[
-            \theta > \frac1{\log_2(1 + \phi)} > 1.44
-        \]
-        时，割线法效率更高。
-    \end{itemize}
+    割线法每步只需新算一次函数值。两点很近时，相减会损失有效数字，差商可能很不准。把一次函数求值的计算量记为1，忽略其余算术运算。若Newton法每步计算函数值和导数的总成本为$\theta$，两种方法的效率指标分别为$EI_1 = p$和$EI_2 = 2^{1/\theta}$。因此当
+    \[
+        \theta > \frac1{\log_2 p} \approx 1.44
+    \]
+    时，割线法的效率指标更高。
 \end{remark}
 
 \subsection{Aitken加速方法}
@@ -301,7 +299,7 @@
 \[
     x_{k+2} - x^* = \varphi'(\xi)(x_{k+1} - x^*) \approx \varphi'(x^*)(x_{k+1} - x^*),
 \]
-下一项$x_{k+1} - x^* \approx \varphi'(x^*)(x_k - x^*)$，故可联立消掉$\varphi'(x^*)$，得到：
+对前一步也有$x_{k+1} - x^* \approx \varphi'(x^*)(x_k - x^*)$。两式中的误差比近似相同，把它消去就能用三个相邻的近似值估计极限，
 \[
     x^* \approx x_k - \frac{(x_{k+1} - x_k)^2}{x_{k+2} - 2x_{k+1} + x_k} \equiv x_k - \frac{\Delta x_k^2}{\Delta^2 x_k}.
 \]
@@ -309,7 +307,7 @@
 
 \begin{theorem}
     {Aitken加速方法}{Aitken}
-    若$x_k$至少线性收敛到$x^*$，则可定义
+    设$x_k \to x^*$且未在有限步到达极限。若相邻两步的误差之比趋于$\lambda$，且$\abs\lambda < 1$，则当$k$充分大时可以定义
     \begin{equation}
         \label{eqn:Aitken}
         x_k' := x_k - \frac{\Delta x_k^2}{\Delta^2x_k},
@@ -321,7 +319,7 @@
 \end{theorem}
 
 \begin{proof}
-    记$e_k := x_k - x^*$，由$x_k$至少线性收敛，$\exists\lambda$且$\abs\lambda < 1$使得
+    记$e_k := x_k - x^*$。按误差比的极限，可写成
     \[
         e_{k+1} = (\lambda + \delta_k)e_k,\quad\delta_k \to 0.
     \]
@@ -338,15 +336,14 @@
 \end{proof}
 
 \begin{remark}
-    Aitken加速方法只需给定序列$x_k$，其公式\eqref{eqn:Aitken}与序列$x_k$的产生方法$\varphi$无关。
+    式\eqref{eqn:Aitken}只用到了序列中相邻的三项。即使不知道这些数是用什么方法算出来的，也能作Aitken加速。
 \end{remark}
 
-\Needspace{10\baselineskip}
 \subsection{Steffensen迭代法}
 
 \begin{theorem}
     {Steffensen迭代法}{Steffensen}
-    对Aitken加速公式\eqref{eqn:Aitken}利用$x_{k+1} = \varphi(x_k),\,x_{k+2} = \varphi(\varphi(x_k))$作为新的迭代公式：
+    从当前的$\hat x_k$出发，先连续算两次$\varphi$，再对这三个数作一次Aitken加速\eqref{eqn:Aitken}。把加速后的值作为下一轮起点，就得到Steffensen迭代，
     \begin{equation}\label{eq:na-steffensen-iteration}
         \hat x_{k+1} = \hat x_k - \frac{(\varphi(\hat x_k) - \hat x_k)^2}{\varphi(\varphi(\hat x_k)) - 2\varphi(\hat x_k) + \hat x_k}.
     \end{equation}
@@ -354,67 +351,64 @@
     \begin{equation}
         \psi(x) = x - \frac{(\varphi(x) - x)^2}{\varphi(\varphi(x)) - 2\varphi(x) + x} = \frac{x\varphi(\varphi(x)) - \varphi(x)^2}{\varphi(\varphi(x)) - 2\varphi(x) + x}.
     \end{equation}
-    若$x^*$是$\psi$的不动点，则$x^*$也是$\varphi$的不动点；
+    若已算得$\varphi(x) = x$，就直接返回$x$。此时上式分子、分母都为零，约定$\psi(x) = x$。若分母为零而分子非零，这一步加速无法进行。
 
-    若$x^*$是$\varphi$的不动点，$\varphi \in \cont^1(U)$且$\varphi'(x^*) \neq 1$，则$x^*$是$\psi$的不动点。
+    这样定义后，$\psi$与$\varphi$的不动点相同。若$\varphi$在不动点$x^*$附近一阶连续可微且$\varphi'(x^*) \neq 1$，则$\psi$在$x^*$处连续。
 \end{theorem}
 
 \begin{proof}
-    由$\psi$表达式可得，
-    % \[
-    %     (x-\psi(x))(\varphi(\varphi(x))-2\varphi(x)+x)=(\varphi(x)-x)^2,
-    % \]
-    $\psi(x^*) = x^* \implies \varphi(x^*) = x^*$；
-    而$\varphi(x^*) = x^*$时，$\psi(x^*)$出现0/0型，由L'H\^opital法则
+    分母非零时，要使$\psi(x) = x$，必须有$\varphi(x) = x$，这又使分母为零。因此不动点恰好是按约定补上的那些点。
+
+    记$a = \varphi'(x^*)$。在$x^*$处，分子$(\varphi(x) - x)^2$的导数为零，分母的导数为$a^2 - 2a + 1 = (a - 1)^2$。若$a \neq 1$，由L'H\^opital法则，
     \[
-        \psi(x^*) = x^* - \lim_{x\to x^*}\frac{(\varphi(x) - x)^2}{\varphi(\varphi(x)) - 2\varphi(x) + x} = x^* - \frac{2(\varphi(x^*) - x^*)(\varphi'(x^*) - 1)}{\varphi'(\varphi(x^*))\varphi'(x^*) - 2\varphi'(x^*) + 1} = x^*.
-        % \frac{\varphi(\varphi(x^*))+x^*\varphi'(\varphi(x^*))\varphi'(x^*)-2\varphi(x^*)\varphi'(x^*)}{\varphi'(\varphi(x^*))\varphi'(x^*)-2\varphi'(x^*)+1}=x^*.
+        \lim_{x\to x^*}\psi(x) = x^* - \frac{0}{(a - 1)^2} = x^*.
         \qedhere
     \]
 \end{proof}
 
 \begin{remark}
-    证明中分母出现了$\varphi'(x^*) - 1$，故要求$\varphi'(x_k) \neq 1$，即$x^*$不是$\varphi(x) - x = 0$的重根。
-    但事实上$\varphi'(x^*) = 1$也可以证明$\psi(x^*) = x^*$。
+    条件$\varphi'(x^*) \neq 1$保证了上面求极限时分母的导数非零。若$\varphi'(x^*) = 1$，就要另算极限。例如$\varphi(x) = x + x^2$在原点的导数为1，而$\psi(x) = x - x/(2 + x)$在原点仍然连续。
 \end{remark}
 
 \begin{theorem}
     {Steffensen迭代法的收敛阶}{convergence order Steffensen}
-    若$x_{k+1} = \varphi(x_k)$是$p$阶收敛的($p > 1)$，则$x_{k+1} = \psi(x_k)$是$(2p - 1)$阶收敛的。
+    设$\varphi(x^*) = x^*$。若在$x^*$附近有$\abs{\varphi(x) - x^*} = \Theta(\abs{x - x^*}^p)$，其中$p > 1$，则Steffensen迭代的收敛阶为$2p - 1$。
 
-    若$p = 1$且$\varphi'(x^*) \neq 1$，则$x_{k+1} = \psi(x_k)$是二阶收敛的。
+    若$\varphi$在$x^*$附近二阶连续可微且$\varphi'(x^*) \neq 1$，则从充分近的初值出发，Steffensen迭代至少二阶收敛。
 \end{theorem}
 
 \begin{proof}
-    由$\varphi$是$p$阶收敛的：$\varphi(x) - x^* = \Theta(x - x^*)^p,\;\varphi(\varphi(x)) - x^* = \Theta(x - x^*)^{2p}$，
-    \begin{align*}
-        \psi(x) - x^* &= \frac{(x - x^*)(\varphi(\varphi(x)) - x^*) - (\varphi(x) - x^*)^2}{\varphi(\varphi(x)) - x^* - 2(\varphi(x) - x^*) + x - x^*}\\
-        &= \frac{\Theta(x - x^*)^{2p+1} - \Theta(x - x^*)^{2p}}{\Theta(x - x^*)^{2p} - \Theta(x - x^*)^p + x - x^*} = \Theta(x - x^*)^{2p-1}.
-        \qedhere
-    \end{align*}
+    记当前误差为$e = x - x^*$，连续迭代两次的误差分别为$e_1 = \varphi(x) - x^*$和$e_2 = \varphi(\varphi(x)) - x^*$。用这三个误差改写加速公式，得
+    \[
+        \psi(x) - x^* = \frac{e e_2 - e_1^2}{e_2 - 2e_1 + e}.
+    \]
+    当$p > 1$时，第一次迭代后$\abs{e_1}$与$\abs e^p$同阶，第二次迭代后$\abs{e_2}$与$\abs{e_1}^p$同阶，即与$\abs e^{p^2}$同阶。由于$p^2 + 1 > 2p$，分子中的$e e_2$比$e_1^2$更快趋于零。分母的主项是$e$，故误差的阶数为$2p - 1$。
+
+    再设$\varphi$二阶连续可微，$a = \varphi'(x^*) \neq 1$。由Taylor展开，$e_1 = ae + \bigo(e^2)$，再迭代一次得$e_2 = a^2e + \bigo(e^2)$。分子中两个$a^2e^2$相消，余下$\bigo(e^3)$。分母为$(a - 1)^2e + \bigo(e^2)$，故$\psi(x) - x^* = \bigo(e^2)$。
 \end{proof}
 
 \begin{remark}
-    若$\varphi \in \cont^2(U)$且$\varphi'(x^*) \neq 1$，则Steffensen法不但可以提高收敛速度(至少二阶收敛)，在$\abs{\varphi'(x^*)} > 1$时还可以把不收敛的方法改进为二阶收敛的方法。
-    但当$p > 1$时，Steffensen法一般好处不大，故其多用于改进线性收敛的情形。
+    即使$\abs a > 1$，原迭代会把附近的点推离$x^*$，上面的二阶误差估计依然成立。若原迭代已经有$p > 1$阶的收敛速度，同样计算两次$\varphi$，直接迭代的误差为$p^2$阶，反而高于加速后的$2p - 1$阶。
 \end{remark}
 
 \begin{example}
-    {}{}
-    特别地，$\varphi(x) = x + f(x)$，
-    % 则$\varphi(\varphi(x))=\varphi(x+f(x))=x+f(x)+f(x+f(x))$
-    可得
+    {用函数值求单根}{}
+    设$f$在单根$x^*$附近二阶连续可微。取$\varphi(x) = x + f(x)$，求Steffensen迭代公式并判断局部收敛阶。
+
+    \begin{solution}
+    第一步的增量为$f(x)$，第二步的增量为$f(x + f(x))$。把两次增量之差代入式\eqref{eq:na-steffensen-iteration}的分母，得
     \begin{equation}
         \psi(x) = x - \frac{f(x)^2}{f(x + f(x)) - f(x)}.
     \end{equation}
-    若$f(x^*) = 0$，可得$\psi(x^*) = x^*,\;\psi'(x^*) = 0$故$x_{k+1} = \psi(x_k)$至少二阶收敛。
+    由于$f'(x^*) \neq 0$，有$\varphi'(x^*) = 1 + f'(x^*) \neq 1$，所以该迭代至少二阶收敛。
+    \end{solution}
 \end{example}
 
 \section{非线性方程组的不动点迭代法}
 
 \begin{definition}
     {向量值函数}{vector function}
-    向量值函数是一个映射$F:D \to \RR^n$，其中$D \subset \RR^n$，其分量是多元标量函数$f_i:D \to \RR$：
+    把$D \subset \RR^n$上的$m$个标量函数排成一列，便得到向量值函数$F:D \to \RR^m$，
     \begin{equation}
         F(x) = \begin{bmatrix}
             f_1(x_1,\ldots,x_n)\\\vdots\\f_m(x_1,\ldots,x_n)
@@ -424,7 +418,7 @@
 
 \begin{definition}
     {向量值函数的连续性}{vector function continuous}
-    给定点$x_0 \in D$，若$\forall\epsilon > 0,\;\exists\delta > 0$使得领域内$\forall x \in B(x_0,\delta) \subset D$均有
+    给定$x_0 \in D$。若对任意$\epsilon > 0$都能找到$\delta > 0$，使满足$\norm{x - x_0} < \delta$的每个$x \in D$都有
     \[
         \norm{F(x) - F(x_0)} < \epsilon,
     \]
@@ -462,18 +456,18 @@
 \end{theorem}
 
 \begin{remark}
-    压缩性依赖于范数的选择。如$\varphi(x) = Ax$，其中
+    同一个映射在一种范数下是压缩映射，换一种范数后就未必了。例如$\varphi(x) = Ax$，其中
     \[
         \varphi'(x) = A = \begin{bmatrix}
             0.1&0.9\\0&0.1
         \end{bmatrix}.
     \]
-    在2-范数下$\norm A_2 < 1$可压缩，但在无穷范数下$\norm A_\infty = 1$不可压缩。
+    在2-范数下，$\norm A_2 < 1$，所以$\varphi$是压缩映射。在无穷范数下，取$x = (1,1)\transp$就有$\norm{Ax}_\infty = \norm x_\infty = 1$，找不到小于1的压缩常数。
 \end{remark}
 
 \begin{definition}
     {局部收敛性(向量形式)}{}
-    给定$\varphi(x^*)$的不动点，若存在$x^*$的一个邻域$S \subset D$使得$\forall x^{(0)} \in S$，$x^{(k+1)} = \varphi(x^{(k)}) \in S$且$x^{(k)} \to x^*$，则称$x^*$是局部收敛的。
+    设$\varphi(x^*) = x^*$。若在$x^*$的某个邻域$S \subset D$内任取初值$x^{(0)}$，以后各步$x^{(k+1)} = \varphi(x^{(k)})$都留在$S$内且收敛到$x^*$，就称迭代在$x^*$处局部收敛。
 \end{definition}
 
 \begin{theorem}
@@ -482,23 +476,23 @@
     \[
         \norm{\varphi(x) - \varphi(x^*)} \leq L\norm{x - x^*},
     \]
-    则$x^*$是局部收敛的。
+    则迭代在$x^*$处局部收敛。
 \end{theorem}
 
 \begin{corollary}
-    一个充分条件：若存在一个算子范数使得$\norm{\varphi'(x^*)} < 1$，则$x^*$是局部收敛的。
+    若$\varphi$在不动点$x^*$处可微，且在某个诱导矩阵范数下有$\norm{\varphi'(x^*)} < 1$，则迭代在$x^*$处局部收敛。
 \end{corollary}
 
 \begin{theorem}
     {Newton法(向量形式)}{}
-    给定$x^{(0)}$，计算 
+    现在考虑$n$个方程、$n$个未知量的方程组$F(x) = 0$。给定初值$x^{(0)}$，若当前点的Jacobi矩阵$F'(x^{(k)})$可逆，则由线性近似求出下一步，
     \begin{equation}\label{eq:na-multivariate-newton}
         x^{(k+1)} = x^{(k)} - F'(x^{(k)})\inv F(x^{(k)}).
     \end{equation}
 \end{theorem}
 
 \begin{remark}
-    Newton法的一个显著缺点是需要反复计算$F'$。可借鉴割线法改进。
+    实际计算时，先解线性方程组$F'(x^{(k)})s = -F(x^{(k)})$，再把$s$加到当前近似解上，无须显式求逆。若每次重新计算Jacobi矩阵代价很高，还可以借用割线法的思路，用函数值的变化来修正上一步的矩阵。
 \end{remark}
 
 \begin{theorem}
@@ -511,25 +505,25 @@
     \begin{equation}
         A^{(k)}(x^{(k)} - x^{(k-1)}) = F(x^{(k)}) - F(x^{(k-1)}),
     \end{equation}
-    显然$A^{(k)}$的取法并不唯一，可以迭代地写成
+    上式只规定了矩阵在一个方向上的作用，一般不能唯一确定整个矩阵。可以保留上一步的近似，再作一个小的修正，
     \[
-        A^{(k+1)} = A^{(k)} + \Delta A^{(k)},
+        A^{(k+1)} = A^{(k)} + \D A^{(k)},
     \]
-    且$\rank(A^{(k)})$一般为1或2，即$A^{(k+1)}$是$A^{(k)}$的一个低秩修正。
+    通常让修正矩阵$\D A^{(k)}$的秩为1或2，以减少每步更新的计算量。
 \end{theorem}
 
 \begin{theorem}
     {Broyden秩1方法}{}
-    令$p^{(k)} = x^{(k+1)} - x^{(k)},\;q^{(k)} = F(x^{(k+1)}) - F(x^{(k)})$，设$\Delta A^{(k)} = u^{(k)}{v^{(k)}}\transp$是秩1矩阵，则
+    令$p^{(k)} = x^{(k+1)} - x^{(k)},\;q^{(k)} = F(x^{(k+1)}) - F(x^{(k)})$，取$\D A^{(k)} = u^{(k)}{v^{(k)}}\transp$。若${v^{(k)}}\transp p^{(k)} \neq 0$，由拟Newton方程得
     \[
         (A^{(k)} + u^{(k)}{v^{(k)}}\transp)p^{(k)} = q^{(k)} \implies u^{(k)} = \frac{q^{(k)} - A^{(k)}p^{(k)}}{{v^{(k)}}\transp p^{(k)}},
     \]
-    可令$v^{(k)} = p^{(k)}$，则
+    只要这一步的位移$p^{(k)}$非零，就可取$v^{(k)} = p^{(k)}$，得到
     \begin{subequations}
         \begin{align}
             x^{(k+1)} &= x^{(k)} - {A^{(k)}}\inv F(x^{(k)}),\\
-            \Delta A^{(k)} &= \frac{(q^{(k)} - A^{(k)}p^{(k)}){p^{(k)}}\transp}{\norm{p^{(k)}}^2},\\
-            A^{(k+1)} &= A^{(k)} + \Delta A^{(k)}.
+            \D A^{(k)} &= \frac{(q^{(k)} - A^{(k)}p^{(k)}){p^{(k)}}\transp}{\norm{p^{(k)}}^2},\\
+            A^{(k+1)} &= A^{(k)} + \D A^{(k)}.
         \end{align}
     \end{subequations}
 \end{theorem}

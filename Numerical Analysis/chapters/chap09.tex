@@ -48,7 +48,7 @@
             &y(x_0) = y_0,\enspace y'(x_0) = y_1,\enspace\ldots,\enspace y^{(n-1)}(x_0) = y_{n-1}.
         \end{align}
     \end{subequations}
-    可转化为一阶常微分方程：
+    把$y$及其前$n - 1$阶导数依次排成向量$Y$。对前$n - 1$个分量求导，就得到各自的下一个分量。最后一个分量的导数由原方程给出。于是只需求解一阶方程组
     \begin{subequations}
         \begin{align}
             Y &:= \begin{bmatrix}
@@ -83,11 +83,11 @@
     \begin{subequations}
         \label{eqn:ode perturbed}
         \begin{align}
-            &y'(x) = f(x,y(x)) + \Delta f(x),\\
-            &y(x_0) = y_0 + \Delta y_0,
+            &y'(x) = f(x,y(x)) + \D f(x),\\
+            &y(x_0) = y_0 + \D y_0,
         \end{align}
     \end{subequations}
-    若$\forall\epsilon > 0$，$\exists\delta$使得当$\norm{\Delta f} < \delta,\;\norm{\Delta y_0} < \delta$时，扰动问题\eqref{eqn:ode perturbed}存在唯一解$\tilde y$且满足
+    若$\forall\epsilon > 0$，$\exists\delta$使得当$\norm{\D f} < \delta,\;\norm{\D y_0} < \delta$时，扰动问题\eqref{eqn:ode perturbed}存在唯一解$\tilde y$且满足
     \begin{equation}
         \norm{\tilde y - y} < \epsilon,
     \end{equation}
@@ -96,7 +96,7 @@
 
 \begin{remark}
     % 零稳定是指扰动量$\delta\to0$时的渐进稳定性。
-    适定性说明初值问题\eqref{eqn:ode}的解存在唯一且连续依赖于$f$和初值$y_0$。
+    适定性要求初值问题有唯一解，还要求解连续依赖于输入数据。换言之，在给定区间内，初值和方程右端只变动一点，解也只变动一点。
 \end{remark}
 
 \section{Euler方法}
@@ -116,25 +116,25 @@
         \label{eqn:Euler}
         y_{n+1} = y_n + h_{n+1}f(x_n,y_n).
     \end{equation}
-    这称为Euler方法，是一种一阶显式单步法。
+    这就是Euler方法。每一步只用当前点的函数值和斜率，直接沿切线前进一个步长就得到下一个近似值，因而它是显式单步法。
 \end{theorem}
 
 \begin{remark}
-    必须关注的三个问题：
+    用Euler法算出一列近似值后，还要回答三个问题。
     \begin{enumerate}
-        \item 收敛性：当$h \to 0$时，$\textstyle \sup_n\norm{y_n - y(x_n)} \to 0$；
-        \item 收敛速度；
-        \item 稳定性：舍入误差的影响能否控制。
+        \item 收敛性。步长$h$趋于零时，所有节点上的最大误差$\textstyle\max_n \norm{y_n - y(x_n)}$是否趋于零？
+        \item 收敛速度。把步长减半，误差大约缩小到原来的几分之几？
+        \item 稳定性。某一步引入的舍入误差会怎样影响后续各步？
     \end{enumerate}
 \end{remark}
 
 \begin{theorem}
     {初值问题的等价积分形式}{}
-    考虑划分区间上的初值问题\eqref{eqn:ode}的等价积分形式
+    在区间$[x_n,x]$上对微分方程\eqref{eqn:ode}两边积分，得到
     \begin{equation}\label{eq:na-ode-integral-equation}
         y(x) = y(x_n) + \int_{x_n}^xf(t,y(t))\d t.
     \end{equation}
-    即可通过数值积分近似计算$y(x_{n+1})$作为$y_{n+1}$。
+    取$x = x_{n+1}$，用$y_n$近似$y(x_n)$，再选一种求积公式估算右端的积分，就得到下一步的近似值$y_{n+1}$。选用不同的求积公式会得到不同的单步法。
 \end{theorem}
 
 \begin{corollary}
@@ -151,7 +151,7 @@
     \[
         y(x_{n+1}) = y(x_n) + h_{n+1}f(x_{n+1},y(x_{n+1})) + R_{n+1},
     \]
-    舍去积分余项$R_{n+1}$，即得隐式Euler公式
+    舍去积分余项$R_{n+1}$后，右端仍含未知的$y_{n+1}$，每一步都要解一个方程。这就是隐式Euler公式，
     \begin{equation}
         \label{eqn:implicit Euler}
         y_{n+1} = y_n + h_{n+1}f(x_{n+1},y_{n+1}).
@@ -188,7 +188,7 @@
 
 \begin{definition}
     {局部截断误差}{local truncation error}
-    单步法在$x_{n+1}$处的局部截断误差定义为积分余项：
+    为分清这一步新产生的误差与前几步积累的误差，把精确解在两个端点的值都代入单步公式。等式两边之差称为$x_{n+1}$处的局部截断误差，
     \begin{equation}\label{eq:na-local-truncation-error}
         R_{n+1} = y(x_{n+1}) - y(x_n) - h_{n+1}\varphi(x_n,x_{n+1},y(x_n),y(x_{n+1})).
     \end{equation}

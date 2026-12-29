@@ -3,19 +3,14 @@
 
 \begin{definition}
     {函数逼近}{optimal approximation}
-    给定函数$f \in \cont[a,b]$和子集$\Phi \subset \cont[a,b]$ (如多项式函数)，寻找最佳逼近：
+    给定连续函数$f$和一族候选函数$\Phi \subset \cont[a,b]$。选定衡量误差的范数后，若$\Phi$中有函数使误差最小，就称它为$f$的最佳逼近，记作
     \begin{equation}
         \varphi^* = \argmin_{\varphi\in\Phi}\norm{f - \varphi}.
     \end{equation}
 \end{definition}
 
 \begin{remark}
-    ~
-    \begin{itemize}
-        \item $\Phi$一般是简单函数集合，如多项式函数。但$\Phi$未必是线性空间。
-        \item $f \notin \Phi$，且关于$f$的信息可能有误差；
-        \item 近似程度的度量：平方(squares)逼近$\norm \cdot_2$和一致(uniform)逼近$\norm \cdot_\infty$。
-    \end{itemize}
+    近似函数通常选得容易计算，例如低次多项式。若关心整个区间上误差的平方积分，就用$\norm \cdot_2$作最佳平方逼近。若要求每一点的误差都小，就用$\norm \cdot_\infty$作最佳一致逼近。两种要求一般会选出不同的函数。
 \end{remark}
 
 \section{最佳平方逼近}
@@ -27,15 +22,15 @@
 \[
     \norm f_2 := \sqrt{\inp ff}.
 \]
-给定$\Phi$的一组基$\varphi_0,\ldots,\varphi_n$，则
+以下先设$\Phi$是由实函数组成的有限维线性空间，选一组基$\varphi_0,\ldots,\varphi_n$。将待求函数写成
 \[
     \varphi = \sum_{i=0}^na_i\varphi_i,
 \]
-实函数情况，简单计算得到
+再把$\inp{f - \varphi}{f - \varphi}$按内积的双线性展开，得到
 \[
     \norm{f - \varphi}_2^2 = \sum_{i,j=0}^n\inp{\varphi_i}{\varphi_j}a_ia_j - 2\sum_{i=0}^n\inp{\varphi_i}fa_i + \inp ff.
 \]
-是一个关于$a_0,\ldots,a_n$的二次函数，故Hesse矩阵
+右端是系数$a_0,\ldots,a_n$的二次函数。它的Hesse矩阵为
 \begin{equation}
     \nabla^2\norm{f - \varphi}_2^2 = 2\begin{bmatrix}
         \inp{\varphi_0}{\varphi_0}&\cdots&\inp{\varphi_0}{\varphi_n}\\
@@ -43,11 +38,11 @@
         \inp{\varphi_n}{\varphi_0}&\cdots&\inp{\varphi_n}{\varphi_n}
     \end{bmatrix}
 \end{equation}
-为对称正定矩阵，因而$\norm{f - \varphi}_2^2$有最小值。由
+这是基函数的Gram矩阵的两倍。由于基函数线性无关，矩阵正定，所以平方误差在唯一的驻点取最小值。令各偏导数为零，得到
 \begin{equation*}
     \pp{a_i}\norm{f - \varphi}_2^2 = 2\biggp{\sum_{j=0}^n\inp{\varphi_i}{\varphi_j}a_j - \inp{\varphi_i}f} = 0,
 \end{equation*}
-得到
+将这些条件写成矩阵形式，就得到下面的法方程。
 \begin{theorem}
     {法方程}{}
     \begin{equation}
@@ -64,7 +59,7 @@
 \end{theorem}
 
 \begin{remark}
-    最佳平方逼近$\varphi^*$满足$f - \varphi^* \perp \Phi$，有
+    法方程的第$i$行就是$\inp{\varphi_i}{f - \varphi^*} = 0$。因此误差与整个空间$\Phi$正交，最佳平方逼近$\varphi^*$就是$f$在$\Phi$上的正交投影。由勾股定理，
     \begin{equation}
         \norm f_2^2 = \norm{\varphi^*}_2^2 + \norm{f - \varphi^*}_2^2.
     \end{equation}
@@ -101,7 +96,7 @@
 
 \begin{definition}
     {Hilbert矩阵}{Hilbert matrix}
-    考虑$f \in \cont[0,1]$在$\poly_n$上的最佳平方逼近，$1,x,\ldots,x^n$作为基，法方程的系数矩阵为Hilbert矩阵
+    在$[0,1]$上取权函数$\rho = 1$，用$1,x,\ldots,x^n$作$\poly_n$的基。由$\inp{x^i}{x^j} = 1/(i + j + 1)$，法方程的系数矩阵就是Hilbert矩阵
     \begin{equation}
         H_n := \begin{bmatrix}
             1&1/2&\cdots&1/(n + 1)\\
@@ -110,15 +105,15 @@
             1/(n + 1)&1/(n + 2)&\cdots&1/(2n + 1)
         \end{bmatrix}
     \end{equation}
-    这个矩阵是严重病态的。
+    式\eqref{eq:na-hilbert-condition-asymptotic}表明，随$n$增大，这个矩阵的条件数增长很快，系数的计算就会对舍入误差很敏感。
 \end{definition}
 
 \begin{remark}
-    解决方法：将$\poly_n$的基改进为正交基$\varphi_0,\ldots,\varphi_n$，即
+    同一个多项式空间里，可以换一组正交基$\varphi_0,\ldots,\varphi_n$，使
     \begin{equation}\label{eq:na-orthogonal-family}
         \inp{\varphi_i}{\varphi_j} = \norm{\varphi_i}_2^2\delta_{ij},
     \end{equation}
-    则系数矩阵是对角的，
+    这样法方程的系数矩阵就成了对角矩阵，各个系数可分别求出，
     \begin{equation}
         \varphi^* = \sum_{i=0}^n\frac{\inp f{\varphi_i}}{\norm{\varphi_i}_2^2}\varphi_i.
     \end{equation}
@@ -137,7 +132,7 @@
     \begin{equation}\label{eq:na-bessel-inequality}
         \sum_{i=0}^n\abs{a_i}^2 = \norm{f_n}_2^2 \leq \norm f_2^2 \implies \sum_{i=0}^\infty\abs{a_i}^2 < \infty,
     \end{equation}
-    故$f_\infty$收敛且$f_\infty \in \overline{(\cont[a,b],\norm \cdot_2)}$，称为广义Fourier级数。
+    所以系数平方和的尾项趋于零。由正交性，$\norm{f_m - f_n}_2^2$恰好等于第$n + 1$项到第$m$项的系数平方和（$m > n$）。因此部分和$f_n$构成Cauchy序列，在完备化空间中有极限。这个级数称为广义Fourier级数。
 \end{definition}
 
 \begin{remark}
@@ -153,7 +148,7 @@
     \begin{equation}
         \lim_{n\to\infty}\norm{f - f_n}_2 = 0.
     \end{equation}
-    这说明多项式函数是完备的。
+    也就是说，对任意连续函数，只要允许多项式的次数足够高，就能把平方误差做得任意小。
 \end{theorem}
 
 % \begin{proof}
@@ -165,23 +160,24 @@
 
 \begin{theorem}
     {Legendre多项式作最佳平方逼近}{}
-    若内积为$[-1,1]$上的$\rho \equiv 1$内积，若$f \in \cont^2[-1,1]$，则$\forall\epsilon > 0$，$\exists N > 0$使得$\forall n \geq N$
+    在$[-1,1]$上取权函数$\rho \equiv 1$。若$f \in \cont^2[-1,1]$，则它的最佳平方逼近$f_n$还满足以下最大误差估计。对任意$\epsilon > 0$，都存在$N$，使$n \geq N$时有
     \begin{equation}
         \norm{f - f_n}_\infty \leq \frac{\epsilon}{\sqrt n}.
     \end{equation}
 \end{theorem}
 
 \begin{theorem}
-    {零平方误差最小}{}
-    记标准Legendre多项式$P_n$的首项系数为$c_n = 2^{-n}\binom{2n}{n}$。在所有首一的$n$次多项式中，$\widehat P_n = P_n/c_n$在$[-1,1]$与0的平方误差最小。
+    {平方积分最小的首一多项式}{}
+    记标准 Legendre 多项式 $P_n$ 的首项系数为 $\textstyle c_n = 2^{-n}\binom{2n}{n}$。
+    在所有首一的 $n$ 次多项式中，$\widehat P_n = P_n/c_n$ 在 $[-1,1]$ 上与零函数的平方误差最小。
 \end{theorem}
 
 \begin{proof}
-    $\forall f \in \poly_n$且首项系数为1，有
+    任取首项系数为1的$n$次多项式$f$。由于$f - \widehat P_n$的最高次项已经抵消，差的次数至多为$n - 1$。用低阶Legendre多项式展开这个差，得
     \[
         f = \widehat P_n + a_{n-1}P_{n-1} + \cdots + a_0P_0,
     \]
-    则
+    右边各项两两正交，故
     \[
         \norm f_2^2 = \norm{\widehat P_n}_2^2 + \abs{a_{n-1}}^2\norm{P_{n-1}}_2^2 + \cdots + \abs{a_0}^2\norm{P_0}_2^2 \geq \norm{\widehat P_n}_2^2.
         \qedhere
@@ -191,16 +187,22 @@
 \section{最小二乘法}
 \label{sec:least squares algorithm}
 
-给定$n + 1$维空间$\Phi = \Span\{\varphi_0,\ldots,\varphi_n\}$及$m + 1$个互异节点$x_0,\ldots,x_m$，其中$m \geq n$。
+现在只知道$f$在$m + 1$个互异节点$x_0,\ldots,x_m$上的观测值$y_0,\ldots,y_m$。仍用$n + 1$个基函数$\varphi_0,\ldots,\varphi_n$来拟合，记它们张成的空间为$\Phi$。当$m > n$时，往往找不到一条经过全部数据点的曲线。最小二乘法改为求使各点误差的平方和最小的一组系数。
+
+令$A_{ij} = \varphi_j(x_i)$，$a = (a_0,\ldots,a_n)\transp$，$y = (y_0,\ldots,y_m)\transp$。第$i$个拟合值就是$Aa$的第$i$个分量。于是要最小化的是$\norm{Aa - y}_2^2$。和上一节一样，令它对每个系数的偏导数为零，得到法方程
+\begin{equation}\label{eq:na-discrete-normal-equations}
+    A\transp A a = A\transp y.
+\end{equation}
+系数唯一的条件是$A$列满秩。若还要求任选$n + 1$个节点都能唯一确定一个插值函数，就需要下面更强的条件。
 
 \begin{definition}
     {Haar条件}{Haar condition}
-    若$\Phi$中每个非零函数在节点集上至多有$n$个零点，则称$\Phi$在该节点集上满足Haar条件。此时选取任意$n + 1$个节点所得的插值矩阵都可逆。对于离散最小二乘解的唯一性，只需全体节点的采样矩阵列满秩。
+    若$\Phi$中每个非零函数在节点集上至多有$n$个零点，则称$\Phi$在该节点集上满足Haar条件。若两个插值函数在$n + 1$个节点上相同，它们的差就有$n + 1$个零点，只能恒为零。因此任选$n + 1$个节点所得的插值矩阵都可逆。
 \end{definition}
 
 \begin{example}
     {}{}
-    若$m \geq n$，则$\poly_n$在$x_0,\ldots,x_m$上满足Haar条件。
+    次数不超过$n$的非零多项式至多有$n$个不同的根。因此$\poly_n$在任意$m + 1$个互异节点上都满足Haar条件（$m \geq n$）。
 \end{example}
 
 \section{最佳一致逼近}
@@ -223,7 +225,7 @@
 
 \begin{theorem}
     {最佳一致逼近的存在性}{}
-    $\poly_n$关于$f \in \cont[a,b]$的最小偏差可以达到。
+    对任意$f \in \cont[a,b]$，在$\poly_n$中总能找到一个多项式，使最大绝对误差最小。
 \end{theorem}
 
 \begin{proof}
@@ -235,7 +237,7 @@
     \[
         \sum_{i=0}^na_i^2 \geq \frac4{\mu^2}\norm f_\infty^2
     \]
-    时，$\norm{f - p_n}_\infty \geq \norm f_\infty$，故最佳一致逼近存在。
+    时，$\norm{f - p_n}_\infty \geq \norm f_\infty$，此时的误差至少和取零多项式一样大。因此只须在上式确定的闭球内找最小值。闭球在有限维空间中是紧集，连续函数在其上必能取到最小值。
 \end{proof}
 
 \begin{lemma}
@@ -262,7 +264,7 @@
 \end{theorem}
 
 \begin{theorem}
-    {零偏差最小}{}
+    {最大绝对值最小的首一多项式}{}
     在所有首项系数为1的$n$次多项式中（$n \geq 1$），$2^{1-n}T_n(x)$在$[-1,1]$与0的一致偏差最小，最小值为$2^{1-n}$。
 \end{theorem}
 
@@ -270,20 +272,22 @@
     {最佳一次一致逼近多项式的求法}{}
     给定$f \in \cont^2[a,b]$且$f''(x) \neq 0$，求$f$的最佳一次一致逼近多项式$g = a_0 + a_1x$。
 
-    由$f''$恒正或恒负可知$f - g$在$(a,b)$上的极值点是唯一的，记作$x^*$，
+    \begin{solution}
+    由交错点定理，误差$f - g$至少有三个交错点。由于$f''$恒正或恒负，误差的导数严格单调，在区间内部至多有一个零点。因此三个交错点必为两端点和一个内点$x^*$。在内点有
     \[
         f'(x^*) - g'(x^*) = 0,
     \]
-    且$\{a,x^*,b\}$是一组Chebyshev交错点，故
+    两端误差同号，内点误差与它们大小相等、符号相反，即
     \[
         f(a) - g(a) = -[f(x^*) - g(x^*)] = f(b) - g(b)
     \]
-    可确定$a_1,x^*,a_0$：
+    两端误差相等给出斜率$a_1$。再由$f'(x^*) = a_1$确定$x^*$，最后用内点和端点的误差求出截距$a_0$，得到
     \begin{equation}\label{eq:na-best-linear-uniform-approximation}
         \begin{cases}
             a_1 = \frac{f(b) - f(a)}{b - a},\\
-            x^* = {f'}\inv(a_0),\\
-            a_0 = \frac12[f(a) + f(x^*) - a_1(a + x^*)]
+            x^* = {f'}\inv(a_1),\\
+            a_0 = \frac12[f(a) + f(x^*) - a_1(a + x^*)].
         \end{cases}
     \end{equation}
+    \end{solution}
 \end{example}

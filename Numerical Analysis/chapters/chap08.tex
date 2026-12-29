@@ -19,8 +19,8 @@
 
 \paragraph{特征值的分布估计}
 
-由式\eqref{eqn:rho<=norm} $\rho(A) \leq \norm A$可知，在复平面上，$A$的特征值都位于以原点为中心、(某一)矩阵范数$\norm A$为半径的圆盘内。
-当然，这种对特征值界限的估计过于粗糙。
+由式\eqref{eqn:rho<=norm}，取任意矩阵范数$\norm\cdot$，$A$的特征值都在以原点为中心、$\norm A$为半径的圆盘内。
+若$A$是对角矩阵，我们还知道特征值恰好就是各个对角元。若非对角元很小，能否以各个对角元为圆心，分别给出范围更小的圆盘？
 
 \begin{theorem}
     {Gershgorin圆盘定理·一}{Gershgorin circle theorem I}
@@ -56,8 +56,7 @@
     \[
         A(\theta) := D + \theta(L + U),\quad\theta \in [0,1].
     \]
-    显然$A(1) = A,\,A(0) = D$。
-    易得$A(\theta)$的Gershgorin圆盘为
+    让$\theta$从0增加到1，就把对角矩阵$A(0) = D$连续地变成了$A(1) = A$。由于只把非对角元乘以$\theta$，每个圆盘的圆心不变，半径则变为原来的$\theta$倍，
     \[
         D_i(\theta) = \set{z \in \CC}{\abs{z - a_{ii}} \leq \theta r_i},
     \]
@@ -66,7 +65,7 @@
 
     易得$A(\theta)$的特征多项式关于$\theta$连续变化，故其特征值也关于$\theta$连续变化。
     当$\theta = 0$时，所选圆盘的并集中包含$D$的$k$个对角元，重合的对角元按出现次数计数。
-    考虑$\theta$从0变化到1的过程，由于$D_{i_1}(\theta),\ldots,D_{i_k}(\theta)$与其他圆盘互不相交，其并集中始终有$k$个特征值。
+    当$\theta$从0变到1时，特征值始终在所有圆盘的并集内。要从选定的这组圆盘移到其他圆盘，必须经过两组圆盘之间的空隙，这与第一个定理矛盾。因此所选圆盘内的特征值数目始终是$k$。
 \end{proof}
 
 \begin{notecaptionblock}
@@ -76,7 +75,7 @@
 \end{notecaptionblock}
 
 \begin{corollary}
-    为了更好的估计，可以设法缩小一些Gershgorin圆盘的半径。
+    若几个圆盘重叠，第二个定理只能告诉我们它们合起来有多少个特征值。能否保持特征值不变，调整各圆盘的半径，把它们分开？
     例如$A$与其相似变换$B\inv AB$有相同的特征值，若$B = \diag(b_1,\ldots,b_n)$且各$b_i \neq 0$，则Gershgorin圆盘的半径变为
     \begin{equation}\label{eq:na-scaled-gershgorin-radii}
         r_i' = \sum_{j\neq i}\biggabs{\frac{b_j}{b_i}a_{ij}}.

@@ -5,11 +5,11 @@
 \begin{equation}
     I(f) \equiv \int_a^bf(x)\rho(x)\d x,
 \end{equation}
-但很多情况下，我们只知道关于$f$的部分信息，不能用Newton--Leibniz公式。因此我们希望构造一种不依赖于$f$具体表达式的近似积分方法。
+若$f$来自测量，我们也许只知道它在几个点上的值。能否只用这些值来估计积分？
 
 \begin{definition}
     {数值积分}{numerical integration}
-    给定系列积分节点$x_0,\ldots,x_n$，数值积分$\tilde I(f)$一般具有如下形式：
+    选定节点$x_0,\ldots,x_n$，用函数值的加权和近似积分，
     \begin{equation}
         \tilde I(f) = \sum_{k=0}^nA_kf(x_k).
     \end{equation}
@@ -19,22 +19,22 @@
     \end{equation}
 \end{definition}
 
-给定一种积分方法$\tilde I$，如何评价其优劣？
+要比较两条求积公式，可以先看它们能把多高次数的多项式积得完全准确。
 
 \begin{definition}
     {代数精确度}{}
-    给定积分法$\tilde I$，若$\forall f \in \poly_n$均有$E(f) = 0$；但$\exists f \in \poly_{n+1}$使得$E(f) \neq 0$，则$\tilde I$的代数精确度为$n$。
+    若求积公式$\tilde I$对所有次数不超过$n$的多项式都能给出准确的积分值，而至少有一个$n + 1$次多项式使$E(f) \neq 0$，就称这条公式的代数精确度为$n$。
 \end{definition}
 
 \begin{definition}
     {插值型求积公式}{interpolation integration}
-    给定系列插值节点%(不一定全在$[a,b]$内)
+    给定一组插值节点
     $x_0 < x_1 < \cdots < x_n$，
     由式\eqref{eqn:Lagrange polynomial}，函数$f$的$n$次插值多项式为
     \[
         p_n(x) = \sum_{i=0}^nf(x_i)\ell_i(x) \approx f(x),
     \]
-    选定
+    用$p_n$代替$f$后就可以逐项积分，得到插值型求积公式
     \begin{equation}
         I_n(f) \equiv I(p_n) = \sum_{i=0}^nI(\ell_i)f(x_i) \equiv \sum_{i=0}^nA_i^{(n)}f(x_i),
     \end{equation}
@@ -66,23 +66,25 @@
 
 \begin{example}
     {前几个Cotes系数}{}
+    每行按节点下标 $k$ 列出 $C_k^{(n)}$ 的分子。将该列的整数除以同一行的公分母，就得到相应的权重。空白处表示 $k > n$。
     \begin{center}
-        \begin{tabular}{cccc}
+        \small
+        \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cr*{9}{r}@{}}
             \toprule
-            $n$&$C_k^{(n)}$\\%\quad k=0,1,\ldots,n
+            $n$ & 公分母 & $k = 0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ \\
             \midrule
-            1&1\quad1&/&2\\
-            2&1\quad4\quad1&/&6\\
-            3&1\quad3\quad3\quad1&/&8\\
-            4&7\quad32\quad12\quad12\quad7&/&90\\
-            5&19\quad75\quad50\quad50\quad75\quad19&/&288\\
-            6&41\quad216\quad27\quad572\quad27\quad216\quad41&/&840\\
-            7&751\quad3577\quad1323\quad2989\quad2989\quad1323\quad3577\quad751&/&17280\\
-            8&989\quad5888\quad$-928$\quad10496\quad$-4540$\quad10496\quad$-928$\quad5888\quad989&/&28350\\
+            1 & 2 & 1 & 1 \\
+            2 & 6 & 1 & 4 & 1 \\
+            3 & 8 & 1 & 3 & 3 & 1 \\
+            4 & 90 & 7 & 32 & 12 & 32 & 7 \\
+            5 & 288 & 19 & 75 & 50 & 50 & 75 & 19 \\
+            6 & 840 & 41 & 216 & 27 & 272 & 27 & 216 & 41 \\
+            7 & 17280 & 751 & 3577 & 1323 & 2989 & 2989 & 1323 & 3577 & 751 \\
+            8 & 28350 & 989 & 5888 & $-928$ & 10496 & $-4540$ & 10496 & $-928$ & 5888 & 989 \\
             \bottomrule
-        \end{tabular}
+        \end{tabular*}
     \end{center}
-    每行斜线 / 的左边表示$C_0^{(n)},\ldots,C_n^{(n)}$的分子，右边表示他们共同的分母。
+    例如，$n = 2$ 时中点的权重为 $C_1^{(2)} = 4/6 = 2/3$。把常数函数 $f = 1$ 代入求积公式可知，每行分子之和都应等于公分母。
 \end{example}
 
 \begin{example}
@@ -130,7 +132,7 @@
 
 \begin{theorem}
     {Newton--Cotes公式的代数精确度}{}
-    当$n$为奇数时，代数精确度为$n + 1$；当$n$为偶数时，代数精确度为$n$。
+    闭型公式用$n + 1$个等距节点。当$n$为奇数时，代数精确度为$n$。当$n$为偶数时，关于区间中点的奇次幂在对称节点上两两抵消，代数精确度提高到$n + 1$。
 \end{theorem}
 
 \subsection{开型Newton--Cotes公式}
@@ -155,16 +157,16 @@
 \end{example}
 
 \begin{remark}
-    一般来说，闭型Newton--Cotes公式的结果比相应的开型Newton--Cotes公式的结果要好。
+    若端点处的函数值无法取得，就可以选用开型公式。闭型公式要用两个端点的值，在相邻区间上重复使用时，同一个端点只需计算一次。
 \end{remark}
 
 \subsection{积分法的一致稳定性}
 
-由于积分节点$f(x_i)$可能存在误差，需要考虑随着渐进参数$n$的增大，积分法的稳定性。
+若每个节点上的函数值都带有测量误差，增加节点会不会把这些误差越放越大？
 
 \begin{definition}
     {一致稳定}{}
-    对于线性积分方法$\tilde I_n$，若$\forall n \in \NN$，$\exists M > 0$使得
+    对一族线性求积公式$\tilde I_n$，若存在一个与$n$无关的常数$M > 0$，使得对所有$n$都有
     \begin{equation}
         \sum_{k=0}^n\abs{A_k^{(n)}} < M,
     \end{equation}
@@ -184,13 +186,13 @@
 \end{theorem}
 
 \begin{remark}
-    $n \geq 8$时，Newton--Cotes积分法存在$A_k^{(n)} = (b - a)C_k^{(n)} < 0$，故不是一致稳定的。
+    权重全为正时，权重的绝对值之和就是常数函数$1$的积分，与节点数无关。上表中$n = 8$的一行已经出现了负权重，此时绝对值之和大于$b - a$。仅从这一行还无法判断整个序列是否一致稳定。
 \end{remark}
 
 \section{复合求积公式}
 \label{sec:composite quadrature rule}
 
-对于一些函数$f$来说，低阶Newton--Cotes公式很不准确，而高阶又存在数值不稳定问题。为此需要新的求积方法，一种思路是利用积分运算关于测度的可加性，将积分区间分成若干小的区间进行分片求积。
+一条直线可能很难贴近整段曲线，但在足够短的区间内，直线往往已是很好的近似。因此可以把区间分成许多小段，每段都用同一条低阶公式，再把结果相加。
 
 \begin{definition}
     {复合求积公式}{}
@@ -199,7 +201,7 @@
 
 \begin{example}
     {复合梯形公式}{composite trapezoidal formula}
-    取节点$a = x_0 < x_1 < \ldots < x_n = b$，子区间为$[x_k,x_{k+1}]$，区间间隔$h_k = x_{k+1} - x_k$，对每个子区间套用梯形积分公式\eqref{eqn:trapezoidal integration}，得到复合梯形公式为：
+    取节点$a = x_0 < x_1 < \ldots < x_n = b$，记第$k$个小区间的长度为$h_k = x_{k+1} - x_k$。将各小区间上的梯形公式\eqref{eqn:trapezoidal integration}相加，得到
     \begin{equation}
         \label{eqn:composite trapezoidal integration}
         \begin{aligned}
@@ -230,7 +232,7 @@
 \end{example}
 
 \begin{corollary}
-    考虑每个子区间上增加一个节点$x_{k+1/2}$，得到递推公式：
+    把每个小区间从中点$x_{k+1/2}$一分为二。加密后的梯形公式中，原有节点的权重都减半，新增中点的权重恰为原来中点公式中权重的一半。因此
     \begin{equation}
         T_{2n}(f) = \frac{T_n(f) + H_n(f)}2.
     \end{equation}
@@ -253,7 +255,7 @@
 \end{remark}
 
 \begin{corollary}
-    递推关系：
+    在每个小区间上，梯形公式与中点公式按$1:2$加权平均，正好得到Simpson公式。用上面的梯形递推关系消去$H_n(f)$，便有
     \begin{equation}
         S_{2n}(f) = \frac{T_n(f) + 2H_n(f)}3 = \frac{4T_{2n}(f) - T_n(f)}3.
     \end{equation}
@@ -300,12 +302,11 @@
 
 % \paragraph{如何缩小数值积分的误差}
 
-由Euler--Maclaurin求积公式，考虑复合梯形公式关于$h < 1$的渐进级数
+由Euler--Maclaurin公式，若$f$足够光滑，当步长$h$趋于零时，复合梯形值按$h$的偶次幂展开为
 \begin{equation}\label{eq:na-trapezoid-error-expansion}
     T_n(f) = I(f) + \tau_1h^2 + \tau_2h^4 + \cdots + \tau_mh^{2m} + \bigo(h^{2m+2}).
 \end{equation}
-当区间无限小时，$h \to 0$，$T_n(f) \to I(f)$是准确积分。
-为了得到$I(f)$的一个近似，考虑
+所求的积分$I(f)$正是这个展开式的常数项。我们不能直接取$h = 0$来计算梯形值，但可以取几个不同的非零步长，用这些结果推算$h = 0$处的值。选取步长
 \[
     h_i = \frac{b - a}{n_i},\quad i = 0,1,\ldots
 \]
@@ -329,19 +330,29 @@
 
 \subsection{Romberg求积方法}
 
-\begin{theorem}
-    {Romberg求积方法}{}
+\begin{method*}{Romberg求积方法}
     % 记$T_j^k:=T_{j-k,j}$，令$n_k=2^k$，即子区间长度$h/2^k$，式\eqref{eqn:Richardson}变为
     % \begin{equation}
     %     \label{eqn:Romberg}
     %     T_i^k=T_i^{k-1}+\frac{T_i^{k-1}-T_{i-1}^{k-1}}{4^k-1}.
     % \end{equation}
-    对区间$[a,b]$进行$n_k = 2^k$等分($k = 0,1,\ldots$)，利用复合梯形公式\eqref{eqn:composite trapezoidal integration}计算$T_1^k$，再递推
-    \begin{equation}
-        T_{i+1}^k = \frac{4^iT_i^{k+1} - T_i^k}{4^i - 1}.
-    \end{equation}
-    直到$T_{i+1}^0$满足精度要求。
-\end{theorem}
+    将区间 $[a,b]$ 分成 $n_k = 2^k$ 等份（$k = 0,1,\ldots$），记复合梯形值为 $T_1^k$，第 $i$ 次外推的对角元为 $T_{i+1}^0$。
+    \begin{pseudocode}
+        \item \textbf{输入}\quad 被积函数 $f$、积分区间、绝对容差 $\varepsilon > 0$ 和最大加密次数 $K \ge 1$。
+        \item 用端点的函数值计算 $T_1^0$。
+        \item \textbf{对} $m = 1,\ldots,K$：
+        \begin{pseudocode}
+            \item 将网格加密一倍，用复合梯形公式\eqref{eqn:composite trapezoidal integration}计算 $T_1^m$。
+            \item \textbf{对} $i = 1,\ldots,m$，取 $k = m-i$，计算
+            \begin{equation}
+                T_{i+1}^k = \frac{4^iT_i^{k+1} - T_i^k}{4^i - 1}.
+            \end{equation}
+            \item \textbf{若} $\abs{T_{m+1}^0 - T_m^0} \le \varepsilon$，\textbf{返回} $T_{m+1}^0$。
+        \end{pseudocode}
+        \item \textbf{返回}\quad 最后一次外推值，并注明已用尽加密次数。
+    \end{pseudocode}
+    相邻对角元之差给出停止加密的经验判据。若需要积分误差的严格上界，还须估计余项。
+\end{method*}
 
 特别地，$T_1^0$为梯形公式，$T_2^k$为复合Simpson公式。
 
@@ -362,7 +373,7 @@
 \section{Gauss求积公式}
 \label{sec:Gauss-type quadrature rules}
 
-考虑一般的带权积分$\rho\not \equiv 1$。
+以下在$[a,b]$上使用式\eqref{eq:na-weighted-inner-product}的带权内积$\inp{\cdot}{\cdot}_\rho$，其中权函数$\rho$几乎处处为正。
 
 \begin{theorem}
     {}{}
@@ -399,7 +410,10 @@
     \begin{equation}\label{eq:na-nodal-polynomial}
         \omega_{n+1}(x) := \prod_{k=0}^n(x - x_k),
     \end{equation}
-    则$I(\omega_{n+1}^2) > 0 = I_n(\omega_{n+1}^2)$，说明代数精确度$< 2n + 2$。
+    $\omega_{n+1}^2$是$2n + 2$次多项式，在所有节点都取零。由内积的正定性，
+    \[
+        I(\omega_{n+1}^2) = \inp{\omega_{n+1}}{\omega_{n+1}}_\rho > 0 = I_n(\omega_{n+1}^2). \qedhere
+    \]
 \end{proof}
 
 \paragraph{如何达到最大可能代数精确度}
@@ -412,11 +426,13 @@
 \begin{equation}\label{eq:na-interpolation-quadrature-error}
     E_n(f) = \frac1{(n + 1)!}I\bigp{f^{(n+1)}(\xi(x))\omega_{n+1}(x)}.
 \end{equation}
-若$I_n$具有$2n + 1$次代数精确度，即$\forall f \in \poly_{2n+1}$均有$E_n(f) = 0$，由于$f^{(n+1)} \in \poly_n$，故
+怎样选节点才能使$I_n$对$\poly_{2n+1}$精确？先考察在所有节点上都为零的多项式。任取$q \in \poly_n$，乘积$q\omega_{n+1}$的次数至多为$2n + 1$。它的求积值是零，我们要求它的积分也是零，即
 \begin{equation}
-    \omega_{n+1} \perp \poly_n.
+    \inp{q}{\omega_{n+1}}_\rho = I(q\omega_{n+1}) = I_n(q\omega_{n+1}) = 0 .
 \end{equation}
-即$\omega_{n+1}$为$[a,b]$上权$\rho$的$n + 1$次正交多项式，这可以通过选取节点得到。
+所以节点多项式$\omega_{n+1}$必须与$\poly_n$正交。
+
+反过来，取这个正交多项式的根作节点。把任意$f \in \poly_{2n+1}$除以$\omega_{n+1}$，写成$f = q\omega_{n+1} + r$，其中$q,r \in \poly_n$。第一项因正交而积分为零，又因在各节点取零而求积值为零。余项$r$的次数不超过$n$，插值型公式能精确地算出它的积分。两项相加，便有$I_n(f) = I(f)$。
 
 \begin{theorem}
     {Gauss求积公式}{Gauss quadrature rule}
@@ -433,5 +449,5 @@
 \end{theorem}
 
 \begin{proof}
-    略
+    对每个节点$x_k$，取相应的Lagrange基函数$\ell_k$。多项式$\ell_k^2$的次数不超过$2n$，Gauss公式对它精确。它在$x_k$处为1，在其他节点处为零，因此第$k$个权重等于$I(\ell_k^2)$，由内积的正定性知它为正。各权重的绝对值之和便等于$I(1)$，与节点数无关，故公式一致稳定。
 \end{proof}

@@ -2,11 +2,11 @@
 \label{chap:interpolation}
 
 \paragraph{基本问题}
-已知关于某函数$f$的一组信息，如何重构$f$？事实上，由于信息缺失，无法准确重构。
+只知道$f$在几个点上的取值，怎样估计它在两点之间的值？通过这些点的曲线有无穷多条。若事先约定只在某一类函数中寻找，例如只用次数不超过$n$的多项式，就有可能唯一确定一条曲线。
 
 \begin{definition}
     {重构}{}
-    给定函数空间$X$上的一组线性无关泛函$\phi_1,\ldots,\phi_n$，$f \in X$且$\phi_i(f)$已知，希望确定$f^* \in Y \subset X$满足：
+    设$f \in X$，已知$n$个数$\phi_1(f),\ldots,\phi_n(f)$，其中$\phi_i$是函数空间$X$上线性无关的泛函。例如，$\phi_i(f) = f(x_i)$就是在$x_i$处取值。现在要从指定的$Y \subset X$中找一个函数$f^*$，使它满足
     \begin{equation}
         \phi_i(f^*) = \phi_i(f),\quad i = 1,\ldots,n.
     \end{equation}
@@ -23,7 +23,7 @@
 % \end{remark}
 
 \begin{example}
-    {采样空间的选择}{}
+    {常用的插值空间}{}
     \begin{itemize}
         \item 多项式函数空间
         \[
@@ -59,14 +59,12 @@
     给定$n + 1$个不同插值点$x_0,\ldots,x_n$，存在唯一的多项式函数$p_n \in \poly_n$满足插值条件。
 \end{theorem}
 \begin{proof}
-    存在性：
-    采取直接构造的方法。
-    定义插值基函数$\ell_i \in \poly_n$：
+    先构造一个多项式$\ell_i$，让它只在第$i$个节点上取值1，在其余节点上取值0。为此，每个$j \neq i$都对应一个因子$x - x_j$，再除以这些因子在$x_i$处的乘积，得到
     \begin{equation}
         \label{eqn:Lagrange base}
         \ell_i(x) := \prod_{j\neq i}\frac{x - x_j}{x_i - x_j}.
     \end{equation}
-    易验证，$\ell_i$满足：
+    于是$\ell_i \in \poly_n$，且
     \begin{equation}
         \ell_i(x_j) = \delta_{ij}.
     \end{equation}
@@ -102,7 +100,7 @@
     \[
         g(t) := R_n(t) - \frac{\prod_{i=0}^n(t - x_i)}{\prod_{i=0}^n(x - x_i)}R_n(x),
     \]
-    则$g \in \cont^{n+1}[a,b]$且在$[a,b]$上有$x_0,\ldots,x_n,x$共$n + 2$个零点，在其划分的$n + 1$个区间中应用Rolle定理：对应存在$\xi_1^{(1)},\ldots,\xi_{n+1}^{(1)}$使得
+    这样选取第二项的系数是为了使$g(x) = 0$。再加上原来的插值节点，$g$共有至少$n + 2$个不同的零点。将它们从小到大排列，在每两个相邻零点之间用Rolle定理，得到$n + 1$个点满足
     \[
         g'(\xi_i^{(1)}) = 0,\quad i = 1,\ldots,n + 1,
     \]
@@ -122,7 +120,7 @@
 
 \subsection{Lagrange插值的收敛性}
 
-当什么条件下，$n \to \infty$，误差$\norm{R_n}_\infty \to 0$？
+不断增加节点数，能否使整个区间上的最大误差$\norm{R_n}_\infty$趋于零？
 
 \begin{theorem}
     {Lagrange插值收敛性的一个充分条件}{}
@@ -167,7 +165,7 @@
         \includegraphics[width=0.9\linewidth]{figures/Runge.pdf}
         \captionof{figure}{等距插值Runge现象}
     \end{notecaptionblock}
-    显然$f(x)$在$\RR$上是解析的，但在$\CC$上存在奇点$\pm\i/5$。
+    图中，增加等距节点后，插值曲线在两端附近的振荡反而更剧烈。这就是Runge现象。这个例子中$f$在整个实轴上都解析，延拓到复平面后却在离实轴很近的$\pm\i/5$处有奇点。
     \tcblower
     改用$n + 1$阶Chebyshev多项式零点
     \begin{equation}\label{eq:na-chebyshev-interpolation-nodes}
@@ -176,7 +174,7 @@
         \ldots,\enspace
         \cos\biggp{\frac{2n + 1}{2(n + 1)}\pi},
     \end{equation}
-    作为插值节点，可以消去Runge现象。
+    作为插值节点。它们在区间两端更密，图中两端的剧烈振荡随之消失。
     \begin{notecaptionblock}
         \includegraphics[width=0.9\linewidth]{figures/Rungeless.pdf}
         \captionof{figure}{Chebyshev多项式零点插值}
@@ -208,7 +206,7 @@
 
 \begin{definition}
     {均差}{divided differences}
-    定义$f$在节点集$i_0,i_1,\ldots,i_k$上的$k$阶均差(divided differences)递归地定义为：
+    取互异节点$x_{i_0},\ldots,x_{i_k}$。用两组相邻的$k - 1$阶均差之差除以首末节点之差，就得到$k$阶均差(divided difference)，
     \begin{equation}
         f[x_{i_0},\ldots,x_{i_k}] := \frac{f[x_{i_1},\ldots,x_{i_k}] - f[x_{i_0},\ldots,x_{i_{k-1}}]}{x_{i_k} - x_{i_0}}.
     \end{equation}
@@ -230,7 +228,7 @@
 
 \begin{theorem}
     {Newton插值公式}{}
-    利用均差迭代得到$n$次Newton插值多项式：
+    每增加一个节点$x_k$，只要在已有的插值多项式上加一项。这一项必须在前$k$个节点上全为零，所以含有因子$(x - x_0)\cdots(x - x_{k-1})$。用新节点的函数值确定系数，就得到Newton插值公式，
     \begin{equation}
         p_n(x) = f(x_0) + f[x_0,x_1](x - x_0) + \cdots + f[x_0,\ldots,x_n](x - x_0)\cdots(x - x_{n-1}).
     \end{equation}
@@ -270,18 +268,29 @@
     \end{equation}
 \end{corollary}
 
-\begin{theorem}
-    {Neville算法}{Neville's algorithm}
-    给定插值节点$x_0,\ldots,x_n$，定义$p_{i,j} \in \poly_{j-i}$为满足节点$x_i,\ldots,x_j$插值条件的多项式插值函数，则递归地，有$p_{i,i}(x) \equiv f(x_i)$，
-    \begin{equation}
-        \label{eqn:Neville}
-        p_{i,j}(x) = \frac{(x - x_i)p_{i+1,j}(x) + (x_j - x)p_{i,j-1}(x)}{x_j - x_i},
-    \end{equation}
-\end{theorem}
+\begin{method*}{Neville算法}
+    给定互异节点 $x_0,\ldots,x_n$，记 $p_{i,j} \in \poly_{j-i}$ 为满足节点 $x_i,\ldots,x_j$ 插值条件的多项式。在同一个求值点 $x$ 处按列计算插值表。
+    \begin{pseudocode}
+        \item \textbf{输入}\quad 节点、各节点的函数值和求值点 $x$。
+        \item 填入对角元 $p_{i,i}(x) \equiv f(x_i)$，其中 $i = 0,\ldots,n$。
+        \item \textbf{对} $j = 1,\ldots,n$：
+        \begin{pseudocode}
+            \item \textbf{对} $i = j-1,\ldots,0$（由大到小）：
+            \begin{pseudocode}
+                \item 用本列的下一行和前一列的同一行计算
+                \begin{equation}
+                    \label{eqn:Neville}
+                    p_{i,j}(x) = \frac{(x - x_i)p_{i+1,j}(x) + (x_j - x)p_{i,j-1}(x)}{x_j - x_i}.
+                \end{equation}
+            \end{pseudocode}
+        \end{pseudocode}
+        \item \textbf{返回}\quad $p_{0,n}(x)$。
+    \end{pseudocode}
+\end{method*}
 
 \subsection{Hermite插值}
 
-现推广Lagrange插值的概念：除了要求插值函数在节点上相等外，还要求在节点上的导数值相等。
+若测量时既记录了位置又记录了速度，插值曲线经过测量点还不够，它在各点的切线斜率也要与测得的速度相符。Hermite插值允许同时指定节点上的函数值和若干阶导数。
 
 \begin{definition}
     {Hermite插值问题}{}
@@ -289,7 +298,7 @@
     \begin{equation}\label{eq:na-hermite-data}
         (x_i,f^{(k)}(x_i)),\enspace i = 0,1,\ldots,m,\enspace k = 0,1,\ldots,n_i - 1
     \end{equation}
-    确定次数为$n = n_0 + \cdots + n_m - 1$的多项式函数$p \in \poly_n$满足插值条件。
+    求次数不超过$n = n_0 + \cdots + n_m - 1$的多项式$p$，使$p^{(k)}(x_i) = f^{(k)}(x_i)$对以上各组$i,k$成立。
     % \begin{equation}
     %     P^{(k)}(\xi_i)=f_i^{(k)},\quad i=0,1,\ldots,m,\enspace k=0,1,\ldots,n_i-1.
     % \end{equation}
@@ -301,18 +310,18 @@
 \end{theorem}
 
 \begin{proof}
-    定义拓展均差：
+    把节点$x_i$重复写$n_i$次，共得到$n + 1$个节点。为了说明均差在节点重合时如何取值，下式把这些节点重新编号为$x_0,\ldots,x_n$，令$t_0 = 1$。对充分光滑的$f$，可用下列积分表示扩展后的均差，
     \begin{equation}
         \begin{aligned}
             f[x_0,x_1,\ldots,x_n] := {}&\int_0^{t_0}\int_0^{t_1}\cdots\int_0^{t_{n-1}}\\
             &f^{(n)}(t_n(x_n - x_{n-1}) + \cdots + t_1(x_1 - x_0) + t_0x_0)\d t_n\cdots\nd t_2\nd t_1.
         \end{aligned}
     \end{equation}
-    有递推式：
+    当最后两个节点不同时，由均差的对称性和递推定义，有
     \begin{equation}
         f[x_0,\ldots,x_n] = \frac{f[x_0,\ldots,x_{n-2},x_n] - f[x_0,\ldots,x_{n-1}]}{x_n - x_{n-1}}.
     \end{equation}
-    即证。
+    若一组节点全部重合于$x_i$，则对应的$k$阶均差为$f^{(k)}(x_i)/k!$。按此规则填均差表，再代入Newton公式，就能逐项满足给定的函数值和导数条件。若有两个解，它们的差在每个$x_i$处至少有$n_i$重零点。零点按重数计共至少$n + 1$个，而次数不超过$n$，故两解相同。
 \end{proof}
 
 
@@ -429,10 +438,10 @@
 \end{subequations}
 满足
 \begin{subequations}
-    \begin{alignat}{2}
-        \alpha_i(x_j) &= \delta_{ij},\quad&\alpha_i'(x_j) &= 0,\\
-        \beta_i(x_j) &= 0,&\beta_i'(x_j) &= \delta_{ij}.
-    \end{alignat}
+    \begin{align}
+        \alpha_i(x_j) &= \delta_{ij}, & \alpha_i'(x_j) &= 0,\\
+        \beta_i(x_j) &= 0, & \beta_i'(x_j) &= \delta_{ij}.
+    \end{align}
 \end{subequations}
 于是每一小段上的Hermite插值多项式为
 \begin{equation}
@@ -449,11 +458,11 @@
     \begin{equation}
         f(x) \sim \frac{a_0}2 + \sum_{n=1}^\infty[a_n\cos(nx) + b_n\sin(nx)].
     \end{equation}
-    其中
+    在$[0,2\pi]$上取权函数$\rho = 1$，记$c_n(x) = \cos(nx)$、$s_n(x) = \sin(nx)$。按式\eqref{eq:na-weighted-inner-product}取内积，得到系数
     \begin{subequations}
         \begin{align}
-            a_n &= \frac1\pi\int_0^{2\pi}f(x)\cos(nx)\d x,\\
-            b_n &= \frac1\pi\int_0^{2\pi}f(x)\sin(nx)\d x.
+            a_n &= \frac{\inp{f}{c_n}}{\pi} = \frac1\pi\int_0^{2\pi}f(x)\cos(nx)\d x, & n &\ge 0,\\
+            b_n &= \frac{\inp{f}{s_n}}{\pi} = \frac1\pi\int_0^{2\pi}f(x)\sin(nx)\d x, & n &\ge 1.
         \end{align}
     \end{subequations}
     \tcblower
@@ -467,7 +476,7 @@
     {三角多项式插值}{}
     给定周期为$2\pi$的函数$f$在节点$x_i = 2\pi i/N$的值，希望重构函数$\psi$满足$\psi(x_i) = f(x_i)$。
     \tcblower
-    寻找相多项式
+    把$\e^{\i x}$看成一个变量，在它的次数不超过$N - 1$的多项式中寻找插值函数，
     \begin{equation}
         p(x) = \beta_0 + \beta_1\e^{\i x} + \cdots + \beta_{N-1}\e^{\i(N-1)x}.
     \end{equation}
@@ -475,7 +484,7 @@
 
 \begin{theorem}
     {Fourier插值}{Fourier interpolation}
-    令$\omega = \e^{2\pi\i/N}$。存在唯一的相多项式满足Lagrange插值条件，其系数为
+    令$\omega = \e^{2\pi\i/N}$。上述形式的插值多项式唯一，其系数为
     \begin{equation}
         \label{eqn:Fourier betaj}
         \beta_j = \frac1N\sum_{k=0}^{N-1}f(x_k)\omega^{-kj},\qquad 0 \leq j < N.

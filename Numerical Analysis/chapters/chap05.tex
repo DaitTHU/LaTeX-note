@@ -1,7 +1,6 @@
 \chapter{线性方程组}
 
-如何求解$n$元线性方程组？
-尽管Cramer法则给出了解的公式，但其算法的时间复杂度$\bigo(n \cdot (n + 1)!)$是不可接受的。
+《线性代数》用阶梯形判断$Ax = b$有没有解、有几个自由变量。本章先设$A$是$n$阶可逆矩阵，解已经唯一。用计算机求这个解时，为什么仅仅交换两个方程的次序，就可能使结果准确得多？如果只改变右端$b$，哪些计算可以省去？
 
 \iffalse
 求解线性代数方程组就相当于求解矩阵式$Ax=b$：
@@ -192,251 +191,201 @@
 \section{Gauss消元法}
 \label{sec:Gauss elimination}
 
-% \paragraph{基本思路}
+\subsection{消元与回代}
 
-% 将$Ax=b$的求解问题转化为一个与之等价的容易求解的问题$\tilde A\tilde x=\tilde b$。
+记$A^{(1)} = A$、$b^{(1)} = b$，上标$(k)$表示第$k$步消元前的值。此时第$k$行及以下各行中，$x_1,\ldots,x_{k-1}$的系数已经为零。为了消去第$i$行的$x_k$，从这一行中减去第$k$行的$\ell_{ik}$倍。要使$a_{ik}^{(k)} - \ell_{ik}a_{kk}^{(k)} = 0$，就得用主元$a_{kk}^{(k)}$作除数。
 
-\subsection{Gauss消元法}
-
-
-
-\begin{theorem}
-    {Gauss消元法}{Gauss elimination}
-    线性方程组形如
-    \begin{equation*}
-        \eqnset{\begin{aligned}
-            a_{11}^{(1)}x_1 + a_{12}^{(1)}x_2 + \cdots + a_{1n}^{(1)}x_n &= b_1^{(1)}\\
-            a_{21}^{(1)}x_1 + a_{22}^{(1)}x_2 + \cdots + a_{2n}^{(1)}x_n &= b_2^{(1)}\\
-            &\vdots\\
-            a_{n1}^{(1)}x_1 + a_{n2}^{(1)}x_2 + \cdots + a_{nn}^{(1)}x_n &= b_n^{(1)}
-        \end{aligned}}
-    \end{equation*}
-    如果$a_{11}^{(1)} \neq 0$，可将第一行的$-a_{i1}^{(1)}/a_{11}^{(1)}$倍加到第$i$行($i = 2,3,\ldots,n$)，得到一个等价方程组
-    \begin{equation*}
-        \eqnset{\begin{aligned}
-            a_{11}^{(1)}x_1 + a_{12}^{(1)}x_2 + \cdots + a_{1n}^{(1)}x_n &= b_1^{(1)}\\
-            a_{22}^{(2)}x_2 + \cdots + a_{2n}^{(2)}x_n &= b_2^{(2)}\\
-            &\vdots\\
-            a_{n2}^{(2)}x_2 + \cdots + a_{nn}^{(2)}x_n &= b_n^{(2)}
-        \end{aligned}}
-    \end{equation*}
-    如果$a_{22}^{(2)} \neq 0$，便可以此类推……最终得到一个等价的上三角线性方程组：
-    \begin{equation*}
-        \eqnset{\begin{aligned}
-            a_{11}^{(1)}x_1 + a_{12}^{(1)}x_2 + \cdots + a_{1n}^{(1)}x_n &= b_1^{(1)}\\
-            a_{22}^{(2)}x_2 + \cdots + a_{2n}^{(2)}x_n &= b_2^{(2)}\\
-            &\vdots\\
-            a_{nn}^{(n)}x_n &= b_n^{(n)}
-        \end{aligned}}
-    \end{equation*}
-    便不难从下至上地解得：$x_n = b_n^{(n)}/a_{nn}^{(n)}$，
-    \begin{equation}
-        x_i = \frac{1}{a_{ii}^{(i)}}\biggp{b_{i}^{(i)} - \sum_{j=i+1}^na_{ij}^{(i)}x_j},\quad i = n - 1,\ldots,2,1.
+\begin{theorem}{Gauss消元与回代}{Gauss elimination}
+    设顺序消元中各步主元均非零。第$k$步对每一行$i = k+1,\ldots,n$，先算消元乘子，再更新剩余系数和右端，
+    \begin{subequations}\label{eq:na-gauss-step}
+        \begin{align}
+            \ell_{ik} &= \frac{a_{ik}^{(k)}}{a_{kk}^{(k)}},\label{eq:na-gauss-multiplier}\\
+            a_{ij}^{(k+1)} &= a_{ij}^{(k)} - \ell_{ik}a_{kj}^{(k)},\quad j = k+1,\ldots,n,\label{eq:na-gauss-coefficients}\\
+            b_i^{(k+1)} &= b_i^{(k)} - \ell_{ik}b_k^{(k)}.\label{eq:na-gauss-rhs}
+        \end{align}
+    \end{subequations}
+    置$a_{ik}^{(k+1)} = 0$，前$k$行不变。依次做完第$1$至第$n - 1$步，就得到上三角方程组。先求$x_n = b_n^{(n)}/a_{nn}^{(n)}$，再逐行回代，
+    \begin{equation}\label{eq:na-back-substitution}
+        x_i = \frac{1}{a_{ii}^{(i)}}\biggp{b_i^{(i)} - \sum_{j=i+1}^na_{ij}^{(i)}x_j},\quad i = n - 1,\ldots,1.
     \end{equation}
 \end{theorem}
 
-\begin{corollary}
-    Gauss消元法的复杂度为$\bigo(n^3)$。
-\end{corollary}
+对稠密矩阵，计算量主要花在式\eqref{eq:na-gauss-coefficients}上。第$k$步要更新右下角的$(n - k)^2$个元素，每个元素需要一次乘法和一次减法。合计
+\begin{equation}\label{eq:na-gauss-work}
+    2\sum_{k=1}^{n-1}(n - k)^2 = \frac{n(n - 1)(2n - 1)}{3} = \frac23n^3 + \bigo(n^2).
+\end{equation}
+求乘子、更新一个右端以及回代都只需$\bigo(n^2)$次运算。
 
-\begin{remark}
-    从上面的算法过程中可见，
-    一旦第$k$步$a_{kk}^{(k)} = 0$，(顺序) Gauss消元法就不能继续进行下去。
-    但是当第$k + 1,\ldots,n$行中存在$a_{ik}^{k} \neq 0$，就可以交换$k,i$行，从而使算法继续。
-\end{remark}
+\subsection{主元的选择}
 
-\begin{remark}
-    此外，即使$a_{kk}^{(k)} \neq 0$但$\abs{a_{kk}^{(k)}} \ll 1$，也会出现大数除小数导致精度下降的问题。
-\end{remark}
+若$a_{kk}^{(k)} = 0$，就要从下方换一行上来。只要$A$可逆，当前列从第$k$行起总有非零元，否则前$k$列只在前$k - 1$行可能非零，必线性相关。若主元很小但不为零，还值得换行吗？
 
-\begin{theorem}
-    {列主元方法}{pivoting technique}
-    在第$k$步消去之前，找到绝对值最大的主元(pivot)：
-    \begin{equation}
-        i_k = \argmax_{k\leq i\leq n}\abs{a_{ik}^{(k)}},
-    \end{equation}
-    然后交换第$k,i_k$行。
-\end{theorem}
+\begin{example}{换行对计算精度的影响}{na-small-pivot}
+    求解
+    \[
+        \eqnset{\begin{aligned}
+            10^{-4}x_1 + x_2 &= 1,\\
+            x_1 + x_2 &= 2.
+        \end{aligned}}
+    \]
+    每次四则运算后四舍五入到三位有效数字。分别用第一行和第二行消去另一行的$x_1$，比较所得的解。
+    \begin{solution}
+        先用第一行，乘子为$10^4$。消元后$x_2$的系数和右端分别舍入为
+        \begin{align*}
+            1 - 10^4 &= -9999 \longrightarrow -1.00 \times 10^4,\\
+            2 - 10^4 &= -9998 \longrightarrow -1.00 \times 10^4.
+        \end{align*}
+        两个相差1的数存成了同一个数，算得$x_2 = 1.00$。回代时$1 - x_2$成了零，除以$10^{-4}$得到$x_1 = 0$。
+
+        先交换两行，乘子为$10^{-4}$。消元后$x_2$的系数$0.9999$和右端$0.9998$也都舍入成$1.00$。这次仍得$x_2 = 1.00$，但回代用的是$x_1 = 2 - x_2$，得到$x_1 = 1.00$。
+
+        精确解为$(10000,9998)\transp/9999$。两次计算中$x_2$的误差相同。用原第一行回代时，这个误差在$x_1$中放大了$10^4$倍。
+    \end{solution}
+\end{example}
+
+为使式\eqref{eq:na-gauss-multiplier}中的乘子满足$\abs{\ell_{ik}} \leq 1$，可在当前列尚未消去的元素中选绝对值最大的一个作主元。这称为列主元法(partial pivoting)。它只交换行，未知数的次序不变。
+
+\begin{method*}{列主元Gauss消元法}
+    \begin{pseudocode}
+        \item \textbf{输入}\quad $n$阶方阵$A$和右端向量$b$。
+        \item \textbf{对} $k = 1,\ldots,n-1$：
+        \begin{pseudocode}
+            \item 选取行号
+            \begin{equation}\label{eq:na-partial-pivot}
+                i_k \in \argmax_{k\leq i\leq n}\abs{a_{ik}^{(k)}}.
+            \end{equation}
+            \item \textbf{若} 所选主元为零，\textbf{退出}，报告零主元。
+            \item 交换增广矩阵的第$k$行和第$i_k$行，包括右端。
+            \item \textbf{对} $i = k+1,\ldots,n$，用换行后的值按式\eqref{eq:na-gauss-step}消元。
+        \end{pseudocode}
+        \item \textbf{若} $a_{nn}^{(n)} = 0$，\textbf{退出}，报告零主元。
+        \item 求$x_n$，由式\eqref{eq:na-back-substitution}回代，\textbf{返回} $x$。
+    \end{pseudocode}
+\end{method*}
+
+在精确运算中，列主元法选到零主元说明方阵奇异。在浮点运算中，舍入也可能使主元变成零。即使所有乘子的绝对值都不超过1，式\eqref{eq:na-gauss-coefficients}中的两项若异号，相减后元素的绝对值仍可能增大。因此还要检查计算结果，见\ssecref{sec:stability analysis}。
 
 \subsection{LU分解}
 
-下面我们从矩阵角度考察Gauss消元法。
-线性方程组等价于矩阵方程
-\[
-    \begin{bmatrix}
-        a_{11}&\cdots&a_{1n}\\
-        \vdots&\ddots&\vdots\\
-        a_{n1}&\cdots&a_{nn}
-    \end{bmatrix}\begin{bmatrix}
-        x_1\\\vdots\\x_n
-    \end{bmatrix} = \begin{bmatrix}
-        b_1\\\vdots\\b_n
-    \end{bmatrix}.
-\]
+式\eqref{eq:na-gauss-step}中，只有最后一行用到$b$。如果把每一步的乘子保存下来，下次换一个右端只需重做右端的更新和回代。这些乘子应当存在哪里？
 
-\begin{definition}
-    {初等矩阵}{elementary matrix}
-    给定(实)向量$u,v$和标量$\sigma$，形如
-    \begin{equation}
-        E = I - \sigma uv\transp
+\begin{definition}{消元用到的初等矩阵}{elementary matrix}
+    记$e_i$为单位矩阵第$i$列。交换第$i,j$行相当于左乘
+    \begin{equation}\label{eq:na-elementary-permutation}
+        P_{ij} = I - (e_i - e_j)(e_i - e_j)\transp.
     \end{equation}
-    的称为(实)初等矩阵(elementary matrix)。
+    把第$j$行的$\alpha$倍加到第$i$行（$i \neq j$）相当于左乘
+    \begin{equation}\label{eq:na-elementary-row-addition}
+        I + \alpha e_ie_j\transp.
+    \end{equation}
+    这是因为$e_j\transp A$取出第$j$行，$e_i(e_j\transp A)$把它放在第$i$行，其余行全为零。
 \end{definition}
 
-\begin{corollary}
-    初等矩阵的逆也是同类型的初等矩阵：
-    \begin{equation}
-        (I - \sigma uv\transp)\inv = I - \frac{\sigma}{\sigma v\transp u - 1}uv\transp.
+\begin{definition}{消去一列的矩阵}{elementary lower-triangle matrix}
+    把第$k$步的乘子排成列向量$\ell_k$，前$k$个分量补零。把式\eqref{eq:na-elementary-row-addition}中对不同目标行的倍加合在一起，得到单位下三角矩阵
+    \begin{equation}\label{eq:na-elimination-matrix}
+        E_k = I - \ell_ke_k\transp,\quad
+        \ell_k = (0,\ldots,0,\ell_{k+1,k},\ldots,\ell_{nk})\transp.
     \end{equation}
-\end{corollary}
-
-\begin{example}
-    {}{}
-    \begin{itemize}
-        \item 初等排列矩阵：
-        \begin{equation}\label{eq:na-elementary-permutation}
-            P_{ij} = I - (e_i - e_j)(e_i - e_j)\transp = I - e_{ii} - e_{jj} + e_{ij} + e_{ji}.
-        \end{equation}
-        左乘$P_{ij}$即互换第$i,j$行，右乘即互换第$i,j$列；
-        \item 倍加矩阵：
-        \begin{equation}\label{eq:na-elementary-row-addition}
-            I + \alpha e_ie_j\transp = I + \alpha e_{ij},
-        \end{equation}
-        左乘$I + \alpha e_{ij}$即将第$i$行的$\alpha$倍加到第$j$行上。
-    \end{itemize}
-\end{example}
-
-\begin{definition}
-    {初等单位下三角矩阵}{elementary lower-triangle matrix}
-    形如
-    \begin{equation}
-        L_i = I + \ell_ie_i\transp = \begin{bmatrix}
-            1\\ &\ddots\\ &&1\\ &&\ell_{i+1,i}&1\\ &&\vdots&&\ddots\\ &&\ell_{ni}&&&1
-        \end{bmatrix}
-    \end{equation}
-    称为第$i$列的初等单位下三角矩阵。其中向量$\ell_i$的前$i$个分量为0。
+    左乘$E_k$就完成第$k$列的消元。
 \end{definition}
 
-\begin{corollary}
-    初等单位下三角矩阵的逆也是初等单位下三角矩阵
-    \begin{equation}
-        (I + \ell_ie_i\transp)\inv = I - \ell_ie_i\transp.
-    \end{equation}
-\end{corollary}
+由《线性代数》的Sherman--Morrison公式，$I - \sigma uv\transp$可逆当且仅当$1 - \sigma v\transp u \neq 0$。这里$e_k\transp\ell_k = 0$，故$(\ell_ke_k\transp)^2 = 0$，直接相乘可验
+\begin{equation}\label{eq:na-undo-elimination}
+    E_k\inv = I + \ell_ke_k\transp.
+\end{equation}
 
-\begin{corollary}
-    对角元均为1的下三角矩阵称为单位下三角矩阵，可以写成
-    \[
-        L = L_1L_2\cdots L_{n-1} = \begin{bmatrix}
-            1\\\ell_{21}&1\\ \vdots&\vdots&\ddots\\
-            \ell_{n1}&\ell_{n2}&\cdots&1
-        \end{bmatrix}.
-    \]
-\end{corollary}
-
-\begin{theorem}
-    {矩阵的LU分解}{LU decomposition exists}
-    根据Gauss消元法的过程，记
-    \begin{align*}
-        A^{(k)} &:= \begin{bmatrix}
-            a_{11}^{(1)}&\cdots&a_{1k}^{(1)}&\cdots&a_{1n}^{(1)}\\
-            &\ddots&\vdots&\ddots&\vdots\\
-            &&a_{kk}^{(k)}&\cdots&a_{kn}^{(k)}\\
-            &&\vdots&\ddots&\vdots\\
-            &&a_{nk}^{(k)}&\cdots&a_{nn}^{(k)}
-        \end{bmatrix},\\
-        b^{(k)} &:= \begin{bmatrix}
-            b_1^{(1)}\\\vdots\\b_k^{(k)}\\\vdots\\b_n^{(k)}
-        \end{bmatrix},\\
-        \ell_k &:= -\frac1{a_{kk}^{(k)}}\begin{bmatrix}
-            0\\\vdots\\0\\a_{k+1,k}^{(k)}\\\vdots\\a_{nk}^{(k)}
-        \end{bmatrix}.
-    \end{align*}
-    相应的初等单位下三角矩阵为$L_k = I + \ell_ke_k\transp$。
-    增广矩阵有递推关系：
-    \begin{equation}
-        [A^{(k+1)}\enspace b^{(k+1)}] = L_k[A^{(k)}\enspace b^{(k)}],
-    \end{equation}
-    即
-    \[
-        A^{(n)} = L_{n-1}\cdots L_1A^{(1)} \iff A^{(1)} = L_1\inv\cdots L_{n-1}\inv A^{(n)},
-    \]
-    则$L = L_1\inv\cdots L_{n-1}\inv$为单位下三角矩阵，$U = A^{(n)}$为上三角矩阵，这样就将$A^{(1)}$分解成了下上三角矩阵的乘积。
+\begin{theorem}{消元乘子与LU分解}{LU decomposition exists}
+    若顺序消元无须换行且主元均非零，则$A = LU$。其中$U = A^{(n)}$是消元得到的上三角矩阵，$L$为单位下三角矩阵，第$k$列在对角线下方的元素依次为$\ell_{k+1,k},\ldots,\ell_{nk}$。
 \end{theorem}
 
-\begin{remark}
-    根据Gauss消元法的过程可见，LU分解的前提是$a_{11}^{(1)},\ldots,a_{nn}^{(n)}$均不为0。
-\end{remark}
-
-\begin{theorem}
-    {三角分解定理}{LU decomposition}
-    给定矩阵$A$，若其顺序主子式
-    \begin{equation}
-        \Delta_i := \begin{vmatrix}
-            a_{11}&\cdots&a_{1i}\\
-            \vdots&\ddots&\vdots\\
-            a_{i1}&\cdots&a_{ii}
-        \end{vmatrix},\quad i = 1,\ldots,n
-    \end{equation}
-    均不为0，则存在唯一的单位下三角矩阵$L$和上三角矩阵$U$使得$A = LU$。
-\end{theorem}
 \begin{proof}
-    通过数学归纳法，可证明：$a_{11}^{(1)},\ldots,a_{ii}^{(i)} \neq 0 \iff \Delta_1,\ldots,\Delta_i \neq 0$，此时
-    \begin{equation}
-        \Delta_i = a_{11}^{(1)}\cdots a_{ii}^{(i)},
+    对系数和右端同步消元，
+    \begin{equation}\label{eq:na-augmented-elimination}
+        [A^{(k+1)}\mid b^{(k+1)}] = E_k[A^{(k)}\mid b^{(k)}].
     \end{equation}
-    若存在$L_1,U_1$和$L_2,U_2$使得
-    \[
-        A = L_1U_1 = L_2U_2,
-    \]
-    两边左乘$L_1\inv$，右乘$U_2\inv$得到：
-    \[
-        U_1U_2\inv = L_1\inv L_2,
-    \]
-    此式左边为上三角矩阵，右边为单位下三角矩阵，故只能是单位矩阵$I$，即$U_1 = U_2,L_1 = L_2$。
+    于是$U = E_{n-1}\cdots E_1A$。由式\eqref{eq:na-undo-elimination}，
+    \begin{equation}\label{eq:na-lu-multipliers}
+        L = E_1\inv\cdots E_{n-1}\inv = I + \sum_{k=1}^{n-1}\ell_ke_k\transp.
+    \end{equation}
+    最后一步用到$i < j$时$e_i\transp\ell_j = 0$，所以展开乘积后，含两个或更多外积的项全部为零。由此得$LU = A$。
 \end{proof}
 
-\begin{example}
-    {LU分解的例子}{}
-    \[
-        \begin{bmatrix}
-            2&1&1&0\\4&3&3&1\\8&7&9&5\\6&7&9&8
-        \end{bmatrix} = \begin{bmatrix}
-            1\\2&1\\4&3&1\\3&4&1&1
-        \end{bmatrix}\begin{bmatrix}
-            2&1&1&0\\ &1&1&1\\ &&2&2\\ &&&2
-        \end{bmatrix}.
-    \]
-\end{example}
+在原数组中，主元下方消出的零可以用来存乘子，主对角线及其上方存$U$。$L$的对角元都是1，无须存储。由式\eqref{eq:na-augmented-elimination}，更新后的右端$y = b^{(n)}$满足$Ly = b$。每换一个$b$，只需从上往下解$Ly = b$，再回代解$Ux = y$，共需$\bigo(n^2)$次运算。
 
-\begin{remark}
-    $L$有$n(n - 1)/2$个变量，$U$有$n(n + 1)/2$个变量，可以直接由$A$确定$L,U$。
-\end{remark}
-
-\begin{theorem}
-    {直接LU分解法(Doolittle分解法)}{Doolittle decomposition}
-    写成分块矩阵的形式：
-    \[
-        L^{(k)} = \begin{bmatrix}
-            1\\\ell_{n-k+1}&L^{(k-1)}
-        \end{bmatrix},\quad
-        U^{(k)} = \begin{bmatrix}
-            u_{u-k+1,u-k+1}&u_{u-k+1}\transp\\ &U^{(k-1)}
-        \end{bmatrix},
-    \]
-    则
-    \[
-        A^{(k)} = L^{(k)}U^{(k)} = \begin{bmatrix}
-            u_{u-k+1,u-k+1}&u_{u-k+1}\transp\\
-            u_{u-k+1,u-k+1}\ell_{n-k+1}&A^{(k-1)} + \ell_{n-k+1}u_{u-k+1}\transp
-        \end{bmatrix}.
-    \]
-    由此可确定$u,\ell$，同时$A^{(k)}$的阶数减1.
+\begin{theorem}{顺序消元的条件}{LU decomposition}
+    设$A$可逆。记$\Delta_0 = 1$，$A$的顺序主子式为
+    \begin{equation}\label{eq:na-leading-minors}
+        \Delta_k = \begin{vmatrix}
+            a_{11}&\cdots&a_{1k}\\
+            \vdots&\ddots&\vdots\\
+            a_{k1}&\cdots&a_{kk}
+        \end{vmatrix},\quad k = 1,\ldots,n.
+    \end{equation}
+    不换行时，各步主元均非零的充要条件是所有$\Delta_k$都非零。此时规定$L$的对角元全为1，分解$A = LU$就唯一。
 \end{theorem}
 
-\begin{theorem}
-    {Thomas方法}{Thomas technique}
-    对于三对角矩阵有如下LU分解：
+\begin{proof}
+    假设前$k - 1$步都能完成。在左上角$k$阶子矩阵内，这些倍加不改变行列式，却把它化成了上三角矩阵，故
+    \begin{equation}\label{eq:na-pivot-minor}
+        \Delta_k = a_{11}^{(1)}\cdots a_{kk}^{(k)} = \Delta_{k-1}a_{kk}^{(k)}.
+    \end{equation}
+    从$\Delta_0 = 1$开始逐步应用这个等式，第$k$个主元非零恰好等价于$\Delta_k \neq 0$。若$L_1U_1 = L_2U_2$，则$L_1\inv L_2 = U_1U_2\inv$既是单位下三角矩阵又是上三角矩阵，只能等于$I$，故分解唯一。
+\end{proof}
+
+式\eqref{eq:na-pivot-minor}说明了顺序消元何时可行。实际计算中直接检查主元即可，无须事先计算各阶行列式。\exmref{exm:na-small-pivot}中两个顺序主子式都非零，换行依然能提高精度。
+
+\begin{theorem}{Doolittle分解法}{Doolittle decomposition}
+    在第$k$步，把$A^{(k)}$中尚未消元的右下角子矩阵记为$B_k$。将它的第一行和第一列分出，设左上角主元$\alpha \neq 0$，则
+    \begin{subequations}\label{eq:na-doolittle-block}
+        \begin{align}
+            B_k &= \begin{bmatrix}
+                \alpha&r\transp\\ c&D
+            \end{bmatrix} = \begin{bmatrix}
+                1&0\\ c/\alpha&I
+            \end{bmatrix}\begin{bmatrix}
+                \alpha&r\transp\\ 0&B_{k+1}
+            \end{bmatrix},\\
+            B_{k+1} &= D - (c/\alpha)r\transp.
+        \end{align}
+    \end{subequations}
+    第一行给出$U$的第$k$行从主元起的各项，$c/\alpha$给出$L$的第$k$列在对角线下方的乘子。第二式正是把式\eqref{eq:na-gauss-coefficients}写成矩阵形式。对$B_{k+1}$重复这一步，直到剩下最后一个对角元。
+\end{theorem}
+
+\begin{example}{从消元结果读出三角因子}{na-doolittle}
+    对下列矩阵作顺序消元，求$L$和$U$。
+    \[
+        A = \begin{bmatrix}
+            2&1&1&0\\4&3&3&1\\8&7&9&5\\6&7&9&8
+        \end{bmatrix}.
+    \]
+    \begin{solution}
+        第一列的乘子为$2,4,3$。把每一步的乘子存回原列，得到
+        \[
+            \begin{bmatrix}
+                2&1&1&0\\2&1&1&1\\4&3&5&5\\3&4&6&8
+            \end{bmatrix}
+            \xrightarrow{\text{第二、三步}}
+            \begin{bmatrix}
+                2&1&1&0\\2&1&1&1\\4&3&2&2\\3&4&1&2
+            \end{bmatrix}.
+        \]
+        后两步的乘子分别为$3,4$和$1$。把最后一个数组沿对角线分开，给$L$补上对角元，得
+        \[
+            L = \begin{bmatrix}
+                1\\2&1\\4&3&1\\3&4&1&1
+            \end{bmatrix},\qquad
+            U = \begin{bmatrix}
+                2&1&1&0\\ &1&1&1\\ &&2&2\\ &&&2
+            \end{bmatrix}.
+        \]
+    \end{solution}
+\end{example}
+
+对三对角矩阵，每步至多需要一个乘子，并且只须更新下一个对角元。只要无须换行，分解和求解的计算量都减至$\bigo(n)$。
+
+\begin{method*}{Thomas方法}
+    用三对角矩阵的LU分解求解$Ax = d$。这里用$\ell_i$简记唯一可能非零的乘子$\ell_{i,i-1}$。若各步主元非零，则
     \begin{equation}\label{eq:na-tridiagonal-lu}
         \begin{bmatrix}
         b_1&c_1\\a_2&b_2&\ddots\\ &\ddots&\ddots&c_{n-1}\\ &&a_n&b_n
@@ -446,57 +395,79 @@
             u_1&c_1\\ &u_2&\ddots\\ &&\ddots&c_{n-1}\\ &&&u_n
         \end{bmatrix},
     \end{equation}
-    可直接乘开得到
-    \begin{subequations}
+    比较对角线和下对角线的元素，得到
+    \begin{subequations}\label{eq:na-thomas-factors}
         \begin{align}
             u_1 &= b_1,\\
             \ell_i &= \frac{a_i}{u_{i-1}},\\
             u_i &= b_i - \ell_ic_{i-1}.
         \end{align}
     \end{subequations}
-\end{theorem}
+    \begin{pseudocode}
+        \item \textbf{输入}\quad 三条对角线上的元素和右端向量 $d$。
+        \item 取式\eqref{eq:na-thomas-factors}中的首个主元 $u_1$，令 $y_1 = d_1$。
+        \item \textbf{对} $i = 2,\ldots,n$：
+        \begin{pseudocode}
+            \item \textbf{若} $u_{i-1} = 0$，\textbf{退出}，改用带主元选择的消元法。
+            \item 按式\eqref{eq:na-thomas-factors}先求 $\ell_i$ 再求 $u_i$，并更新 $y_i = d_i - \ell_i y_{i-1}$。
+        \end{pseudocode}
+        \item \textbf{若} $u_n = 0$，\textbf{退出}，报告零主元。
+        \item 令 $x_n = y_n/u_n$，随后对 $i = n-1,\ldots,1$ 回代，取 $x_i = (y_i - c_i x_{i+1})/u_i$。
+        \item \textbf{返回}\quad 解向量 $x$。
+    \end{pseudocode}
+\end{method*}
     
-三角分解\thmref{thm:LU decomposition} 给出了LU分解的条件。
-而对于一般的可逆矩阵，也可以通过换行实现LU分解。
+\subsection{换行时怎样保存乘子}
 
-\begin{theorem}
-    {一般三角分解定理}{LUP decomposition}
-    若$A$可逆，则存在排列矩阵$P$、单位下三角矩阵$L$和上三角矩阵$U$使得
-    \begin{equation}
+第$k$步换行时，前$k - 1$列已经存下的乘子要不要随行移动？
+
+\begin{theorem}{列主元法的三角分解}{LUP decomposition}
+    将列主元法的各次换行依次作用于单位矩阵，得到$P$。若每次都连同已存的乘子交换整行，则所得的单位下三角矩阵$L$和上三角矩阵$U$满足
+    \begin{equation}\label{eq:na-pivoted-lu}
         PA = LU.
     \end{equation}
 \end{theorem}
 
 \begin{proof}
-    考虑列主元方法的Gauss消元法，第$k$步交换$k,i_k$行，则
+    记第$k$步的换行矩阵为$S_k = P_{k i_k}$，不换行时$S_k = I$。由换行后的乘子构造$E_k$，则$A^{(k+1)} = E_kS_kA^{(k)}$。记$Q_n = I$，$Q_k = Q_{k+1}S_k$，这样$Q_{k+1}$记录第$k$步以后的所有换行，$Q_1 = P$。由式\eqref{eq:na-undo-elimination}，
+    \begin{align*}
+        Q_k A^{(k)}
+        &= Q_{k+1}E_k\inv A^{(k+1)}\\
+        &= (I + Q_{k+1}\ell_k e_k\transp)Q_{k+1}A^{(k+1)}.
+    \end{align*}
+    后续换行不动第$k$行，故$e_k\transp Q_{k+1} = e_k\transp$。逐次代入，仿照式\eqref{eq:na-lu-multipliers}得
     \[
-        A^{(k+1)} = L_kI_{ki_k}A^{(k)},
+        PA = \biggp{I + \sum_{k=1}^{n-1}(Q_{k+1}\ell_k)e_k\transp}U.
     \]
-    即
-    \[
-        A^{(n)} = L_{n-1}I_{n-1,i_{n-1}}\cdots L_1I_{1i_1}A^{(1)},
-        \iff
-        A^{(1)} = I_{1i_1}L_1\inv\cdots I_{n-1,i_{n-1}}L_{n-1}\inv A^{(n)},
-    \]
-    定义
-    \[
-        P_k = I_{n-1,i_{n-1}}\cdots I_{ki_k},
-    \]
-    则$P_k\transp P_{k+1} = I_{ki_k}$，进而
-    \[
-        P_1A^{(1)} = P_2L_1\inv P_2\transp P_3L_2\inv\cdots P_{n-1}L_{n-1}\inv A^{(n)},
-    \]
-    易得$P_{k+1}e_k = e_k$，故
-    \[
-        L_k' := P_{k+1}L_k\inv P_{k+1}\transp = P_{k+1}(I - \ell_ke_k\transp)P_{k+1}\transp = I - P_{k+1}\ell_ke_k\transp,
-    \]
-    仍然是第$k$列的初等单位上三角矩阵，
-    令$P = P_1,\;L = L_1'\cdots L_{n-2}'L_{n-1},\;U = A^{(n)}$即得。
+    因此$L$的第$k$列中，乘子要按后续换行的顺序重新排列。
 \end{proof}
 
-\subsection{Cholesky分解}
+对新的右端$b$作同样的置换。记$y = Ux$，依次解两个三角方程组，
+\begin{subequations}\label{eq:na-pivoted-solve}
+    \begin{align}
+        Ly &= Pb,\\
+        Ux &= y.
+    \end{align}
+\end{subequations}
 
-下面再看对称矩阵的三角分解。
+\begin{example}{第二步换行的三阶方程组}{na-pivoted-solve}
+    用列主元法求下列方程组的三角分解和解，
+    \[
+        \begin{bmatrix}4&4&4\\2&3&3\\1&3&5\end{bmatrix}x
+        = \begin{bmatrix}12\\8\\9\end{bmatrix}.
+    \]
+    \begin{solution}
+        第一步的乘子为$1/2,1/4$，消元后余下两行为$(0,1,1)$和$(0,2,4)$。第二列选2作主元，交换这两行及其乘子。第二步的乘子为$1/2$，故
+        \[
+            P_{23}A =
+            \begin{bmatrix}1&0&0\\1/4&1&0\\1/2&1/2&1\end{bmatrix}
+            \begin{bmatrix}4&4&4\\0&2&4\\0&0&-1\end{bmatrix}.
+        \]
+        若漏换乘子，$(LU)_{21}$就会是2，实际应为1。把$P_{23}b = (12,9,8)\transp$代入式\eqref{eq:na-pivoted-solve}，前代得$y = (12,6,-1)\transp$，回代得$x = (1,1,1)\transp$。
+    \end{solution}
+\end{example}
+
+\subsection{Cholesky分解}
 
 \begin{theorem}
     {Cholesky分解}{Cholesky decomposition}
@@ -527,68 +498,43 @@
 \end{proof}
 
 \begin{remark}
-    这种算法特别适合稀疏矩阵。
+    若$A$稀疏，只存储和计算$L$的非零元可以节省空间和运算量。消元时原来为零的位置也可能出现非零元，新增多少与消元次序有关。
 \end{remark}
 
-\subsection{稳定性分析}
+\subsection{条件数、残差与解的误差}
 \label{sec:stability analysis}
 
-在用直接法求解$Ax = b$的过程中，由于舍入误差的存在，必然会导致结果产生误差。因而有必要对可能产生的误差作一估计。
-% 通常我们假设在数值处理的过程中计算都是精确的.
-\begin{example}
-    {数据的微小变化导致解的巨大变化}{}
-    方程组
+\exmref{exm:na-small-pivot}中给定的数据完全相同，两种消元次序却产生了不同的舍入误差。现在把运算看作精确的，只改变输入的$A$或$b$。数据的最后一位变了，精确解会变多少？
+
+\begin{example}{方程组对数据误差的敏感性}{na-sensitive-system}
+    设$b = (32,23,33,31)\transp$，$b' = b + 0.1(1,-1,1,-1)\transp$，系数矩阵取
     \[
-        \begin{bmatrix}
+        A = \begin{bmatrix}
             10&7&8&7\\
             7&5&6&5\\
             8&6&10&9\\
             7&5&9&10
-        \end{bmatrix}\begin{bmatrix}
-            x_1\\x_2\\x_3\\x_4
-        \end{bmatrix} = \begin{bmatrix}
-            32\\23\\33\\31
-        \end{bmatrix} \implies \begin{bmatrix}
-            x_1\\x_2\\x_3\\x_4
-        \end{bmatrix} = \begin{bmatrix}
-            1\\1\\1\\1
-        \end{bmatrix}.
-    \]
-    对向量$b$数据做微小的修改
-    \[
-        \begin{bmatrix}
-            10&7&8&7\\
-            7&5&6&5\\
-            8&6&10&9\\
-            7&5&9&10
-        \end{bmatrix}\begin{bmatrix}
-            x_1'\\x_2'\\x_3'\\x_4'
-        \end{bmatrix} = \begin{bmatrix}
-            32.1\\22.9\\33.1\\30.9
-        \end{bmatrix} \implies \begin{bmatrix}
-            x_1'\\x_2'\\x_3'\\x_4'
-        \end{bmatrix} = \begin{bmatrix}
-            9.2\\-12.6\\4.5\\-1.1
-        \end{bmatrix}.
-    \]
-    对系数矩阵$A$数据做微小的修改
-    \[
-        \begin{bmatrix}
+        \end{bmatrix},\quad
+        A' = \begin{bmatrix}
             10&7&8.1&7.2\\
             7.08&5.04&6&5\\
             8&5.98&9.89&9\\
             6.99&4.99&9&9.98
-        \end{bmatrix}\begin{bmatrix}
-            x_1''\\x_2''\\x_3''\\x_4''
-        \end{bmatrix} = \begin{bmatrix}
-            32\\23\\33\\31
-        \end{bmatrix} \implies \begin{bmatrix}
-            x_1''\\x_2''\\x_3''\\x_4''
-        \end{bmatrix} = \begin{bmatrix}
-            -81\\137\\-34\\22
         \end{bmatrix}.
     \]
-    可见数据的微小变化会导致解的巨大变化，这是因为系数矩阵的条件数$\cond(A) = 32825/11$很大。
+    在$Ax = b$中只把$b$换成$b'$，或只把$A$换成$A'$，精确解分别怎样变化？
+    \begin{solution}
+        逐个解出并代回检验，得到
+        \[
+            \begin{array}{c|rrrr}
+                \text{方程组} & x_1 & x_2 & x_3 & x_4\\ \hline
+                Ax = b  & 1 & 1 & 1 & 1\\
+                Ax = b' & 9.2 & -12.6 & 4.5 & -1.1\\
+                A'x = b & -81 & 137 & -34 & 22
+            \end{array}
+        \]
+        只把右端各分量改动$0.1$，解的第二个分量就从1变成了$-12.6$。恢复右端，只改系数，这个分量又变成了$137$。
+    \end{solution}
 \end{example}
 
 \begin{definition}
@@ -625,91 +571,93 @@
     \end{itemize}
 \end{corollary}
 
+\exmref{exm:na-sensitive-system}中的$\cond_2(A) \approx 2984$，而\exmref{exm:na-small-pivot}中只有$2.62$左右。置换矩阵$P$是正交矩阵，故$\cond_2(PA) = \cond_2(A)$。换行能改善消元和回代的计算精度，却不能降低方程组的2-范数条件数。
+
 \begin{theorem}
     {解的扰动定理}{}
-    给定可逆矩阵$A$和微小扰动$\Delta A$，满足
+    给定可逆矩阵$A$和微小扰动$\D A$，满足
     \begin{equation}
         \label{eqn:perturbation condition}
-        \frac{\norm{\Delta A}}{\norm A} < \frac1{\cond(A)},
+        \frac{\norm{\D A}}{\norm A} < \frac1{\cond(A)},
     \end{equation}
-    则$(A + \Delta A)$也可逆，考察线性方程组$Ax = b$及其扰动方程组
+    则$(A + \D A)$也可逆，考察线性方程组$Ax = b$及其扰动方程组
     \begin{equation}\label{eq:na-perturbed-linear-system}
-        (A + \Delta A)(x + \Delta x) = b + \Delta b,
+        (A + \D A)(x + \D x) = b + \D b,
     \end{equation}
     当$b \neq 0$时有
     \begin{equation}
-        \frac{\norm{\Delta x}}{\norm x} \leq \frac{\cond(A)}{1 - \norm{A\inv}\norm{\Delta A}}\biggp{\frac{\norm{\Delta A}}{\norm A} + \frac{\norm{\Delta b}}{\norm b}}.
+        \frac{\norm{\D x}}{\norm x} \leq \frac{\cond(A)}{1 - \norm{A\inv}\norm{\D A}}\biggp{\frac{\norm{\D A}}{\norm A} + \frac{\norm{\D b}}{\norm b}}.
     \end{equation}
 \end{theorem}
 
 \begin{proof}
-    \eqref{eqn:perturbation condition}即$\norm{A\inv}\norm{\Delta A} < 1$。
-    若$(A + \Delta A)$不可逆，即存在$x \neq 0$使得
+    \eqref{eqn:perturbation condition}即$\norm{A\inv}\norm{\D A} < 1$。
+    若$(A + \D A)$不可逆，即存在$x \neq 0$使得
     \[
-        (A + \Delta A)x = 0 \iff A\inv\Delta A x = -x,
+        (A + \D A)x = 0 \iff A\inv\D A x = -x,
     \]
-    即$A\inv\Delta A$有一个特征值$-1$，谱半径$\rho(A\inv\Delta A) \geq 1 > \norm{A\inv}\norm{\Delta A} \geq \norm{A\inv\Delta A}$与\eqref{eqn:rho<=norm}矛盾，故$(A + \Delta A)$可逆。令$B = (A + \Delta A)\inv$，则
+    此时$-1$是$A\inv\D A$的特征值，故其谱半径至少为1。但由式\eqref{eqn:rho<=norm}，谱半径不超过$\norm{A\inv\D A}$，而这个范数又小于1，矛盾。因此$A + \D A$可逆。令$B = (A + \D A)\inv$，则
     \begin{align*}
-        (A + \Delta A)B = I \iff&B = A\inv - A\inv\Delta AB = A\inv(I - \Delta AB)\\
-        \implies&\norm B \leq \norm{A\inv}\norm{I - \Delta AB} \leq \norm{A\inv}\Bigp{1 + \norm{\Delta A}\norm B},
+        (A + \D A)B = I \iff&B = A\inv - A\inv\D AB = A\inv(I - \D AB)\\
+        \implies&\norm B \leq \norm{A\inv}\norm{I - \D AB} \leq \norm{A\inv}\Bigp{1 + \norm{\D A}\norm B},
     \end{align*}
     移项即得
     \begin{equation}
-        \norm{(A + \Delta A)\inv} \leq \frac{\norm{A\inv}}{1 - \norm{A\inv}\norm{\Delta A}}.
+        \norm{(A + \D A)\inv} \leq \frac{\norm{A\inv}}{1 - \norm{A\inv}\norm{\D A}}.
     \end{equation}
     由
     \begin{align*}
-        \Delta x &= (A + \Delta A)\inv(b + \Delta b) - x\\
-        &= (A + \Delta A)\inv(b + \Delta b - (A + \Delta A)x)\\
-        &= (A + \Delta A)\inv(\Delta b - \Delta Ax),
+        \D x &= (A + \D A)\inv(b + \D b) - x\\
+        &= (A + \D A)\inv(b + \D b - (A + \D A)x)\\
+        &= (A + \D A)\inv(\D b - \D Ax),
     \end{align*}
     两边取范数
     \begin{align*}
-        \norm{\Delta x} &\leq \norm{(A + \Delta A)\inv}(\norm{\Delta b} + \norm{\Delta A}\norm x)\\
-        &\leq \frac{\norm{A\inv}}{1 - \norm{A\inv}\norm{\Delta A}}\biggp{\frac{\norm{\Delta A}}{\norm A}\norm A\norm x + \frac{\norm{\Delta b}}{\norm b}\norm A\norm x}.
+        \norm{\D x} &\leq \norm{(A + \D A)\inv}(\norm{\D b} + \norm{\D A}\norm x)\\
+        &\leq \frac{\norm{A\inv}}{1 - \norm{A\inv}\norm{\D A}}\biggp{\frac{\norm{\D A}}{\norm A}\norm A\norm x + \frac{\norm{\D b}}{\norm b}\norm A\norm x}.
         \qedhere
     \end{align*}
 \end{proof}
 
 \begin{remark}
-    因此条件数可以看成扰动方程组相对误差的放大倍数。
+    例如只扰动右端$b$时，令$\D A = 0$，就得到解的相对误差至多为右端相对误差的$\cond(A)$倍。具体放大多少，还取决于扰动的方向。
 \end{remark}
 
 \begin{theorem}
     {矩阵相对奇异性的度量}{relative singularity}
-    若$A$可逆，定义所有使得$(A + \Delta A)$不可逆的$\Delta A$构成集合$S$，则
+    若$A$可逆，定义所有使得$(A + \D A)$不可逆的$\D A$构成集合$S$，则
     \begin{equation}
-        \min_{\Delta A\in S}\frac{\norm{\Delta A}_2}{\norm A_2} = \frac1{\cond_2(A)},
+        \min_{\D A\in S}\frac{\norm{\D A}_2}{\norm A_2} = \frac1{\cond_2(A)},
     \end{equation}
 \end{theorem}
 
 \begin{proof}
-    当$\norm{A\inv}\norm{\Delta A} < 1$时，$(A + \Delta A)$可逆，故
+    当$\norm{A\inv}\norm{\D A} < 1$时，$(A + \D A)$可逆，故
     \[
-        \min_{\Delta A\in S}\norm{\Delta A}_2 \geq \frac1{\norm{A\inv}_2}.
+        \min_{\D A\in S}\norm{\D A}_2 \geq \frac1{\norm{A\inv}_2}.
     \]
     由$\norm \cdot_2$的定义，$\exists x$且$\norm x_2 = 1$使得$\norm{A\inv x}_2 = \norm{A\inv}_2$，令$y = A\inv x/\norm{A\inv}_2$，并取
     \[
-        \Delta A = -\frac{xy\transp}{\norm{A\inv}_2},
+        \D A = -\frac{xy\transp}{\norm{A\inv}_2},
     \]
     则$\norm y_2 = 1$且
     \[
-        (A + \Delta A)y = \frac{x}{\norm{A\inv}_2} - \frac{xy\transp y}{\norm{A\inv}_2} = 0,
+        (A + \D A)y = \frac{x}{\norm{A\inv}_2} - \frac{xy\transp y}{\norm{A\inv}_2} = 0,
     \]
-    故$(A + \Delta A)$不可逆，又
+    故$(A + \D A)$不可逆，又
     \[
-        \norm{\Delta A}_2 = \max_{\norm z_2=1}\norm{\Delta Az}_2 = \frac{\norm x_2}{\norm{A\inv}_2}\max_{\norm z_2=1}\abs{y\transp z} = \frac1{\norm{A\inv}_2}.
+        \norm{\D A}_2 = \max_{\norm z_2=1}\norm{\D Az}_2 = \frac{\norm x_2}{\norm{A\inv}_2}\max_{\norm z_2=1}\abs{y\transp z} = \frac1{\norm{A\inv}_2}.
         \qedhere
     \]
 \end{proof}
 
 \begin{remark}
-    因此可逆矩阵到最接近的奇异矩阵的相对距离在2-范数意义下就是2-条件数的倒数。当条件数很大时，矩阵与奇异矩阵的相对距离很小，称为病态(ill conditioned)。
+    要使$A$变成奇异矩阵，至少要改动多少？按2-范数衡量，最小的相对改变量恰好为$1/\cond_2(A)$。条件数越大，越小的扰动就可能使矩阵不可逆。这样的矩阵称为病态矩阵(ill-conditioned matrix)。
 \end{remark}
 
 \begin{theorem}
     {近似解的相对误差}{}
-    若$x,x'$分别是方程组$Ax = b$的精确解和近似解，$x'$的剩余$r = b - Ax'$，则
+    设$A$可逆，$b \neq 0$。记$Ax = b$的精确解为$x$，近似解为$x'$，将$x'$代回原方程得到残差$r = b - Ax'$，则
     \begin{equation}
         \frac1{\cond(A)}\frac{\norm r}{\norm b} \leq \frac{\norm{x' - x}}{\norm x} \leq \cond(A)\frac{\norm r}{\norm b}.
     \end{equation}
@@ -736,7 +684,17 @@
 \end{proof}
 
 \begin{remark}
-    这说明当方程组病态时，即使剩余$\norm r$比较小，解的相对误差仍可能很大。
+    把\exmref{exm:na-small-pivot}的两个近似解代回原方程，用足够高的精度计算残差，得到
+    \[
+        \begin{array}{c|c|c}
+            x' & r = b - Ax' & \norm r_\infty/\norm b_\infty\\ \hline
+            (0,1)\transp & (0,1)\transp & 1/2\\
+            (1,1)\transp & (-10^{-4},0)\transp & 5 \times 10^{-5}
+        \end{array}
+    \]
+    本例中$\cond_\infty(A) = 4/(1 - 10^{-4})$。由上面的不等式，第一行的相对误差至少约为$0.125$，第二行则至多约为$2 \times 10^{-4}$。
+
+    再看\exmref{exm:na-sensitive-system}。若把$Ax = b'$的解当作原方程组的近似解，残差就是$b - b'$。按无穷范数算，相对残差只有$0.1/33 \approx 0.003$，解的相对误差却有$13.6$。矩阵病态时，小残差也可能对应很大的误差。
 \end{remark}
 
 \begin{example}
@@ -758,16 +716,16 @@
 
 \begin{theorem}
     {条件数与数值精度}{}
-    用直接法解方程组$Ax = b$，$A,b$的元素有效位数为$s$而$\cond(A)$的数量级为$t$，则求得$x$分量有效位数约为$s - t$。
+    若只有右端$b$带有约$10^{-s}$的相对误差，且$\cond(A)$约为$10^t$，则由扰动定理，解的相对误差可能达到$10^{t-s}$量级。按此估计，最坏情形下可能损失约$t$位有效数字。
 \end{theorem}
 
 \paragraph{病态方程组的解法}
 
-除采用更高精度的运算外，另一个更有效的方法是对原方程进行预处理：
+若各行或各列的量级相差很大，可先用可逆矩阵$P,Q$变换方程组，
 \begin{equation}\label{eq:na-two-sided-preconditioning}
     Ax = b \iff PAQ(Q\inv x) = Pb,
 \end{equation}
-从而降低系数矩阵的条件数：$\cond(PAQ) \ll \cond(A)$。一般$P,Q$可选择为三角矩阵或对角矩阵。
+希望$\cond(PAQ)$比$\cond(A)$小得多，同时变换本身容易计算。常用的选择是对角矩阵或三角矩阵。
 
 \begin{example}
     {预处理例子}{}
@@ -785,7 +743,7 @@
             10000\\9998
         \end{bmatrix}.
     \]
-    系数矩阵的条件数$\cond_2(A) = 100010$很大，左乘$D = \diag(10^{-5},1)$平衡：
+    原矩阵的条件数$\cond_2(A) \approx 100010$。把第一行两边同乘$10^{-5}$，即左乘$D = \diag(10^{-5},1)$，得到
     \[
         \begin{bmatrix}
             10^{-4}&1\\1&1
@@ -795,7 +753,7 @@
             1\\2
         \end{bmatrix},
     \]
-    系数矩阵的条件数$\cond_2(DA) = 940/359$得到了有效降低。
+    这正是\exmref{exm:na-small-pivot}中的方程组。把两行的最大绝对值都调到1，条件数降到$\cond_2(DA) \approx 2.62$。此时若直接用$10^{-4}$作主元，回代仍会损失有效数字。行缩放改变了这里的条件数，选主元则影响计算时的舍入误差。
 \end{example}
 
 \section{迭代法}
@@ -804,6 +762,9 @@
 所谓迭代法，是指通过算法生成一个向量序列$x^{(1)},x^{(2)},\ldots$，使其尽快收敛到方程$Ax = b$的解$x^*$。
 
 \subsection{向量序列和矩阵序列的极限}
+
+要判断迭代得到的近似解 $x^{(k)}$ 是否趋于 $x^*$，可以考察误差向量 $x^{(k)} - x^*$ 的范数是否趋于零。
+下文还将用矩阵的幂描述误差在多次迭代中的变化。
 
 \begin{definition}
     {向量序列的极限}{limit of vector array}
@@ -905,9 +866,10 @@
     \]
     则$\rho(B_\epsilon) < 1$，由\thmref{thm:matrix exponent convergence}，$\textstyle \lim_{k\to\infty}B_\epsilon^k = O$，即$\exists N = N(\epsilon) > 0$使得$\forall k > N$，
     \[
-        \norm{B_\epsilon^k} = \frac{\norm{B^k}}{(\rho(B) + \epsilon)^k} < 1 \iff \norm{B^k}^{1/k} < \rho(B) + \epsilon \iff \lim_{k\to\infty}\norm{B^k}^{1/k} \leq \rho(B).
+        \norm{B_\epsilon^k} = \frac{\norm{B^k}}{(\rho(B) + \epsilon)^k} < 1
+        \implies \rho(B) \leq \norm{B^k}^{1/k} < \rho(B) + \epsilon.
     \]
-    综上，极限相等。
+    由$\epsilon$的任意性即得所求极限。
 \end{proof}
 
 \subsection{迭代公式的构造}
@@ -938,9 +900,9 @@
 
 \begin{theorem}
     {迭代法的误差分析}{error of iterative method}
-    若迭代法收敛，第$k$次迭代的误差满足
+    选取与向量范数相容且满足$\norm B < 1$的矩阵范数。精确解通常未知，但相邻两次迭代的差可以直接算出。它与第$k$步的误差有如下关系，
     \begin{equation}
-        \norm{e^{(k)}} \leq \frac{\norm B}{1 - \norm B}\norm{x^{(k)} - x^{(k-1)}} \leq \frac{\norm B^k}{1 - \norm B}\norm{x^{(1)} - x^{(0)}}.
+        \norm{e^{(k)}} \leq \frac{\norm B}{1 - \norm B}\norm{x^{(k)} - x^{(k-1)}} \leq \frac{(\norm B)^k}{1 - \norm B}\norm{x^{(1)} - x^{(0)}}.
     \end{equation}
 \end{theorem}
 
@@ -958,11 +920,13 @@
 
 \begin{theorem}
     {迭代法的收敛速度}{converging speed of iterative method}
-    若给定$\epsilon > 0$，希望
+    取向量范数及其从属矩阵范数，给定$0 < \epsilon < 1$。
+    设$k \geq 1$且$0 < \norm{B^k} < 1$。
+    要使任意非零初始误差经过$k$步迭代后都满足
     \[
         \frac{\norm{e^{(k)}}}{\norm{e^{(0)}}} \leq \epsilon,
     \]
-    则要求迭代次数
+    充要条件是
     \begin{equation}
         \label{eqn:k<-lneps/R}
         k \geq \frac{-\ln\epsilon}{-\ln\norm{B^k}^{1/k}}.
@@ -974,11 +938,12 @@
     \[
         \norm{B^k} = \max_{e^{(0)}\neq 0}\frac{\norm{B^ke^{(0)}}}{\norm{e^{(0)}}} = \max_{e^{(0)}\neq 0}\frac{\norm{e^{(k)}}}{\norm{e^{(0)}}}.
     \]
-    因此只需$\norm{B^k} \leq \epsilon$即可。
+    因此要求$\norm{B^k} \leq \epsilon$。
+    两边取对数，由$-\ln\norm{B^k}^{1/k} > 0$即得式\eqref{eqn:k<-lneps/R}。
 \end{proof}
 
 \begin{remark}
-    式\eqref{eqn:k<-lneps/R}并不好处理，可以用近似：
+    式\eqref{eqn:k<-lneps/R}右端仍含有$k$。当$k$较大且$0 < \rho(B) < 1$时，用$\rho(B)$近似$\norm{B^k}^{1/k}$，可以估算所需的迭代次数，
     \begin{equation}\label{eq:na-asymptotic-iteration-count}
         k \approx \frac{-\ln\epsilon}{-\ln\rho(B)}.
     \end{equation}
@@ -986,11 +951,11 @@
 
 \begin{definition}
     {平均收敛率}{average converging speed}
-    迭代法的平均收敛率为
+    当$B^k \ne O$时，前$k$步的平均收敛率为
     \begin{equation}
         R_k(B) := -\ln\norm{B^k}^{1/k}.
     \end{equation}
-    其渐进收敛率$R(B) := R_\infty(B) = -\ln\rho(B)$。
+    当$\rho(B) > 0$时，其渐近收敛率为$R(B) := R_\infty(B) = -\ln\rho(B)$。
 \end{definition}
 
 % \section{(单步)定常线性迭代}
@@ -1013,7 +978,7 @@
     \end{subequations}
     继而
     \[
-        x^{(k)} = x^{(0)} + r^{(0)} + \cdots + r^{(k-1)} = x_0 + \sum_{i=0}^{k-1}(I - A)^ir^{(0)}.
+        x^{(k)} = x^{(0)} + r^{(0)} + \cdots + r^{(k-1)} = x^{(0)} + \sum_{i=0}^{k-1}(I - A)^ir^{(0)}.
     \]
 \end{example}
 
@@ -1046,9 +1011,7 @@
 \end{definition}
 
 \begin{remark}
-    预处理矩阵的选择依据：
-    方便计算、
-    好近似。
+    每一步都要解$Mz = r^{(k)}$，所以这个方程组要容易求解。同时又希望$M$接近$A$，使迭代矩阵$I - M\inv A$的谱半径尽量小。
 \end{remark}
 
 \subsection{Jacobi迭代法和Gauss--Seidel迭代法}
@@ -1073,8 +1036,7 @@
 \end{example}
 
 \begin{remark}
-    Jacobi法和G--S法收敛$\iff \rho(B_\text J) < 1$和$\rho(B_\text G) < 1$。
-    另外，有时容易验证矩阵$A$满足收敛的充分条件。
+    Jacobi法算每个分量时都用上一轮的值，G--S法则立刻用上本轮已经算出的新值。判断两种方法是否收敛，要分别检查$\rho(B_\text J) < 1$和$\rho(B_\text G) < 1$。有时从$A$的元素就能判断收敛，无须计算谱半径。
 \end{remark}
 
 \begin{theorem}
@@ -1102,6 +1064,9 @@
 \end{theorem}
 
 \subsection{超松弛迭代法}
+以《数学物理方法》中求电势的Poisson方程为例。边界电势已知，五点差分把每个内点的电势与四个相邻点的电势联系起来。逐点计算时，若相邻点在本轮已算过，就用它的新值，否则仍用上一轮的值。这就是Gauss--Seidel法。
+
+把这样算出的新值与旧值相减，就得到本轮的改变量。将改变量乘以$\omega$再加回旧值，便得到松弛迭代。取$\omega = 1$就回到Gauss--Seidel法，取$\omega > 1$则把改变量放大。
 
 \begin{example}
     {逐次超松弛迭代}{successive overrelaxation iterative method}
@@ -1172,7 +1137,8 @@
 
 \begin{theorem}
     {最佳松弛因子}{optimal overrelaxation}
-    若$A$为对称正定的(分块)三对角矩阵，则$\rho(B_\text G) = \rho(B_\text J)^2 < 1$且SOR的最佳松弛因子为
+    设$A$是对称正定三对角矩阵，或是下例中按式\eqref{eq:na-poisson-block-matrix}排列的五点差分矩阵。
+    则$\rho(B_\text G) = \rho(B_\text J)^2 < 1$，且SOR的最佳松弛因子为
     \begin{equation}
         \omega^* = \frac2{1 + \sqrt{1 - \rho(B_\text G)}}.
     \end{equation}
@@ -1180,34 +1146,37 @@
 \end{theorem}
 
 \begin{remark}
-    对于对称正定三对角矩阵，G--S法收敛速度是Jacobi法的两倍，SOR的收敛速度最快。
+    当$0 < \rho(B_\text J) < 1$时，由$R(B) = -\ln\rho(B)$可知，G--S法的渐近收敛率是Jacobi法的两倍。
+    取最佳松弛因子的SOR法在三者中收敛最快。
 \end{remark}
 
 \begin{example}
     {Poisson方程的五点差分格式}{five-point difference scheme}
-    讨论二元函数$u = u(x,y)$满足Poisson方程
+    考虑矩形区域$\Omega$内满足边界条件$u|_{\p\Omega} = 0$的Poisson方程
     \begin{equation}\label{eq:na-poisson-equation}
-        \pv[2]ux + \pv[2]uy = f(x,y),
+        \pv[2]ux + \pv[2]uy = f(x,y).
     \end{equation}
-    边界条件$u|_{\p\Omega} = 0$。采用差分法，在均匀网格点$(x_i,y_i)$附近作Taylor展开：
+    取间距为$h$的均匀方格，记$u_{ij} = u(x_i,y_j)$。
+    在内点$(x_i,y_j)$处沿$x$方向作Taylor展开，得
     \[
         u_{i\pm 1,j} = u_{ij} \pm h\biggeval{\pv ux}_{ij} + \frac{h^2}2\biggeval{\pv[2]ux}_{ij} \pm \frac{h^3}6\biggeval{\pv[3]ux}_{ij} + \bigo(h^4).
     \]
-    可得
+    将两式相加，得
     \begin{equation}\label{eq:na-centered-second-difference}
-        \biggeval{\pv[2]ux}_{ij} = \frac{u_{i+1,j} + u_{i-1,j} - 2u_{ij}}{h^2} + \bigo(h^2)
+        \biggeval{\pv[2]ux}_{ij} = \frac{u_{i+1,j} + u_{i-1,j} - 2u_{ij}}{h^2} + \bigo(h^2).
     \end{equation}
-    同理可得$\p^2u/\p y^2$。代入原Poisson方程得到五点差分格式：
+    同理可得$\p^2u/\p y^2$的差分近似。
+    略去截断误差，仍以$u_{ij}$记数值解，记$f_{ij} = f(x_i,y_j)$，得到五点差分格式
     \begin{equation}
         u_{i+1,j} + u_{i-1,j} + u_{i,j+1} + u_{i,j-1} - 4u_{ij} = h^2f_{ij}.
     \end{equation}
-    若矩形区域的两个方向各有$m$、$n$个内点，网格间距同为$h$，则可以写成线性方程组$Ax = b$的形式，其中
-    \begin{alignat*}{2}
+    若两个方向分别有$m$、$n$个内点，则可将方程组写成$Ax = b$，其中
+    \begin{align*}
         x &= \begin{bmatrix}u_1\\\vdots\\u_n\end{bmatrix},
-        &\qquad u_i &= \begin{bmatrix}u_{1i}\\\vdots\\u_{mi}\end{bmatrix},\\
+        & u_i &= \begin{bmatrix}u_{1i}\\\vdots\\u_{mi}\end{bmatrix},\\
         b &= -h^2\begin{bmatrix}f_1\\\vdots\\f_n\end{bmatrix},
         & f_i &= \begin{bmatrix}f_{1i}\\\vdots\\f_{mi}\end{bmatrix}.
-    \end{alignat*}
+    \end{align*}
     矩阵$A$及其对角块为
     \begin{subequations}\label{eq:na-poisson-block-matrix}
         \begin{align}
@@ -1235,12 +1204,12 @@
             R(L_{\omega^*}) &= -2\ln(\cos(\pi h)) + 2\ln(1 + \sin(\pi h)) = 2\pi h + \frac{\pi^3}3h^3 + \bigo(h^5).
         \end{alignat}
     \end{subequations}
-    可见Jacobi法和SOR的收敛速度差了一个数量级。
+    网格间距$h$减半时，Jacobi法的收敛速度约降到原来的四分之一，取最佳松弛因子的SOR法则约降到原来的一半。
 \end{example}
 
 \section{对称正定线性方程组的迭代法}
 
-本节主要介绍共轭梯度法，一种用于求解对称正定线性方程组的迭代法。
+当$A$对称正定时，求解$Ax = b$可以转化为求一个二次函数的极小值。最速下降法和共轭梯度法都从这一点出发，区别在于每一步沿哪个方向搜索。
 
 \begin{definition}
     {对称正定算子}{symmetric positive definite operator}
@@ -1406,24 +1375,22 @@
 \end{proof}
 
 \begin{remark}
-    虽然最速下降法总是收敛的，但当$A$病态时，$\cond_2(A) \gg 1$，收敛速度非常慢；当$\norm{r^{(k)}}$很小时，计算不稳定。
+    若$A$病态，$\cond_2(A) \gg 1$，上式中每步的误差缩减因子就接近1，最速下降法可能收敛得很慢。残差很小时，计算$b - Ax^{(k)}$还可能因两个近似相等的量相减而损失有效数字。
 \end{remark}
 
 \subsection{共轭梯度法}
 \label{ssec:conjugate gradient method}
 
-仍然考虑对称正定矩阵$A$和一维极小搜索，但不再沿着正交的$r^{(0)},r^{(1)},\ldots$，寻找另一组$p^{(0)},p^{(1)},\ldots$
-对于第$k$次搜索：
+仍设$A$对称正定。最速下降法每一步都沿当前残差方向搜索。现在允许另选方向$p^{(k)}$，只保留沿这个方向求一维极小值的步骤，
 \begin{equation}\label{eq:na-conjugate-direction-line-search}
     \alpha_k = \argmin_\alpha\varphi(x^{(k)} + \alpha p^{(k)}) \implies
     x^{(k+1)} = x^{(k)} + \alpha_kp^{(k)},
 \end{equation}
-由于
+将前面各步的改变量加起来，有
 \[
     x^{(k+1)} = x^{(0)} + \alpha_0p^{(0)} + \cdots + \alpha_kp^{(k)}.
 \]
-我们希望$p^{(k)}$的选取能使得确定$\alpha_k$后，$x^{(k+1)}$是$x^{(0)} + \Span(p^{(0)},\ldots,p^{(k)})$中最优的，
-即一维极小搜索的结果与$(k + 1)$维搜索结果相同：
+前面已经选好了$\alpha_0,\ldots,\alpha_{k-1}$。能否选取新方向$p^{(k)}$，使得只调整最后一个系数$\alpha_k$，就能与同时调整全部$k + 1$个系数得到相同的最小值？也就是说，希望
 \[
     (\alpha_0,\ldots,\alpha_k) = \argmin_{(\alpha_0,\ldots,\alpha_k)}\varphi(x^{(0)} + \alpha_0p^{(0)} + \cdots + \alpha_kp^{(k)}).
 \]
@@ -1447,7 +1414,7 @@
     \[
         \varphi(x) = \varphi(x^{(0)} + y) + \alpha\inp{y}{p^{(k)}}_A - \alpha\inp{r^{(0)}}{p^{(k)}} + \frac{\alpha^2}2\norm{p^{(k)}}^2_A.
     \]
-    上式出现了交叉项$\inp{y}{p^{(k)}}_A$，为了简化问题，自然可考虑使交叉项$\inp{y}{p^{(k)}}_A = 0$，这要求$p^{(k)}$与$\Span(p^{(0)},\ldots,p^{(k-1)})$是$A$-正交的。%(见\dfnref{dfn:A-orthogonal})
+    前$k$个方向上的最优组合$y$已经求过。加入新方向$p^{(k)}$后，是否要重新求$y$？上式中只有交叉项$\alpha\inp{y}{p^{(k)}}_A$同时含$y$和$\alpha$。只要新方向与前面的各个方向都$A$-正交，这一项就消失了。%(见\dfnref{dfn:A-orthogonal})
 
     由此便分解成了两个极小问题：
     \[
@@ -1496,42 +1463,50 @@
 \end{proof}
 
 \begin{corollary}
-    $p^{(k)}$为$r^{(k)}$和$p^{(k-1)}$的线性组合，式\eqref{eqn:Gram-Schmidt p^k}变为
+    由于$r^{(k)}$已经与前$k - 1$个搜索方向$A$-正交，式\eqref{eqn:Gram-Schmidt p^k}的求和只剩最后一项。因此只需保存上一步的搜索方向，
     \[
         p^{(k)} = r^{(k)} - \frac{\inp{r^{(k)}}{p^{(k-1)}}_A}{\norm{p^{(k-1)}}_A^2}p^{(k-1)} =: r^{(k)} + \beta_{k-1}p^{(k-1)}.
     \]
-    可以简化系数$\beta_k$的计算：
+    把迭代指标向前推一步，再利用残差彼此正交和步长公式，可以只用相邻两步的残差计算$\beta_k$，
     \begin{equation}\label{eq:na-conjugate-gradient-beta}
         \beta_k = -\frac{\inp{r^{(k+1)}}{p^{(k)}}_A}{\norm{p^{(k)}}_A^2} = \frac{\norm{r^{(k+1)}}^2}{\alpha_k\norm{p^{(k)}}_A^2} = \frac{\norm{r^{(k+1)}}^2}{\norm{r^{(k)}}^2}.
     \end{equation}
 \end{corollary}
 
-\begin{theorem}
-    {共轭梯度法}{conjugate gradient method}
-    共轭梯度法(conjugate gradient method)初值
-    \begin{equation}
-        p^{(0)} = r^{(0)} = b - Ax^{(0)},
-    \end{equation}
-    迭代算法
-    \begin{subequations}
-        \begin{align}
-            % r^{(k)}&=b-Ax^{(k)},\\
-            \alpha_k &= \frac{\norm{r^{(k)}}^2}{\norm{p^{(k)}}_A^2},\\
-            x^{(k+1)} &= x^{(k)} + \alpha_kp^{(k)},\\
-            r^{(k+1)} &= r^{(k)} - \alpha_kAp^{(k)};\\
-            \beta_k &= \frac{\norm{r^{(k+1)}}^2}{\norm{r^{(k)}}^2},\\
-            p^{(k+1)} &= r^{(k+1)} + \beta_kp^{(k)}.
-        \end{align}
-    \end{subequations}
-    若$r^{(k)} = 0$，则$x^{(k)} = x^*$，计算终止。
-\end{theorem}
+\begin{method*}{共轭梯度法}
+    共轭梯度法(conjugate gradient method)用残差的二范数检验近似解。
+    \begin{pseudocode}
+        \item \textbf{输入}\quad 对称正定矩阵 $A$、右端 $b$、初值 $x^{(0)}$、残差容差 $\varepsilon \ge 0$ 和最大迭代次数 $K$。
+        \item 置 $k = 0$，计算初始残差和方向
+        \begin{equation}
+            p^{(0)} = r^{(0)} = b - Ax^{(0)},
+        \end{equation}
+        \item \textbf{当} $\norm{r^{(k)}} > \varepsilon$ 且 $k < K$ 时：
+        \begin{pseudocode}
+            \item 依次更新步长、近似解、残差及下一搜索方向
+            \begin{subequations}
+                \begin{align}
+                    % r^{(k)}&=b-Ax^{(k)},\\
+                    \alpha_k &= \frac{\norm{r^{(k)}}^2}{\norm{p^{(k)}}_A^2},\\
+                    x^{(k+1)} &= x^{(k)} + \alpha_kp^{(k)},\\
+                    r^{(k+1)} &= r^{(k)} - \alpha_kAp^{(k)};\\
+                    \beta_k &= \frac{\norm{r^{(k+1)}}^2}{\norm{r^{(k)}}^2},\\
+                    p^{(k+1)} &= r^{(k+1)} + \beta_kp^{(k)}.
+                \end{align}
+            \end{subequations}
+            \item 令 $k \gets k + 1$。
+        \end{pseudocode}
+        \item \textbf{返回}\quad $x^{(k)}$。若残差仍超过容差，注明已用尽迭代次数。
+    \end{pseudocode}
+    精确算术下，若 $r^{(k)} = 0$，则 $x^{(k)} = x^*$。
+\end{method*}
 
 \begin{corollary}
     由于$r^{(0)},\ldots,r^{(k)}$两两正交，理论上最多$n = \dim(V)$步便可以得到精确解。
 \end{corollary}
 
 \begin{theorem}
-    {梯度下降法的误差收敛性}{}
+    {共轭梯度法的误差上界}{}
     误差$e^{(k)} := x^{(k)} - x^*$的$A$-范数满足
     \begin{equation}
         \label{eqn:CG e^k}
@@ -1559,44 +1534,51 @@
 \paragraph{共轭梯度法的预处理}
 % \label{ssec:preconditioning}
 
-从误差估计\eqref{eqn:CG e^k}可以看出，共轭梯度法的收敛速度强烈依赖于$A$的条件数，当$A$病态时收敛得很慢。为了改善收敛速度，可以先进行预处理(preconditioning)，降低矩阵的条件数。
+在式\eqref{eqn:CG e^k}中，$\cond_2(A)$越大，括号中的因子就越接近1，误差上界下降得越慢。预处理(preconditioning)的目的就是把原问题换成一个条件数较小的等价问题。
 
-\begin{theorem}
-    {预处理的共轭梯度算法}{preconditioning conjugate gradient}
-    给定对称正定的预处理矩阵$M$，则
+\begin{method*}{预处理的共轭梯度算法}
+    给定对称正定的预处理矩阵 $M$，则
     \begin{equation}\label{eq:na-preconditioned-system}
         Ax = b \iff M\inv Ax = M\inv b,
     \end{equation}
-    对预处理后的方程应用共轭梯度算法：$p^{(0)} = M\inv r^{(0)}$，
-    \begin{subequations}
-        \begin{align}
-            % r^{(k)}&=b-Ax^{(k)},\\
-            \alpha_k &= \frac{\norm{r^{(k)}}_{M\inv}^2}{\norm{p^{(k)}}_A^2},\\
-            x^{(k+1)} &= x^{(k)} + \alpha_kp^{(k)},\\
-            r^{(k+1)} &= r^{(k)} - \alpha_kAp^{(k)};\\
-            \beta_k &= \frac{\norm{r^{(k+1)}}_{M\inv}^2}{\norm{r^{(k)}}_{M\inv}^2},\\
-            p^{(k+1)} &= M\inv r^{(k+1)} + \beta_kp^{(k)}.
-        \end{align}
-    \end{subequations}
-    当$r^{(k)} = 0$时计算终止。
-\end{theorem}
+    在 $M$ 内积下对预处理方程应用共轭梯度法。每次需要 $M\inv r$ 时，通过求解 $Mz = r$ 得到这一向量。
+    \begin{pseudocode}
+        \item \textbf{输入}\quad 对称正定矩阵 $A,M$、右端 $b$、初值 $x^{(0)}$、残差容差 $\varepsilon \ge 0$ 和最大迭代次数 $K$。
+        \item 置 $k = 0$，计算 $r^{(0)} = b - Ax^{(0)}$ 和 $p^{(0)} = M\inv r^{(0)}$。
+        \item \textbf{当} $\norm{r^{(k)}} > \varepsilon$ 且 $k < K$ 时：
+        \begin{pseudocode}
+            \item 依次更新步长、近似解、残差及下一搜索方向
+            \begin{subequations}
+                \begin{align}
+                    % r^{(k)}&=b-Ax^{(k)},\\
+                    \alpha_k &= \frac{\norm{r^{(k)}}_{M\inv}^2}{\norm{p^{(k)}}_A^2},\\
+                    x^{(k+1)} &= x^{(k)} + \alpha_kp^{(k)},\\
+                    r^{(k+1)} &= r^{(k)} - \alpha_kAp^{(k)};\\
+                    \beta_k &= \frac{\norm{r^{(k+1)}}_{M\inv}^2}{\norm{r^{(k)}}_{M\inv}^2},\\
+                    p^{(k+1)} &= M\inv r^{(k+1)} + \beta_kp^{(k)}.
+                \end{align}
+            \end{subequations}
+            \item 令 $k \gets k + 1$。
+        \end{pseudocode}
+        \item \textbf{返回}\quad $x^{(k)}$。若残差仍超过容差，注明已用尽迭代次数。
+    \end{pseudocode}
+    当 $r^{(k)} = 0$ 时，当前近似解就是精确解。
+\end{method*}
 
 \begin{corollary}
-    其误差仍满足式\eqref{eqn:CG e^k}，但条件数改善为$\cond_2(M\inv A)$。
+    在$M$内积下，$M\inv A$是自伴正定的。式\eqref{eqn:CG e^k}仍成立，只需把条件数换成$M\inv A$的最大特征值与最小特征值之比。
 \end{corollary}
 
 \begin{remark}
-    预处理矩阵的选择依据：
-    方便计算、
-    好近似。
+    如何选$M$？取$M = A$，特征值之比就是1，可是每次求解$Mz = r$和原问题一样难。实际要兼顾两点，即$M$足够接近$A$，又容易求解。
     \begin{itemize}
         \item 代数方法：分解$A = M + N$，其中$M = LL\transp$对称正定、$L$尽可能稀疏，而$N$尽可能小，称为$A$的不完全Cholesky分解。
 
-        比如取为对角部分$M = D$，在$A$的对角元素相差较大时收敛速度会大大提高。
-        \item 分析方法：谱等价，$\forall x$
+        最简单的选择是取$A$的对角部分$M = D$，此时求解$Mz = r$只需逐个分量相除。
+        \item 也可以从谱来判断。若存在常数$0 < c_1 \leq c_2$，使得对所有$x$都有
         \begin{equation}\label{eq:na-spectral-equivalence}
             c_1\norm x_A^2 \leq \norm x_M^2 \leq c_2\norm x_A^2,
         \end{equation}
-        则$\rho(M\inv A) \in [c_2\inv,c_1\inv]$。
+        则称$A$与$M$谱等价。把$M\inv A$的特征向量代入，可知全部特征值都落在$[1/c_2,1/c_1]$中，因而最大与最小特征值之比不超过$c_2/c_1$。
     \end{itemize}
 \end{remark}
