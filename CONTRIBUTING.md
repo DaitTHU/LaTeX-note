@@ -104,7 +104,9 @@ latexmk -cd -xelatex "Nuclear Radiation and Detection/figures/periodic-table.tex
 
 归一化的量直接标出比值，例如 $t/\tau$；概率、量子数和核子计数直接写 $P$、$n$、$Z$。度和弧度用于数值角度轴时标明所选角单位。仅示意方向的坐标箭头可以只标符号。
 
-微米的前缀 μ 和单位 m 都用正体。TikZ 图中可写 `$\lambda/\unit{\micro\metre}$`。MATLAB 内置的 LaTeX 解释器把 `\mu` 排成斜体。两幅黑体谱图和水色散图保留 LaTeX 预览，导出时用 [export_micrometre_plot](figures/matlab/export_micrometre_plot.m) 按轴标的位置、字号和颜色调用 XeLaTeX，把指定轴标中的 `\mu\mathrm{m}` 交给 `siunitx` 排版。重画这三幅图时，MATLAB 的 `system("xelatex --version")` 应能找到 XeLaTeX。
+微米的前缀 μ 和单位 m 都用正体。TikZ 图中可写 `$\lambda/\unit{\micro\metre}$`。MATLAB 内置的 LaTeX 解释器把 `\mu` 排成斜体。两幅黑体谱图和水色散图保留 LaTeX 预览，导出时用 [export_micrometre_plot](figures/matlab/export_micrometre_plot.m) 按轴标的位置、字号和颜色调用 XeLaTeX，把指定轴标中的 `\mu\mathrm{m}` 交给 `siunitx` 排版。
+
+重画这三幅图前，可在 MATLAB 中运行 `system("xelatex --version")` 检查 XeLaTeX。Linux 上请用 `system("env -u LD_LIBRARY_PATH xelatex --version")`。绘图函数只在启动 XeLaTeX 的子进程中移除 `LD_LIBRARY_PATH`，以免系统的 XeLaTeX 加载 MATLAB 自带的旧版 `libstdc++`。
 
 ### MATLAB 绘图
 

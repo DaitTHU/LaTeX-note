@@ -54,7 +54,12 @@ end
 function typeset(work)
 previous = cd(work);
 restore = onCleanup(@() cd(previous));
-[status, log] = system("xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error labels.tex");
+command = "xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error labels.tex";
+if isunix && ~ismac
+    % Let Linux XeLaTeX use the system libstdc++ instead of MATLAB's bundled copy.
+    command = "env -u LD_LIBRARY_PATH " + command;
+end
+[status, log] = system(command);
 if status ~= 0 || contains(log, "Missing character:")
     error("XeLaTeX could not typeset the axis labels.\n%s", log)
 end
