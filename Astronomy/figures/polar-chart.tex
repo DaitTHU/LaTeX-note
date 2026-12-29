@@ -1,0 +1,68 @@
+% !TeX root = tikz.tex
+% 同一标尺。用 per-north 的较宽天区，逆时针转 30 度到 astro-pole 的方向。
+% north.tex 的图心标尺为每度一单位，图上半径 0.8 对应 45.84 个单位。
+\begin{tikzpicture}
+  \label{astro-projection}
+  \def\sphereR{3.18}
+  \pgfmathsetmacro{\mapR}{.8*\sphereR}
+  \pgfmathsetmacro{\mapScale}{\sphereR*pi/180}
+  \begin{scope}[shift={(7,.12)}]
+    \coordinate (centre) at (0,0);
+    \fill[sky field] (0,0) circle (\mapR);
+    \begin{scope}
+      \clip (0,0) circle (\mapR);
+      \astNorthGrid{\mapScale}{\mapR}
+    \end{scope}
+    \begin{scope}[rotate=30]
+      % 留出星点的半径，以免亮星截断在图边。图心十字覆盖北极星。
+      \def\astStar#1#2#3#4{%
+        \pgfmathsetmacro{\rhoStar}{veclen(#2,#3)*\mapScale}
+        \pgfmathsetmacro{\ptR}{.35+.108*(5.5-#4)^2}
+        \ifdim\dimexpr\rhoStar cm+\ptR pt\relax<\mapR cm
+          \coordinate (hr#1) at ({#2*\mapScale},{#3*\mapScale});
+          \fill[globeText,opacity=.8] (hr#1) circle[radius=\ptR pt];
+        \fi}
+      \input{../generated/north.tex}
+    \end{scope}
+    \astNorthAsterisms
+    % 天枢从起初到四小时后的星轨，图示星位在弧的中点。
+    \draw[sunFace,line width=1.05pt,-{Stealth[length=2mm,bend]}]
+      let \p1=(hr4301),\n1={atan2(\y1,\x1)-30},\n2={veclen(\x1,\y1)}
+      in (\n1:\n2) arc[start angle=\n1,delta angle=60,radius=\n2];
+    \draw[globeEquator,line width=.95pt] (0,0)--(hr4301) node[midway,above=2pt,fill=nightSky,inner sep=1pt] {$r$};
+    \astSkyStar{hr4301}
+    \node[below left=3pt,yshift=-5.4pt,sunFace,fill=nightSky,inner sep=.85pt] at (hr4301) {$S'$};
+    \fill[nightSky] (0,0) circle (2.65pt);
+    \draw[globeText,line width=.7pt] (-.09,0)--(.09,0) (0,-.09)--(0,.09);
+    \node[globeText,below left=3pt,inner sep=1pt,fill=nightSky] at (centre) {$C$};
+  \end{scope}
+  % 从天枢在星图中的坐标反求球心角，星表和天球剖面共用同一个 r。
+  \pgfpointdiff{\pgfpointanchor{centre}{center}}{\pgfpointanchor{hr4301}{center}}
+  \pgfgetlastxy{\mapX}{\mapY}
+  \pgfmathsetmacro{\mapDistance}{veclen(\mapX,\mapY)/1cm}
+  \pgfmathsetmacro{\poleAngle}{2*atan(\mapDistance/(2*\sphereR))}
+  \coordinate (O) at (0,0);
+  \coordinate (C) at (0,\sphereR);
+  \coordinate (D) at (0,-\sphereR);
+  \coordinate (S) at ({90-\poleAngle}:\sphereR);
+  \coordinate (Q) at (\mapDistance,\sphereR);
+  \astNightGlobe{\sphereR}
+  \astAngle[angle color=globeAngle]{S--O--C}{10.5mm}{\psi}
+  \astAngle[angle color=globeAngle,angle eccentricity=1.33]{S--D--C}{15mm}{\tfrac{\psi}{2}}
+  \draw[globeGuide,line width=.78pt] (D)--(C) (O)--(S);
+  \draw[globeHorizon,line width=.95pt] (D)--(S);
+  \draw[horizonInk,line width=.95pt] (S)--(Q);
+  \draw[globeAngle,line width=1.5pt] (C) arc[start angle=90,delta angle=-\poleAngle,radius=\sphereR];
+  \draw[planeInk,thick] (-\mapR,\sphereR)--(\mapR,\sphereR)
+    node[pos=.23,sloped,above] {切平面};
+  \draw[equatorInk,line width=1.15pt] (C)--(Q) node[midway,above] {$r$};
+  \draw[globeText,thin] (0,\sphereR-.18)--(.18,\sphereR-.18)--(.18,\sphereR);
+  \fill[globeText] (O) circle (1.7pt) node[left=1.5pt] {$O$};
+  \fill[skyInk] (D) circle (1.85pt) node[below=2pt] {南天极 $D$};
+  \fill[skyInk] (C) circle (1.85pt) node[above=1.5pt] {$C$};
+  \astSkyStar{S}
+  \node[globeText,below right=2pt,yshift=-5pt] at (S) {$S$};
+  \fill[lightInk] (Q) circle (2pt) node[above right,skyInk] {天枢 $S'$};
+  \astPanelTitle{0,-4.08}{a}{过两极和天枢的截面}
+  \astPanelTitle{7,-4.08}{b}{以北天极为图心的星图}
+\end{tikzpicture}

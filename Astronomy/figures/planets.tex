@@ -1,0 +1,48 @@
+% !TeX root = tikz.tex
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \label{orbit-planets}
+  \definecolor{beltDust}{HTML}{AE895A}
+  \tikzset{zoom rim/.style={skyGrey!60,densely dashed,line width=.35pt},
+    planet orbit/.style={line width=.68pt},
+    planet dot/.style={draw=white,line width=.38pt}}
+  % 坐标以 au 计。两图中心相隔 72 mm，虚线与两放大区的边界相切。
+  \draw[zoom rim] (-.93,1.9)--(57.2,30.33) (-.93,-1.9)--(57.2,-30.33);
+  \draw[zoom rim] (0,0) circle[radius=2.11mm] (72,0) circle[radius=33.76mm];
+  % 用同一投影椭圆的一段排字。上弧顺时针，下弧逆时针，按比例扩展字基线，使小圆弧上相邻字的间距不被拉大。
+  \def\planet#1#2#3#4#5#6{%
+    \draw[planet orbit,#3] plot coordinates {\csname ast#1Path\endcsname} -- cycle;
+    \path[planet dot,fill=#3] \csname ast#1Point\endcsname circle[radius=.81mm];
+    \edef\ellipseData{\csname ast#1Ellipse\endcsname}%
+    \foreach \cx/\cy/\ux/\uy/\vx/\vy in \ellipseData{
+      \path[orbit name={#3!84!black}{#2}]
+        plot[domain=#4:#5,samples=41,variable=\E]
+        ({\cx+#6*(\ux*cos(\E)+\vx*sin(\E))},{\cy+#6*(\uy*cos(\E)+\vy*sin(\E))});}}
+  \begin{scope}[x=1.2mm,y=1.2mm]
+    \path[beltDust!78] plot[only marks,mark=*,mark size=.18pt,mark options={draw=none}]
+      coordinates {\astBeltPoints};
+    \path[skyViolet] plot[only marks,mark=*,mark size=.24pt,mark options={draw=none}]
+      coordinates {\astTrojanPoints};
+    \foreach \body/\tone in {Mercury/mercuryOrbit,Venus/venusOrbit,Earth/earthOrbit,Mars/marsOrbit}{
+      \draw[\tone,line width=.34pt] plot coordinates {\csname ast\body Path\endcsname} -- cycle;
+      \fill[\tone] \csname ast\body Point\endcsname circle[radius=.15mm];}
+    \path[sun mark] (0,0) circle[radius=.22mm];
+    \planet{Jupiter}{木星}{jupiterOrbit}{209}{290}{1.62}
+    \planet{Saturn}{土星}{saturnOrbit}{78}{7}{1.10}
+    \planet{Uranus}{天王星}{uranusOrbit}{15}{68}{1.17}
+    \planet{Neptune}{海王星}{neptuneOrbit}{98}{62}{1.035}
+  \end{scope}
+  \begin{scope}[shift={(72,0)},x=19.2mm,y=19.2mm]
+    \planet{Mercury}{水星}{mercuryOrbit}{31}{-63}{1.16}
+    \planet{Venus}{金星}{venusOrbit}{133}{215}{1.27}
+    \planet{Earth}{地球}{earthOrbit}{43}{0}{1.065}
+    \planet{Mars}{火星}{marsOrbit}{93}{66}{1.043}
+    \path[sun mark] (0,0) circle[radius=1.03mm];
+  \end{scope}
+  \fill[beltDust] (-20,-40) circle[radius=.58mm] node[right=1mm,skyInk] {小行星主带};
+  \fill[skyViolet] (2,-40) circle[radius=.58mm] node[right=1mm,skyInk] {木星特洛伊群};
+  \node at (72,-40) {放大 $16$ 倍};
+  \foreach \x/\r/\dau in {-5/6/10,67/9.6/1}{
+    \draw[semithick] (\x-\r,-45)--(\x+\r,-45)
+      (\x-\r,-44)--(\x-\r,-46) (\x+\r,-44)--(\x+\r,-46)
+      node[right=1.2mm,yshift=1mm] {$\dau\,\mathrm{au}$};}
+\end{tikzpicture}

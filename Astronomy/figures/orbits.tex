@@ -1,0 +1,324 @@
+% !TeX root = tikz.tex
+\begin{tikzpicture}
+  \label{orbit-cross}
+  \begin{scope}[scale=3.25]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (\astTychoPlotA);
+    \coordinate (B) at (\astTychoPlotB);
+    \coordinate (P) at (\astTychoPlotP);
+    \fill[earthOrbit!6] (O) -- (105:1) arc(105:171:1) -- cycle;
+    \fill[skyTeal!12] (A) -- (B) -- (P) -- cycle;
+    \draw[orbit,earthOrbit!72] (105:1) arc(105:171:1);
+    \draw[guide] (O)--(P) (A)--(B);
+    \draw[skyGrey!90] (A)--(O)--(B);
+    \draw[motion,skyBlue,shorten >=3.5pt] (A)--(P);
+    \draw[motion,skyTeal,shorten >=3.5pt] (B)--(P);
+    \draw[->,skyGrey] (O)--(.25,0) node[right] {$x$};
+    \draw[->,skyGrey] (O)--(0,.75) node[above] {$y$};
+    \path[sun mark] (O) circle(.042) node[below,skyInk,yshift=-3pt] {$O$};
+    \path[earth mark] (A) circle(.024) node[below left,skyBlue] {$E_1$};
+    \path[earth mark] (B) circle(.024) node[above left,skyTeal,yshift=1.5pt] {$E_2$};
+    \fill[marsOrbit] (P) circle(.031) node[above,marsOrbit,yshift=2pt] {火星 $P$};
+    \node[skyBlue,anchor=east] at (-1.28,.50) {1585};
+    \node[skyTeal,anchor=south] at (-.95,.90) {1587};
+    \node[skyGrey] at (-.65,.485) {$r$};
+  \end{scope}
+  \draw[skyGrey!30] (1.75,-.2)--(1.75,3.45);
+  \begin{scope}[shift={(2.55,.16)}]
+    % 旋转、缩放左图，保持两站视线原有的夹角和长度比。
+    \coordinate (A) at (\astTychoBase,0);
+    \coordinate (B) at (5.72,\astTychoHeight);
+    \coordinate (P) at (0,\astTychoHeight);
+    \coordinate (F) at (\astTychoBase,\astTychoHeight);
+    \fill[skyBlue!9] (A)--(F)--(P)--cycle;
+    \astDirectedAngle{A--P--B}{6.4mm}{\psi}
+    \draw[guide] (A)--(B) node[midway,below right] {$\bm r_2 - \bm r_1$};
+    \draw[motion,skyBlue,shorten >=2.3pt] (A)--(P) node[midway,below left] {$s_1$};
+    \draw[motion,skyTeal,shorten >=2.3pt] (B)--(P) node[pos=.27,above] {$s_2$};
+    \draw[skyRed,thick] (A)--(F) node[pos=.58,right] {$s_1\sin\psi$};
+    \draw[skyRed,motion] (A)--++(0,.82) node[right] {$\bm n_2$};
+    \astRightAngle{P--F--A}
+    \fill[marsOrbit] (P) circle(2pt) node[left,skyInk] {$P$};
+    \path[earth mark] (A) circle(2pt) node[below,skyInk] {$E_1$};
+    \path[earth mark] (B) circle(2pt) node[right,skyInk] {$E_2$};
+    \node at (1.04,.08) {$\psi = \lambda_2 - \lambda_1$};
+  \end{scope}
+  \astPanel{-1.76,-1.03}{a}
+  \astPanel{5.40,-1.03}{b}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{orbit-anomaly}
+  % e=0.52；平均近点角相对拱点分别取正负 0.55 弧度。
+  \begin{scope}[x=3cm,y=2.5625cm]
+    \coordinate (O) at (.52,0);
+    \fill[skyGold!26] (O)--(-56.29966:1) arc(-56.29966:56.29966:1)--cycle;
+    \fill[skyTeal!19] (O)--(159.1107:1) arc(159.1107:200.8893:1)--cycle;
+    \draw[guide] (-1,0)--(.49,0) (.55,0)--(1,0);
+    \draw[orbit] (0,0) circle(1);
+    \foreach \a/\col in {56.29966/skyGold,-56.29966/skyGold,159.1107/skyTeal,200.8893/skyTeal}
+    { \draw[\col,semithick] (O)--(\a:1); \fill[\col] (\a:1) circle[radius=1.7pt]; }
+    \draw[skyTeal,motion] (159.1107:1) arc(159.1107:200.8893:1);
+    \draw[angleGold,motion] (-56.29966:1) arc(-56.29966:56.29966:1);
+    \path[sun mark] (O) circle(3pt) node[above left,skyInk] {$O$};
+    \node[skyTeal!85!black] at (-.62,.115) {$\D A$};
+    \node[skyGold!60!black] at (.78,.155) {$\D A$};
+    \foreach \sg/\name/\offset in {-1/远日点/left,1/近日点/right}{
+      \fill[skyInk] (\sg,0) circle[radius=1.7pt];
+      \node[\offset] at (\sg,0) {\name};
+    }
+  \end{scope}
+  \begin{scope}[xshift=7.5cm]
+    \def\a{2.9}\def\b{2.476}\def\Ecc{68}
+    \coordinate (C) at (0,0);
+    \coordinate (O) at (1.508,0);
+    \coordinate (P) at (2.9,0);
+    \coordinate (Q) at ({\a*cos(\Ecc)},{\b*sin(\Ecc)});
+    \coordinate (U) at (\Ecc:\a);
+    \fill[skyGold!22] (C)--(P) arc(0:\Ecc:\a)--cycle;
+    \fill[skyRed!18] (C)--(U)--(O)--cycle;
+    \fill[orbitFill] (O)--(P) arc[start angle=0,end angle=\Ecc,x radius=\a,y radius=\b]--cycle;
+    \astDirectedAngle{P--C--U}{5.6mm}{\mathcal E}
+    \astDirectedAngle[angle color=angleAlt]{P--O--Q}{5.1mm}{f}
+    \draw[guide] (C) circle(\a);
+    \draw[orbitInk,semithick] (C) ellipse[x radius=\a,y radius=\b];
+    \draw[skyGrey] (-2.9,0)--(P) (C)--(U);
+    \draw[skyRed,thin] (O)--(U);
+    \draw[orbitInk,thick] (O)--(Q);
+    \draw[guide] (U)--(Q)--(Q|-C);
+    \foreach \n/\pos in {C/below left,P/right}
+      \fill (\n) circle(1.5pt) node[\pos] {$\n$};
+    \fill (Q) circle(1.5pt) node[below right,xshift=2pt,yshift=-5pt] {$Q$};
+    \path[sun mark] (O) circle(3pt) node[below right,skyInk] {$O$};
+    \fill[skyRed] (U) circle(1.8pt) node[above right] {$Q'$};
+    \draw[<->,skyGrey] (0,-.65)--(1.508,-.65) node[midway,below] {$ae$};
+    \draw[guide] (0,-.08)--(0,-.76) (1.508,-.08)--(1.508,-.76);
+    \path[orbit name={skyGrey}{辅助圆}] (142:{\a+.14}) arc (142:108:{\a+.14});
+    \path[orbit name={orbitInk}{椭圆轨道}]
+      (214:{\a-.18} and {\b-.18}) arc (214:256:{\a-.18} and {\b-.18});
+  \end{scope}
+  \astPanel{0,-3.45}{a}
+  \astPanel{7.5,-3.45}{b}
+\end{tikzpicture}
+
+\begin{tikzpicture}[
+  venus line/.style={draw=sightInk,densely dashed,line width=.6pt},
+  label A/.style={below=5pt,xshift=-3pt},label B/.style={above right=3pt},
+  label C/.style={above=5pt},label D/.style={above left=3pt}]
+  \label{orbit-venus}
+  \begin{scope}[x=4.05cm,y=4.05cm]
+    \coordinate (E) at (1,0);
+    \coordinate (O) at (0,0);
+    \draw[orbit,venusOrbit] (-\astVenusQ,0) arc (180:0:\astVenusQ);
+    \draw[guide] (O)--(E);
+    \foreach \id/\lon/\dist/\cs/\pct in \astVenusPhases{
+      \coordinate (\id) at (\lon:\astVenusQ);
+      \draw[venus line,draw=lightInk] (O)--(\id);
+      \draw[venus line] (\id)--(E);
+    }
+    \astAngle{O--C--E}{7mm}{\alpha}
+    \astAngle[angle color=angleAlt,pic text options={text=angleAlt,text opacity=1,xshift=-8pt,yshift=4.5pt}]
+        {E--O--C}{6.8mm}{\ell}
+    \astRightAngle[3.8mm]{O--B--E}
+    % 俯视时每个球都只有朝向太阳的半球明亮。
+    \foreach \id/\lon/\dist/\cs/\pct in \astVenusPhases{
+      \begin{scope}[shift={(\id)},rotate=\lon]
+        \fill[venusNight] (0,0) circle (.052);
+        \fill[venusFace] (0,.052) arc (90:270:.052) -- cycle;
+        \draw[draw=venusOrbit,line width=.6pt] (0,0) circle (.052);
+      \end{scope}
+      \node[label \id] at (\id) {\id};
+    }
+    \path[sun mark] (O) circle(.061) node[below=7pt,skyInk] {$O$};
+    \litEarth{E}{.052}{180}
+    \node[below=5pt] at (E) {$E$};
+  \end{scope}
+  \begin{scope}[shift={(5.02,1.55)}]
+    \fill[sky field] (0,-2.04) rectangle (7.58,2.04);
+    \draw[sunFace,motion] (2.67,1.61)--(4.91,1.61)
+      node[midway,above,inner sep=1pt] {向日方向};
+    % 各格取同一球面投影的整圆，按 1/s 统一角尺度。
+    \foreach \id/\lon/\dist/\cs/\pct [count=\i from 0] in \astVenusPhases{
+      \pgfmathsetmacro{\x}{{1.42,3.78,5.46,6.82}[\i]}
+      \pgfmathsetmacro{\rad}{.484/\dist}
+      \begin{scope}[shift={(\x,.15)}]
+        \begin{scope}
+          \clip (0,0) circle ({1.05*\rad});
+          \node[inner sep=0pt] at ({1.25*(3-2*\i)*\rad},0)
+            {\includegraphics[width=\fpeval{10*\rad}cm]{../generated/venus.pdf}};
+        \end{scope}
+        \draw[skyMotion!65!nightSky,thin] (-\rad,-1.24)--(\rad,-1.24)
+          (-\rad,-1.18)--(-\rad,-1.30) (\rad,-1.18)--(\rad,-1.30);
+        \node[white] at (0,-1.54) {\id};
+        \node[skyMotion] at (0,-1.94) {$\pct\%$};
+      \end{scope}
+    }
+  \end{scope}
+  \astPanelTitle{.56,-1.00}{a}{轨道面俯视图}
+  \astPanelTitle{8.81,-1.00}{b}{同一角尺度下的金星}
+\end{tikzpicture}
+
+\input{optics.tex}
+\input{planets.tex}
+
+\begin{tikzpicture}
+  \label{orbit-transit}
+  \def\Dsun{8.95}
+  \def\solarR{2.02}
+  \def\venusR{.15}
+  \def\halfB{.396}
+  \def\chordA{.51}
+  \def\discX{12.30}
+  % V 为两测站视线的交点。两图中 V_A、V_B 的高度相同。
+  \pgfmathsetmacro{\Dvenus}{4*\Dsun/9}
+  \pgfmathsetmacro{\chordB}{\chordA+2*\halfB*(\Dsun/\Dvenus-1)}
+  \pgfmathsetmacro{\contactR}{\solarR-\venusR}
+  \coordinate (A) at (0,\halfB);
+  \coordinate (B) at (0,-\halfB);
+  \coordinate (O) at (\Dsun,0);
+  \coordinate (VA) at (\Dsun,\chordA);
+  \coordinate (VB) at (\Dsun,\chordB);
+  \coordinate (V) at ($(A)!4/9!(VA)$);
+  \coordinate (E) at ({-sqrt(1.1^2-\halfB^2)},0);
+  \begin{scope}
+    \clip (-.86,-2.15) rectangle ({\Dsun+.62},2.15);
+    \path[earth disk] (E) circle(1.1);
+    \path[sun disk,fill=sunFace!30] (O) circle(\solarR);
+  \end{scope}
+  \node[earthRim] at (-.27,1.19) {地球};
+  \node[angleGold] at (8.14,-.84) {太阳};
+  \draw[skyGrey,thin] (\Dsun,-\solarR)--(\Dsun,\solarR);
+  \draw[guide] (A)--(O)--(B);
+  \draw[skyInk,semithick] (A)--(B)
+    node[midway,left=1pt,skyInk] {$B_\perp$};
+  % 日面以内只画视线的延长部分。
+  \foreach \station/\tone in {A/skyBlue,B/skyTeal}{
+    \draw[\tone,line width=.88pt,densely dashed] (\station)--(V\station);
+    \begin{scope}
+      \pgfseteorule\clip (-.1,-1) rectangle (9.2,2) (O) circle(\solarR);
+      \draw[\tone,line width=.92pt] (\station)--(V\station);
+    \end{scope}}
+  \astSmallAngle{A--V--B}{16mm}{1.99,.87}{above}{\delta_\venus}
+  \astSmallAngle[angleAlt]{A--O--B}{26.5mm}{5.88,-.55}{below}{\delta_\sun}
+  \foreach \station/\tone/\pos in {A/skyBlue/above right,B/skyTeal/below right}{
+    \filldraw[draw=white,fill=\tone,text=\tone,inner sep=2pt]
+      (\station) circle(2.1pt) node[\pos] {$\station$}
+      (V\station) circle(2.1pt) node[right] {$V_\station$};}
+  % 截面内亮半球朝向日心，(b) 从地球看到的是背光面的剪影。
+  \pgfmathanglebetweenpoints{\pgfpointanchor{V}{center}}{\pgfpointanchor{O}{center}}
+  \edef\sunDir{\pgfmathresult}
+  \begin{scope}[shift={(V)},rotate=\sunDir]
+    \fill[venusNight] (0,0) circle(\venusR);
+    \fill[venusFace] (0,\venusR) arc(90:-90:\venusR) -- cycle;
+    \draw[draw=venusOrbit,line width=.6pt] (0,0) circle(\venusR);
+  \end{scope}
+  \node[above=4.5pt] at (V) {金星 $V$};
+  \fill[skyInk] (O) circle(1.85pt) node[below right] {$O$};
+  \draw[guide] (0,-.53)--(0,-2.29) ($(V)+(0,-\venusR)$)--(\Dvenus,-1.36) (\Dsun,-\solarR)--(\Dsun,-2.29);
+  \draw[<->,skyGrey] (0,-1.30)--(\Dvenus,-1.30) node[midway,above] {$d_\venus$};
+  \draw[<->,skyGrey] (0,-2.23)--(\Dsun,-2.23) node[midway,above] {$d_\sun$};
+  \begin{scope}[xshift=\discX cm]
+    \path[sun disk,fill=sunFace!30] (0,0) circle(\solarR);
+    \draw[sunRim,dashed,thin] (0,0) circle(\contactR);
+    \foreach \station/\h/\col in {A/\chordA/skyBlue,B/\chordB/skyTeal}{
+      \pgfmathsetmacro{\halfChord}{sqrt(\contactR^2-\h^2)}
+      \draw[\col,line width=.92pt] (-\halfChord,\h)--(\halfChord,\h);
+      \node[\col,below=1pt,inner sep=2pt] at ({-.55*\halfChord},\h) {$\station$ 站};
+      \draw[motion,\col] ({.35*\halfChord},\h)--({.75*\halfChord},\h);
+      \foreach \s in {-1,1} \fill[venusNight] ({\s*\halfChord},\h) circle(\venusR);}
+    \draw[sightInk,<->,semithick,shorten <=.55pt,shorten >=.55pt] (0,\chordA)--(0,\chordB)
+      node[midway,right] {$\delta_\relative$};
+    \draw[skyBlue,{Stealth[length=1.25mm]}-{Stealth[length=1.25mm]}]
+      (0,0)--(0,\chordA) node[midway,right] {$b_A$};
+    \draw[angleGold,->,semithick] (0,0)--(-36:\contactR) node[midway,above right] {$\rho$};
+    \fill[skyInk] (0,0) circle(1.85pt) node[below left] {$O$};
+  \end{scope}
+  \astPanel{4.5,-2.72}{a}
+  \astPanel{\discX,-2.72}{b}
+\end{tikzpicture}
+
+% 日地、日木距离取同一比例尺。天体半径和木卫一轨道仅示意。
+\begin{tikzpicture}
+  \label{orbit-io}
+  % 与正文相应，地球经 B 远离木星，经 D 接近木星。
+  \colorlet{ioA}{skyInk}
+  \colorlet{ioB}{recedeInk}
+  \colorlet{ioC}{skyGrey}
+  \colorlet{ioD}{approachInk}
+  \begin{scope}[scale=1.06]
+    \coordinate (J) at (\astJupiterCircle,0);
+    \def\sunR{.335}
+    \def\jupR{.25}
+    \def\ioR{1.48}
+    \shade[left color=ioB!10,right color=white] (0,1)--(J)--(1,0) arc(0:90:1)--cycle;
+    \shade[left color=ioD!10,right color=white] (0,-1)--(J)--(1,0) arc(0:-90:1)--cycle;
+    \draw[orbit,earthOrbit!78] (0,0) circle(1);
+    \draw[guide] (-1,0)--(J);
+    \draw[ioB,motion] (24:1) arc(24:62:1);
+    \draw[ioD,motion] (204:1) arc(204:242:1);
+    \draw[ioB,thick] (0,1)--(J) node[pos=.52,sloped,above] {$d_B$};
+    \draw[ioD,thick] (0,-1)--(J) node[pos=.52,sloped,below] {$d_D$};
+    \astSolarDisk{0,0}{\sunR}
+    \node[below=10pt,angleGold] at (0,0) {太阳};
+    \foreach \a/\j/\pos in {0/A/above right,90/B/above,180/C/left,270/D/below}{
+      \coordinate (\j) at (\a:1);
+      \litEarth{\j}{.116}{\a+180}
+      \draw[io\j,line width=.75pt] (\j) circle(.116);
+      \node[\pos=4pt,io\j] at (\j) {$\j$};}
+    \draw[guide] (-1,-.16)--(-1,-2.3) (1,-.16)--(1,-1.62) (J) ++(0,-.29)--++(0,-2.01);
+    \draw[<->,skyGrey] (1,-1.55)--(\astJupiterCircle,-1.55) node[midway,above] {$d_A$};
+    \draw[<->,skyGrey] (-1,-2.16)--(\astJupiterCircle,-2.16) node[midway,above] {$d_C$};
+    \begin{scope}[shift={(J)}]
+      % 太阳与木星的外公切线与木卫一轨道相交于出食点。
+      \pgfmathsetmacro{\tilt}{asin((\sunR-\jupR)/\astJupiterCircle)}
+      \pgfmathsetmacro{\exitAngle}{asin(\jupR/\ioR)-\tilt}
+      % 截取本影靠近木星的一段，上边缘为 x sin(tilt) + y cos(tilt) = R_J。
+      \def\shadowEnd{2.3}
+      \pgfmathsetmacro{\shadowR}{(\jupR-\shadowEnd*sin(\tilt))/cos(\tilt)}
+      \shade[left color=castShadow,middle color=castShadow,right color=castShadow!16]
+        (90-\tilt:\jupR)--(\shadowEnd,\shadowR)--(\shadowEnd,-\shadowR)--(\tilt-90:\jupR)--cycle;
+      \draw[castShadow!70,thin] (90-\tilt:\jupR)--(\shadowEnd,\shadowR)
+        (\tilt-90:\jupR)--(\shadowEnd,-\shadowR);
+      \node[white,font=\footnotesize] at (.81,0) {本影};
+      \begin{scope}[scale=\jupR]
+        \clip (0,0) circle(1);
+        \fill[jupiterFace] (-1,-1) rectangle (1,1);
+        \foreach \y/\w/\tone in {-.94/.26/84,-.56/.08/53,-.4/.2/90,-.08/.06/55,
+                                   .17/.19/95,.43/.1/60,.65/.34/74}
+          \fill[jovianBelt!\tone!jupiterFace]
+            (-1,\y) .. controls +(.65,-.08) and +(-.65,-.08) .. (1,\y)
+            -- ++(0,\w) .. controls +(-.65,-.08) and +(.65,-.08) .. ++(-2,0) -- cycle;
+        \shade[left color=jupiterOrbit,right color=skyInk,opacity=.24] (-1,-1) rectangle (1,1);
+        \fill[nightSky,opacity=.87] (0,-1) rectangle (1,1);
+      \end{scope}
+      \draw[draw=jupiterOrbit,line width=.6pt] (0,0) circle(\jupR);
+      \node[above=8pt,jupiterOrbit] at (0,0) {木星};
+      \draw[orbit] (-64:\ioR) arc(-64:-\exitAngle:\ioR)
+        (\exitAngle:\ioR) arc(\exitAngle:64:\ioR);
+      \draw[white,densely dashed,thin] (-\exitAngle:\ioR) arc(-\exitAngle:\exitAngle:\ioR);
+      \draw[orbitInk,motion] (18:\ioR) arc(18:46:\ioR);
+      \begin{scope}[shift={(\exitAngle:\ioR)}]
+        \fill[nightSky] (0,0) circle(.10);
+        \fill[moonFace] (0,0)--(90:.10) arc(90:180-\tilt:.10)--cycle;
+        \draw[moon outline] (0,0) circle(.10) node[above right=3pt,skyInk] {木卫一出食};
+      \end{scope}
+    \end{scope}
+  \end{scope}
+  \begin{scope}[shift={(9.35,-2.02)},x=5.51cm,y=1.65cm]
+    \draw[->] (0,0)--(1.10,0) node[right] {$t/S_\jupiter$};
+    \draw[->] (0,0)--(0,2.33) node[above right] {$(d - d_A)/a_\earth$};
+    \foreach \v in {0,1,2}{
+      \draw (0,\v)--(-.015,\v) node[left] {$\v$};}
+    \foreach \x/\txt in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}
+      \draw (\x,0)--++(0,-.046) node[below] {$\txt$};
+    \draw[guide] (0,2)--(.5,2)--(.5,0);
+    \draw[sightInk,very thick] plot coordinates {\astIoDelay};
+    \foreach \x/\y/\j/\pos in {0/0/A/above right,.25/\astIoQuarter/B/left,
+        .75/\astIoQuarter/D/right,1/0/A/above left}{
+      \filldraw[draw=white,fill=io\j] (\x,\y) circle(2.3pt);
+      \node[io\j,\pos=1pt,yshift=3pt] at (\x,\y) {$\j$};}
+    \filldraw[draw=ioC,fill=white,thick] (.5,2) circle(2.3pt) node[ioC,above=4pt] {$C$};
+  \end{scope}
+  \astPanelTitle{3.25,-2.96}{a}{地球到木星的距离}
+  \astPanelTitle{12.1,-2.96}{b}{以冲为起点的光程差}
+\end{tikzpicture}

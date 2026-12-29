@@ -1,0 +1,380 @@
+% !TeX root = ../AST.tex
+\section{球对称引力场及其天文检验}\label{sec:spherical}
+
+在\ssecref{subsec:gravity-tidal}中，水星每绕日一周便积累约 $0.10''$ 的近日点进动残差。这个角度是从多年的水星位置中推得的。它比较了两种周期。一种由水星连续两次最接近太阳的时刻确定，另一种由日心方向转过一周所需的时间确定。在平方反比力场中两者相同。在太阳附近的时空中，可以分别计算这两种周期，再与残差比较。
+
+\subsection{Schwarzschild 外部解}\label{subsec:schwarzschild}
+
+\paragraph{用钟和圆周规定坐标}
+先忽略太阳的自转、扁率和其他天体的引力。选定以太阳为中心的一族球面，沿每个球面的大圆铺设短尺，测得周长 $C$，用 $r = C/(2\pi)$ 标记这个球面。球面的面积为 $4\pi r^2$，故称 $r$ 为面积半径（areal radius）。若沿径向排列短尺，两个相邻球面的间距还要实测，写为 $\e^{\lambda(r)}\d r$。
+
+将很远处的静止钟校准为坐标钟。设在半径 $r$ 处静止的钟每经过坐标时间 $\d t$ 走过 $\d\tau = \e^{\nu(r)}\d t$。静态性允许选择与静止观测者的世界线正交的等时面，消去时间与空间的交叉项。球对称性又使角向部分正比于单位球面度规。取 $x^0 = ct$，于是
+\begin{equation}
+    \d s^2 = -\e^{2\nu}(\d x^0)^2 + \e^{2\lambda}\d r^2
+              + r^2\d\Omega^2,\qquad
+    \d\Omega^2 = \d\theta^2 + \sin^2\theta\d\varphi^2 .
+    \label{eq:sph-static}
+\end{equation}
+这里只在静止钟能够存在的区域采用这组坐标。下文取宇宙学常量 $\Lambda = 0$，并用撇号表示对 $r$ 求导。
+
+\paragraph{由联络求曲率}
+以径向自由落体所需的 $\Gamma^r{}_{00}$ 为例，由式\eqref{eq:gr-connection}，
+\[
+    \Gamma^r{}_{00}
+    = -\frac12 g^{rr}\p_r g_{00}
+    = \frac12\e^{-2\lambda}\p_r\e^{2\nu}
+    = \e^{2\nu-2\lambda}\nu'.
+\]
+除下标交换外，其余非零分量为
+\begin{align*}
+    \Gamma^0{}_{0r} &= \nu',&
+    \Gamma^r{}_{rr} &= \lambda',&
+    \Gamma^r{}_{\theta\theta} &= -r\e^{-2\lambda},\\
+    \Gamma^\theta{}_{r\theta} &= 1/r,&
+    \Gamma^\varphi{}_{r\varphi} &= 1/r,&
+    \Gamma^r{}_{\varphi\varphi} &= -r\e^{-2\lambda}\sin^2\theta,\\
+    \Gamma^\theta{}_{\varphi\varphi} &= -\sin\theta\cos\theta,&
+    \Gamma^\varphi{}_{\theta\varphi} &= \cot\theta .
+\end{align*}
+按照式\eqref{eq:gr-riemann}缩并。$R_{00}$ 中没有时间导数，联络的迹为 $\Gamma^\alpha{}_{\alpha r} = \nu' + \lambda' + 2/r$，而最后一项中只有 $(\alpha,\beta) = (0,r),(r,0)$ 有贡献。故
+\begin{align*}
+    R_{00} &= \p_r\Gamma^r{}_{00}
+       + \Gamma^\alpha{}_{\alpha r}\Gamma^r{}_{00}
+       - \Gamma^\alpha{}_{0\beta}\Gamma^\beta{}_{0\alpha}\\
+    &= \e^{2\nu-2\lambda}
+       \left[\nu'' + 2(\nu' - \lambda')\nu'
+       + (\nu' + \lambda' + 2/r)\nu' - 2\nu'^2\right].
+\end{align*}
+记 $B = \nu'' + \nu'^2 - \nu'\lambda'$。径向分量中前两项为 $\lambda'' - (\nu' + \lambda' + 2/r)'$，后两项为 $\lambda'(\nu' + \lambda' + 2/r) - \nu'^2 - \lambda'^2 - 2/r^2$。角向分量中 $-\p_\theta\cot\theta - \cot^2\theta = 1$。整理得
+\begin{subequations}\label{eq:sph-ricci}
+\begin{align}
+    R_{00} &= \e^{2\nu-2\lambda}(B + 2\nu'/r),\\
+    R_{rr} &= -B + 2\lambda'/r,\\
+    R_{\theta\theta} &= 1 - \e^{-2\lambda}[1 + r(\nu' - \lambda')],\\
+    R_{\varphi\varphi} &= R_{\theta\theta}\sin^2\theta .
+\end{align}
+\end{subequations}
+
+\paragraph{真空方程的两个积分常量}
+在太阳表面以外忽略稀薄物质，由式\eqref{eq:gr-tracerev}得 $R_{\mu\nu} = 0$。先消去二阶导数，
+\[
+    \e^{2\lambda-2\nu}R_{00} + R_{rr} = \frac{2}{r}(\nu' + \lambda') = 0 .
+\]
+故 $\nu + \lambda$ 为常量。要求时空在远处趋于平直，时间和径向坐标分别趋于远处钟和尺的读数，则两函数均趋于零，故 $\lambda = -\nu$。令 $F = \e^{2\nu} = \e^{-2\lambda}$，角向方程成为
+\[
+    0 = 1 - F - 2rF\nu' = 1 - (rF)',\qquad
+    F = 1 + \frac{C_1}{r}.
+\]
+此解满足 $F'' + 2F'/r = 0$，代回即可验证 $R_{00} = 0$。远处的慢速运动给出 Newton 势 $\Phi = -GM/r$，式\eqref{eq:gr-newton}要求 $F \simeq 1 + 2\Phi/c^2$，故 $C_1 = -2GM/c^2$。记引力半径 $r_\gravRadius = GM/c^2$，便得到 \textbf{Schwarzschild 度规}
+\begin{equation}
+    \d s^2 = -F c^2\d t^2 + \frac{\d r^2}{F} + r^2\d\Omega^2,
+    \qquad F(r) = 1 - \frac{2r_\gravRadius}{r}.
+    \label{eq:sph-schwarzschild}
+\end{equation}
+太阳的 Schwarzschild 半径 $2r_\gravRadius$ 约为 $\qty{2.95}{km}$，远在日面以内。太阳的真空解只适用于日面以外，向内延伸时必须改用含物质的场方程。
+
+\paragraph{真空中的潮汐力}
+设在半径 $r$ 处静止的观测者刚刚释放一小团质点。其正交标架的四个基矢依次为
+\[
+    F^{-1/2}\p_0,\qquad F^{1/2}\p_r,\qquad
+    r^{-1}\p_\theta,\qquad (r\sin\theta)^{-1}\p_\varphi .
+\]
+用带帽指标表示标架分量。由联络算得 $R^r{}_{0r0} = FF''/2$，降低首指标并投影后，两个时间基矢和两个径向基矢带来的因子恰好抵消。记 $q = r_\gravRadius/r^3$，独立的非零分量可写成
+\begin{align*}
+ R_{\hat0\hat r\hat0\hat r} &= F''/2 = -2q, &
+ R_{\hat\theta\hat\varphi\hat\theta\hat\varphi} &= (1 - F)/r^2 = 2q,\\
+ R_{\hat0\hat A\hat0\hat A} &= F'/(2r) = q, &
+ R_{\hat r\hat A\hat r\hat A} &= -F'/(2r) = -q .
+\end{align*}
+这里 $A$ 分别取 $\theta,\varphi$，不求和。由式\eqref{eq:gr-tidal}，径向单位间距的相对加速度为 $2c^2q$，两个横向各为 $-c^2q$。三个方向的和为零，与\ssecref{subsec:gravity-tidal}的潮汐场相符。每个独立分量因两对指标各自的反对称性出现四次，缩并得到 Kretschmann 标量
+\begin{equation}
+    R_{\alpha\beta\gamma\delta}R^{\alpha\beta\gamma\delta}
+    = 4(4 + 4 + 2 + 2)q^2 = \frac{48r_\gravRadius^2}{r^6}.
+    \label{eq:sph-kretschmann}
+\end{equation}
+
+\paragraph{用向内传播的光信号标记时间}
+设一颗球对称恒星持续坍缩，表面半径变得足够小，使真空区能延伸到 $r = 2r_\gravRadius$。从表面向外发射的光还能够到达远处吗？在那里 $g_{rr}$ 发散，式\eqref{eq:sph-kretschmann}却有限。可以改用径向入射光为事件标记时间。由式\eqref{eq:sph-schwarzschild}，外部的径向入射光满足 $c\d t = -\d r/F$，同一入射波面上 $v = ct + r_*$ 为常量，其中
+\[
+    r_* = \int\frac{\d r}{F}
+        = r + 2r_\gravRadius\ln\Bigabs{\frac{r}{2r_\gravRadius} - 1}.
+\]
+改用 $v$（量纲为长度）后，两个含 $1/F$ 的项相消，得到入射 Eddington–Finkelstein 坐标中的度规
+\begin{equation}
+    \d s^2 = -F\d v^2 + 2\d v\d r + r^2\d\Omega^2 .
+    \label{eq:sph-ef}
+\end{equation}
+在 $F = 0$ 处，$(v,r)$ 子矩阵的行列式仍为 $-1$，可用新坐标将真空解光滑延拓到 $F < 0$ 的一侧。令 $\d s^2 = \d\Omega^2 = 0$，得到两族径向光线。一族满足 $\d v = 0$，未来方向为 $r$ 减小的方向。另一族满足 $\d r/\nd v = F/2$，在外部可以增大 $r$，恰在边界上保持 $r$ 不变，在内部也只能减小 $r$。如\figref{fig:sph-cones}，用 $v - r$ 作纵坐标时，后一族的斜率为 $2/F - 1$，在视界处光线变成竖直线。
+
+光线若偏离径向，或改用有质量的粒子传递信号，只会更难逃出。对 $\d v > 0$ 的未来方向，由 $\d s^2 \le 0$ 得
+\[
+    \dv{r}{v} \le \frac{F}{2} - \frac{r^2}{2}
+       \left[\left(\dv{\theta}{v}\right)^2 +
+         \sin^2\theta\left(\dv{\varphi}{v}\right)^2\right]
+       \le \frac{F}{2}.
+\]
+在渐近平直的时空中，无法向未来的无穷远处发送光信号的区域称为\textbf{黑洞}（black hole），其边界称为\textbf{事件视界}（event horizon）。在上述 Schwarzschild 真空解的入射延拓中，视界位于 $r = 2r_\gravRadius$。$r = 0$ 处则由式\eqref{eq:sph-kretschmann}可知曲率本身发散。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.93\linewidth]{sph-cones}
+    \caption[径向光信号在视界附近的传播]{径向光信号在视界附近的传播。为使两族光线都朝图的上方传播，纵坐标取 $v - r$。(a) 在三个位置各向内、向外发出一个光脉冲，着色区为局部光锥的未来部分。(b) 从同样的位置追踪径向光线。灰线为向内的一族，蓝线为从外部向外发出的光线，红线为从内部向外发出的光线。}
+    \label{fig:sph-cones}
+\end{figure}
+
+\subsection{行星轨道与光的传播}\label{subsec:gr-tests}
+
+\paragraph{径向运动与有效势}
+球对称性允许把轨道面取为 $\theta = \pi/2$。对有质量的粒子取参数 $\sigma = c\tau$，对光线取量纲为长度的仿射参数 $\sigma$。以下用点表示对 $\sigma$ 求导。设 $\delta = 1$ 表示前者，$\delta = 0$ 表示后者。度规不含 $x^0$ 和 $\varphi$，由式\eqref{eq:gr-killing}有两个常量
+\[
+    \mathcal E = F\dot x^0,\qquad \ell = r^2\dot\varphi .
+\]
+对于粒子，$c^2\mathcal E$ 和 $c\ell$ 分别是单位静质量的总能量和角动量。对于光线，两个常量均与仿射参数的尺度有关，其比值保持不变。将它们代入四维切矢的模方，
+\[
+    -\delta = -\frac{\mathcal E^2}{F} + \frac{\dot r^2}{F} + \frac{\ell^2}{r^2},
+\]
+便得到径向方程和有效势（effective potential）
+\begin{equation}
+    \dot r^2 + V_\delta(r) = \mathcal E^2,\qquad
+    V_\delta(r) = \left(1 - \frac{2r_\gravRadius}{r}\right)
+                       \left(\delta + \frac{\ell^2}{r^2}\right).
+    \label{eq:sph-effective}
+\end{equation}
+研究圆轨道时，不能在 $\dot r$ 恒为零的轨道上直接对上式求导再约去 $\dot r$。可从径向测地线方程出发，代入 $\Gamma^r{}_{00} = FF'/2$、$\Gamma^r{}_{rr} = -F'/(2F)$、$\Gamma^r{}_{\varphi\varphi} = -rF$，再用模方条件消去 $\mathcal E^2 - \dot r^2$，得
+\[
+    \ddot r = -\frac{F'}{2F}(\mathcal E^2 - \dot r^2)
+         + \frac{F\ell^2}{r^3}
+       = -\frac12 V_\delta'(r) .
+\]
+故圆轨道还须满足 $V_\delta' = 0$。对于 $\ell \ne 0$ 的非圆轨道，令 $u = 1/r$。沿用第二章消去时间的办法，$\dot r = -\ell\d u/\nd\varphi$，从而
+\[
+    \left(\dv{u}{\varphi}\right)^2 =
+    \frac{\mathcal E^2 - \delta}{\ell^2}
+       + \frac{2\delta r_\gravRadius}{\ell^2}u - u^2 + 2r_\gravRadius u^3 .
+\]
+对 $\varphi$ 求导，约去 $2\d u/\nd\varphi$，在孤立的转向点取连续极限，得
+\begin{equation}
+    \dv[2]{u}{\varphi} + u = \frac{\delta r_\gravRadius}{\ell^2} + 3r_\gravRadius u^2 .
+    \label{eq:sph-binet}
+\end{equation}
+
+\paragraph{两次近日点之间的方位角}
+取 $\delta = 1$。在最低阶 $p = \ell^2/r_\gravRadius = a(1 - e^2)$ 是轨道半通径。若 $r_\gravRadius/p \ll 1$，先略去末项，选一个近日点为 $\varphi = 0$，得 $u_0 = (1 + e\cos\varphi)/p$。再把 $u_0$ 代入末项，令 $u = u_0 + u_1$，保留相对量级为 $r_\gravRadius/p$ 的修正，
+\[
+    \dv[2]{u_1}{\varphi} + u_1
+    = \frac{3r_\gravRadius}{p^2}\left(1 + \frac{e^2}{2}
+        + 2e\cos\varphi + \frac{e^2}{2}\cos 2\varphi\right).
+\]
+常量和二倍角项只引起有界改动。一次谐波与左端自由振荡同频。利用
+\[
+    \left(\dd[2]{\varphi} + 1\right)(\varphi\sin\varphi) = 2\cos\varphi,
+\]
+可知这一项给出 $3er_\gravRadius\varphi\sin\varphi/p^2$。令 $\eta = 3r_\gravRadius/p$，在 $\abs{\eta\varphi}\ll 1$ 的范围内，
+\[
+    \frac{e}{p}(\cos\varphi + \eta\varphi\sin\varphi)
+       \simeq \frac{e}{p}\cos[(1 - \eta)\varphi].
+\]
+如\figref{fig:sph-advance}，右边的相位每增加 $2\pi$，行星便回到下一近日点。连续两次近日点之间的方位角超过一周的部分为
+\begin{equation}
+    \D\varpi \simeq \frac{2\pi}{1 - \eta} - 2\pi
+        \simeq \frac{6\pi GM}{a(1 - e^2)c^2}.
+    \label{eq:sph-precession}
+\end{equation}
+对于严格的圆轨道，没有唯一的近日点可供标记，须改为比较小径向振动与绕行的频率。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{sph-advance}
+    \caption[近日点进动与轨道形状]{两次近日点的相对方位。(a) $P_0$ 和 $P_1$ 是相邻的近日点，虚线为闭合的参考椭圆。(b) 用同一方位角比较两条曲线的日心距离。为使差异可见，两图均取 $e = 0.36$，用 $\cos(0.9\varphi)$ 演示相位的滞后。}
+    \label{fig:sph-advance}
+\end{figure}
+
+\begin{example}{水星近日点的世纪进动}{sph-mercury}
+取水星半长轴 $a = \astMercuryAxis\,\auUnit$、偏心率 $e = \astMercuryEcc$，$\mu_\sun = GM_\sun = \qty{1.3271244e20}{m^3/s^2}$。求太阳球对称引力场使水星近日点在 $\num{36525}$ 日内转过的角度。
+\begin{solution}
+由 $1\,\auUnit = \qty{\astRefAU}{m}$，有 $p = \qty{\astMercuryP e10}{m}$，$r_\gravRadius = \qty{\astMercuryRg}{m}$。每个径向周期的进动为
+\[
+    \D\varpi \simeq \frac{6\pi\times \astMercuryRg}{\astMercuryP\times 10^{10}}
+      \simeq \qty{\astMercuryRad}{rad} \simeq \astMercuryArc'' .
+\]
+进动已是一阶小量，因此周期只需用零阶的 $T = 2\pi\sqrt{a^3/\mu_\sun} \simeq \qty{\astMercuryPeriod}{\day}$。一个世纪有约 $\astMercuryCycles$ 个周期，累积进动为 $\astMercuryAdvance''$，方向沿水星公转方向。
+\end{solution}
+\end{example}
+
+例中用现代轨道要素复算。%
+\footnote{取自 JPL 的\href{https://ssd.jpl.nasa.gov/planets/approx_pos.html}{行星近似轨道要素表}（表 1，J2000.0）和\href{https://ssd.jpl.nasa.gov/astro_par.html}{天体动力学常量表}。}
+这就是\ssecref{subsec:gravity-tidal}中约 $43''$ 的残差所需的量级。模型中太阳静止，方位角相对于远处不转动的方向量取。直接测得的地心水星位置还受到其他行星、太阳扁率、地球运动和参考系变化的影响。
+
+\paragraph{日食时的星像偏移}
+日全食时，日面附近的亮星可以在底片上留下星像。等太阳移到另一片天区，再拍摄同一群恒星。用远离太阳的星像校准两张底片的方向和比例尺，便可比较其余恒星相对于日心的角距离。光线经过太阳附近时向内弯曲，地面观测者沿入射方向反向延长，所见星像便向远离日心的方向偏移（\figref{fig:sph-light}\,(a)）。1919 年 5 月 29 日的日全食观测采用了这种办法。底片的热变形和焦距的改变也可能使整片星像向外移动，因此不同仪器的定标是这项检验的重要环节。%
+\footnote{参见 \href{https://doi.org/10.1098/rsta.1920.0009}{F. W. Dyson、A. S. Eddington 和 C. Davidson 的日食观测报告}。}
+
+设星和观测者均远离太阳。以未偏折的直线为基准，令日心到这条直线的垂距为 $b$，称为碰撞参数（impact parameter）。在无穷远处由平直空间中的角动量关系得 $b = \abs{\ell}/\mathcal E$。沿入射渐近线取 $\varphi = 0$，直线路径为 $r\sin\varphi = b$。令 $\delta = 0$，在式\eqref{eq:sph-binet}右端代入 $u_0 = \sin\varphi/b$，得
+\[
+    \dv[2]{u_1}{\varphi} + u_1 =
+        \frac{3r_\gravRadius}{2b^2}(1 - \cos 2\varphi).
+\]
+常量特解与二倍角特解之和为 $r_\gravRadius(3 + \cos 2\varphi)/(2b^2)$。为保持入射方向和 $b$ 不变，要求 $u_1(0) = u_1'(0) = 0$，故须再加上 $-2r_\gravRadius\cos\varphi/b^2$。出射渐近线处 $u = 0$，写 $\varphi = \pi + \alpha$，保留一阶项，
+\begin{equation}
+    0 \simeq -\frac{\alpha}{b} + \frac{4r_\gravRadius}{b^2},
+    \qquad \alpha \simeq \frac{4GM}{bc^2}.
+    \label{eq:sph-bend}
+\end{equation}
+掠过日缘时，取 $b \simeq R_\sun = \qty{6.957e8}{m}$ 得 $\alpha \simeq 1.75''$。实际底片上的星不在日缘。记星到日心的角距离为 $\vartheta$，太阳的角半径为 $\vartheta_\sun$。小角度下 $b/R_\sun \simeq \vartheta/\vartheta_\sun$。若已校正底片的平移与旋转，只留下比例尺的相对误差 $k$，则径向偏移为
+\[
+    \D\vartheta \simeq
+       \alpha_\sun\frac{\vartheta_\sun}{\vartheta} + k\vartheta .
+\]
+把星到日心的角距离加倍，引力偏折减半，比例尺误差却加倍。用不同角距离处的多颗星，才能同时拟合日缘偏折 $\alpha_\sun$ 和 $k$。若星都在同一圆环上，两种效应便无法分开。
+
+1919 年，Sobral 的四英寸镜和 Príncipe 的照相镜分别给出日缘偏折 $1.98''$ 和 $1.61''$。Sobral 的另一架照相镜出现失焦，按不同的比例尺处理办法，结果分别约为 $0.93''$ 和 $1.52''$。这组底片的权重因而成为争议的焦点。%
+\footnote{各组底片的结果及定标问题见 \href{https://doi.org/10.1016/j.shpsb.2008.08.003}{B. Almassi 对 1919 年观测的史料研究}。}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.95\linewidth]{sph-light}
+    \caption[太阳引力场中光的偏折与传播时间]{光的偏折与传播时间。角度及日面相对大小均已放大。
+    (a) 星光从左侧射来，沿金线向太阳偏折。
+    将到达地球的光线反向延长，与入射渐近线所成的角为 $\alpha$。
+    (b) 无线电信号在地球 $A$ 与探测器 $B$ 之间往返。
+    计算一阶时延时，去程和回程都沿直线 $AB$ 积分，$H$ 是日心 $O$ 在这条直线上的垂足。}
+    \label{fig:sph-light}
+\end{figure}
+
+\paragraph{比较不同高度的钟}
+在固定半径 $r_\emitted$ 处接连发出两个波峰，由固定半径 $r_\observer$ 处的观测者接收。时空静态，两波峰沿同一路径传播所需的坐标时间相同，故发射和接收处的坐标时间间隔同为 $\D t$。各自的钟读出的周期却是 $\sqrt{F(r_\emitted)}\D t$ 和 $\sqrt{F(r_\observer)}\D t$。取倒数，记本地测得的频率为 $\nu_\emitted,\nu_\observer$，得到
+\begin{equation}
+    \frac{\nu_\observer}{\nu_\emitted}
+      = \sqrt{\frac{F(r_\emitted)}{F(r_\observer)}}
+      \simeq 1 + \frac{\Phi_\emitted - \Phi_\observer}{c^2}.
+    \label{eq:sph-shift}
+\end{equation}
+光从低处向高处传播时频率降低，称为引力红移（gravitational redshift）。日面到无穷远的相对频移约为 $-2.12\times10^{-6}$，相当于约 $\qty{636}{m/s}$ 的退行速度。实测太阳谱线还受气体运动影响。地面上则可以用同一种原子核作发射源和吸收体。Pound 和 Rebka 在塔中比较上下两端的核共振频率，利用已知运动产生的 Doppler 频移补偿约 $g\D h/c^2$ 的频移。%
+\footnote{见 \href{https://doi.org/10.1103/PhysRevLett.4.337}{R. V. Pound 和 G. A. Rebka，Apparent Weight of Photons}。}
+
+\paragraph{太阳附近的雷达回波}
+地球向远处探测器发送无线电信号，再接收它转发的回波。探测器接近太阳正后方时，回波相对于平直时空中的计算值会迟到，这一额外的传播时间称为 Shapiro 时延（Shapiro delay）。为在固定的两个端点之间计算一阶时延，引入各向同性半径 $\rho$，
+\[
+    r = \rho\left(1 + \frac{r_\gravRadius}{2\rho}\right)^2.
+\]
+记 $w = r_\gravRadius/(2\rho)$，则 $\d r = (1 - w^2)\d\rho$，$F = (1 - w)^2/(1 + w)^2$。因此空间线元的径向和切向部分有相同的因子 $(1 + w)^4$。令 $\d l^2 = \d\rho^2 + \rho^2\d\Omega^2$，由 $\d s^2 = 0$，
+\[
+    c\d t = \frac{(1 + w)^3}{1 - w}\d l
+       \simeq \left(1 + \frac{2r_\gravRadius}{\rho}\right)\d l .
+\]
+固定端点后，直线的欧几里得长度对路径变分的一阶改变量为零。第二项本身已是一阶小量，在偏折很小且可作常规微扰时，也可沿未扰动的直线积分。如\figref{fig:sph-light}\,(b)，沿直线取垂足 $H$ 为原点，两端的坐标分别为 $-l_A,l_B$，则 $\rho^2 = b^2 + l^2$，此处 $b$ 是直线到日心的距离。单程坐标时延为
+\begin{equation}
+\begin{aligned}
+    \D t_\shapiro &\simeq \frac{2GM}{c^3}
+        \int_{-l_A}^{l_B}\frac{\d l}{\sqrt{b^2 + l^2}}\\
+    &= \frac{2GM}{c^3}
+        \ln\frac{(\rho_A + l_A)(\rho_B + l_B)}{b^2}
+      \simeq \frac{2GM}{c^3}\ln\frac{4\rho_A\rho_B}{b^2}.
+\end{aligned}
+\label{eq:sph-delay}
+\end{equation}
+最后一步要求 $b \ll \rho_A,\rho_B$。若两端在信号往返中位置变化可忽略，双程值约为两倍。\phantomsection\label{obj:cassini}2002 年 Cassini 探测器在太阳远侧，取 $\rho_A = 1\,\auUnit$、$\rho_B = 8.43\,\auUnit$ 和 $b = 1.6R_\sun$，得双程约 $\qty{262}{\micro\second}$。实际实验跟踪相干回波的频率。传播时间随日期改变时，接收周期发生改变，扣除轨道运动等效应后的相对频移约为 $-2\d(\D t_\shapiro)/\nd t$。与地面钟比较时还须把坐标时换为测站固有时，并改正日冕等离子体的色散。%
+\footnote{见 \href{https://arxiv.org/pdf/1403.7377\#page=43}{C. M. Will，The Confrontation between General Relativity and Experiment} 关于 Cassini 双程频移的讨论。}
+
+为了检验空间度规的贡献，可保留由行星轨道定出的时间分量，允许空间分量的一阶系数改变。令 $U = GM/\rho$，用无量纲系数 $\gamma$ 写成
+\[
+    \d s^2 \simeq -(1 - 2U/c^2)c^2\d t^2 + (1 + 2\gamma U/c^2)\d l^2 .
+\]
+令 $\d s^2 = 0$ 并展开平方根，得到 $c\d t \simeq [1 + (1 + \gamma)U/c^2]\d l$。故式\eqref{eq:sph-delay}中系数 $2$ 要换成 $1 + \gamma$。若只计钟速的变化而把空间当作平直，预言的时延只有一半。Cassini 的双程频移给出 $\gamma - 1 = (2.1 \pm 2.3)\times10^{-5}$，与 Schwarzschild 度规预言的 $\gamma = 1$ 相符。%
+\footnote{见 \href{https://doi.org/10.1038/nature01997}{B. Bertotti、L. Iess 和 P. Tortora 的 Cassini 无线电测量报告}。}
+
+\subsection{相对论恒星结构}\label{subsec:tov}
+
+\paragraph{由脉冲到达时刻约束质量}
+在\exmref{exm:stellar-double}中，双脉冲星的轨道倾角用到了 Shapiro 时延。现在可以求出时延为什么对倾角敏感。设脉冲星与质量为 $M_2$ 的伴星相距 $a$，沿圆轨道运动。以伴星为引力中心，取指向地球为 $l$ 的正方向，与式\eqref{eq:stellar-roemer}中远离地球为正的 $z$ 轴相反，$l = 0$ 处仍为垂足。令轨道相位 $\psi$ 从脉冲星穿过伴星所在的天球切平面向远处运动时起算。由于轨道平面倾斜了 $i$，脉冲星的视向坐标为 $l_\emitted = -a\sin i\sin\psi$。接收端离双星很远，时延积分在接收端的取值近似固定。在发射端有
+\[
+    \sqrt{b^2 + l_\emitted^2} + l_\emitted = a(1 - \sin i\sin\psi).
+\]
+在式\eqref{eq:sph-delay}中用 $l_\emitted$ 作积分下限，减去与相位无关的常量，便得
+\begin{equation}
+    \D t_\shapiro(\psi) - \D t_\shapiro(0)
+       \simeq -\frac{2GM_2}{c^3}\ln(1 - \sin i\sin\psi).
+    \label{eq:sph-pulsar}
+\end{equation}
+在 $\psi = \ang{90}$ 处，脉冲星绕到伴星后方，光路与伴星中心的距离减至 $b = a\cos i$（取 $0 \le i \le \ang{90}$）。
+此时 Shapiro 时延最大。
+由\figref{fig:sph-shapiro}可见，$i$ 越接近 $\ang{90}$，光路越贴近伴星，时延峰越尖。
+只有当信号未被伴星遮挡、光路仍可用直线近似时，上式才适用。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.96\linewidth]{sph-shapiro}
+    \caption[伴星引力场中的 Shapiro 时延]{伴星引力场中的传播时延。
+    (a) 在包含伴星中心和光路的平面内，脉冲星位于垂足后方 $a\sin i$ 处。
+    图中取 $i = \ang{60}$，对应右图蓝线的峰顶。
+    (b) 保持 $M_2$ 不变，按式\eqref{eq:sph-pulsar}比较三种倾角，已扣除式\eqref{eq:stellar-roemer}所述的几何光行时变化。}
+    \label{fig:sph-shapiro}
+\end{figure}
+
+由峰形可测 $\sin i$，由时延尺度可测 $M_2$，结合式\eqref{eq:binary-function}中的质量函数便能求脉冲星的质量。\phantomsection\label{obj:j0740}2021 年 Fonseca 等由这种计时方法得到 PSR J0740+6620 的质量为 $(2.08\pm0.07)M_\sun$。%
+\footnote{见 \href{https://arxiv.org/abs/2104.00880}{E. Fonseca 等对 PSR J0740+6620 的计时研究}，区间为 $68.3\%$ 可信区间。}
+能够长期存在的恒星须有足够的压强支撑这一质量。在中子星内部，压强本身对引力的贡献已不可忽略。
+
+\paragraph{质量函数与压强梯度}
+先忽略自转，设物质为静态理想流体，局部总能量密度为 $\varepsilon$，压强沿用本章的 $p$，相当于第三章的 $P$。从式\eqref{eq:gr-perfect}得到 $T^\mu{}_\nu = \diag(-\varepsilon,p,p,p)$。仍采用式\eqref{eq:sph-static}，令 $f = \e^{-2\lambda}$，在内部不再要求 $\nu = -\lambda$。利用 $R^\varphi{}_\varphi = R^\theta{}_\theta$，
+\[
+    G^0{}_0 = \frac12(R^0{}_0 - R^r{}_r) - R^\theta{}_\theta,
+    \qquad
+    G^r{}_r = \frac12(R^r{}_r - R^0{}_0) - R^\theta{}_\theta .
+\]
+由式\eqref{eq:sph-ricci}，$R^0{}_0 - R^r{}_r = -2f(\nu' + \lambda')/r$，二阶导数相消。代入场方程\eqref{eq:gr-einstein}，
+\begin{align*}
+    G^0{}_0 &= \frac{f - 1}{r^2} + \frac{f'}{r}
+      = -\frac{8\pi G}{c^4}\varepsilon,\\
+    G^r{}_r &= \frac{f - 1}{r^2} + \frac{2f\nu'}{r}
+      = \frac{8\pi G}{c^4}p.
+\end{align*}
+第一式的左边为 $[r(f - 1)]'/r^2$。为同外部度规匹配，定义质量函数 $m(r)$ 使 $f = 1 - 2Gm/(rc^2)$。第二式即可解出
+\[
+    \nu' = \frac{G(m + 4\pi r^3p/c^2)}{r^2c^2[1 - 2Gm/(rc^2)]}.
+\]
+由式\eqref{eq:gr-conservation}，$\nabla_\mu T^\mu{}_r = 0$ 中各空间方向的两组联络项因压强各向同性而相消，余下 $p' + \Gamma^0{}_{0r}(p + \varepsilon) = 0$。消去 $\nu'$，得到 \textbf{Tolman–Oppenheimer–Volkoff 方程}（TOV equations）
+\begin{subequations}\label{eq:sph-tov}
+\begin{align}
+    \dv{m}{r} &= 4\pi r^2\frac{\varepsilon}{c^2},\label{eq:sph-mass}\\
+    \dv{p}{r} &= -\frac{G}{r^2}
+      \frac{\varepsilon + p}{c^2}
+      \frac{m + 4\pi r^3p/c^2}{1 - 2Gm/(rc^2)} .
+    \label{eq:sph-tovp}
+\end{align}
+\end{subequations}
+式\eqref{eq:sph-mass}中的 $4\pi r^2\d r$ 少了固有体积元中的因子 $1/\sqrt f$，故表面处的引力质量一般不等于局部能量密度对固有体积积分后除以 $c^2$ 的结果。若 $p \ll \varepsilon \simeq \rho c^2$、$4\pi r^3p \ll mc^2$ 且 $2Gm \ll rc^2$，两式分别还原为式\eqref{eq:stellar-mass}和\eqref{eq:stellar-hydrostatic}。
+
+\paragraph{从中心积分到表面}
+给定冷物质状态方程 $\varepsilon(p)$ 和中心压强 $p_\central$，中心正则性要求 $m(0) = 0$。记 $\varepsilon_\central = \varepsilon(p_\central)$，用中心值代替右端的密度和压强到最低阶，
+\begin{align*}
+    m(r) &\simeq \frac{4\pi\varepsilon_\central}{3c^2}r^3,\\
+    p(r) &\simeq p_\central -
+      \frac{2\pi G}{c^4}(\varepsilon_\central + p_\central)
+      (\varepsilon_\central/3 + p_\central)r^2 .
+\end{align*}
+在很小的正半径处用这两式起步，可避开原方程在中心的 $0/0$。向外积分到 $p$ 首次降至零，所得半径为 $R$，质量为 $M = m(R)$。由 $\e^{2\nu(R)} = 1 - 2GM/(Rc^2)$ 确定时间坐标的归一化，再向内积分求 $\nu(r)$。改变 $p_\central$ 即可得到同一状态方程下的一族恒星。%
+\footnote{原始中子星模型见 \href{https://doi.org/10.1103/PhysRev.55.374}{J. R. Oppenheimer 和 G. M. Volkoff，On Massive Neutron Cores}。}
+
+\paragraph{状态方程与最大质量}
+为单独考察物质受压缩的难易，取两个简化模型 $p = s(\varepsilon - \varepsilon_0)$，表面处密度有限。固定 $\varepsilon_0/c^2 = \qty{4e17}{kg/m^3}$，比较 $s = 1/3$ 和 $s = 1$。声速满足 $c_\sound^2 = c^2\d p/\nd\varepsilon = sc^2$，后者刚好达到因果传播所容许的上限。令
+\[
+    L = \frac{c^2}{\sqrt{4\pi G\varepsilon_0}},\qquad
+    x = \frac{r}{L},\qquad q = \frac{Gm}{Lc^2},\qquad
+    y = \frac{p}{\varepsilon_0}.
+\]
+则 $\varepsilon/\varepsilon_0 = 1 + y/s$，式\eqref{eq:sph-tov}化为
+\begin{align*}
+    \dv{q}{x} &= x^2(1 + y/s),\\
+    \dv{y}{x} &= -\frac{(1 + y/s + y)(q + x^3y)}{x^2(1 - 2q/x)} .
+\end{align*}
+例如 $s = 1/3$、$y(0) = 0.6$ 时，在 $x \simeq \astTovX$ 处得到 $y = 0$、$q \simeq \astTovQ$。因 $L \simeq \qty{\astTovL}{km}$，$Lc^2/G \simeq \astTovScale M_\sun$，故 $R \simeq \qty{\astTovRadius}{km}$，$M \simeq \astTovMass M_\sun$。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{sph-tov}
+    \caption[线性状态方程下的静态球对称解]{线性状态方程下的静态球对称解。(a) 同一中心压强 $0.6\varepsilon_0$ 下，两种模型的压强随面积半径的变化。(b) 改变中心压强得到的质量和半径。沿实线由左下方向圆点移动，中心压强逐渐增大。圆点标出第一个质量极大值，虚线为继续增大中心压强所得的平衡解。}
+    \label{fig:sph-tov}
+\end{figure}
+
+如\figref{fig:sph-tov}，以四阶 Runge–Kutta 法取步长 $\D x = 0.0005$ 积分，两个序列的质量峰值分别约为 $\astSoftMax M_\sun$ 和 $\astStiffMax M_\sun$。在这组模型中，固定能量密度时能够提供较高压强的物质可支撑更大的质量。在从低压稳定支起始的单参数冷星序列上，首个质量极大值通常对应基频径向振动失去稳定性。峰值以后的静力平衡解未必能抵抗扰动。这里的数值还随 $\varepsilon_0^{-1/2}$ 缩放。两种模型均省略了真实中子星的低密度外壳，不能将其中某个峰值直接当作中子星的普适质量上限。

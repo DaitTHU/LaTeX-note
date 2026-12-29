@@ -1,0 +1,482 @@
+% !TeX root = ../AST.tex
+\section{宇宙膨胀的动力学}\label{sec:expansion}
+
+\subsection{Friedmann 方程与能量守恒}\label{subsec:friedmann}
+
+\paragraph{从光度距离到膨胀率}
+若已知一类天体的光度，就能逐个测出 $D_\luminosity$ 和 $z$。在空间平直的情形，将 $D_\luminosity$ 除以 $1 + z$，便得到式\eqref{eq:cos-chi}中的积分。对红移求导即可求出膨胀率，
+\[
+    \dd{z}\left(\frac{D_\luminosity}{1 + z}\right) = \frac{c}{H(z)}
+    \qquad (k = 0).
+\]
+实际数据有散布，取相邻两点的差商会放大误差。还可以从另一端着手，先由物质的性质求出 $a(t)$，再对每一个给定的 $z$ 预言距离，直接与观测比较。
+
+设两个共动观测者的间距为 $D = a\chi$，则 $\dot D/D = H$，$\ddot D/D = \ddot a/a$。在同一时刻量出前者，仍不能断定后者的符号。\figref{fig:cos-tangent}所示的几条曲线在今天有相同的切线，向过去追溯时却给出不同的发光时刻。给定一张空间切片上的物质密度，场方程一方面限制曲率和膨胀率可以怎样配合，另一方面决定膨胀速度接着怎样改变。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.96\linewidth]{cos-tangent}
+    \caption[当前膨胀率相同的三种膨胀史]{相同的当前膨胀率。(a) 三个模型在今天的 $a$ 和 $\dot a$ 相等，下方水平虚线为固定红移所对应的 $a_\emitted = 1/(1 + z)$，三个交点给出不同的发射时刻。(b) 沿各自曲线读出的 $\dot a$。从左至右按宇宙时增加的方向读图。}
+    \label{fig:cos-tangent}
+\end{figure}
+
+早在星系的距离与速度关系确立以前，场方程就已容许不同的膨胀史。1917 年，Einstein 注意到当时量得的恒星相对速率远小于光速，在大尺度上取物质近似静止，寻求空间尺度不随时间变化的解。他为此在方程中引入了宇宙学常量。银河系内的恒星受引力束缚，它们的低速并不能判定相距遥远的星系之间有无系统性的退行。1922 年 Friedmann 保留空间均匀、各向同性，允许空间的曲率半径随时间变化。%
+\footnote{关于当时的观测依据，见 \href{https://antimatter.ie/wp-content/uploads/2008/06/final-static-final.pdf\#page=19}{O'Raifeartaigh 等对 Einstein 1917 年论文的考察}。关于 Friedmann 和 Lemaître 的工作，见 \href{https://physicstoday.aip.org/news/albert-einstein-and-the-origins-of-modern-cosmology}{O'Raifeartaigh 的历史综述}。}
+下面先保留一般的 $a(t)$，推导出它应满足的方程，再看静态假设需要哪些附加条件。
+
+\paragraph{度规与联络}
+沿用第四章的号差 $(-,+,+,+)$ 以及式\eqref{eq:gr-riemann}的曲率约定。取 $(x^0,x^1,x^2,x^3) = (ct,\chi,\theta,\phi)$，用拉丁指标表示空间分量。为简洁起见，暂记 $S = S_k(\chi)$。由式\eqref{eq:cos-flrw}，
+\begin{align*}
+    g_{00} &= -1,\qquad g_{0i} = 0,\qquad g_{ij} = a^2\bar\gamma_{ij},\\
+    (\bar\gamma_{ij}) &= \diag(1,S^2,S^2\sin^2\theta),\qquad
+    g^{ij} = a^{-2}\bar\gamma^{ij}.
+\end{align*}
+此处 $\bar\gamma^{ij}$ 是 $\bar\gamma_{ij}$ 的逆矩阵元。计算联络时须区分 $\p_0 = c^{-1}\p_t$ 与上点。度规的非零导数来自
+\[
+    \p_0g_{ij} = \frac{2a\dot a}{c}\bar\gamma_{ij}
+               = \frac{2H}{c}g_{ij},\qquad
+    \p_l g_{ij} = a^2\p_l\bar\gamma_{ij}.
+\]
+在式\eqref{eq:gr-connection}中，若上指标是 $0$，逆度规只留下 $g^{00} = -1$。若下指标中恰有一个 $0$，则只剩空间度规的时间导数。若三个都是空间指标，$a^2$ 与逆度规中的 $a^{-2}$ 相消。因此全部可能非零的联络为
+\begin{subequations}\label{eq:cos-connection}
+\begin{align}
+    \Gamma^0{}_{ij} &= -\frac12 g^{00}\p_0g_{ij}
+             = \frac{a\dot a}{c}\bar\gamma_{ij},\\
+    \Gamma^i{}_{0j} &= \Gamma^i{}_{j0}
+             = \frac12 g^{il}\p_0 g_{lj} = \frac{H}{c}\delta^i{}_j,\\
+    \Gamma^i{}_{jl} &= \bar\Gamma^i{}_{jl}.
+\end{align}
+\end{subequations}
+$\bar\Gamma$ 由 $\bar\gamma$ 构造。后面要用到两个迹，
+\[
+    \Gamma^\alpha{}_{\alpha 0} = \frac{3H}{c},\qquad
+    \Gamma^\alpha{}_{\alpha i} = \bar\Gamma^l{}_{li}.
+\]
+第一式中的 3 就是共动小体元在三个方向同时伸长的结果。
+
+作为检验，取光线的仿射参数为 $\lambda$，切矢量为 $P^\mu = \d x^\mu/\nd\lambda$。由类光条件 $g_{ij}P^iP^j = (P^0)^2$，测地线方程\eqref{eq:gr-geodesic}的时间分量化为
+\[
+    \dv{P^0}{\lambda} = -\Gamma^0{}_{ij}P^iP^j
+       = -\frac{H}{c}(P^0)^2 .
+\]
+用 $\d t/\nd\lambda = P^0/c$ 消去仿射参数，得到 $\d\ln P^0/\nd t = -H$。共动观测者所测的光子能量正比于 $-U_\mu P^\mu = cP^0$，故 $a\nu$ 沿光线不变，恰好重得式\eqref{eq:cos-redshift}。
+
+\paragraph{先算切片本身的曲率}
+将式\eqref{eq:gr-riemann}按式\eqref{eq:gr-ricci}缩并，以下对三维和四维都使用同一排列，
+\begin{equation}
+    R_{\mu\nu}
+     = \p_\alpha\Gamma^\alpha{}_{\mu\nu}
+       - \p_\nu\Gamma^\alpha{}_{\mu\alpha}
+       + \Gamma^\alpha{}_{\alpha\beta}\Gamma^\beta{}_{\mu\nu}
+       - \Gamma^\alpha{}_{\nu\beta}\Gamma^\beta{}_{\mu\alpha}.
+    \label{eq:cos-ricci-rule}
+\end{equation}
+先让所有指标只取空间值，所得为 $\bar{\mathcal R}_{ij}$。例如 $\p_\chi\bar\gamma_{\theta\theta} = 2SS'$，因而 $\bar\Gamma^\chi{}_{\theta\theta} = -SS'$，$\bar\Gamma^\theta{}_{\chi\theta} = S'/S$。其余两项非零导数为
+\[
+    \p_\chi\bar\gamma_{\phi\phi} = 2SS'\sin^2\theta,\qquad
+    \p_\theta\bar\gamma_{\phi\phi} = 2S^2\sin\theta\cos\theta.
+\]
+除下指标交换外，空间联络可列全为
+\begin{align*}
+    \bar\Gamma^\chi{}_{\theta\theta} &= -SS',
+      &\bar\Gamma^\chi{}_{\phi\phi} &= -SS'\sin^2\theta,\\
+    \bar\Gamma^\theta{}_{\chi\theta} &= S'/S,
+      &\bar\Gamma^\phi{}_{\chi\phi} &= S'/S,\\
+    \bar\Gamma^\theta{}_{\phi\phi} &= -\sin\theta\cos\theta,
+      &\bar\Gamma^\phi{}_{\theta\phi} &= \cot\theta .
+\end{align*}
+计算径向分量时，$\bar\Gamma^l{}_{\chi\chi}$ 全为零，故式\eqref{eq:cos-ricci-rule}的第一、三项为零。第二项对迹 $2S'/S$ 求导，末项来自 $\theta,\phi$ 两个方向，
+\[
+    \bar{\mathcal R}_{\chi\chi}
+       = -\dd{\chi}\left(\frac{2S'}{S}\right)
+         - 2\left(\frac{S'}{S}\right)^2
+       = -\frac{2S''}{S} = 2k.
+\]
+再算角向分量。末项中 $\chi,\theta$ 两种交叉排列各贡献 $(S')^2$，$\phi,\phi$ 贡献 $-\cot^2\theta$。依次写出四项，
+\begin{align*}
+    \bar{\mathcal R}_{\theta\theta}
+      &= -(SS')' - \p_\theta\cot\theta
+           + \frac{2S'}{S}(-SS') + 2(S')^2 - \cot^2\theta\\
+      &= 1 - (S')^2 - SS'' = 2kS^2 .
+\end{align*}
+最后一步用了 $S'' = -kS$ 和 $(S')^2 = 1 - kS^2$。局部正交标架中两个角向分量相等，转回坐标基有 $\bar{\mathcal R}_{\phi\phi} = \sin^2\theta\,\bar{\mathcal R}_{\theta\theta}$。各向同性还要求非对角元为零。时刻 $t$ 的空间度规只比 $\bar\gamma$ 多一个空间常因子，因而下指标 Ricci 张量相同，取迹时才多出 $a^{-2}$，
+\begin{equation}
+    \mathcal R_{ij} = 2k\bar\gamma_{ij},\qquad
+    \mathcal R = \frac{6k}{a^2}.
+    \label{eq:cos-slice}
+\end{equation}
+
+\paragraph{四维 Ricci 张量的时间分量}
+恢复式\eqref{eq:cos-ricci-rule}中的时间指标。因为 $\Gamma^\alpha{}_{00} = 0$，$R_{00}$ 也只剩第二、四项。两个 Kronecker 符号缩并为 $\delta^i{}_j\delta^j{}_i = 3$，得
+\begin{equation}
+    \begin{aligned}
+        R_{00}
+        &= -\p_0\left(\frac{3H}{c}\right)
+           - \Gamma^i{}_{0j}\Gamma^j{}_{0i}\\
+        &= -\frac{3}{c^2}(\dot H + H^2)
+         = -\frac{3}{c^2}\frac{\ddot a}{a}.
+    \end{aligned}
+    \label{eq:cos-ricci-time}
+\end{equation}
+对 $R_{0i}$，两个导数项都只涉及 $H$ 的空间导数，故为零。两个乘积项分别为
+\[
+    \frac{H}{c}\bar\Gamma^l{}_{li},\qquad
+    -\frac{H}{c}\bar\Gamma^l{}_{il}.
+\]
+下指标对称使它们相消，故 $R_{0i} = 0$。
+
+\paragraph{四维 Ricci 张量的空间分量}
+将所有求和指标都是空间指标的项先收进 $\mathcal R_{ij}$。其余各项中，$\Gamma^0{}_{i0} = 0$ 使第二项没有额外贡献。末项可在两个位置各放一次时间指标，
+\begin{align*}
+    R_{ij} - \mathcal R_{ij}
+       &= \p_0\Gamma^0{}_{ij}
+        + \Gamma^l{}_{l0}\Gamma^0{}_{ij}
+        - \Gamma^0{}_{jl}\Gamma^l{}_{i0}
+        - \Gamma^l{}_{j0}\Gamma^0{}_{il}\\
+       &= \frac{\dot a^2 + a\ddot a}{c^2}\bar\gamma_{ij}
+          + \frac{3\dot a^2}{c^2}\bar\gamma_{ij}
+          - \frac{2\dot a^2}{c^2}\bar\gamma_{ij}.
+\end{align*}
+这里对 $\Gamma^0{}_{ij}$ 求导时，$a\dot a$ 中的两个因子都随时间变化。加回式\eqref{eq:cos-slice}并改用四维度规的空间部分，
+\begin{equation}
+    R_{ij} = \left[\frac{1}{c^2}
+        \left(\frac{\ddot a}{a} + 2H^2\right) + \frac{2k}{a^2}\right]g_{ij}.
+    \label{eq:cos-ricci-space}
+\end{equation}
+取迹时，$g^{00}R_{00} = -R_{00}$，空间部分则有 $g^{ij}g_{ij} = 3$。于是
+\begin{equation}
+    R = \frac{6}{c^2}\left(\frac{\ddot a}{a} + H^2 + \frac{kc^2}{a^2}\right).
+    \label{eq:cos-scalar}
+\end{equation}
+
+\paragraph{由时间分量求膨胀率}
+在 $G_{\mu\nu} = R_{\mu\nu} - g_{\mu\nu}R/2$ 中，$G_{00}$ 要将 $R/2$ 加到 $R_{00}$ 上，恰好消去 $\ddot a$。空间分量中却留下了这一项，
+\begin{subequations}\label{eq:cos-einstein}
+\begin{align}
+    G_{00} &= \frac{3}{c^2}\left(H^2 + \frac{kc^2}{a^2}\right),\\
+    G_{ij} &= -\frac{1}{c^2}\left(2\frac{\ddot a}{a} + H^2
+                           + \frac{kc^2}{a^2}\right)g_{ij}.
+\end{align}
+\end{subequations}
+混合分量 $G_{0i}$ 为零。在共动系中，均匀各向同性要求平均能流和剪切应力为零。以 $\varepsilon(t)$ 和 $p(t)$ 表示除宇宙学常量以外各成分合计的能量密度和压强。将 $U^\mu = (c,0,0,0)$、$U_0 = -c$ 代入式\eqref{eq:gr-perfect}，有
+\[
+    T_{00} = (\varepsilon + p) - p = \varepsilon,\qquad
+    T_{0i} = 0,\qquad T_{ij} = p g_{ij}.
+\]
+现在使用\lawref{law:gr-einstein}，
+\[
+    G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4}T_{\mu\nu}.
+\]
+其 $00$ 分量为
+\[
+    \frac{3}{c^2}\left(H^2 + \frac{kc^2}{a^2}\right) - \Lambda
+       = \frac{8\pi G}{c^4}\varepsilon .
+\]
+移项并乘以 $c^2/3$，得到第一条 \textbf{Friedmann 方程}，
+\begin{equation}
+    H^2 = \frac{8\pi G}{3c^2}\varepsilon
+                - \frac{kc^2}{a^2} + \frac{\Lambda c^2}{3}.
+    \label{eq:friedmann-hubble}
+\end{equation}
+各项量纲都是时间的负二次方。该式限制同一时刻允许的初值。即使右边为正，仍须用观测选定 $H$ 的正负。
+
+\paragraph{由空间分量求加速度}
+三个空间对角分量给同一条件，消去公共的 $g_{ii}$ 因子，乘以 $-c^2$，得到
+\[
+    2\frac{\ddot a}{a} + H^2 + \frac{kc^2}{a^2}
+       = -\frac{8\pi G}{c^2}p + \Lambda c^2.
+\]
+减去式\eqref{eq:friedmann-hubble}给出的 $H^2 + kc^2/a^2$，右端的宇宙学常量项剩下 $2\Lambda c^2/3$。再除以 2，得到第二条 Friedmann 方程，即\textbf{加速度方程}，
+\begin{equation}
+    \frac{\ddot a}{a} = -\frac{4\pi G}{3c^2}(\varepsilon + 3p)
+                        + \frac{\Lambda c^2}{3}.
+    \label{eq:friedmann-accel}
+\end{equation}
+式中没有压强梯度。各处压强相同，流体元所受的压力合力为零，仍可沿测地线运动。压强通过三个方向的动量通量改变时空曲率，从而改变相邻测地线的相对加速度。例如同样的能量密度下，辐射的 $p = \varepsilon/3$，对减速的贡献是无压物质的两倍。%
+\footnote{Friedmann 的两篇工作分别讨论了正、负空间曲率的解。现代记号的推导可对照 \href{https://davidtong.org/teaching/general-relativity/grhtml/S4}{Tong，\textit{General Relativity}，第 4 章}与 \href{https://arxiv.org/abs/gr-qc/9712019}{Carroll，\textit{Lecture Notes on General Relativity}，第 8 章}。}
+
+\paragraph{由初值约束作独立核对}
+沿用\ssecref{subsec:gr-action}的外曲率约定，在本题的正交坐标中
+\[
+    K_{ij} = -\frac12\p_0\gamma_{ij} = -\frac{H}{c}\gamma_{ij},
+    \qquad K = -\frac{3H}{c},\qquad K_{ij}K^{ij} = \frac{3H^2}{c^2}.
+\]
+法向观测者量得 $E = \varepsilon$，动量密度为零。把式\eqref{eq:cos-slice}代入式\eqref{eq:gr-constraints}的第一式，左端为
+\[
+    \mathcal R + K^2 - K_{ij}K^{ij}
+      = \frac{6k}{a^2} + \frac{6H^2}{c^2}.
+\]
+令它等于 $2\Lambda + 16\pi G\varepsilon/c^4$，正是式\eqref{eq:friedmann-hubble}。由于 $H$ 没有空间梯度，动量约束也自动满足。
+
+\paragraph{共动体积内的能量}
+对共动流体，$\nabla_\mu U^\mu = c\Gamma^\mu{}_{\mu 0} = 3H$。代入局域能量方程\eqref{eq:gr-fluid-energy}得\textbf{连续性方程}（continuity equation）
+\begin{equation}
+    \dot\varepsilon + 3H(\varepsilon + p) = 0 .
+    \label{eq:friedmann-conservation}
+\end{equation}
+固定共动边界内的固有体积 $V = V_0a^3$ 满足 $\dot V = 3HV$。将上式乘以 $V$，再将 $\varepsilon\dot V$ 并入乘积的导数，得
+\begin{equation}
+    \d(\varepsilon V) = -p\d V.
+    \label{eq:cos-work}
+\end{equation}
+对无压物质，体元内的静能保持不变。对辐射，光子数可以不变，体元内的能量却在减小。式\eqref{eq:cos-work}给出的是局域守恒律在均匀背景中的形式。若时空没有类时平移对称性，不能据此另设一个全宇宙守恒的光子总能量。
+
+三个方程之间有一项相容性条件。令 $\Lambda$ 为常量，对式\eqref{eq:friedmann-hubble}求时间导数，再用式\eqref{eq:friedmann-conservation}，
+\[
+    2H\dot H = \frac{8\pi G}{3c^2}\dot\varepsilon + \frac{2kc^2H}{a^2}
+       = 2H\left[-\frac{4\pi G}{c^2}(\varepsilon + p)
+                         + \frac{kc^2}{a^2}\right].
+\]
+只要 $H \ne 0$，可约去 $2H$。另一方面，直接将加速度方程减去膨胀率方程也得到
+\begin{equation}
+    \dot H = \frac{\ddot a}{a} - H^2
+           = -\frac{4\pi G}{c^2}(\varepsilon + p) + \frac{kc^2}{a^2}.
+    \label{eq:friedmann-hdot}
+\end{equation}
+后一种推法在 $H = 0$ 处仍成立。若膨胀恰在某时刻停止，取时间导数所得的等式在该处只给出 $0 = 0$。要判断接下来是收缩还是重新膨胀，须用空间分量。
+
+\begin{example}{静态解与一次均匀扰动}{cos-static}
+设宇宙中只有无压物质和宇宙学常量。若 $a = a_\einstein$ 恒定，求所需的空间曲率和 $\Lambda$，并考察保持共动物质量不变的均匀扰动。
+\begin{solution}
+令 $H = \ddot a = 0$，由式\eqref{eq:friedmann-accel}、\eqref{eq:friedmann-hubble}先后得
+\[
+    \Lambda = \frac{4\pi G\varepsilon_\einstein}{c^4},
+    \qquad \frac{k}{a_\einstein^2} = \Lambda .
+\]
+正的物质密度要求正空间曲率。令 $a = a_\einstein(1 + u)$，$\abs{u} \ll 1$。由式\eqref{eq:cos-work}，$\varepsilon = \varepsilon_\einstein(1 + u)^{-3} \simeq \varepsilon_\einstein(1 - 3u)$。代入加速度方程，常数项相消，
+\[
+    \ddot u = \frac{4\pi G\varepsilon_\einstein}{c^2}u .
+\]
+解中含有 $\e^{c\sqrt{\Lambda}\,t}$ 的增长项。稍有膨胀，物质的减速作用就变弱，固定的 $\Lambda$ 使膨胀继续加快。这个静态解对均匀扰动不稳定。
+\end{solution}
+\end{example}
+
+\subsection{宇宙成分与膨胀史}\label{subsec:history}
+
+\paragraph{三种能量密度的变化}
+设想把一个共动小盒子的边长扩大为两倍。在其中放入运动很慢、数目不变的粒子，静能密度便降为原来的 $1/8$。换成自由传播的光子，除数密度降为 $1/8$ 外，每个光子的能量还要因红移减半，能量密度合计降为 $1/16$。这里把小盒子看作均匀背景的一部分，各面进出的粒子在统计上相抵。
+
+设第 $i$ 种成分与其他成分之间没有净能量交换，状态方程写作 $p_i = w_i\varepsilon_i$。对它单独使用式\eqref{eq:friedmann-conservation}，在 $a$ 单调的区间内有
+\[
+    \frac{\d\varepsilon_i}{\varepsilon_i}
+        = -3(1 + w_i)\frac{\d a}{a}.
+\]
+从今天的 $a = 1$ 积分。若 $w_i$ 为常量，
+\begin{equation}
+    \varepsilon_i(a) = \varepsilon_{i0} a^{-3(1 + w_i)}.
+    \label{eq:cos-w}
+\end{equation}
+无压物质和各向同性辐射分别取 $w = 0$ 和 $w = 1/3$。为比较宇宙学常量的作用，将 $\Lambda g_{\mu\nu}$ 移到场方程右端，等效的能动张量为
+\[
+    T_{\mu\nu}^{(\Lambda)}
+      = -\frac{\Lambda c^4}{8\pi G}g_{\mu\nu}.
+\]
+其 $00$ 分量是 $\varepsilon_\Lambda = \Lambda c^4/(8\pi G)$，空间分量给出 $p_\Lambda = -\varepsilon_\Lambda$。这样的真空能（vacuum energy）在体积改变时密度不变。用这种等效描述时，须从几何一侧去掉 $\Lambda$，以免重复计入。汇集三种结果，
+\begin{subequations}\label{eq:friedmann-components}
+\begin{align}
+    \varepsilon_\matter(a) &= \varepsilon_{\matter0}a^{-3},\\
+    \varepsilon_\radiation(a) &= \varepsilon_{\radiation0}a^{-4},\\
+    \varepsilon_\Lambda(a) &= \varepsilon_{\Lambda0}.
+\end{align}
+\end{subequations}
+下标 $\matter$ 包括重子物质和非相对论暗物质，$\radiation$ 包括光子和仍可视为极端相对论性的粒子。粒子由相对论性过渡到非相对论性，或某类粒子湮灭并将能量交给其他粒子时，不能对它们各自从头到尾沿用同一幂律。
+
+\paragraph{将膨胀方程写成可积分的形式}
+以今天的膨胀率构造\textbf{临界质量密度}及相应的能量密度，
+\begin{equation}
+    \rho_{\critical0} = \frac{3H_0^2}{8\pi G},\qquad
+    \varepsilon_{\critical0} = \rho_{\critical0}c^2.
+    \label{eq:cos-critical}
+\end{equation}
+若 $k = 0$，由式\eqref{eq:friedmann-hubble}可知，今天的总能量密度（包括真空能）恰等于 $\varepsilon_{\critical0}$。定义 $\Omega_{i0} = \varepsilon_{i0}/\varepsilon_{\critical0}$，并将曲率项的系数记为 $\Omega_{k0} = -kc^2/H_0^2$。用 $H_0^2$ 除式\eqref{eq:friedmann-hubble}，再以 $1 + z = 1/a$ 消去尺度因子，得
+\begin{equation}
+    \begin{aligned}
+    E^2(z) \equiv \frac{H^2(z)}{H_0^2}
+       &= \Omega_{\radiation0}(1 + z)^4 + \Omega_{\matter0}(1 + z)^3\\
+       &\quad + \Omega_{k0}(1 + z)^2 + \Omega_{\Lambda0}.
+    \end{aligned}
+    \label{eq:friedmann-hz}
+\end{equation}
+由于 $E(0) = 1$，四项系数之和为 1。$k > 0$ 时 $\Omega_{k0} < 0$。这个系数来自空间几何，不能作为另一种物质加到式\eqref{eq:friedmann-accel}中的 $\varepsilon$ 里。
+
+在下文常用的 $\Lambda$CDM 模型中，除普通物质和辐射等成分外，以宇宙学常量 $\Lambda$ 描述暗能量（dark energy），以冷暗物质（cold dark matter，CDM）提供额外的成团物质。这里的“冷”指在结构形成的有关时期粒子已是非相对论性的，随机运动不足以抹平所考察尺度上的密度起伏。
+
+\begin{example}{复算 Abell 1689 的三个距离}{cos-abell}
+沿用\exmref{exm:lens-abell}中的红移 $z_\lens = \astLensZ$、$z_\lensSource = \astSourceZ$。取 $H_0 = \qty{70}{\kilo\metre\per\second\per\mega\parsec}$、$\Omega_{\matter0} = 0.3$、$\Omega_{\Lambda0} = 0.7$，忽略辐射，求薄透镜方程中的三个距离。
+\begin{solution}
+曲率为零，距离单位 $c/H_0 \simeq \qty{\astLensUnit}{\mega\parsec}$。由式\eqref{eq:cos-chi}、\eqref{eq:friedmann-hz}分别积分到两个红移，
+\[
+    \frac{H_0\chi(z)}{c}
+     = \int_0^z\frac{\d z'}{\sqrt{0.3(1 + z')^3 + 0.7}} .
+\]
+在 $z_\lens$ 和 $z_\lensSource$ 处，积分值分别约为 $\astLensChi$ 和 $\astSourceChi$。保留积分的中间位数，由式\eqref{eq:cos-distances}、\eqref{eq:cos-lens}得
+\begin{align*}
+    D_\lens &= \frac{\chi_\lens}{1 + z_\lens}
+          \simeq \qty{\astLensD}{\mega\parsec},\\
+    D_\lensSource &= \frac{\chi_\lensSource}{1 + z_\lensSource}
+          \simeq \qty{\astSourceD}{\mega\parsec},\\
+    D_\lensToSource &= \frac{\chi_\lensSource - \chi_\lens}{1 + z_\lensSource}
+          \simeq \qty{\astLensDS}{\mega\parsec}.
+\end{align*}
+若用 $D_\lensSource - D_\lens \simeq \qty{\astLensSub}{\mega\parsec}$ 代替最后一项，由式\eqref{eq:lens-critical}反推的投影质量将偏大约 $\astLensBias\%$。
+\end{solution}
+\end{example}
+
+\paragraph{哪一种成分主导膨胀}
+在某一成分远大于其余各项、曲率也可略的时期，令 $n = 3(1 + w)$，$C = H_0\sqrt{\Omega_{i0}}$。取膨胀支，得到
+\[
+    \dot a = C a^{1 - n/2},\qquad
+    \int_{a_1}^a {a'}^{n/2 - 1}\d a' = C(t - t_1).
+\]
+$n \ne 0$ 时，左端为 $2(a^{n/2} - a_1^{n/2})/n$。把积分常量写成时间原点 $t_\bigBang$，当 $n > 0$ 时得到 $a \propto (t - t_\bigBang)^{2/n}$。$n = 0$ 时被积式是 $1/a'$，积分得到指数解。因此在各自的适用时期，
+\begin{align*}
+    w = 1/3 &: \quad a \propto (t - t_\bigBang)^{1/2},\\
+    w = 0 &: \quad a \propto (t - t_\bigBang)^{2/3},\\
+    w = -1 &: \quad a = a_1\exp\bigl[C(t - t_1)\bigr].
+\end{align*}
+只在有限区间使用某个近似解时，$t_\bigBang$ 是将该段幂律外推到零所得的时刻。若物质和辐射都可以忽略且 $\Lambda = 0$、$k < 0$，则 $\dot a = c\sqrt{-k}$ 为常量，称为 Milne 模型。\figref{fig:cos-tangent}的蓝线、虚线和青线分别取纯物质、Milne 和纯真空能解，三者在今天都有相同的 $H_0$。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.98\linewidth]{cos-components}
+    \caption[密度相等与膨胀加速度变号]{密度相等和加速度变号。(a) 双对数坐标中取 $\Omega_{\radiation0} = 9\times10^{-5}$、$\Omega_{\matter0} = 0.3$，其余为真空能，黑点为密度相等的时刻。(b) 取平直的物质与真空能模型，略去辐射，虚线为加速度变号处的切线。}
+    \label{fig:cos-components}
+\end{figure}
+
+由式\eqref{eq:friedmann-components}，辐射与物质密度相等时 $1 + z_\equality = \Omega_{\matter0}/\Omega_{\radiation0}$。用\figref{fig:cos-components}(a) 的示例数值，得到 $1 + z_\equality \simeq 3300$。再到晚期，辐射可略，物质密度与真空能密度相等的条件为 $\Omega_{\matter0}(1 + z)^3 = \Omega_{\Lambda0}$。但要判断膨胀从何时开始加速，须先求\textbf{减速参数}（deceleration parameter）
+\begin{equation}
+    q = -\frac{a\ddot a}{\dot a^2}
+      = \frac{2\Omega_{\radiation0}(1 + z)^4
+         + \Omega_{\matter0}(1 + z)^3 - 2\Omega_{\Lambda0}}{2E^2(z)} .
+    \label{eq:cos-q}
+\end{equation}
+真空能的 $\varepsilon_\Lambda + 3p_\Lambda = -2\varepsilon_\Lambda$。因此在晚期，物质密度降到真空能密度的两倍就开始加速。对 $\Omega_{\matter0} = 0.3$、$\Omega_{\Lambda0} = 0.7$，加速始于 $z \simeq 0.67$，密度相等要等到 $z \simeq 0.33$。今天 $q_0 = -0.55$，而式\eqref{eq:friedmann-hdot}仍给出 $\dot H < 0$。正在增加的量是 $\dot a$，除以同时增长的 $a$ 后，$H$ 仍可减小。
+
+\paragraph{由膨胀率求年龄}
+沿单调膨胀解从 $a = 0$ 起计时，将 $\d t = \d a/(aH)$ 积分，得
+\begin{equation}
+    t_0 = \int_0^1\frac{\d a}{aH(a)}
+        = \frac{1}{H_0}\int_0^\infty \frac{\d z}{(1 + z)E(z)}.
+    \label{eq:cos-age}
+\end{equation}
+这里假定解可外推至 $a = 0$ 且积分收敛。$H_0^{-1}$ 称为 Hubble 时间。纯物质平直模型给 $t_0 = 2/(3H_0)$，而 Milne 模型给 $t_0 = 1/H_0$。单靠今天的斜率无法确定年龄。
+
+对平直的物质与正宇宙学常量模型，略去辐射可把积分一直做到任意 $a$。将分子分母同乘 $a^{3/2}$，令 $u = a^{3/2}$，得
+\begin{align*}
+    H_0t &= \int_0^a
+       \frac{\sqrt{a'}\d a'}{\sqrt{\Omega_{\matter0} + \Omega_{\Lambda0}{a'}^3}}\\
+     &= \frac{2}{3}\int_0^{a^{3/2}}
+       \frac{\d u}{\sqrt{\Omega_{\matter0} + \Omega_{\Lambda0}u^2}}\\
+     &= \frac{2}{3\sqrt{\Omega_{\Lambda0}}}
+        \operatorname{arsinh}\left(\sqrt{\frac{\Omega_{\Lambda0}}{\Omega_{\matter0}}}a^{3/2}\right).
+\end{align*}
+反解即为\figref{fig:cos-components}(b) 的曲线，
+\begin{equation}
+    a(t) = \left(\frac{\Omega_{\matter0}}{\Omega_{\Lambda0}}\right)^{1/3}
+       \sinh^{2/3}\left(\frac{3}{2}\sqrt{\Omega_{\Lambda0}}H_0t\right).
+    \label{eq:cos-lcdm}
+\end{equation}
+小自变量时 $\sinh x \simeq x$，大自变量时 $\sinh x \simeq \e^x/2$，正好给出物质和真空能分别占优的两个极限。用上例参数，$H_0t_0 \simeq \astFlatAge$，即约 $135$ 亿年。这是为说明积分所取模型的结果。要计算早期的温度与年龄关系，必须恢复辐射项。
+
+\paragraph{由超新星的光变曲线定距}
+若要分辨\figref{fig:cos-tangent}中的三条曲线，光源必须足够亮，使我们能接收到尺度因子还显著小于 1 时发出的光。将同一天区相隔几星期拍摄的两幅照片配准，匹配星像的宽度和通量标尺，再相减，原有的星系大部消去，新近变亮的点源便显现出来。随即取得光谱以分类，并在几种滤光片下连续测量它的亮度。
+
+上一节用 Ia 型超新星的光谱演化测量时间伸长。现在改用它们的亮度来估计距离。同属这一类的超新星，极大光度仍有差异。利用近邻样本发现，极大后变暗较慢的通常较亮。把光变曲线的宽度和颜色也测出来，就能校正这部分差异。这样的光源称为可标准化的烛光（standardizable candle）。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.99\linewidth]{cos-supernova}
+    \caption[超新星的光变曲线与距离模数残差]{Riess 等 1998 年的超新星资料。(a) SN 1996J，横轴为观测日期，纵轴为换算到静止系 $B,V$ 通带的星等，亮者在上。(b) 远处十个目标的距离模数减去同一零点下的 Milne 模型预言。两条曲线均取 $\Omega_{\matter0} = 0.3$，竖线为表列不确定度，空心点为 SN 1997ck。}
+    \label{fig:cos-supernova}
+\end{figure}
+
+例如\figref{fig:cos-supernova}(a) 中，SN 1996J 在横坐标约为 135 日时达到极大亮度，到 158 日左右，$B$ 带已经暗了约 $1.7$ 等，$V$ 带只暗了约 $0.4$ 等。该星的红移为 $0.30$，因此这段约 23 日的观测间隔，在爆发所在的参考系中约为 $23/1.30 \simeq 18$ 日。比较不同红移处的光变曲线，要先除去这种时间伸长。还要把接收通带按红移换回相应的发射通带。利用源光谱和滤光片响应计算的这种星等改正称为 $K$ 改正（$K$ correction）。
+
+对由多通带光变曲线校正后的峰值视星等 $m_\corrected$，记统一的绝对星等为 $M_\standardMag$。沿用第三章的真距离模数，以下在超新星资料中简记为 $\mu$。扣除消光后，把式\eqref{eq:photo-modulus}中的距离换成 $D_\luminosity$，再用 $\qty{1}{\mega\parsec} = 10^6\,\unit{\parsec}$，得到
+\begin{equation}
+    \mu = m_\corrected - M_\standardMag
+       = 5\log_{10}\frac{D_\luminosity}{\unit{\mega\parsec}} + 25.
+    \label{eq:cos-modulus}
+\end{equation}
+若在发生过 Ia 型超新星爆发的近邻星系中还能分辨出造父变星，就可以用式\eqref{eq:gal-distance}独立测定这个星系的距离模数。
+由 $M_\standardMag = m_\corrected - \mu$ 标定了超新星的绝对星等以后，即使在看不清单颗造父变星的远处，也能由超新星的峰值亮度估计距离。
+
+固定红移时，若 $\mu$ 比模型预言大 $0.20$，推得的距离就是模型值的 $10^{0.20/5} \simeq 1.096$ 倍。将这样小的亮度差归因于膨胀史，须先说明它如何依赖加速度。
+
+\paragraph{距离与红移关系的二阶项}
+由 $H = \dot a/a$ 和式\eqref{eq:cos-q}，有 $\dot H = \ddot a/a - H^2 = -(1 + q)H^2$。再用 $\dot z = -(1 + z)H$，得
+\[
+    \dv{H}{z} = -\frac{\dot H}{(1 + z)H}
+               = \frac{(1 + q)H}{1 + z}.
+\]
+因此 $H(z)/H_0 = 1 + (1 + q_0)z + O(z^2)$。将倒数展开，逐项代入式\eqref{eq:cos-chi}，
+\[
+    \frac{H_0\chi}{c} = \int_0^z \bigl[1 - (1 + q_0)z' + O({z'}^2)\bigr]\d z'
+                = z - \frac{1 + q_0}{2}z^2 + O(z^3).
+\]
+由式\eqref{eq:cos-S}，$S_k(\chi) = \chi - k\chi^3/6 + O(\chi^5)$，曲率的显式几何修正从三阶开始。乘以 $1 + z$ 后得到
+\begin{equation}
+    D_\luminosity(z) = \frac{c}{H_0}
+      \left[z + \frac{1 - q_0}{2}z^2 + O(z^3)\right].
+    \label{eq:cos-series}
+\end{equation}
+固定今天的斜率，$q_0$ 越小，同一小红移处的 $D_\luminosity$ 越大，标准化过的超新星越暗。这个展开说明怎样从弯曲方向辨别加速。到 $z \sim 0.5$ 时，定量比较应使用完整的距离积分。
+
+\paragraph{用一组早期数据检验}
+为在图上看清不到一等的差异，先减去一个可精确求解的参考模型。Milne 模型有 $E(z) = 1 + z$、$k = -H_0^2/c^2$。由式\eqref{eq:cos-chi}得 $H_0\chi/c = \ln(1 + z)$。用式\eqref{eq:cos-S}的双曲正弦一行，
+\begin{equation}
+    \mathcal D_\reference(z) \equiv \frac{H_0D_{\luminosity,ref}}{c}
+       = (1 + z)\sinh\bigl[\ln(1 + z)\bigr] = z(1 + z/2).
+    \label{eq:cos-milne}
+\end{equation}
+令 $\mathcal D = H_0 D_\luminosity/c$，式\eqref{eq:cos-modulus}就写成
+\[
+    \mu = 5\log_{10}\mathcal D + \mathcal Z,\qquad
+    \mathcal Z = 25 + 5\log_{10}\frac{c/H_0}{\unit{\mega\parsec}} .
+\]
+若只有 $m_\corrected$，便只能确定 $M_\standardMag + \mathcal Z$。这说明由一组未独立标定的超新星可以比较距离与红移曲线的形状，要求 $H_0$ 则还需第五章所讲的绝对距离标定。
+
+以下使用 Riess 等发表的多色光变曲线形状法（multicolor light curve shape，MLCS）距离模数。%
+\footnote{见 \href{https://arxiv.org/pdf/astro-ph/9805201}{Riess 等（1998）}表 4、5、10。表 10 中的对数以 $\unit{km/s}$ 为 $cz$ 的单位。另一组独立的超新星观测见 \href{https://arxiv.org/abs/astro-ph/9812133}{Perlmutter 等（1999）}。这里用等权平均演示距离残差的计算，原论文的参数估计同时考虑了测量误差、样本选择和模型拟合。}
+先由表 10 的 27 个近邻目标，在参考模型下固定共同零点，
+\[
+    \hat{\mathcal Z} =
+      \frac{1}{27}\sum_{j=1}^{27}
+      \left[\mu_j - 5\log_{10}\mathcal D_\reference(z_j)\right]
+      \simeq \astSNZero.
+\]
+保持零点不变，对表 5 的远处目标分别算
+\[
+    \D\mu_i = \mu_i - \hat{\mathcal Z}
+                    - 5\log_{10}\mathcal D_\reference(z_i).
+\]
+例如 SN 1997cj 的 $z = \astSNZ$，$\mu = \astSNMu$，得 $\D\mu = \astSNMu - \astSNZero - 5\log_{10}\astSNRef \simeq \astSNOffset$。相应的理论曲线为 $5\log_{10}(\mathcal D/\mathcal D_\reference)$。在这个红移处，取 $\Omega_{\matter0} = 0.3$、忽略辐射，由式\eqref{eq:friedmann-hz}和式\eqref{eq:cos-distances}算得
+\[
+    \begin{array}{ccc}
+        \Omega_{\Lambda0} & \Omega_{k0} & \D\mu \\
+        \hline
+        0   & 0.7 & \astOpenOffset\\
+        0.7 & 0   & \astFlatOffset
+    \end{array}
+\]
+用未舍入的模数计算，两个模型的差为 $\astModelGap$ 等，而这一颗星的表列不确定度就有 $\astSNError$ 等。
+
+\figref{fig:cos-supernova}(b) 中，SN 1997ck 缺少可靠的光谱分类和颜色资料。暂去掉这个空心点，将其余九个目标分别减去各自红移处的模型值。对 $\Omega_{\Lambda0} = 0$ 的曲线，观测模数平均偏大 $\astOpenMean$ 等。改用 $\Omega_{\Lambda0} = 0.7$ 的曲线，平均只偏大 $\astFlatMean$ 等。早期两组观测使加速膨胀获得支持，关键就在于成组的远处超新星相对于近邻标尺系统地偏暗。
+
+这项复算固定了物质密度，并用近邻样本和同一个参考模型确定零点。它只比较两个指定模型。要给出参数置信区间，还须让零点随模型一起拟合，考虑本动速度、测光标定、宿主星系尘埃、光变曲线校正的演化及共同误差。例如消光会使超新星变暗，按亮度限选样却容易漏掉本来较暗的目标，两者可使距离估计向相反方向偏移。
+
+\paragraph{暗能量的状态方程}
+把能够产生晚期加速的额外平滑成分记作 $\darkFluid$，称为暗能量（dark energy）。在广义相对论中，若其密度为正并在总密度中占主导，要使 $\varepsilon_\darkFluid + 3p_\darkFluid < 0$，须有 $w_\darkFluid < -1/3$。若仍有可观的无压物质，要求更强。忽略辐射，以 $\darkFluid$ 代替 $\Lambda$ 时，
+\[
+    q_0 = \frac12\left[\Omega_{\matter0} +
+             (1 + 3w_{\darkFluid0})\Omega_{\darkFluid0}\right].
+\]
+例如 $\Omega_{\matter0} = 0.3$、$\Omega_{\darkFluid0} = 0.7$ 时，今天加速要求 $w_{\darkFluid0} < -1/2.1 \simeq -0.476$。这一条件本身并不能选出 $w = -1$。
+
+若 $w_\darkFluid$ 随红移变化，先由连续性方程和 $\d a/a = -\d z/(1 + z)$ 得
+\begin{equation}
+    \frac{\varepsilon_\darkFluid(z)}{\varepsilon_{\darkFluid0}}
+      = \exp\left[3\int_0^z\frac{1 + w_\darkFluid(z')}{1 + z'}\d z'\right].
+    \label{eq:cos-dark}
+\end{equation}
+将式\eqref{eq:friedmann-hz}中的 $\Omega_{\Lambda0}$ 换成 $\Omega_{\darkFluid0}\varepsilon_\darkFluid(z)/\varepsilon_{\darkFluid0}$，再积分 $1/H$ 才得到超新星距离。$w_\darkFluid$ 在两次积分中被平均，改变物质密度或空间曲率也能部分抵消它的作用。要区分这些可能性，需有独立确定物质密度的方法，并在多个红移处同时测量横向距离和径向膨胀率。早期宇宙留下的辐射和物质分布正好提供了这样的观测。

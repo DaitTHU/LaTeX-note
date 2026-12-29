@@ -1,0 +1,263 @@
+% !TeX root = tikz.tex
+% 先画地面或天区，再画轨迹与几何线，最后画遮挡的天体及标记。
+% 运动图以观测者的视场为底、由参照星辨认视位置时用 sky field。
+% 外视图在白纸上画。星空的天球模型只在球内用夜色，球外文字仍用深色。
+% 先认对象，再看比较量。圆面、位置点和轨道按天体取色，名称与对应的线同色。
+% 同图比较两次位置或两种模型时，颜色随对象跨分图保持，用空实点、线型辅助区分。
+% 光谱、温度、红蓝移和多组观测各按本图物理量或图例设色。
+\definecolor{skyInk}{HTML}{19354F}
+\definecolor{skyBlue}{HTML}{2463A6}
+\definecolor{skyTeal}{HTML}{007772}
+\definecolor{skyGold}{HTML}{DB8B19}
+\definecolor{skyRed}{HTML}{BE4634}
+\definecolor{skyViolet}{HTML}{714AA3}
+\definecolor{skyGrey}{HTML}{607487}
+\definecolor{skyPaper}{HTML}{F0F5F9}
+% 同一物体的圆面、轮廓与小尺度位置标记共用色系。
+\definecolor{sunFace}{HTML}{FFCC63}
+\definecolor{sunRim}{HTML}{CF7E0F}
+\definecolor{earthFace}{HTML}{D1EAF9}
+\definecolor{earthRim}{HTML}{176BA6}
+\definecolor{earthNight}{HTML}{234865}
+\definecolor{moonFace}{HTML}{F2EFE5}
+\definecolor{moonRim}{HTML}{646879}
+\definecolor{moonNight}{HTML}{354557}
+\definecolor{moonCopper}{HTML}{B65334}
+\definecolor{nightSky}{HTML}{142B43}
+\definecolor{castShadow}{HTML}{3B526A}
+\definecolor{gnomonWood}{HTML}{955A32}
+% 行星图、凌日和引力阱共用同一组色相。明暗面、云带和光泽可局部调亮或调暗。
+\definecolor{mercuryOrbit}{HTML}{70635C}
+\definecolor{venusOrbit}{HTML}{A66516}
+\colorlet{earthOrbit}{earthRim}
+\colorlet{marsOrbit}{skyRed}
+\definecolor{jupiterOrbit}{HTML}{955032}
+\definecolor{saturnOrbit}{HTML}{A7802E}
+\definecolor{uranusOrbit}{HTML}{007F89}
+\definecolor{neptuneOrbit}{HTML}{3154AD}
+\definecolor{venusFace}{HTML}{F8D598}
+\colorlet{venusNight}{skyInk}
+\definecolor{marsFace}{HTML}{DD7650}
+\definecolor{jupiterFace}{HTML}{FCE3BB}
+\definecolor{jovianBelt}{HTML}{B6724D}
+% 参考面。没有遮挡时用浅底色，叠放时用边线色加 fill opacity。
+\definecolor{eclipticInk}{HTML}{996009}
+\colorlet{eclipticFill}{sunFace!28}
+\colorlet{eclipticGrid}{sunRim!80}
+\colorlet{eclipticSheet}{sunFace}
+\colorlet{equatorInk}{skyTeal}
+\colorlet{equatorFill}{equatorInk!14}
+\definecolor{horizonInk}{HTML}{296C99}
+\colorlet{horizonFill}{horizonInk!13}
+\colorlet{lunarOrbit}{skyViolet}
+\colorlet{orbitInk}{skyViolet}
+\colorlet{orbitFill}{orbitInk!15}
+\definecolor{nodeInk}{HTML}{126B65}
+% 视线、实际光路和量角弧分开。等角同色，第二个独立的角用 angleAlt。
+\definecolor{sightInk}{HTML}{34546F}
+\definecolor{lightInk}{HTML}{B57009}
+\definecolor{angleMain}{HTML}{A62D67}
+\definecolor{angleAlt}{HTML}{454FA5}
+\colorlet{angleGold}{eclipticInk}
+\colorlet{rightAngleInk}{skyGrey!70!skyInk}
+% 同一物体前后两次的位置叠画时，灰色留作原位置，红色强调多走的弧或进动。
+\colorlet{priorInk}{skyGrey!84!skyInk}
+\colorlet{advanceInk}{skyRed}
+\colorlet{spinInk}{skyTeal}
+\definecolor{velocityInk}{HTML}{00775C}
+\colorlet{forceInk}{skyRed}
+\colorlet{approachInk}{skyBlue}
+\colorlet{recedeInk}{skyRed}
+\colorlet{referenceInk}{skyGrey}
+\colorlet{planeInk}{skyGrey!78!skyInk}
+\colorlet{planeFill}{planeInk!10}
+\colorlet{bandB}{skyBlue}
+\colorlet{bandV}{skyTeal}
+% 光谱以空气波长（nm）取近似显示色。线心和光晕共用同一色相。
+\definecolor{spectralDark}{HTML}{070B16}
+\newcommand{\astEmissionLine}[4]{%
+  \begin{scope}[shift={(#1,#2)},line cap=butt]
+    \definecolor{lineHue}{wave}{#3}
+    \foreach \width/\strength in {10/.055,7/.09,5/.17,3/.40,1.9/1}
+      \draw[lineHue,line width=\width pt,opacity=\strength] (0,-#4)--(0,#4);
+    \draw[lineHue!55!white,line width=.86pt] (0,-#4)--(0,#4);
+  \end{scope}}
+\newcommand{\astAbsorptionLine}[4]{%
+  \begin{scope}[shift={(#1,#2)},line cap=butt]
+    \foreach \lw/\strength in {6/.10,4/.22,2.6/.48,1.9/1}
+      \draw[#3,opacity=\strength,line width=\lw pt] (0,-#4)--(0,#4);
+  \end{scope}}
+\colorlet{dataInk}{skyBlue}
+\colorlet{modelInk}{skyRed}
+% 在深色星场上提高亮度。背景星保留本色，轨迹及角标不用白底图的深色。
+\definecolor{skyMotion}{HTML}{94DDF8}
+\definecolor{skyLunar}{HTML}{D8BEFF}
+\definecolor{skyMars}{HTML}{FF9861}
+\colorlet{skyAngle}{sunFace}
+% 天球上的颜色取自相应的白底图，提亮以衬深蓝球面。
+\definecolor{globeText}{HTML}{F1F6FF}
+\definecolor{globeGuide}{HTML}{A4BED7}
+\definecolor{globeHorizon}{HTML}{7AC9FF}
+\definecolor{globeMeridian}{HTML}{FFB783}
+\definecolor{globeEquator}{HTML}{64E6CA}
+\definecolor{globeTrack}{HTML}{D2AEFF}
+\definecolor{globeAngle}{HTML}{FF91BB}
+\definecolor{globeCore}{HTML}{0B1B32}
+\definecolor{globeRim}{HTML}{365D81}
+\colorlet{globeMeridianFill}{orange!84!red!36!globeCore}
+\colorlet{globeHorizonFill}{skyBlue!80!globeCore}
+\pgfdeclareradialshading{celestial shell}{\pgfpointorigin}{%
+  color(0bp)=(globeCore); color(15bp)=(nightSky);
+  color(22.5bp)=(skyInk); color(25bp)=(globeRim); color(50bp)=(globeRim)}
+% 半径以 cm 计，星点只提示球面，具体天区的星图另由星表绘制。
+\newcommand{\astNightGlobe}[1]{%
+  \begin{scope}[x=1cm,y=1cm]
+    \shade[shading=celestial shell,draw=globeRim,line width=.65pt] (0,0) circle (#1);
+    \foreach \a/\r in {6/.86,21/.58,38/.93,57/.8,64/.42,78/.91,97/.69,105/.81,
+        124/.6,146/.77,159/.93,190/.59,199/.85,207/.67,236/.9,251/.51,264/.85,
+        282/.63,285/.95,304/.78,319/.66,331/.91,350/.49}
+      \fill[globeText,opacity=.38] (\a:{#1*\r}) circle (.42pt);
+    \foreach \a/\r in {30/.82,88/.54,141/.93,175/.68,227/.79,257/.72,302/.47,343/.86}
+      \fill[globeText,opacity=.68] (\a:{#1*\r}) circle (.58pt);
+  \end{scope}}
+% 需跟踪的恒星。光晕与中心均以印刷尺寸绘制。
+\newcommand{\astSkyStar}[1]{%
+  \fill[sunFace,opacity=.13] (#1) circle (5pt);
+  \fill[sunFace,opacity=.33] (#1) circle (3.1pt);
+  \filldraw[fill=sunFace!42!white,draw=sunFace,line width=.6pt] (#1) circle (1.85pt);}
+% 标注路径沿读字方向走。圆弧可用同心圆调整字距，投影曲线可用 decoration={raise=...} 留出间隙。
+% 图边的文字要给字形留足空间，尤其注意基线上方的笔画。
+\tikzset{orbit name/.style 2 args={decorate,decoration={text along path,
+    text align=center,text color=#1,text={#2}}}}
+\tikzset{
+  every picture/.style={font=\small,>=Stealth,line cap=round,line join=round,color=skyInk},
+  % 两层圆盘相叠时，以浅色半透明地覆盖后层，避免金紫叠成灰褐色。
+  ecliptic plane/.style={fill=eclipticSheet!20!eclipticFill,fill opacity=.56},
+  near plane/.style={fill=#1!29,fill opacity=.52},
+  orbit/.style={orbitInk!72,line width=.65pt},
+  reference line/.style={referenceInk!75,line width=.65pt},
+  guide/.style={referenceInk!85,densely dashed,thin},
+  sight/.style={sightInk,line width=.9pt},
+  curve/.style={dataInk,line width=.9pt},
+  motion/.style={-{Stealth[length=2.2mm]},line width=1pt},
+  panel/.style={font=\small\bfseries,text=skyInk},
+  subpanel/.style={panel,anchor=base,inner sep=1.5pt},
+  tag/.style={fill=white,inner sep=1.5pt,rounded corners=1pt},
+  sun disk/.style={fill=sunFace,draw=sunRim,line width=.65pt},
+  sun mark/.style={sun disk},
+  sunlight/.style={draw=lightInk,line width=.85pt},
+  venus disk/.style={fill=venusFace,draw=venusOrbit,line width=.65pt},
+  mars disk/.style={fill=marsFace,draw=marsOrbit,line width=.65pt},
+  earth orbit/.style={earthOrbit!75,line width=.7pt},
+  earth disk/.style={fill=earthFace,draw=earthRim,line width=.75pt},
+  earth mark/.style={fill=earthRim,draw=earthRim,thin},
+  ground/.style={fill=earthFace},
+  surface/.style={draw=earthRim,line width=.75pt},
+  shadow/.style={draw=castShadow,line width=2.1pt,line cap=rect},
+  % 空间中的影区用半透明蓝灰色。月面落入本影的部分用 moonCopper。
+  penumbra fill/.style={fill=earthRim,fill opacity=.14},
+  umbra fill/.style={fill=nightSky,fill opacity=.39},
+  gnomon/.style={draw=gnomonWood,line width=2.2pt,line cap=rect},
+  moon disk/.style={fill=moonFace,draw=moonRim,line width=.65pt},
+  eclipsed moon/.style={inner color=moonCopper!81!sunFace,outer color=moonCopper!70!black},
+  moon outline/.style={draw=moonRim,line width=.6pt},
+  moon path/.style={draw=lunarOrbit,thick},
+  sky field/.style={fill=nightSky},
+  sky ecliptic/.style={sunFace,line width=.85pt},
+}
+% 二分时太阳在天赤道上。季节在日弧、竿影两图中用同一组色。
+\colorlet{summerInk}{eclipticInk}
+\colorlet{equinoxInk}{equatorInk}
+\colorlet{winterInk}{skyBlue}
+% 日景和俯视图共用同一块地面。以表足为原点，东、北为正，时角按度计。
+% 参数为图上一个表高的长度（cm）。北纬 40 度，太阳赤纬 -17 度。
+\definecolor{dialSand}{HTML}{F2DFBB}
+\definecolor{dialOchre}{HTML}{AD7343}
+\tikzset{
+  dial ground/.style={top color=dialSand!83!white,bottom color=sunRim!8!dialSand},
+  dial ring/.style={draw=dialOchre!87!black,line width=.62pt},
+  dial shadow/.style={shadow,line cap=butt},
+  dial pole/.style={gnomon,line width=3pt,line cap=butt},
+  dial point/.style={fill=skyTeal!75!black},
+}
+\newcommand{\astGnomonSetup}[1]{%
+  \def\poleH{#1}
+  \def\shadowStep{7.5}% 每半小时记录一次
+  \def\shadowIndex{4}% 正午前、后各两小时
+  \tikzset{declare function={
+    shadowDen(\a) = cos(40)*cos(\a) - sin(40)*tan(17);
+    shadowX(\a) = \poleH*sin(\a)/shadowDen(\a);
+    shadowY(\a) = \poleH*(sin(40)*cos(\a) + cos(40)*tan(17))/shadowDen(\a);
+  }}
+  \pgfmathsetmacro{\tipEast}{shadowX(\shadowIndex*\shadowStep)}
+  \pgfmathsetmacro{\tipNorth}{shadowY(\shadowIndex*\shadowStep)}
+  \pgfmathsetmacro{\dialRadius}{sqrt(\tipEast^2 + \tipNorth^2)}
+}
+% 三点按逆时针给出，B 是顶点。先铺底色，再画角，最后画射线、轨道和天体。
+% \astAngle{A--B--C}{8mm}{\varphi}。等角用同色，另一个角可加 [angle color=angleAlt]。
+% 扇形只填色，边线仅画圆弧。符号默认在弧外 3.3 mm，可用 angle eccentricity 微调。
+\tikzset{
+  angle color/.style={draw=#1,fill=#1,pic text options={text=#1,text opacity=1,inner sep=1pt}},
+  ast angle/.style={angle color=angleMain,line width=.65pt,fill opacity=.13},
+  AstTurn/.tip={Stealth[length=1.45mm,width=.95mm,bend]},
+  ast turn/.style={-{AstTurn}},
+  clockwise turn/.style={{AstTurn}-},
+}
+\newcommand{\astAngle}[4][]{%
+  \begingroup
+  \pgfmathsetmacro{\astEccentricity}{1 + 3.3mm/(#3)}%
+  \pic[ast angle,angle radius=#3,angle eccentricity=\astEccentricity,
+       pic text={\ensuremath{#4}},#1] {angle=#2};
+  \endgroup}
+% 有向角由第一条射线转向第二条。顺时针量角时加 [clockwise turn]，三点仍逆时针排列。
+% 运动箭头另用 motion。
+\newcommand{\astDirectedAngle}[4][]{\astAngle[ast turn,#1]{#2}{#3}{#4}}
+% 小角的引线起于角弧中点，后面依次给出引线端点、标注方位和符号。
+\newcommand{\astSmallAngle}[6][angleMain]{%
+  \pic[ast angle,angle color=#1,angle radius=#3,angle eccentricity=1,
+       pic text={},pic text options={name=astArcMid,inner sep=0pt}] {angle=#2};
+  \draw[#1,thin] (astArcMid.center) -- (#4) node[#5,inner sep=1.5pt] {$#6$};}
+% 方角默认边长 2.3 mm。顶点有天体圆面时可按圆面半径增大边长。
+\newcommand{\astRightAngle}[2][2.3mm]{%
+  \pic[draw=rightAngleInk,thin,angle radius=#1] {right angle=#2};}
+% 同一行子图的标号共用基线。图中已有自明标注时只保留字母。
+\newcommand{\astPanel}[2]{\node[subpanel] at (#1) {(#2)};}
+\newcommand{\astPanelTitle}[3]{\node[subpanel] at (#1) {(#2)\enspace #3};}
+% 视线几何图中的天体。参数为圆心和半径（cm），日面亮度由中心向边缘渐暗。
+\pgfdeclareradialshading{solar limb}{\pgfpointorigin}{%
+  color(0bp)=(sunFace!36!white); color(16bp)=(sunFace!62!white);
+  color(22bp)=(sunFace); color(24.2bp)=(sunFace!80!sunRim);
+  color(25bp)=(sunRim!80!sunFace); color(50bp)=(sunRim)}
+\newcommand{\astSolarDisk}[2]{%
+  \shade[shading=solar limb,draw=sunRim,line width=.57pt] (#1) circle(#2);}
+% 陆地与云带只作识别标志。需要由日照方向确定昼夜界线时用 \litEarth。
+\newcommand{\astTerra}[2]{%
+  \begin{scope}[shift={(#1)},scale=#2]
+    \clip (0,0) circle(1);
+    \shade[inner color=skyMotion!80,outer color=skyBlue] (.20,.30) circle(1.38);
+    \fill[globeEquator!70!skyTeal]
+      (-1,.1) -- (-.65,.32) -- (-.6,.56) -- (-.38,.62) -- (-.45,.85) -- (-.91,.68) -- cycle
+      (-.73,.27) -- (-.28,.36) -- (-.10,.1) -- (.18,-.02) -- (.14,-.33)
+      -- (-.16,-.58) -- (-.36,-.89) -- (-.43,-.65) -- (-.46,-.26) -- (-.75,-.07) -- cycle
+      (.09,.84) -- (.36,.68) -- (.18,.52) -- (.45,.31) -- (.42,.18) -- (.80,.14)
+      -- (.67,-.17) -- (.82,-.49) -- (1,-.43) -- (1,1) --cycle;
+    \fill[white,opacity=.72] (-1,.34) .. controls (-.12,.7) and (.14,.13) .. (.83,.28)
+      .. controls (.34,.01) and (-.28,.45) .. cycle
+      (-.92,-.35) .. controls (-.45,-.15) and (.14,-.52) .. (.66,-.38)
+      .. controls (.22,-.75) and (-.14,-.29) .. cycle;
+    \fill[skyInk,opacity=.55] (110:1) arc(110:290:1)
+      .. controls (-.69,-.55) and (-.87,.45) .. cycle;
+  \end{scope}
+  \draw[earthRim,thin] (#1) circle(#2);}
+% 受照半球朝右。按需旋转局部坐标，亦可用于任意指向的弦月。
+\newcommand{\halfmoon}[2]{%
+    \fill[moonNight] (#1) circle (#2);
+    \fill[moonFace] (#1) ++(90:#2) arc (90:-90:#2) -- cycle;
+    \draw[moon outline] (#1) circle (#2);}
+% 对地球作平行光近似。第三个参数为日光来向，按逆时针角度给出。
+\newcommand{\litEarth}[3]{%
+    \begin{scope}[shift={(#1)},rotate=#3]
+        \fill[earthNight] (0,0) circle (#2);
+        \fill[earthFace] (90:#2) arc (90:-90:#2) -- cycle;
+        \draw[surface] (0,0) circle (#2);
+    \end{scope}}

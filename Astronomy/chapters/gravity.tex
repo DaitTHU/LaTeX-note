@@ -1,0 +1,407 @@
+% !TeX root = ../AST.tex
+\section{Newton 引力理论}\label{sec:gravity}
+
+\subsection{中心力、平方反比律与万有引力}
+
+\paragraph{由轨道反求加速度}
+只要知道某天体在相等时间间隔内的三个位置，就能估计它的加速度。设三个时刻分别为 $t - \D t$、$t$ 和 $t + \D t$。将后一段的平均速度减去前一段的平均速度，再除以 $\D t$，得
+\[
+    \bm a(t) \simeq
+    \frac{\bm r(t + \D t) - 2\bm r(t) + \bm r(t - \D t)}{(\D t)^2}.
+\]
+这里需要的是天体在空间中的位置，直接对地心黄经作二次差分会混入距离和观测位置变化的影响。即使已由交会法确定距离，位置误差也会被分母中的 $(\D t)^2$ 放大。用整段观测确定轨道，再从轨道方程反求加速度，能避免只依靠相邻三个读数。
+
+先把太阳近似看成惯性系中的固定点 $O$。在行星的轨道平面内，以近日点方向为第一坐标轴，以公转的正向确定第二坐标轴。取沿日心半径向外及沿真近点角 $f$ 增大方向的单位矢量 $\uvec r,\uvec f$。由 $\uvec r = (\cos f,\sin f)$ 和 $\uvec f = (-\sin f,\cos f)$ 可得
+\[
+    \dv{\uvec r}{t} = \dot f\uvec f,\qquad
+    \dv{\uvec f}{t} = -\dot f\uvec r .
+\]
+对 $\bm r = r\uvec r$ 两次求导。第二次求导时，两个单位矢量也要分别求导。横向分量中的 $2\dot r\dot f + r\ddot f$ 恰可合并成 $(r^2\dot f)$ 的时间导数除以 $r$，于是
+\begin{subequations}
+\begin{align}
+    \bm v &= \dot r\uvec r + r\dot f\uvec f,\\
+    \bm a &= (\ddot r - r\dot f^2)\uvec r
+             + \frac{1}{r}\dv{(r^2\dot f)}{t}\uvec f .
+    \label{eq:grav-polar}
+\end{align}
+\end{subequations}
+由面积定律\eqref{eq:orbit-area}，$h = r^2\dot f$ 为常量，故加速度的横向分量为零。作用线始终通过同一固定点的力称为中心力（central force）。可见行星所受合力是中心力，力心在太阳。它是引力还是斥力，大小如何随距离变化，还需另行确定。
+
+设想轨道是半径为 $r$ 的圆。此时 $\ddot r = 0$，$\dot f = 2\pi/T$，加速度指向太阳，大小为
+\[
+    \abs{a_r} = \frac{4\pi^2r}{T^2}
+              = \frac{4\pi^2}{T^2/r^3}\frac{1}{r^2}.
+\]
+第三定律恰好使右端第一项因子对各行星相同。因此比较不同半径的圆轨道，可知加速度大小与距离的平方成反比，这就是平方反比律（inverse-square law）。还须检验同一颗行星由近日点运行到远日点的过程中，是否也满足同一规律。
+
+\paragraph{椭圆轨道上的平方反比律}
+令 $u = 1/r$，撇号表示对 $f$ 求导。由 $\dot f = hu^2$，
+\[
+    \dot r = -\frac{u'}{u^2}\dot f = -hu',\qquad
+    \ddot r = -h^2u^2u''.
+\]
+代回式\eqref{eq:grav-polar}的径向分量，得
+\[
+    a_r = -h^2u^2u'' - h^2u^3 = -h^2u^2(u'' + u).
+\]
+过焦点作垂直于长轴的弦，其长的一半称为半通径（semilatus rectum），记为 $p$。取 $f = \ang{90}$，由式\eqref{eq:orbit-ellipse}得 $p = a(1 - e^2)$。用 $p$ 改写轨道方程，求两次导数，得
+\[
+    u = \frac{1 + e\cos f}{p},\qquad u'' = -\frac{e\cos f}{p}.
+\]
+两项中与 $\cos f$ 有关的部分恰好抵消。再用 $h = 2\pi ab/T$ 和 $b^2 = ap$，得到
+\begin{equation}
+    \bm a = -\frac{h^2}{p r^2}\uvec r
+          = -\frac{\mu_\sun}{r^2}\uvec r,\qquad
+    \mu_\sun = \frac{4\pi^2a^3}{T^2}.
+    \label{eq:grav-inverse}
+\end{equation}
+在太阳固定的近似下，系数 $\mu_\sun$ 称为太阳的引力参数（gravitational parameter）。面积定律消去了横向加速度，椭圆定律确定了径向加速度对 $r$ 的依赖，第三定律则把不同行星所得的 $\mu_\sun$ 联系起来。若以木星为原点重复计算木星卫星的轨道，仍可作同样的检验，但所得常量应属于木星。
+
+\paragraph{月球运动与地面重力}
+月球的轨道在短时间内偏离惯性直线的距离，可以和地面物体的下落距离直接比较。把月球轨道近似为半径 $d_\moon$ 的圆。月球从 $A$ 运行到 $B$，若无引力，它本应沿切线到达 $P$（\figref{fig:grav-fall}\,(a)）。设这段时间月球转过小角 $\theta$，在起始切线上，$AP = d_\moon\theta$，而 $AH = d_\moon\sin\theta$。两者的差是角度的三阶小量。沿起始半径方向的偏离量 $HB$ 在二阶就已出现，
+\begin{equation}
+    y = d_\moon(1 - \cos\theta)
+      \simeq \frac{d_\moon}{2}
+         \left(\frac{2\pi\D t}{T_\moon}\right)^2 .
+    \label{eq:grav-fall}
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{grav-fall}
+    \caption[地面与月球的自由下落]{地面与月球的自由下落。(a) 比较惯性运动与实际轨道，$H$ 是 $B$ 在起始切线上的垂足。(b) 横向按各自经过的时间比例取点，纵向为下落距离。地面取一秒，月球取一分钟，两者均分六段。}
+    \label{fig:grav-fall}
+\end{figure}
+
+\begin{example}{月球在一分钟内偏离切线的距离}{grav-moon}
+取地球半径 $R_\earth = \qty{\astEarthRadius}{km}$，$d_\moon = 60R_\earth$，恒星月 $T_\moon = \qty{\astMonthShort}{\day}$，地面重力加速度 $g = \qty{\astSurfaceGravity}{m/s^2}$。分别依据月球轨道以及地面重力的平方反比外推，估计月球在一分钟内向地心方向偏离切线的距离。
+\begin{solution}
+月球在恒星背景中运行一周的时间决定向心加速度，故取恒星月。用式\eqref{eq:grav-fall}计算，
+\[
+    y_\mathrm{orb} \simeq
+    \frac{\qty{3.823e8}{m}}{2}
+    \left(\frac{2\pi \times 60}{\astMonthShort \times 86400}\right)^2
+    \simeq \qty{4.88}{m}.
+\]
+若月球所受吸引与地面重力有同一起源，又按距离平方反比减小，则
+\[
+    y_\mathrm{pred} \simeq \frac12 g
+    \left(\frac{R_\earth}{d_\moon}\right)^2(\qty{60}{s})^2
+    = \frac12 g(\qty{1}{s})^2 \simeq \qty{4.90}{m}.
+\]
+一分钟与一秒的时间比为 $60$，恰好抵消了半径比对位移的影响。若误用朔望月，第一种算法将给出约 $\qty{4.17}{m}$。
+\end{solution}
+\end{example}
+
+这是对 Newton 月球检验的现代近似复算。地面量得的 $g$ 含地球自转的影响，月球轨道有偏心率，太阳的引力也会改变地月相对运动。上述两个数的差不能直接解释为引力指数偏离 $2$。%
+\footnote{关于《自然哲学的数学原理》第三卷前七个命题的论证及其近似性质，见 \href{https://plato.stanford.edu/entries/newton-principia/}{G. Smith，Newton's Philosophiae Naturalis Principia Mathematica}。}
+
+\paragraph{从中心天体的引力到物体间的相互作用}
+摆的周期提供另一项检验。若摆球的惯性质量为 $m$，所受重力为 $W$，摆长为 $l$，摆线偏离铅垂方向的角为 $\theta$，则重力沿切线方向的分量为 $-W\sin\theta$。在小角近似下，$ml\ddot\theta \simeq -W\theta$。与简谐振动方程比较，角频率的平方为 $W/(ml)$，故摆动周期 $T_\pendulum$ 满足
+\[
+    \frac{W}{m} = \frac{4\pi^2 l}{T_\pendulum^2}.
+\]
+在相同地点比较等长而材料不同的摆，可以检验 $W/m$ 是否相同。若这一比例与材料无关，则固定引力源产生的力与被吸引物体的惯性质量成正比。
+
+把这种普适性推广到两个相距 $r$ 的物体。设质量 $M$ 的物体产生的引力参数为 $\mu(M)$，另一个物体质量为 $m$。由相互作用力大小相等，
+\[
+    \frac{m\mu(M)}{r^2} = \frac{M\mu(m)}{r^2},\qquad
+    \frac{\mu(M)}{M} = \frac{\mu(m)}{m}.
+\]
+若任意一对物体均满足这个关系，公共比值便是引力常量 $G$。由行星运动推广到任意物体间的相互作用，包含了超出三条轨道定律的物理假设。
+
+\begin{law}{Newton 万有引力定律}{grav-universal}
+设质点 $1,2$ 的质量为 $m_1,m_2$，$\bm r = \bm r_2 - \bm r_1$。质点 $1$ 对质点 $2$ 的力为
+\begin{equation}
+    \bm F_{2\leftarrow 1} = -Gm_1m_2\frac{\bm r}{r^3}.
+    \label{eq:grav-newton}
+\end{equation}
+多个质点产生的引力按矢量相加。
+\end{law}
+
+\paragraph{球壳内外的引力}
+地面上的物体紧邻地球表面。地球近侧和远侧的物质到它的距离悬殊。要说明月球检验中为何仍可把全部地球质量集中于地心，先考察半径为 $b$、质量为 $M$ 的均匀薄球壳。以无穷远为零点，单位质量的引力势能称为引力势（gravitational potential），记为 $\Phi$。距质量元 $\d m$ 为 $s$ 处，它对引力势的贡献为 $-G\d m/s$，因为对距离求负导数便是式\eqref{eq:grav-newton}给出的径向加速度。
+
+设场点距球心为 $r > 0$，以球心至场点的方向为极轴。极角 $\theta$ 到 $\theta + \d\theta$ 的窄带周长为 $2\pi b\sin\theta$，宽为 $b\d\theta$。用其面积除以 $4\pi b^2$ 再乘以 $M$，得窄带质量为 $M\sin\theta\d\theta/2$。窄带各点到场点的距离 $s$ 相同，满足
+\[
+    s^2 = r^2 + b^2 - 2rb\cos\theta,\qquad s\d s = rb\sin\theta\d\theta.
+\]
+随着 $\theta$ 从 $0$ 增至 $\pi$，$s$ 从最近距离 $\abs{r - b}$ 增至最远距离 $r + b$。将各带贡献相加，得
+\begin{align*}
+    \Phi(r) &= -\frac{GM}{2}\int_0^\pi\frac{\sin\theta}{s}\d\theta
+             = -\frac{GM}{2rb}\int_{\abs{r - b}}^{r+b}\d s\\
+            &= -\frac{GM}{2rb}\bigl(r + b - \abs{r - b}\bigr).
+\end{align*}
+球壳外，括号中的差为 $2b$。球壳内，这个差变成了 $2r$，恰好抵消分母中的 $r$。由球对称性，加速度只有径向分量。对势取负导数，得到球壳定理（shell theorem），
+\begin{equation}\label{eq:grav-shell}
+    \Phi(r) =
+    \begin{cases}
+        -GM/b, & r < b,\\
+        -GM/r, & r > b,
+    \end{cases}
+    \qquad
+    g_r(r) = -\dv{\Phi}{r} =
+    \begin{cases}
+        0, & r < b,\\
+        -GM/r^2, & r > b.
+    \end{cases}
+\end{equation}
+球心处由对称性也有零场。在壳面上，势的内外极限相同，引力场的两侧极限却不同。
+
+将任意球对称天体分解成同心薄球壳。对距球心为 $r$ 的场点，半径小于 $r$ 的各壳都可看成质量集中于球心，半径大于 $r$ 的各壳都不贡献引力。若 $M(<r)$ 表示半径 $r$ 内的总质量，则 $g_r = -GM(<r)/r^2$。在地面附近，内含质量近似为地球的总质量，这就说明了月球检验中所用的近似。
+
+\subsection{两体问题、轨道要素与质量测定}\label{subsec:gravity-binary}
+
+\paragraph{相对轨道与质心轨道}
+两颗天体相互吸引，质量较大的天体也有加速度。由式\eqref{eq:grav-newton}，
+\[
+    \ddot{\bm r}_2 = -Gm_1\frac{\bm r}{r^3},\qquad
+    \ddot{\bm r}_1 = Gm_2\frac{\bm r}{r^3}.
+\]
+两式相减得到相对运动方程。两颗天体的位置按质量加权平均，所得位置称为系统的质心（barycenter）。将两式各乘以相应的质量再相加，便得到质心的运动方程。令 $M = m_1 + m_2$，
+\begin{subequations}
+\begin{align}
+    \ddot{\bm r} &= -GM\frac{\bm r}{r^3},\label{eq:grav-two-body}\\
+    \bm R &= \frac{m_1\bm r_1 + m_2\bm r_2}{M},\qquad \ddot{\bm R} = 0 .
+\end{align}
+\end{subequations}
+现在可以反过来由引力求轨道。中心力的力矩为零，因而 $\bm r \times \dot{\bm r}$ 守恒。它的方向固定了相对运动的平面，大小为 $h = r^2\dot f$。先取 $h > 0$，用前面的换元 $u = 1/r$，将 $a_r = -GMu^2$ 代入 $a_r = -h^2u^2(u'' + u)$，得
+\[
+    u'' + u = \frac{GM}{h^2}.
+\]
+通解由常数特解与正弦、余弦两项组成。选取 $u$ 最大处为角度零点，正弦项便消失，故解可写成
+\[
+    u = \frac{GM}{h^2}(1 + e\cos f),\qquad e \ge 0.
+\]
+若 $0 \le e < 1$，与式\eqref{eq:orbit-ellipse}比较可知相对轨道是椭圆，$h^2 = GMa(1 - e^2)$。圆轨道时角度零点可任取。再利用面积定律 $h = 2\pi ab/T$ 及 $b^2 = a^2(1 - e^2)$，得到
+\begin{equation}
+    T^2 = \frac{4\pi^2 a^3}{G(m_1 + m_2)}.
+    \label{eq:grav-totalmass}
+\end{equation}
+这里 $a$ 等于两颗天体各自绕质心运行的半长轴之和。由 $\bm r_1 - \bm R = -m_2\bm r/M$ 和 $\bm r_2 - \bm R = m_1\bm r/M$，两椭圆的半长轴之比为 $a_1/a_2 = m_2/m_1$。
+
+例如，以月球轨道的半长轴近似值 $a = \qty{3.84e8}{m}$ 和恒星月 $T = \qty{\astMonthShort}{\day}$ 复算，得到
+\[
+    G(m_\earth + m_\moon) \simeq
+    \frac{4\pi^2(\qty{3.84e8}{m})^3}{(\astMonthShort \times \qty{86400}{s})^2}
+    \simeq \qty{4.01e14}{m^3/s^2}.
+\]
+相对轨道直接给出总引力参数。要把它换算为以千克计的总质量，还须独立测定引力常量 $G$。若另由两颗天体绕质心的运动测得质量比，即可分别求得两者的质量。
+
+设太阳、地球和木星的质量分别为 $M_\sun,m_\earth,m_\jupiter$。将地球和木星分别与太阳组成两体系统，式\eqref{eq:grav-totalmass}预言
+\[
+    \frac{(T_\jupiter/T_\earth)^2}{(a_\jupiter/a_\earth)^3}
+    = \frac{M_\sun + m_\earth}{M_\sun + m_\jupiter} < 1.
+\]
+这与\tabref{tab:orbit-third}中木星一行的偏差方向一致。精确求质量时还要考虑其他天体的引力。
+
+\paragraph{轨道的形状与机械能}
+前面求 $u$ 时还没有要求 $e < 1$。
+由 $\dot r = -hu'$ 和 $r\dot f = hu$，径向和横向速度分别为 $(GM/h)e\sin f$ 和 $(GM/h)(1 + e\cos f)$。
+两分量的平方和就是相对速率 $v$ 的平方。
+在质心系中，两颗天体的速率分别为 $m_2v/M$ 和 $m_1v/M$，总动能为 $(m_1m_2/M)v^2/2$。
+加上引力势能 $-Gm_1m_2/r$，再除以约化质量 $m_1m_2/M$，得到相对运动的比机械能
+\begin{equation}
+    \varepsilon = \frac{v^2}{2} - \frac{GM}{r}
+    = \frac{(GM)^2}{2h^2}(e^2 - 1).
+    \label{eq:grav-energy}
+\end{equation}
+当 $\varepsilon < 0$ 时，$e < 1$，向径有上限。
+当 $\varepsilon = 0$ 时，$e = 1$，轨道是抛物线，$f$ 趋近 $\pi$ 时距离趋于无穷，速率趋于零。
+当 $\varepsilon > 0$ 时，$e > 1$，轨道是双曲线，天体在无穷远处仍有速率 $\sqrt{2\varepsilon}$。
+
+Halley 彗星（1P/Halley）在 1986 年回归时，轨道偏心率约为 $\astHalleyE$，很接近 1。
+取当时的半长轴 $a \simeq \qty{\astHalleyA}{\astronomicalunit}$，只计太阳引力，彗星的日心距便在 $a(1 - e) \simeq \qty{\astHalleyPeri}{\astronomicalunit}$ 和 $a(1 + e) \simeq \qty{\astHalleyApo}{\astronomicalunit}$ 之间变化。
+在近日点和远日点，速度都与向径垂直，由面积定律得
+\[
+    \frac{v_\periapsis}{v_\apoapsis}
+    = \frac{r_\apoapsis}{r_\periapsis}
+    = \frac{1 + e}{1 - e} \simeq \astHalleyRatio .
+\]
+在\figref{fig:grav-halley}\,(a) 中，彗星从近日点 $P$ 走到下一个蓝点的时间，只够它在远日点附近走过很短的一段弧。
+在图 (b) 中，彗核沿切线向上运动，离子尾受太阳风作用，大致背向太阳，向右伸展。
+尘粒离开彗核时保留了彗核的公转速度，太阳辐射压又抵消了部分引力，尘粒逐渐落在彗核后方，形成弯曲的尘埃尾。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.99\linewidth]{grav-halley}
+    \caption[Halley 彗星的轨道与彗尾]{正对轨道面看 Halley 彗星。
+    (a) 按 \href{https://ssd.jpl.nasa.gov/horizons/}{JPL Horizons} 的 1986 年 2 月 9 日轨道要素等比例绘制。
+    蓝点把周期等分为 $\astHalleyCount$ 段，每段约 $\astHalleyStep$ 年。两片阴影面积相等。
+    (b) 保持左图方位，放大示意彗发和\href{https://www.esa.int/media/structure-of-a-comet-en-270391}{两条彗尾}。$\bm v_P$ 为彗核在近日点的速度。}
+    \label{fig:grav-halley}
+\end{figure}
+
+\paragraph{从轨道要素到观测方向}
+回到行星的椭圆轨道，忽略行星质量对引力参数的贡献。
+给定太阳的引力参数和行星的 $a,e,t_\periapsis$，由式\eqref{eq:orbit-kepler}和\eqref{eq:orbit-param}可求任一时刻的日心距 $r$ 和真近点角 $f$。
+这三个要素确定了行星在轨道面内的位置。
+要预报它在星空中的方向，还须知道轨道面怎样倾斜，近日点在面内朝向何方。
+
+如\figref{fig:grav-elements}，以太阳 $O$ 为原点，取黄道面为 $xy$ 平面，$x$ 轴指向春分点，$z$ 轴指向黄北极。
+行星由黄道南侧穿到北侧时经过升交点 $N$。
+从春分点方向沿黄道向东量到 $ON$ 的角为\textbf{升交点黄经}（longitude of the ascending node） $\Omega$。
+绕 $ON$ 将黄道面转到轨道面，所转的角为\textbf{轨道倾角}（inclination） $i$，即黄北极方向与轨道角动量方向的夹角。
+在轨道面内，从 $ON$ 沿公转方向量到近日点 $P$ 的角为\textbf{近日点幅角}（argument of perihelion） $\omega$。
+再转过真近点角 $f$ 就到达行星 $Q$ 的方向，故从 $ON$ 量到 $OQ$ 的角为 $u = \omega + f$。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.84\linewidth]{grav-elements}
+    \caption[椭圆轨道在空间中的取向]{椭圆轨道在空间中的取向。金色为黄道面，紫色为轨道面。两盘的边缘只在被另一盘遮住的部分画成虚线。
+    $Q$ 在两平面的交线和黄道面上的垂足分别为 $F,H$。
+    青色的 $FQ$ 与蓝色的 $FH$ 都垂直于交线，图中两者的夹角就是 $i$。}
+    \label{fig:grav-elements}
+\end{figure}
+
+先在轨道面内沿交线及垂直交线的方向分解 $\overrightarrow{OQ}$，两个分量分别为 $r\cos u$ 和 $r\sin u$。
+投影到黄道面上，$\overrightarrow{OF}$ 保持不变，$\overrightarrow{FQ}$ 投成 $\overrightarrow{FH}$。
+在图示位置，直角三角形 $FHQ$ 给出 $FH = r\sin u\cos i$，$HQ = r\sin u\sin i$。
+一般情形下这两式的右端给出有正负的分量。
+黄道面内沿 $ON$ 的单位矢量为 $(\cos\Omega,\sin\Omega)$，将它向东转过 $\ang{90}$ 得 $(-\sin\Omega,\cos\Omega)$。
+将两个面内分量分别乘以相应的单位矢量再相加，得到日心黄道坐标
+\begin{equation}
+\begin{aligned}
+    X &= r(\cos\Omega\cos u - \sin\Omega\sin u\cos i),\\
+    Y &= r(\sin\Omega\cos u + \cos\Omega\sin u\cos i),\\
+    Z &= r\sin u\sin i .
+\end{aligned}
+\label{eq:grav-elements}
+\end{equation}
+当 $i = 0$ 时升交线不定，但式中只出现组合 $\Omega + \omega + f$，位置仍然确定。
+
+为了同地心观测方向比较，须减去地球的日心位置。记所得地心矢量为 $(x,y,z)$，则
+\begin{equation}
+    \lambda = \operatorname{atan2}(y,x),\qquad
+    \beta = \operatorname{atan2}\bigl(z,\sqrt{x^2 + y^2}\bigr).
+    \label{eq:grav-sky}
+\end{equation}
+$\operatorname{atan2}$ 用两个分量的符号判定象限。若光行时不可忽略，观测时刻为 $t$，应取行星在发光时刻 $t - d/c$ 的位置减去地球在 $t$ 的位置。先按同时位置估计距离 $d$，再用改正后的距离迭代。对于地面测站，还须从地心矢量中减去测站相对于地心的位矢。这时便可以用\secref{sec:mod}最初记录的两个角检验预报。
+
+\subsection{潮汐场与轨道摄动}\label{subsec:gravity-tidal}
+
+\paragraph{第三天体的相对引力}
+研究月球相对于地球的运动时，太阳既吸引月球，又吸引地球。设地心到月球、太阳的矢量分别为 $\bm r,\bm s$。在不随地球自转的坐标系中，将太阳对月球和地球产生的加速度相减，得
+\begin{equation}
+    \bm a_\tidal = GM_\sun
+    \left(\frac{\bm s - \bm r}{\abs{\bm s - \bm r}^3} - \frac{\bm s}{s^3}\right).
+    \label{eq:grav-tide-exact}
+\end{equation}
+当 $r \ll s$ 时，记 $\bm n = \bm s/s$。将分母展开至一阶，
+\[
+    \frac{1}{\abs{\bm s - \bm r}^3}
+    \simeq \frac{1}{s^3}\left(1 + \frac{3\bm n \cdot \bm r}{s}\right).
+\]
+代入式\eqref{eq:grav-tide-exact}，共同加速度抵消。太阳对月球和地球的引力加速度之差称为潮汐加速度（tidal acceleration），其一阶近似为
+\begin{equation}
+    \bm a_\tidal \simeq
+    \frac{GM_\sun}{s^3}\bigl[3(\bm n \cdot \bm r)\bm n - \bm r\bigr].
+    \label{eq:grav-tide}
+\end{equation}
+沿日地方向的分量使两点分离，垂直方向的分量使两点接近。月球虽也受太阳很强的吸引，影响地月相对轨道的却是这两处太阳引力的差。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.95\linewidth]{grav-tides}
+    \caption[第三天体的引力与潮汐场]{第三天体的引力与潮汐场。(a) 红、蓝箭头分别表示地表各点和地心处的太阳引力加速度。(b) 在每一点扣除地心的共同加速度，按式\eqref{eq:grav-tide}画出相对加速度。为显出各点引力的差异，(a) 夸大了地球半径与地日距离之比。两图箭长的比例尺不同。}
+    \label{fig:grav-tides}
+\end{figure}
+
+\paragraph{轨道残差的两种解释}
+即使同一个第三天体对行星和太阳的引力大部分相互抵消，剩下的相对加速度经过长期积累，仍能使行星偏离两体轨道。
+这种由其他天体等因素引起的轨道变化称为摄动（perturbation）。
+和木卫一出食的计时残差一样，位置残差也取观测值减去预报值。
+若用同一组初始条件不能解释多年记录，先须检验时间、参考系和已计入的摄动。\phantomsection\label{obj:neptune}天王星的轨道残差曾被用来反推一个未知引力源的位置。1846 年，观测者在 Le Verrier 预报的方向附近找到了海王星。检验这一解释的关键是从原来未用于拟合的观测中找到了新的天体。%
+\footnote{见 NASA 的\href{https://www.nasa.gov/history/175-years-ago-astronomers-discover-neptune-the-eighth-planet/}{海王星发现史料}。}
+
+水星轨道的长轴方向也在缓慢改变。扣除参考方向的变化和已知行星摄动等贡献之后，仍有每世纪约 $43''$ 的近日点进动需要解释。%
+\footnote{见 \href{https://farside.ph.utexas.edu/teaching/celestial/Celestial/node45.html}{R. Fitzpatrick，Perihelion precession of Mercury}。}
+在纯平方反比中心力下，式\eqref{eq:orbit-ellipse}中的 $r$ 每经过 $\ang{360}$ 恰好重复一次，近日点不进动。若把残差分摊到水星每世纪约 $415$ 次公转，每公转一周仅约 $0.10''$。这一微小而长期累积的差别，为检验太阳附近的引力理论提供了定量依据。
+
+\subsection{限制性三体问题与平动点}\label{subsec:gravity-three-body}
+
+\paragraph{圆型限制性三体问题}
+设两个质量为 $m_1,m_2$ 的天体相距 $a$，在相互引力作用下绕质心作圆周运动。第三个天体的质量很小，可以忽略它对前两者的影响。在这些假设下求第三个天体的运动，便是圆型限制性三体问题（circular restricted three-body problem）。以下限于共面运动，取 $a$ 为长度单位，$1/n$ 为时间单位，其中 $n^2 = G(m_1 + m_2)/a^3$。以质心为原点，坐标轴随两星转动。令 $\nu = m_2/(m_1 + m_2) \le 1/2$，两星的无量纲坐标分别为 $(-\nu,0)$ 和 $(1 - \nu,0)$。第三个天体位于 $(x,y)$，至两星的距离分别满足
+\[
+    r_1^2 = (x + \nu)^2 + y^2,\qquad r_2^2 = (x - 1 + \nu)^2 + y^2 .
+\]
+
+为求随转系中的加速度，记两个随转的单位基矢为 $\bm e_x,\bm e_y$，点表示对无量纲时间 $nt$ 求导。此时转动角速度为一，故 $\dot{\bm e}_x = \bm e_y$，$\dot{\bm e}_y = -\bm e_x$。从惯性系看，对位置矢量求导两次给出
+\begin{align*}
+    \bm v &= (\dot x - y)\bm e_x + (\dot y + x)\bm e_y,\\
+    \bm a &= (\ddot x - 2\dot y - x)\bm e_x + (\ddot y + 2\dot x - y)\bm e_y .
+\end{align*}
+令这个加速度等于引力产生的加速度，把基矢转动带来的各项移到等式右边，得到离心加速度 $(x,y)$ 和与速度有关的 Coriolis 加速度 $(2\dot y,-2\dot x)$。
+
+在所取单位下，加速度的单位是 $an^2 = G(m_1 + m_2)/a^2$。第一颗星的引力在 $x$ 方向的分量为 $-(1 - \nu)(x + \nu)/r_1^3$，恰为 $(1 - \nu)/r_1$ 对 $x$ 的偏导数。将两颗星的引力和离心加速度合写为一个函数的梯度，定义
+\begin{equation}
+    U(x,y) = \frac{x^2 + y^2}{2} + \frac{1 - \nu}{r_1} + \frac{\nu}{r_2}.
+    \label{eq:grav-rotpotential}
+\end{equation}
+运动方程为
+\begin{subequations}\label{eq:grav-rot}
+\begin{align}
+    \ddot x - 2\dot y &= U_x,\\
+    \ddot y + 2\dot x &= U_y.
+\end{align}
+\end{subequations}
+将两式分别乘以 $\dot x,\dot y$ 后相加，两个交叉项抵消，故 $\d(\dot x^2 + \dot y^2)/\nd t = 2\d U/\nd t$，得到一个沿轨道保持不变的量，称为 Jacobi 积分（Jacobi integral），
+\begin{equation}
+    C_\jacobi = 2U - \dot x^2 - \dot y^2.
+    \label{eq:grav-jacobi}
+\end{equation}
+给定 $C_\jacobi$ 后，天体只能到达 $2U \ge C_\jacobi$ 的区域。等号确定零速度曲线。即使两个位置均满足不等式，若它们之间隔有禁区，天体仍不能从一处到达另一处。
+
+\paragraph{平动点及其稳定性}
+第三天体在随转系中的平衡位置称为平动点（Lagrange point）。由式\eqref{eq:grav-rot}，平动点须满足 $U_x = U_y = 0$。在 $x$ 轴上，$U_{xx} = 1 + 2(1 - \nu)/r_1^3 + 2\nu/r_2^3 > 0$。除去两个引力中心，$U_x$ 在余下的三个区间内各从负值增至正值，故各有一个零点。从左到右依次记为 $L_3,L_1,L_2$，其中 $L_1$ 在两星之间。若 $y \ne 0$，先由 $U_y/y = 0$ 得
+\[
+    \frac{1 - \nu}{r_1^3} + \frac{\nu}{r_2^3} = 1.
+\]
+从 $U_x$ 中减去 $x U_y/y$，余下 $\nu(1 - \nu)(r_2^{-3} - r_1^{-3}) = 0$。因此 $r_1 = r_2 = 1$，得到两个与主星构成等边三角形的平动点
+\[
+    L_{4,5} = \left(\frac12 - \nu,\ \pm\frac{\sqrt 3}{2}\right).
+\]
+以太阳和木星为两颗主星，$L_4$ 和 $L_5$ 分别在木星前后约 $\ang{60}$ 的方向。
+\figref{fig:orbit-planets}中两群特洛伊小行星就聚集在这两个方向附近。
+
+在\figref{fig:grav-lagrange}\,(a) 中，$C_\jacobi > 2U(L_1)$，两颗主星周围的可达区之间隔着一条禁带。
+把 $C_\jacobi$ 降到略低于 $2U(L_1)$，禁带便在 $L_1$ 附近断开，如图 (b) 所示。
+式\eqref{eq:grav-jacobi}只限定各处的速率，天体能否沿通道穿过还取决于它的运动方向。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.93\linewidth]{grav-lagrange}
+    \caption[随转系中的五个平动点与零速度曲线]{随转系中的五个平动点与零速度曲线。取 $\nu = 0.1$，浅紫色为禁区。
+    下排将框内区域放大十倍，速率以 $an$ 为单位，等速线间隔为 $0.2$。}
+    \label{fig:grav-lagrange}
+\end{figure}
+
+在平动点附近令位移为 $(\xi,\eta)$，将式\eqref{eq:grav-rot}的右端保留到位移的一阶。设位移正比于 $\e^{st}$，则存在非零解的条件是
+\[
+    \begin{vmatrix}
+        s^2 - U_{xx} & -2s - U_{xy} \\
+        2s - U_{xy} & s^2 - U_{yy}
+    \end{vmatrix} = 0.
+\]
+偏导数均取在平动点处。展开得
+\begin{equation}
+    s^4 + (4 - U_{xx} - U_{yy})s^2 + U_{xx}U_{yy} - U_{xy}^2 = 0.
+    \label{eq:grav-stability}
+\end{equation}
+对三个共线平动点，令 $A = (1 - \nu)/r_1^3 + \nu/r_2^3$。两星之间的平动点到两星的距离都小于一，故 $A > 1$。对两侧的平动点，将 $U_x = 0$ 改写成
+\[
+    x(1 - A) = \nu(1 - \nu)(r_1^{-3} - r_2^{-3}).
+\]
+最右侧的点离第二颗星较近，右端为负，最左侧的点则相反。两种情形下右端均与 $x$ 异号，故仍有 $A > 1$。由于 $U_{xy} = 0$、$U_{xx} = 1 + 2A$、$U_{yy} = 1 - A$，式\eqref{eq:grav-stability}关于 $s^2$ 的两个根乘积为负。正根对应一个指数增长解，三个共线平动点均不稳定。
+
+在 $L_4,L_5$ 处，直接对式\eqref{eq:grav-rotpotential}求导，得到
+\[
+    U_{xx} = \frac34,\qquad U_{yy} = \frac94,\qquad
+    U_{xy} = \pm\frac{3\sqrt 3}{4}(1 - 2\nu).
+\]
+因此 $s^4 + s^2 + 27\nu(1 - \nu)/4 = 0$。当 $27\nu(1 - \nu) < 1$ 且 $\nu > 0$ 时，$s^2$ 有两个不同的负实根，线性扰动为振荡。超过这一界限时存在指数增长的扰动。在约定的 $0 < \nu \le 1/2$ 范围内，令判别式 $1 - 27\nu(1 - \nu)$ 为零，解得临界值
+\[
+    \nu_\critical = \frac{1 - \sqrt{23/27}}{2} \simeq 0.03852 .
+\]
+例如，\figref{fig:grav-lagrange}所取的 $\nu = 0.1$ 超过这个界限，两个三角形平动点也不稳定。零速度曲线给出某个运动常量下的位置限制，判断偏离平动点后扰动是否增长，还须考察线性化的运动方程。%
+\footnote{参见 \href{https://farside.ph.utexas.edu/teaching/celestial/Celestial/node80.html}{R. Fitzpatrick，Celestial Mechanics，圆型限制性三体问题及其后各节}。这里取 $U$ 为有效势能每单位质量的负值。}

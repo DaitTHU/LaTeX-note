@@ -1,0 +1,370 @@
+% !TeX root = tikz.tex
+% 二分二至共用同一视角。正投影 (x,y,z) -> (x, y sin h + z cos h)，第三分量指向读者。
+\begin{tikzpicture}
+  \label{earth-season}
+  \def\orbitR{6.88}
+  \def\rad{1.74}
+  \def\sunR{.68}
+  \def\lat{40}
+  \def\obliq{23.44}
+  \def\alt{39}
+  \pgfmathsetmacro{\sa}{sin(\alt)}
+  \pgfmathsetmacro{\ca}{cos(\alt)}
+  \pgfmathsetmacro{\orbitB}{\orbitR*\sa}
+  % 右侧冬至，远侧春分，左侧夏至，近侧秋分。
+  % 四处地轴平行。(nx,ny,sb) 是地轴单位矢量，sb、cb 是视点地理纬度 B 的正弦和余弦。
+  \pgfmathsetmacro{\nx}{sin(\obliq)}
+  \pgfmathsetmacro{\ny}{cos(\obliq)*\ca}
+  \pgfmathsetmacro{\sb}{cos(\obliq)*\sa}
+  \pgfmathsetmacro{\cb}{veclen(\nx,\ny)}
+  \pgfmathsetmacro{\tilt}{atan2(-\nx,\ny)}
+  \pgfmathsetmacro{\ringR}{\rad*cos(\lat)}
+  \pgfmathsetmacro{\ringB}{\ringR*\sb}
+  \coordinate (S) at (0,0);
+  \def\eclipticRim{(S) ellipse[x radius=\orbitR,y radius=\orbitB]}
+  \fill[eclipticFill] \eclipticRim;
+  \draw[earthOrbit,line width=1.05pt] \eclipticRim;
+  \foreach \a in {45,135,225,315}
+    \draw[earthOrbit,motion] (\a-6:\orbitR\space and \orbitB) arc(\a-6:\a+6:\orbitR\space and \orbitB);
+  \path[orbit name={earthOrbit}{地球公转},decoration={raise=4pt}]
+    (140:\orbitR\space and \orbitB) arc(140:116:\orbitR\space and \orbitB);
+  \path[orbit name={eclipticInk}{黄道面},decoration={raise=6pt}]
+    (292:\orbitR\space and \orbitB) arc(292:316:\orbitR\space and \orbitB);
+  % 黄道面从球心穿过。只在黄道面挡住的球面上叠加圆盘的颜色。
+  \def\diskOnSphere#1#2{%
+    \begin{scope}[overlay]
+      \clip (-#1,0) arc(180:360:#1) arc(360:180:#1 and {#1*\sa}) -- cycle;
+      \fill[#2] \eclipticRim;
+      \draw[earthOrbit,line width=1.05pt] \eclipticRim;
+    \end{scope}}
+  \shade[inner color=sunFace!38!white,outer color=sunFace!76!sunRim,draw=sunRim] (S) circle (\sunR);
+  \diskOnSphere{\sunR}{sunRim,fill opacity=.18}
+  \node at (S) {太阳};
+  % 经度从正对读者的子午线起算，纬圈投影的椭圆参数为经度减 90 度。
+  \def\latitudeArc#1#2#3{%
+    (0,{\rad*sin(#1)*\cb}) ++(#2-90:{\rad*cos(#1)} and {\rad*cos(#1)*\sb})
+    arc (#2-90:#3-90:{\rad*cos(#1)} and {\rad*cos(#1)*\sb})}
+  \tikzset{latitude name/.style={orbit name={white}{|\scriptsize|#1},decoration={raise=2.3pt}}}
+  \def\drawSunRay{%
+    \draw[sunlight,motion,shorten <=8mm,shorten >=1.55pt] (S)--(D);
+    \filldraw[sun mark,thin] (D) circle (1.55pt);}
+  \foreach \az/\name/\dx/\dy in {
+      0/冬至/-3.23/.95,90/春分/-3/.70,180/夏至/3.23/.95,270/秋分/3/-.46}{
+    \coordinate (E) at (\az:\orbitR\space and \orbitB);
+    % 地心看太阳的方向。沿地轴的分量为 sin δ。
+    \pgfmathsetmacro{\sx}{-cos(\az)}
+    \pgfmathsetmacro{\sy}{-\sa*sin(\az)}
+    \pgfmathsetmacro{\sz}{\ca*sin(\az)}
+    \pgfmathsetmacro{\sd}{-sin(\obliq)*cos(\az)}
+    % 日下点在向阳的半径末端。秋分时它在背面，先画日光，再由地球遮挡。
+    \coordinate (D) at ($(E)+({\rad*\sx},{\rad*\sy})$);
+    \ifdim\sz pt<0pt \drawSunRay\fi
+    \pgfmathsetmacro{\halfDay}{acos(-tan(\lat)*tan(asin(\sd)))}
+    % 将日下点的经度换成纬圈投影的椭圆参数。
+    \pgfmathsetmacro{\noon}{atan2(\sx*\ny-\sy*\nx,\sz-\sd*\sb)-90}
+    \pgfmathsetmacro{\rise}{\noon-\halfDay}
+    \pgfmathsetmacro{\sunset}{\noon+\halfDay}
+    \begin{scope}[shift={(E)}]
+      \begin{scope}[rotate={atan2(\sy,\sx)}]
+        \begin{scope}
+          \clip (0,0) circle (\rad);
+          \shade[inner color=earthFace!66!white,outer color=earthRim!58!earthFace]
+            ({.33*\rad},0) circle ({1.43*\rad});
+        \end{scope}
+        % 晨昏线投影的短半轴由日地连线的视深分量决定。
+        \fill[earthNight,fill opacity=.95] (90:\rad) arc (90:270:\rad)
+          \ifnum\az=90 arc (270:90:{\rad*\ca} and \rad)\fi
+          \ifnum\az=270 arc (270:450:{\rad*\ca} and \rad)\fi -- cycle;
+      \end{scope}
+      \begin{scope}[rotate=\tilt]
+        \begin{scope}[line width=.32pt,skyGrey!46!white]
+          \foreach \lon in {0,45,...,315}{
+            \pgfmathsetmacro{\lim}{atan2(-\cb*cos(\lon),\sb)}
+            \draw[domain=\lim:90,samples=24,variable=\t]
+              plot ({\rad*cos(\t)*sin(\lon)},
+                    {\rad*(sin(\t)*\cb-cos(\t)*cos(\lon)*\sb)});
+          }
+          \draw[equatorInk!68!white,semithick] \latitudeArc{0}{-90}{90};
+        \end{scope}
+        % 南北回归线的纬度为 ±ε。视深为零处满足 cos λ = -tan φ tan B。
+        \foreach \tropic in {-\obliq,\obliq}{
+          \pgfmathsetmacro{\limitLon}{acos(-tan(\tropic)*\sb/\cb)}
+          \draw[skyBlue!70!white,line width=.58pt,dash pattern=on 2.1pt off 1.45pt]
+            \latitudeArc{\tropic}{-\limitLon}{\limitLon};
+        }
+        \draw[skyInk,semithick] (0,{-1.25*\rad})--(0,-\rad);
+        % 纬圈上可见点沿地轴投影方向的坐标不超过 R sin(φ)/cos B。
+        % 以投影椭圆的中心为原点时，再减去 R sin(φ) cos B。
+        \begin{scope}[shift={(0,{\rad*sin(\lat)*\cb})}]
+          \clip (-\rad,-\rad) rectangle (\rad,{\rad*sin(\lat)*\sb^2/\cb});
+          \draw[skyTeal!41!white,line width=1.7pt] (\sunset:\ringR\space and \ringB)
+            arc (\sunset:\rise+360:\ringR\space and \ringB);
+          \draw[skyGold!87!black,line width=1.7pt] (\rise:\ringR\space and \ringB)
+            arc (\rise:\sunset:\ringR\space and \ringB);
+          \foreach \a in {\rise,\sunset}
+            \filldraw[draw=skyInk,fill=white,thin] (\a:\ringR\space and \ringB) circle(1.55pt);
+        \end{scope}
+      \end{scope}
+      \draw[surface] (0,0) circle(\rad);
+      \diskOnSphere{\rad}{eclipticSheet,fill opacity=.28}
+      \begin{scope}[rotate=\tilt]
+        \ifnum\az=270
+          \path[latitude name=北回归线] \latitudeArc{\obliq}{0}{45};
+          \path[latitude name=赤道] \latitudeArc{0}{0}{45};
+          \path[latitude name=南回归线] \latitudeArc{-\obliq}{0}{45};
+        \fi
+        % 冬至处按右手定则画自转箭头。远半弧在轴后，近半弧在轴前。
+        \ifnum\az=0
+          \coordinate (C) at (0,{1.34*\rad});
+          \def\spinArc{.64 and {.64*\sb}}
+          \draw[spinInk,line width=1pt] (C) ++(44:\spinArc) arc (44:180:\spinArc);
+          \def\axisLen{1.75}
+        \else
+          \def\axisLen{1.39}
+        \fi
+        \draw[skyInk,motion,preaction={draw=white,line width=1.8pt}]
+          (0,{\rad*\cb}) -- (0,{\axisLen*\rad}) \ifnum\az=0 node[above,inner sep=1.6pt] {北}\fi;
+        \ifnum\az=0
+          \draw[spinInk,motion,preaction={draw=white,line width=1.8pt}]
+            (C) ++(180:\spinArc) arc (180:346:\spinArc);
+          \path[orbit name={spinInk}{自转}] (C) ++(313:1.13 and .84) arc (313:373:1.13 and .84);
+        \fi
+        \filldraw[fill=skyInk,draw=white] (0,{\rad*\cb}) circle(1.55pt);
+      \end{scope}
+    \end{scope}
+    % 春分的直射点在可见的赤道上，二至的直射点恰在球缘上。
+    \unless\ifdim\sz pt<0pt \drawSunRay\fi
+    % 昼弧张角为 2H_0，每度对应四分钟，按整分钟显示。
+    \pgfmathtruncatemacro{\dayMin}{round(8*\halfDay)}
+    \pgfmathtruncatemacro{\hours}{floor(\dayMin/60)}
+    \pgfmathtruncatemacro{\minutes}{\dayMin-60*\hours}
+    % 将完整纬圈展开为等长的线段，昼弧占 H_0/180°。
+    \coordinate (T) at ($(E)+(\dx,\dy)$);
+    \draw[skyTeal!41!white,line width=1.9pt] ($(T)+(-1,-.56)$)--++(2,0);
+    \draw[skyGold!87!black,line width=1.9pt] ($(T)+(-1,-.56)$)--++({\halfDay/90},0);
+    \node[align=center] at (T)
+      {\textbf{\name}\\[1pt]$\hours$ 小时\ifnum\minutes>0\relax\ $\minutes$ 分\fi};
+  }
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{earth-gnomon}
+  \begin{scope}[x=.349cm,y=.349cm]
+    \coordinate (G) at (0,8);
+    \coordinate (O) at (0,0);
+    \coordinate (Summer) at (1.6,0);
+    \coordinate (Spring) at (5.6705,0);
+    \coordinate (Winter) at (13.5,0);
+    \astAngle{Summer--G--Spring}{12.6mm}{\varepsilon}
+    \astAngle{Spring--G--Winter}{12.6mm}{\varepsilon}
+    \fill[ground] (-.74,0) rectangle (14.7,-.36);
+    \draw[surface,->] (-.74,0)--(14.7,0) node[above] {北};
+    \draw[gnomon] (O)--(G) node[midway,left] {八尺};
+    \astRightAngle{Summer--O--G}
+    \draw[summerInk,thick] (G)--(Summer);
+    \draw[equinoxInk,thick] (G)--(Spring);
+    \draw[winterInk,thick] (G)--(Winter);
+    \draw[guide] (3.775,4)--(7.55,0);
+    \foreach \v/\col/\season in {1.6/summerInk/夏至,5.6705/equinoxInk/春分,13.5/winterInk/冬至}
+      \fill[\col] (\v,0) circle(1.85pt) node[below] {\season};
+    \fill[skyRed] (7.55,0) circle(1.85pt);
+    \draw[skyRed,<-] (7.7,.12)--(8.5,.72) node[right,inner sep=1pt] {$7.55$};
+    \fill[gnomonWood] (G) circle(1.7pt);
+  \end{scope}
+  \astPanel{2.36,-1.06}{a}
+  \begin{scope}[shift={(6.99,0)},x=.48cm,y=.212cm]
+    \foreach \l in {4,8,12}
+      \draw[skyGrey!30] (0,\l) node[left,skyInk] {$\l$}--(12,\l);
+    \draw[skyGrey,->] (0,0)--(12.67,0);
+    \draw[skyGrey,->] (0,0)--(0,15.1) node[above,skyInk] {影长 $L$ / 尺};
+    \foreach \j/\s in {0/冬至,6/春分,12/夏至}
+      \draw[guide] (\j,0) node[below,skyInk] {\s}--(\j,13.5);
+    \draw[skyBlue,very thick,domain=0:12,samples=65,variable=\t]
+       plot (\t,{8*tan(35.32963+asin(sin(24.01970)*cos(15*\t)))});
+    \draw[skyRed,densely dashed] (0,13.5)--(12,1.6);
+    \foreach \j in {0,...,12}
+      \fill[skyRed] (\j,{13.5-\j*11.9/12}) circle(1.45pt);
+    \fill[skyBlue] (6,5.6705) circle(1.8pt);
+    \node[above right,skyRed,inner sep=1pt] at (6.07,7.8) {$7.55$};
+    \node[below left,skyBlue,inner sep=1pt] at (5.94,5.40) {$5.67$};
+    \draw[skyRed,dashed] (7,14.25)--(8.45,14.25) node[right,skyInk] {等差法};
+    \fill[skyRed] (7.72,14.25) circle(1.45pt);
+    \draw[skyBlue,very thick] (7,11.95)--(8.45,11.95) node[right,skyInk] {球面几何};
+  \end{scope}
+  \astPanel{9.87,-1.06}{b}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{earth-local}
+  % 子午面与俯视图取同一纬度。角速度矢量的绘图长度为 2.35 cm。
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (131.14:1.54);
+  \coordinate (Y) at ($(P)+(41.14:1.54607)$);
+  \coordinate (Z) at ($(P)+(131.14:1.76980)$);
+  \coordinate (W) at ($(P)+(0,2.35)$);
+  \path[earth disk] (O) circle(1.54);
+  \coordinate (Equator) at (-1.72,0);
+  \astAngle{P--O--Equator}{8.2mm}{\varphi}
+  \astAngle{Y--P--W}{8.2mm}{\varphi}
+  \draw[equatorInk,semithick] (-1.72,0)--(1.65,0) node[right] {赤道};
+  \draw[skyInk,->] (0,-1.8)--(0,2.99) node[above] {北极};
+  \draw[guide] (Z)--(W)--(Y);
+  \draw[skyTeal] (O)--(P);
+  \draw[skyBlue,motion] (P)--(W) node[above] {$\bm\Omega_\earth$};
+  \draw[skyTeal,motion] (P)--(Z) node[left] {$\Omega_z$};
+  \draw[skyRed,motion] (P)--(Y) node[right] {$\Omega_y$};
+  % 标在半径与切线之间，避免直角记号被自转角速度矢量穿过。
+  \astRightAngle{O--P--Y}
+  \fill[white,draw=skyInk] (P) circle(.085);
+  \fill (P) circle(1pt);
+  \node[left] at ($(P)+(-.14,-.18)$) {东};
+  \astPanel{-.17,-2.32}{a}
+  \begin{scope}[shift={(6.31,.80)}]
+    \fill[skyPaper] (0,0) circle(2.34);
+    \draw[skyGrey!40] (0,0) circle(2.34);
+    \foreach \a in {0,5,...,355} \draw[skyGrey!50,thin] (\a:2.27)--(\a:2.34);
+    \foreach \a in {0,15,...,345} \draw[skyGrey!82] (\a:2.2)--(\a:2.34);
+    \draw[->,skyGrey] (-2.44,0)--(2.78,0) node[right,skyInk] {东};
+    \draw[->,skyGrey] (0,-2.45)--(0,2.63) node[above,skyInk] {北};
+    % 每十分钟取一个往返的正投影。一次往返的进动不足 0.052 度。
+    \foreach \k in {0,...,36}{
+      \pgfmathsetmacro{\azimuth}{64-11.327505*\k/6}
+      \pgfmathsetmacro{\strength}{.22+.73*\k/36}
+      \draw[skyBlue,opacity=\strength,line width=.68pt]
+        (\azimuth:2.06)--(\azimuth:-2.06);
+      \fill[skyBlue,opacity=\strength]
+        (\azimuth:2.06) circle (.95pt) (\azimuth:-2.06) circle (.95pt);
+    }
+    \foreach \t/\pos in {0/64,3/30,6/-12}{
+      \pgfmathsetmacro{\azimuth}{64-11.327505*\t}
+      \draw[skyTeal,line width=1pt] (\azimuth:2.06)--(\azimuth:-2.06);
+      \foreach \side in {1,-1}
+        \filldraw[fill=white,draw=skyTeal,thick] (\azimuth:\side*2.06) circle (1.8pt);
+      \node[skyTeal] at (\pos:2.93) {$\qty{\t}{\hour}$};
+    }
+    \draw[advanceInk,motion] (62:2.53) arc(62:4:2.53);
+    \fill[skyInk] (0,0) circle(1.9pt);
+    \astPanel{0,-3.12}{b}
+  \end{scope}
+\end{tikzpicture}
+
+% 光在同一惯性系中从 A 到达 B'。镜筒在这一段时间内向右平移。
+\begin{tikzpicture}
+  \label{earth-tube}
+  \def\dx{1.43}
+  \def\dz{3.48}
+  \pgfmathsetmacro{\tilt}{atan(\dx/\dz)}
+  \pgfmathsetmacro{\tubeLen}{sqrt(\dx^2 + \dz^2)}
+  % 在两图中复用同一个三角形。A 与 B 是入射时的两端，D 表示接收时的 B'。
+  \def\tubeTriangle{%
+    \coordinate (B) at (0,0);
+    \coordinate (A) at (\dx,\dz);
+    \coordinate (D) at (\dx,0);}
+  \def\tubePoints{%
+    \filldraw[fill=skyBlue,draw=white] (A) circle(2.1pt) (B) circle(2.1pt);
+    \filldraw[fill=skyTeal,draw=white] (D) circle(2.1pt);}
+  \begin{scope}
+    \tubeTriangle
+    \coordinate (C) at ({2*\dx},\dz);
+    % 筒口敞开，接收面的中心随镜筒由 B 移至 B'。
+    \foreach \p/\clr/\pattern in {B/skyBlue/solid,D/skyTeal/densely dashed}{
+      \begin{scope}[shift={(\p)},rotate=-\tilt]
+        \fill[\clr!6] (-.24,0) rectangle (.24,\tubeLen);
+        \foreach \s in {-1,1}{
+          \fill[\clr!25] ({\s*.24},0) rectangle ({\s*.19},\tubeLen);
+          \draw[\clr,thick,\pattern] ({\s*.24},0)--({\s*.24},\tubeLen);
+          \draw[\clr,thick] ({\s*.16},\tubeLen)--({\s*.28},\tubeLen);}
+        \draw[\clr,dash dot,thin] (0,0)--(0,\tubeLen);
+        \filldraw[fill=\clr!26,draw=\clr,semithick] (-.26,0) rectangle (.26,-.105);
+      \end{scope}
+    }
+    \draw[sunlight,line width=1.05pt,preaction={draw=white,line width=2pt}] (\dx,4.29)--(D);
+    \draw[lightInk,motion] (A)--($(A)!.62!(D)$);
+    \node[lightInk!84!black,left] at (\dx,4.06) {入射光};
+    \draw[velocityInk,motion] ($(A)+(.12,.52)$)--($(C)+(-.04,.52)$) node[right] {$v_\perp$};
+    \draw[skyTeal,semithick] (B)--(D);
+    \draw[skyTeal,motion] (B)--($(B)!.65!(D)$);
+    \tubePoints
+    \node[skyBlue,left=10pt] at (A) {$A$};
+    \node[skyBlue,below=4pt] at (B) {$B$};
+    \node[skyTeal,below=4pt] at (D) {$B'$};
+    \node[skyBlue,anchor=east] at (.21,1.85) {入射时};
+    \node[skyTeal,anchor=west] at (2.63,1.85) {接收时};
+    \astPanelTitle{1.43,-1.19}{a}{镜筒的两个位置}
+  \end{scope}
+  \begin{scope}[shift={(6.31,0)}]
+    \tubeTriangle
+    \fill[skyPaper] (B)--(A)--(D)--cycle;
+    \astAngle{B--A--D}{12mm}{\alpha}
+    \draw[skyBlue,very thick] (B)--(A) node[midway,left=3pt] {$L$};
+    \draw[sunlight,line width=1.05pt] (A)--(D) node[midway,right=4pt,angleGold] {$c\D t$};
+    \draw[lightInk,motion] (A)--($(A)!.62!(D)$);
+    \draw[skyTeal,thick] (B)--(D) node[midway,below=4pt] {$v_\perp\D t$};
+    \draw[skyTeal,motion] (B)--($(B)!.65!(D)$);
+    \astRightAngle{A--D--B}
+    \tubePoints
+    \node[skyBlue,left] at (B) {$B$};
+    \node[skyTeal,right] at (D) {$B'$};
+    \node[skyBlue,above] at (A) {$A$};
+    \astPanelTitle{.96,-1.19}{b}{光程与横向位移}
+  \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{earth-phase}
+  \begin{scope}[shift={(0,.2)}]
+    \draw[earth orbit] (0,0) circle(1.6);
+    \draw[->,skyGrey] (-2.05,0)--(2.44,0) node[below] {$x$};
+    \foreach \a/\id in {0/A,90/B,180/C,270/D}
+    {
+      \draw[earthOrbit,motion] (0,0)--(\a:1.6);
+      \draw[velocityInk,motion] (\a:1.6)--++(\a+90:.94);
+      \path[earth mark] (\a:1.6) circle(.065);
+      \node at (\a+9:1.99) {\id};
+    }
+    \path[sun mark] (0,0) circle(.15);
+    \node[skyInk] at (-.27,-.28) {$O$};
+    \node[earthOrbit] at (.78,-.28) {$\bm r_\earth$};
+    \node[velocityInk] at (1.55,1.21) {$\bm v_\earth$};
+    \draw[skyGrey,->] (16:.66) arc(16:73:.66);
+  \end{scope}
+  \astPanel{0,-2.79}{a}
+  \begin{scope}[shift={(3.84,.2)},x=7.92cm,y=1.47cm]
+    \foreach \t/\id in {0/A,.25/B,.5/C,.75/D,1/A}{
+      \draw[skyGrey!30] (\t,-1)--(\t,1);
+      \node[above] at (\t,1.04) {\id};
+    }
+    \foreach \v in {-1,1}{
+      \draw[skyGrey!40] (0,\v)--(1,\v);
+      \node[left] at (0,\v) {$\v$};
+    }
+    \draw[->] (0,0)--(1.065,0) node[below] {$t/T_\earth$};
+    \draw[->] (0,-1.08)--(0,1.09);
+    \draw[earthOrbit,very thick] plot[domain=0:1,samples=101,variable=\t] (\t,{-cos(360*\t)});
+    \draw[velocityInk,very thick,dashed] plot[domain=0:1,samples=101,variable=\t] (\t,{-sin(360*\t)});
+    \foreach \t in {0,.25,.5,.75,1}{
+      \fill[earthOrbit] (\t,{-cos(360*\t)}) circle(1.6pt);
+      \fill[velocityInk] (\t,{-sin(360*\t)}) circle(1.6pt);
+    }
+    \foreach \t/\tick in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}
+      \node[below] at (\t,-1.025) {$\tick$};
+    \draw[earthOrbit,very thick] (.17,-1.57)--(.24,-1.57) node[right,skyInk] {周年视差};
+    \draw[velocityInk,very thick,dashed] (.56,-1.57)--(.63,-1.57) node[right,skyInk] {周年光行差};
+  \end{scope}
+  \astPanel{7.8,-2.79}{b}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{earth-dayarcs}
+  \astDailyDome{5.2}{40}
+  \foreach \decl/\col/\season in {23.44/summerInk/夏至,0/equinoxInk/二分,-23.44/winterInk/冬至}{
+    \pgfmathsetmacro{\limitH}{acos(-tan(40)*tan(\decl))}
+    \draw[\col,line width=1.05pt] \astDailyTrack{\decl}{-\limitH}{\limitH}{91};
+    \draw[motion,\col] \astDailyTrack{\decl}{17}{26}{9};
+    \foreach \t in {-\limitH,\limitH}
+      \fill[\col] \astDailyPoint{\t}{\decl} circle(2.1pt);
+    \path[sun disk] \astDailyPoint{0}{\decl} circle(.109cm);
+    \path[orbit name={\col}{\season},decoration={raise=4pt}]
+      \astDailyTrack{\decl}{-40}{-21}{23};
+  }
+\end{tikzpicture}

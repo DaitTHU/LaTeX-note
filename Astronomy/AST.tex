@@ -1,0 +1,100 @@
+\documentclass{../thunote}
+\usepackage{longtable}
+\input{../mathdef.tex}
+\input{notation.tex}
+\DeclareSIUnit{\parsec}{pc}
+% 词源注的多调希腊文。没有相应字形的系统保留拉丁转写。
+\IfFontExistsTF{Times New Roman}
+    {\newfontfamily\astGreekFont{Times New Roman}}
+    {\IfFontExistsTF{DejaVu Serif}{\newfontfamily\astGreekFont{DejaVu Serif}}{}}
+\newcommand{\astGreek}[2]{\ifdefined\astGreekFont{\astGreekFont #1}（\textit{#2}）\else\textit{#2}\fi}
+
+% 史料摘引。原文与出处同页，落款链接到所据文本。
+\definecolor{astRecordInk}{HTML}{19354F}
+\definecolor{astRecordSource}{HTML}{4F616E}
+\newCJKfontfamily\astRecordKai{FandolKai-Regular.otf}
+\makeatletter
+\newenvironment{astrecord}[2]{%
+    \par\nopagebreak\addvspace{.68\baselineskip}%
+    \noindent\hfill\begin{minipage}{.73\linewidth}%
+    \def\astRecordCredit{\href{#1}{#2}}%
+    \begingroup
+    \def。{\char"3002\relax}% 引文保留中文句号
+    \astRecordKai\fontsize{12bp}{15.5bp}\selectfont\color{astRecordInk}%
+    \raggedright\ignorespaces
+}{%
+    \par\endgroup
+    \vspace{.5em}%
+    \small\color{astRecordSource}\hypersetup{urlcolor=astRecordSource}%
+    \raggedleft ——\astRecordCredit\par
+    \end{minipage}\hfill\mbox{}\par
+    \addvspace{.62\baselineskip}%
+    \@endpetrue % 紧接史料的解说顶格，源码空一行则另起缩进段。
+}
+\makeatother
+
+% 观测事实用正文字体，题签着色。保留页下注，短段内不分页。
+\definecolor{astObsTeal}{HTML}{156F6A}
+\newenvironment{astobservation}{%
+    \par\nopagebreak\addvspace{.58\baselineskip}%
+    \interlinepenalty=10000\relax
+    \noindent\textcolor{astObsTeal}{\sffamily\bfseries 观测}\quad\ignorespaces
+}{%
+    \par\addvspace{.58\baselineskip}%
+}
+
+\input{generated/solar-system.tex}
+\input{generated/planetary-orbits.tex}
+\input{generated/optics.tex}
+\input{generated/track-results.tex}
+\input{generated/iso-results.tex}
+\input{generated/observations.tex}
+\input{generated/crossings.tex}
+\input{generated/velocity-results.tex}
+\input{generated/relativity-results.tex}
+\input{generated/tov-results.tex}
+\input{generated/stellar-results.tex}
+\input{generated/cluster-results.tex}
+\input{generated/disk-results.tex}
+\input{generated/galactic-results.tex}
+\input{generated/cosmology-results.tex}
+\input{generated/bao-results.tex}
+\input{generated/reading-sky.tex}
+\input{generated/reference-values.tex}
+\input{generated/moon-atlas.tex}
+\externaldocument[tikz:]{figures/tikz}
+\title{天文学\\Astronomy}
+
+\begin{document}
+\maketitle
+\frontmatter
+\input{chapters/preface.tex}
+\tableofcontents
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
+
+\mainmatter
+\input{chapters/chap01.tex}
+\input{chapters/chap02.tex}
+
+\input{chapters/chap03.tex}
+\input{chapters/chap04.tex}
+
+\input{chapters/chap05.tex}
+\input{chapters/chap06.tex}
+
+\appendix
+\input{chapters/atlas_appendix.tex}
+\input{chapters/asterisms.tex}
+\input{chapters/bright_names.tex}
+\input{chapters/historical_sky.tex}
+\input{chapters/moon_atlas.tex}
+\input{chapters/reference_units.tex}
+\input{chapters/observing.tex}
+\input{chapters/chronology.tex}
+
+\backmatter
+\input{chapters/object_index.tex}
+\end{document}

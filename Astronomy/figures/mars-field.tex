@@ -1,0 +1,17 @@
+% !TeX root = tikz.tex
+% 亮星星表第 5 修订版：取 63 < 黄经 < 89，-2 < 黄纬 < 4，V 不暗于 6.5 等。
+% https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=V/50
+% 星表 J2000.0 赤道位置与火星用同一个转角归算。表中依次为黄经、黄纬、V。
+% 两章共用这一片天区和视星等。参数为星点半径的放大倍数。
+\newcommand{\astMarsField}[1]{%
+  \foreach \lon/\lat/\mag in \astMarsStars{%
+    \pgfmathsetmacro{\rad}{#1*(.49 + .41*(6.5 - \mag))}
+    \fill[white!88!nightSky] (\lon,\lat) circle[radius=\rad pt];
+  }}
+% 同一颗火星在局部星图和整段轨迹中只改变标记大小。
+\newcommand{\astMarsMark}[2]{%
+  \begin{scope}[shift={(#1)},scale=#2]
+    \fill[skyMars,opacity=.15] (0,0) circle (7.5pt);
+    \fill[skyMars,opacity=.28] (0,0) circle (5pt);
+    \filldraw[fill=skyMars!82!white,draw=nightSky,line width=.35pt] (0,0) circle (3.3pt);
+  \end{scope}}

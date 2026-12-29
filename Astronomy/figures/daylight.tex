@@ -1,0 +1,54 @@
+% !TeX root = tikz.tex
+% 地面和表从正北向南俯视 15 度，作正投影。以表足为原点，
+% 东、北、高坐标 (X,Y,Z) 投到 (-X, Z cos 15° - Y sin 15°)。
+% 天空为示意，日心沿影端到表顶的直线延长，日、月视直径均已放大。
+\begin{tikzpicture}
+  \label{per-daylight}
+  \definecolor{dawnBlue}{HTML}{5DA4D4}
+  \definecolor{warmBlue}{HTML}{78AFD1}
+  \astGnomonSetup{1.43}
+  \def\tilt{15}
+  \foreach \side/\offset/\sky/\name/\pos in {-1/0/dawnBlue/A/below right,1/7.35/warmBlue/B/below left}{
+    \begin{scope}[xshift=\offset cm]
+      \clip (-3.575,-2.30) rectangle (3.575,2.67);
+      \coordinate (base) at (0,-1.19);
+      \coordinate (top) at ($(base)+(0,{\poleH*cos(\tilt)})$);
+      \coordinate (tip) at ($(base)+({-\side*\tipEast},{-\tipNorth*sin(\tilt)})$);
+      \coordinate (sun) at ($(top)!-.94!(tip)$);
+      \shade[top color=\sky,bottom color=valleyHaze!80!white] (-3.58,-.12) rectangle (3.58,2.69);
+      \foreach \r/\alphaSun in {1.28/.045,.97/.065,.72/.10,.52/.15,.4/.25,.32/.42,.255/.68}
+        \fill[valleyHaze,opacity=\alphaSun] (sun) circle (\r);
+      \fill[white] (sun) circle (.219);
+      \fill[sunFace!48!white] (sun) circle (.193);
+      \fill[white!70!valleyHaze] (sun) circle (.175);
+      \begin{scope}[xscale=-\side]
+        \foreach \x/\y/\w in {1.53/1.17/.85,2.87/1.86/.46,-3.08/1.37/.65,-1.01/1.11/.35}{
+          \begin{scope}[shift={(\x,\y)},scale=\w]
+            \fill[white,opacity=.52] (-1,0) .. controls (-.69,.05) and (-.5,.04) .. (-.37,.055)
+              .. controls (-.12,.19) and (-.03,.01) .. (.22,.07)
+              .. controls (.48,.11) and (.48,.015) .. (1,.008)
+              .. controls (.4,-.04) and (-.3,-.04) .. cycle;
+            \draw[white,opacity=.56,line width=.55pt] (-1.31,-.067)--(-.41,-.067);
+          \end{scope}
+        }
+      \end{scope}
+      % 午后东南方的蛾眉月，亮边朝向太阳。
+      \ifnum\side=1
+        \begin{scope}[shift={(-1.459,1.593)},rotate=8.6]
+          \fill[white,opacity=.66] (90:.182) arc (90:-90:.182)
+            -- plot[domain=-90:90,samples=31,variable=\t]
+              ({.182*cos(50)*cos(\t)},{.182*sin(\t)}) -- cycle;
+        \end{scope}
+      \fi
+      \astSouthValley
+      \shade[dial ground] (-3.58,-.30) rectangle (3.58,-2.31);
+      \draw[dial ring] (base) ellipse [x radius=\dialRadius,y radius={\dialRadius*sin(\tilt)}];
+      \draw[dial shadow] (base)--(tip);
+      \draw[dial pole] (base)--(top);
+      \fill[gnomonWood] (base) circle (1.9pt) node[below=2pt,skyInk] {$O$};
+      \path[dial point] (tip) circle (1.7pt) node[\pos,inner sep=2.1pt,xshift={-\side*1.7pt},skyInk] {$\name$};
+    \end{scope}
+  }
+  \astPanelTitle{0,-2.67}{a}{上午十时}
+  \astPanelTitle{7.35,-2.67}{b}{下午二时}
+\end{tikzpicture}

@@ -1,0 +1,568 @@
+% !TeX root = ../AST.tex
+\section{热演化与结构形成}\label{sec:early}
+
+\subsection{原初核合成与微波背景}\label{subsec:bbn}
+
+\paragraph{天线里多出的噪声}
+将射电接收机接到已知温度的吸收体上，输出端仍有起伏。
+提高吸收体的温度，接收到的噪声功率也增大。
+以此标定接收机，再把它接到指向天空的天线上，便可把收到的功率表示成一个等效温度。
+
+\begin{astobservation}
+    1965 年，Penzias 和 Wilson 报告，在 $\qty{4.08}{GHz}$ 处，扣除大气、天线损耗等贡献后，仍有 $(3.5 \pm 1.0)\,\unit{K}$ 的多余天线温度。
+    换一个天区，或等到另一季节，这一项仍然存在。%
+    \footnote{见 \href{https://doi.org/10.1086/148307}{Penzias 与 Wilson（1965）}。}
+\end{astobservation}
+
+Dicke 等在同一期期刊上提出，可以把它解释为早期宇宙留下的热辐射。%
+\footnote{见 \href{https://doi.org/10.1086/148306}{Dicke、Peebles、Roll 与 Wilkinson（1965）}。}
+
+频率为 $\nu$ 的辐射有两个偏振方向。令 $I_\nu$ 为两者合计的比强度，定义 Rayleigh--Jeans 天线温度 $T_\antenna$。用 $h_\planck$ 表示 Planck 常量，以区别于第五章中用过的无量纲 Hubble 常量 $h$。对于充满天线波束的均匀黑体，
+\begin{equation}
+    T_\antenna(\nu) = \frac{c^2 I_\nu}{2\kB\nu^2}
+       = T\frac{x}{\e^x - 1},\qquad x = \frac{h_\planck\nu}{\kB T}.
+    \label{eq:early-antenna}
+\end{equation}
+取 $T = \qty{2.725}{K}$，在 $\qty{4.08}{GHz}$ 处有 $x \simeq 0.072$，故 $T_\antenna \simeq \qty{2.63}{K}$，与当年的读数在测量误差范围内相容。一种辐射即使恰好在这个频率给出同样的功率，在其他频率也可能给出完全不同的结果。热辐射假说有一个更强的预言，只要指定一个温度，频谱的峰位、峰高和两翼的形状便全部确定。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.95\linewidth]{early-radiometer}
+    \caption[微波测量的比较原理]{微波测量的比较原理。(a) 交替比较天空与已知温度的参考源，接收机的共同噪声可在取差时抵消。(b) 同一个 $\qty{2.725}{K}$ 黑体在不同频率给出的天线温度。低频极限接近热力学温度，远离低频极限时须用式\eqref{eq:early-antenna}换算。}
+    \label{fig:early-radiometer}
+\end{figure}
+
+\paragraph{频谱与残差}
+宇宙背景探测卫星 COBE 上的远红外绝对分光光度计（FIRAS）比较天空与内部参考黑体的频谱。调节参考温度，使两谱之差尽可能小，可以减小仪器增益误差的影响。扣除银河系尘埃辐射等前景后，全天平均所得的频谱称为\textbf{宇宙微波背景}（cosmic microwave background，CMB）的单极谱。%
+\footnote{仪器与校准方法见 \href{https://lambda.gsfc.nasa.gov/data/cobe/firas/doc/FES4_APP_B.pdf}{COBE/FIRAS 说明书附录 B}。数据见 NASA LAMBDA 的 \href{https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_get.html}{FIRAS 单极谱表}，其中残差及误差来自 Fixsen 等（1996）表 4。}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.98\linewidth]{early-firas}
+    \caption[FIRAS 测得的微波背景频谱与残差]{FIRAS 的 43 个频点。(a) 曲线为 $\qty{2.725}{K}$ 的 Planck 谱。点是发布表采用的黑体基准加上测得的残差。(b) 原表所列残差除以各自的标准差，浅色带表示一个标准差的范围。高频端的误差大，不能仅从残差的绝对值判断偏离程度。}
+    \label{fig:early-firas}
+\end{figure}
+
+\figref{fig:early-firas}中的谱线与点几乎重合。检验黑体谱应看差谱，尤其要注意发布数据时所用的基准温度。以接近峰顶的一个频点为例，原表以波数 $\tilde\nu = 1/\lambda$ 标记，$\tilde\nu = \qty{\astFirasW}{\per\centi\metre}$ 对应 $\nu = c\tilde\nu \simeq \qty{\astFirasNu}{GHz}$。比强度为 $\astFirasI\,\mathrm{MJy/sr}$，残差为 $\astFirasResidual\,\mathrm{kJy/sr}$，约为该处强度的 $\astFirasFraction \times 10^{-5}$，还小于该点的测量误差。%
+\footnote{通量密度单位 jansky 定义为 $1\,\mathrm{Jy} = \qty{e-26}{W.m^{-2}.Hz^{-1}}$。此处的单极谱表由测得的差谱重建，用同一组数重新拟合温度不能独立检验绝对温标。}
+下文取 Fixsen 汇集多项测量得到的现今天空平均温度 $T_0 = (2.72548 \pm 0.00057)\,\unit{K}$。%
+\footnote{见 \href{https://arxiv.org/abs/0911.1955}{Fixsen（2009）}。}
+
+\paragraph{膨胀如何保持黑体谱}
+取一随膨胀运动的体积，其中频率在 $\nu$ 至 $\nu + \d\nu$ 之间的电磁模式数为 $8\pi V\nu^2\d\nu/c^3$。光子自由传播时，由式\eqref{eq:cos-redshift}，$\nu$ 和 $\d\nu$ 都正比于 $a^{-1}$，而 $V\propto a^3$，故这组模式的数目不变。若无吸收、发射和散射，光子的平均占据数也不变。设光子脱离物质时的频率和温度为 $\nu_*,T_*$，今天的频率为 $\nu_0$，则
+\[
+    \frac{1}{\exp[h_\planck\nu_*/(\kB T_*)] - 1}
+    = \frac{1}{\exp[h_\planck\nu_0(1 + z_*)/(\kB T_*)] - 1}.
+\]
+右端仍为 Planck 分布。向过去追溯，得到
+\begin{equation}
+    T_\gamma(z) = T_0(1 + z),\qquad T_\gamma a = T_0.
+    \label{eq:early-temperature}
+\end{equation}
+每个光子的能量与数密度分别正比于 $a^{-1}$ 与 $a^{-3}$，相乘正好给出式\eqref{eq:friedmann-components}中辐射能量密度的 $a^{-4}$。这个论证解释了已有的黑体谱为何能保存至今。它还未解释黑体谱的起源。
+
+在更早、更热的宇宙中，电子和光子通过 Compton 散射交换能量。一次普通散射的入射和出射光子各有一个，若光子总数偏离热平衡值，仅靠这种过程一般会留下非零的光子化学势。双 Compton 过程 $\electron^- + \gamma \leftrightarrow \electron^- + 2\gamma$ 和带电粒子的轫致辐射及其逆过程还能改变光子数。两类过程都足够快时，辐射才能充分趋近化学势为零的黑体谱。%
+\footnote{见 \href{https://arxiv.org/abs/1203.2601}{Khatri 与 Sunyaev（2012）}。在标准热史中，完全热化主要发生于红移约 $2 \times 10^6$ 以上，比氢复合早得多。}
+在粒子湮灭等向光子转移大量熵的阶段，还须修正 $T_\gamma a = \const$，下面的电子与正电子湮没就是一例。
+
+\paragraph{从温度换算宇宙年龄}
+将每个模式的平均能量乘以态密度，再令 $x = h_\planck\nu/(\kB T)$。光子能量密度为
+\begin{align*}
+    \varepsilon_\gamma
+      &= \frac{8\pi}{c^3}\int_0^\infty
+           \frac{h_\planck\nu^3}{\exp[h_\planck\nu/(\kB T)] - 1}\d\nu\\
+      &= \frac{(\kB T)^4}{\pi^2(\hbar c)^3}\int_0^\infty \frac{x^3}{\e^x - 1}\d x
+       = \frac{\pi^2}{15}\frac{(\kB T)^4}{(\hbar c)^3}.
+\end{align*}
+同温度、相同自旋态数的相对论性费米子在分母中取加号。用 $1/(\e^x + 1) = 1/(\e^x - 1) - 2/(\e^{2x} - 1)$ 可见积分多出因子 $1 - 2/2^4 = 7/8$。记 $\zeta(s) = \textstyle\sum_{n=1}^\infty n^{-s}$（$s > 1$）。光子积分的计算步骤为
+\[
+    \int_0^\infty \frac{x^3}{\e^x - 1}\d x
+       = \sum_{n=1}^\infty\int_0^\infty x^3\e^{-nx}\d x
+       = 6\zeta(4) = \frac{\pi^4}{15}.
+\]
+这里先把 $1/(\e^x - 1)$ 展成几何级数，再令 $y = nx$，故每一项带有因子 $n^{-4}$。
+
+以 $g_*$ 计入各粒子种类的有效自由度，并以光子温度为准。在电子、正电子近似相对论性，三种中微子与光子近于同温时，光子有两个偏振态，电子和正电子各有两个自旋态，每种中微子及其反粒子合计两个态。因此
+\[
+    g_* = 2 + \frac78(4 + 6) = 10.75,\qquad
+    \varepsilon_\radiation = \frac{\pi^2}{30}g_*\frac{(\kB T)^4}{(\hbar c)^3}.
+\]
+忽略物质、空间曲率和宇宙学常量对早期膨胀的贡献，由式\eqref{eq:friedmann-hubble}，
+\begin{equation}
+    H = \left(\frac{4\pi^3Gg_*}{45\hbar^3c^5}\right)^{1/2}(\kB T)^2.
+    \label{eq:early-ht}
+\end{equation}
+当 $g_*$ 近乎不变时，$a\propto t^{1/2}$，$H = 1/(2t)$，故有
+\[
+    t \simeq \qty{0.74}{s}
+        \left(\frac{10.75}{g_*}\right)^{1/2}
+        \left(\frac{\qty{1}{MeV}}{\kB T}\right)^2 .
+\]
+中微子先于电子与正电子大量湮没而近似退耦。此后光子与电子、正电子构成的子系统在共动体积内近似绝热。化学势可忽略时，熵密度为 $(\varepsilon + p)/T$，对相对论性组分正比于 $g_*T^3$。这一子系统的熵自由度由 $2 + (7/8)\times 4 = 11/2$ 降至 $2$，而已自由传播的中微子温度始终正比于 $a^{-1}$。以 $1,2$ 分别标记湮没前后。光子、电子和正电子的共动熵守恒给出 $(11/2)(a_1T_{\gamma1})^3 = 2(a_2T_{\gamma2})^3$。同时 $a_2T_{\nu2} = a_1T_{\nu1} \simeq a_1T_{\gamma1}$。消去 $a_1T_{\gamma1}$，再将中微子的能量密度按温度的四次方折算到光子温度，得
+\[
+    \frac{T_\nu}{T_\gamma} \simeq \left(\frac{4}{11}\right)^{1/3},
+    \qquad
+    g_* \simeq 2 + \frac78 \times 6\left(\frac{4}{11}\right)^{4/3} \simeq 3.36 .
+\]
+故当光子的 $\kB T$ 降到 $\qty{0.08}{MeV}$ 附近，宇宙年龄已约为 $\qty{200}{s}$。这个换算忽略了中微子退耦的有限历时。
+
+\paragraph{中子与质子的转化何时停止跟随平衡值}
+在一些几乎没有重元素的气体云里，仍能看到明显的氦谱线。氦四的原子核含两个质子和两个中子，若在合成氦核以前中子已大多衰变，就不能留下今天所见的氦丰度。在最初几秒钟内，维持中子与质子数目比的主要反应包括
+\[
+    \neutron + \nu_\electron \leftrightarrow \proton + \electron^-,
+    \qquad
+    \neutron + \electron^+ \leftrightarrow \proton + \bar\nu_\electron .
+\]
+核子的静能远大于热运动能量，服从非相对论的 Boltzmann 分布。忽略轻子化学势，反应平衡给出 $\mu_\neutron \simeq \mu_\proton$，这里化学势包含静能。两种核子的自旋简并度相同，动量积分给出的质量因子之比也极接近一。因此
+\begin{equation}
+    q_\equilibrium = \left(\frac{n_\neutron}{n_\proton}\right)_\equilibrium
+        \simeq \exp\left(-\frac{Q}{\kB T}\right),
+        \qquad Q = (m_\neutron - m_\proton)c^2 \simeq \qty{1.293}{MeV}.
+    \label{eq:early-np}
+\end{equation}
+质子稍轻，越到低温越占优势。只要反应不断把粒子数调节到新的平衡值，中子比例便会一直降低。
+
+每个核子的转化率可估为 $\Gamma_\weak \sim n_\mathrm{light}\ave{\sigma v}$。轻粒子数密度正比于 $T^3$，低能弱相互作用的截面在略去质量和阈值时正比于入射能量的平方，$v\simeq c$，故 $\Gamma_\weak \propto T^5$。相比之下，式\eqref{eq:early-ht}给出 $H\propto T^2$。在一个膨胀时间 $H^{-1}$ 内，单个核子经历的转化次数很快变少。当它降至一的量级时，实际丰度开始明显偏离平衡值，称为\textbf{冻结}（freeze-out），其条件为
+\begin{equation}
+    \Gamma_\weak(T_\freezeout) \sim H(T_\freezeout),\qquad
+    \frac{\Gamma_\weak(T)}{H(T)} \sim \left(\frac{T}{T_\freezeout}\right)^3 .
+    \label{eq:early-freeze}
+\end{equation}
+幂次比较只能说明冻结的方向。要确定 $T_\freezeout$，还要知道由弱相互作用强度确定的比例系数。计算给出的特征能量约为 $\qty{1}{MeV}$。下例用一个有效温度代替逐渐偏离平衡的过程。%
+\footnote{反应速率、冻结近似与轻元素丰度见 \href{https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf}{Particle Data Group，Big Bang Nucleosynthesis（2024）}。}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.92\linewidth]{early-freeze}
+    \caption[核子转化与氦的生成]{核子转化与氦的生成。(a) 从左至右温度降低，两种速率均以冻结时的 $H$ 归一化。冻结以后仍以幂律外推转化率，供比较用。(b) 每 16 个核子中若有 2 个中子，它们与 2 个质子组成一个氦核，剩余 12 个质子成为氢核。}
+    \label{fig:early-freeze}
+\end{figure}
+
+\paragraph{氘的形成与氦的质量分数}
+自由中子在等待核反应的过程中还会发生 $\beta$ 衰变。决定等待时间的一步是
+\[
+    \proton + \neutron \leftrightarrow \deuterium + \gamma .
+\]
+氘核 $\deuterium$ 的结合能为 $B_\deuterium = \qty{2.22}{MeV}$。即使 $\kB T$ 已远小于 $B_\deuterium$，Planck 谱的高能尾部仍有足以打碎氘核的光子。令 $\eta_\baryon = n_\baryon/n_\gamma$ 为重子与光子的数目比，这里的重子数将原子核内和游离的质子、中子一并计入。先试取 $\eta_\baryon = 6 \times 10^{-10}$，稍后再由残留氘的观测检验这个取值。在每个重子对应的十几亿个光子中，能量超过阈值的数目按指数因子估计为 $\eta_\baryon^{-1}\exp[-B_\deuterium/(\kB T)]$。令这个量为一，得 $\kB T \sim B_\deuterium/\ln(1/\eta_\baryon) \sim \qty{0.1}{MeV}$。完整积分还需计入高能尾部的态密度和反应截面。
+
+在氘能大量保存下来之前，较重的原子核难以合成，称为氘瓶颈（deuterium bottleneck）。此后通过氘、氚和氦三的反应，绝大多数剩余中子进入结合很牢的氦四。稳定的核素在质量数 $5$ 和 $8$ 处有空缺，膨胀又让密度迅速下降，限制了更重元素的大量生成。
+
+\begin{example}{由中子数估算原初氦丰度}{early-helium}
+取 $\kB T_\freezeout = \qty{0.76}{MeV}$，中子平均寿命 $\tau_\neutron = \qty{880}{s}$。假设冻结后只发生自由中子衰变，约 $\qty{200}{s}$ 后剩余中子全部进入氦四。估计氦的质量分数 $Y_\primordial$。
+\begin{solution}
+由式\eqref{eq:early-np}，冻结时的中子与质子数目比 $q_\freezeout \simeq 0.182$。中子衰变为质子时，核子总数不变。因此先算中子占全部核子的比例，
+\[
+    X_\neutron = \frac{q_\freezeout}{1 + q_\freezeout}\e^{-\D t/\tau_\neutron}
+        \simeq 0.154 \times 0.797 \simeq 0.123.
+\]
+每个氦核需要两个中子，包含四个核子。略去结合能对质量的修正，
+\[
+    Y_\primordial \simeq \frac{4(n_\neutron/2)}{n_\baryon} = 2X_\neutron \simeq 0.246 .
+\]
+若把冻结时的 $q_\freezeout$ 直接乘以衰变因子，分母中会漏掉新生成的质子。
+\end{solution}
+\end{example}
+
+恒星也会制造氦。观测时可以选取氧丰度很低的星系，测量电离氢区的氢、氦复合线，改正气体温度、碰撞激发和尘埃消光等影响，再把氦丰度随氧丰度的关系外推到氧丰度为零处。Aver 等得到 $Y_\primordial = 0.2453 \pm 0.0034$。%
+\footnote{见 \href{https://arxiv.org/abs/2010.04180}{Aver 等（2021）}。这里引用一组样本的分析，电离区模型和所选谱线会影响外推。}
+上述估算只能说明原初普通物质中氦约占质量的四分之一。若膨胀更快，冻结将提前，参与合成氦的中子也会更多。
+
+\paragraph{氘给出的重子密度}
+残留的氘更容易受重子密度影响。在相同光子温度下，$\eta_\baryon$ 越大，每个氘核遇到其他原子核的机会就越多，氘被消耗得越充分。类星体（quasar）是光度很高的活动星系核，距离遥远，在普通照片上近似一个星点。它的连续谱照亮了沿途的气体。氢原子从基态跃迁到较高能级，形成一组 Lyman 系列吸收线。选取重元素很少、因而较少经过恒星加工的气体云，在每条氢线的短波一侧寻找同一气体云的氘线。氘核较重，电子与核的约化质量稍大，各跃迁频率按同一比例提高。设核质量为 $m_N$，电子与核的约化质量为 $m_\electron/(1 + m_\electron/m_N)$。氢原子能级差正比于这个量，故氘和氢的同一跃迁频率之比为 $(1 + m_\electron/m_\proton)/(1 + m_\electron/m_\deuterium)$。保留质量比的一阶项，得
+\[
+    \frac{\nu_\deuterium - \nu_\hydrogen}{\nu_\hydrogen}
+       \simeq m_\electron\left(\frac{1}{m_\proton} - \frac{1}{m_\deuterium}\right)
+       \simeq 2.7 \times 10^{-4}.
+\]
+两组吸收线的间距相当于约 $\qty{82}{km/s}$ 的 Doppler 位移。另一团具有这一速度差的氢气也会在此处吸收，故须检查多条谱线的宽度、中心位置和速度成分。Cooke 等由七个系统得到原初数目比 $\deuterium/\hydrogen = (2.527 \pm 0.030)\times 10^{-5}$。%
+\footnote{见 \href{https://arxiv.org/abs/1710.11129}{Cooke、Pettini 与 Steidel（2018）}。核反应率与丰度换算采用 \href{https://doi.org/10.1038/s41586-020-2878-4}{Mossa 等（2020），表 1} 中引入 LUNA 测得的 $\deuterium + \proton \to {}^3\helium + \gamma$ 截面后的结果。}
+
+为与其他观测比较，令 $H_{100} = \qty{100}{\kilo\metre\per\second\per\mega\parsec}$、$h = H_0/H_{100}$，并记 $\omega_\baryon = \Omega_{\baryon0}h^2$。由式\eqref{eq:cos-critical}，$\rho_{\baryon0} = 3H_{100}^2\omega_\baryon/(8\pi G)$。将黑体模式数乘以平均占据数积分。这次每个光子只计一次，去掉能量因子后，积分中的 $x$ 少了一次幂。用 Riemann $\zeta$ 函数表示积分，
+\[
+    \int_0^\infty\frac{x^2}{\e^x - 1}\d x
+       = \sum_{n=1}^\infty \int_0^\infty x^2\e^{-nx}\d x
+       = 2\sum_{n=1}^\infty n^{-3} = 2\zeta(3).
+\]
+由此得到今天的光子数密度和重子与光子的数目比，
+\begin{align*}
+    n_{\gamma0} &= \frac{2\zeta(3)}{\pi^2}\left(\frac{\kB T_0}{\hbar c}\right)^3
+           \simeq \qty{4.11e8}{m^{-3}},\\
+    \eta_\baryon &\simeq \frac{3H_{100}^2}{8\pi Gm_\proton n_{\gamma0}}\omega_\baryon
+       \simeq 2.72 \times 10^{-8}\omega_\baryon .
+\end{align*}
+在电子与正电子湮没之后，若没有显著的熵注入，重子数和光子数在共动体积内都近乎守恒。因而可将上述数目比用于氘形成时的反应网络。由观测到的氘丰度和实验室反应率，在标准热史下反推得到 $\omega_\baryon = 0.02233 \pm 0.00036$。代回上式得 $\eta_\baryon \simeq 6.1\times10^{-10}$，与估计氘瓶颈时的取值相符。下文将用微波背景中另一种现象检验 $\omega_\baryon$。
+
+\paragraph{原子形成与光子的最后散射}
+核反应停止后，绝大多数电子仍然自由运动。光子在电子上不断发生 Thomson 散射，平均自由程为 $\lambda_\thomson = 1/(n_\electron\sigma_\thomson)$，其中 $\sigma_\thomson$ 为 Thomson 截面。温度继续降低后，电子与质子结合成中性氢，称为氢复合（recombination）。即便光子能量没有显著改变，散射次数的减少也会改变能从多远处看见辐射。
+
+以 $n_\hydrogen$ 记氢核总数密度。忽略氦提供的自由电子，令 $x_\electron = n_\electron/n_\hydrogen$，则自由质子与中性氢的数密度分别为 $x_\electron n_\hydrogen$、$(1 - x_\electron)n_\hydrogen$。取氢电离能 $\mathcal I_\hydrogen = \qty{13.60}{eV}$，只计中性氢基态的两个电子自旋态，裸核没有束缚电子，式\eqref{eq:photo-saha}中的 $2U_{j+1}/U_j \simeq 1$。将两种数密度代入，再除以 $n_\hydrogen$，即得热平衡时的电离度，
+\begin{equation}
+    \frac{x_\electron^2}{1 - x_\electron} =
+    \frac{1}{n_\hydrogen}\left(\frac{2\pi m_\electron\kB T}{h_\planck^2}\right)^{3/2}
+        \e^{-\mathcal I_\hydrogen/(\kB T)} .
+    \label{eq:early-saha}
+\end{equation}
+取 $n_\hydrogen \simeq (1 - Y_\primordial)n_\baryon \simeq \qty{0.19}{m^{-3}}(T/T_0)^3$。降温从 $\qty{4000}{K}$ 到 $\qty{3000}{K}$ 时，平衡电离度便从约 $0.89$ 降到 $0.005$。实际复合较慢。直接复合到基态所发的光子能使另一个氢原子电离，$2\mathrm p$ 态向基态跃迁发出的 Lyman $\alpha$ 光子也易被重新吸收。膨胀使光子逐渐红移出共振线，以及 $2\mathrm s$ 态通过双光子跃迁到达基态，都有助于氢原子留在基态。%
+\footnote{有关平衡估计失效和复合动力学，见 \href{https://arxiv.org/abs/0908.0435}{Sunyaev 与 Chluba 对宇宙复合的讨论}。}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{early-decoupling}
+    \caption[氢复合与最后散射]{氢复合与最后散射。
+    (a) 式\eqref{eq:early-saha}给出的平衡估计，沿时间方向温度降低。
+    (b) 剖开蓝色球壳，橙点标出光子最后一次散射的位置，箭头指向今天收到这些光子的观测者 $O$。
+    壳厚和散射间距均已放大。}
+    \label{fig:early-decoupling}
+\end{figure}
+
+在\figref{fig:early-decoupling}\,(b) 中，从 $O$ 沿任一条光路向过去回溯，计算沿途积累的散射光学深度。
+由 $1 + z = a^{-1}$，有 $\d t/\d z = -1/[(1 + z)H]$。
+在小段光程上 $\d\tau = n_\electron\sigma_\thomson c\abs{\d t}$，所以
+\begin{equation}
+    \tau(z) = \int_0^z\frac{c\sigma_\thomson n_\electron(z')}{(1 + z')H(z')}\d z',
+    \qquad g(z) = \e^{-\tau(z)}\dv{\tau}{z}.
+    \label{eq:early-visibility}
+\end{equation}
+从 $z$ 到今天不再散射的概率为 $\e^{-\tau(z)}$。
+再乘以该小段内发生散射的概率，便得到最后一次散射落在 $[z,z + \d z]$ 内的概率 $g(z)\d z$。
+这就是按红移定义的可见度函数（visibility function）。
+复合决定自由电子密度，光子退耦（decoupling）取决于沿整条路径累积的散射概率。
+各方向上可见度的主峰对应近乎相同的一段共动距离，因此最后散射点集中在以 $O$ 为中心的薄球壳内，称为\textbf{最后散射面}（last-scattering surface）。
+在 Planck 的标准宇宙学拟合中，光子退耦的特征红移 $z_* \simeq 1090$，式\eqref{eq:early-temperature}给出 $T_* \simeq \qty{2970}{K}$。
+
+\subsection{密度扰动与大尺度结构}\label{subsec:perturbations}
+
+\paragraph{从不同方向的温差到物质密度的起伏}
+将天空分成许多小块，对每一块略微调节黑体温度，就能比较各方向的微波强度。在微小温差近似下，$\D I_\nu \simeq (\p B_\nu/\p T)_{T_0}\D T$。若几种频率测得的强度差都来自同一个温差，换算出的 $\D T$ 就应相同。这个检验可帮助分离银河系的尘埃和同步辐射。扣去平均温度以及主要由观测者运动造成的偶极项后，剩下的温差通常只有几十微开尔文。1992 年，COBE 的差分微波辐射计在大角尺度上探测到这种起伏。%
+\footnote{见 \href{https://doi.org/10.1086/186504}{Smoot 等（1992）}。这个仪器比较两个方向的微波亮度，与前面测量绝对频谱的 FIRAS 分工不同。}
+
+\figref{fig:early-skies}\,(a) 中每一点代表天空中的一个方向，颜色标出这个方向上的微波温差。
+再看图 (b)，沿一条狭长的天区逐一测量星系红移，便能将前后重叠的星系分开。
+星系成丝、成片地聚集在一起，围出大片空洞。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.99\linewidth]{early-skies}
+    \caption[微波背景与星系分布]{微波背景与星系分布。
+    (a) \href{https://www.esa.int/media/planck-s-view-of-the-cosmic-microwave-background-en-213137}{ESA/Planck Collaboration，2018}，橙红色偏热，蓝色偏冷。
+    (b) \href{https://blog.sdss.org/2014/11/27/a-2-billion-light-year-pie-to-wish-you-happy-thanksgiving/}{Sloan Digital Sky Survey}，观测者在中心，沿半径标红移，沿圆周标赤经。
+    每点代表一个星系，红色处星系较密。两扇区以外的空白来自巡天选区。}
+    \label{fig:early-skies}
+\end{figure}
+
+今天的星系数密度从空洞到星系团相差许多倍。
+要把两幅图联系起来，须先弄清哪些起伏会随引力增长，哪些会被压强抹平，还要知道在最后散射时，光子的温差和物质密度的起伏究竟有什么关系。
+
+\paragraph{随膨胀运动的小体积}
+以下先取空间平直的背景，原来表示空间曲率的常量为零。在讨论扰动时改用 $\bm k$ 表示共动波矢，$k = \abs{\bm k}$ 是共动波数。令物理位置 $\bm r = a(t)\bm x$，$\bm x$ 为有长度量纲的共动位置。粒子总速度分解成均匀膨胀和本动速度，
+\[
+    \dot{\bm r} = H\bm r + \bm u,\qquad \bm u = a\dot{\bm x}.
+\]
+记非相对论物质的平均质量密度为 $\bar\rho(t)$，用密度反差（density contrast） $\delta$ 衡量起伏，
+\[
+    \rho(\bm x,t) = \bar\rho(t)[1 + \delta(\bm x,t)] .
+\]
+即使 $\delta$ 随时间增大，局部的 $\rho$ 也可能还在减小。只要一个过密区域膨胀得比周围慢，它与平均密度的比就会上升。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.92\linewidth]{early-growth}
+    \caption[膨胀背景中密度扰动的增长]{相对于均匀背景的增长。(a) 虚线圆随均匀背景膨胀，蓝色圆跟随一团固定质量的物质。右边蓝色圆虽比左边大，所占的相对体积却变小了。(b) 物质占优时期两个线性独立解在 $a = a_\initial$ 处取相同的初值，初始变化率不同。}
+    \label{fig:early-growth}
+\end{figure}
+
+在固定共动体积内，质量元为 $\rho a^3\d^3x$。通过单位共动面积的质量流率为 $a^2\rho\bm u$ 的法向分量。因此
+\[
+    \pv{(a^3\rho)}{t} + a^2\grad\cdot(\rho\bm u) = 0 ,
+\]
+这里 $\grad$ 对 $\bm x$ 求导，偏时间导数保持 $\bm x$ 不变。用 $\bar\rho a^3 = \const$ 化简，得到
+\[
+    \dot\delta + \frac{1}{a}\grad\cdot[(1 + \delta)\bm u] = 0 .
+\]
+另一方面，对 $\dot{\bm r}$ 沿粒子轨道求导，$\d\bm u/\d t = \p\bm u/\p t + (\bm u\cdot\grad)\bm u/a$，故
+\[
+    \ddot{\bm r} = \frac{\ddot a}{a}\bm r
+        + H\bm u + \pv{\bm u}{t} + \frac{1}{a}(\bm u\cdot\grad)\bm u .
+\]
+均匀背景产生第一项加速度。扣去这一项后，扰动势 $\phi$ 只由密度差 $\bar\rho\delta$ 产生。每个物理空间导数都要换成 $\grad/a$，所以引力加速度为 $-\grad\phi/a$，压强加速度为 $-\grad p/(a\rho)$。
+
+\paragraph{引力增长与压力支撑}
+考虑远小于 $c/H$ 的物理尺度，设速度非相对论、引力势弱，暂以一种物质作为主要的引力源。保留 $\delta,\bm u,\phi$ 的一阶项，设绝热压强扰动为 $\delta p = c_\sound^2\bar\rho\delta$，$c_\sound$ 为背景声速。由质量守恒、运动方程和 Poisson 方程，
+\begin{subequations}\label{eq:early-linear}
+\begin{align}
+    \dot\delta &= -\frac{1}{a}\div\bm u,\\
+    \pv{\bm u}{t} + H\bm u &= -\frac{1}{a}\grad\phi - \frac{c_\sound^2}{a}\grad\delta,\\
+    \laplacian\phi &= 4\pi Ga^2\bar\rho\delta .
+\end{align}
+\end{subequations}
+将第一式求导。因 $a^{-1}$ 也随时间变化，得
+\begin{align*}
+    \ddot\delta
+    &= -H\dot\delta - \frac{1}{a}\grad\cdot\pv{\bm u}{t}\\
+    &= -H\dot\delta + \frac{H}{a}\div\bm u
+       + \frac{1}{a^2}\laplacian\phi + \frac{c_\sound^2}{a^2}\laplacian\delta\\
+    &= -2H\dot\delta + 4\pi G\bar\rho\delta + \frac{c_\sound^2}{a^2}\laplacian\delta .
+\end{align*}
+其中两个 $H\dot\delta$ 分别来自物理长度的伸展和本动速度随膨胀的衰减。对每个平面波 $\delta_{\bm k}(t)\e^{\i\bm k\cdot\bm x}$，$\laplacian$ 给出因子 $-k^2$，从而有
+\begin{equation}
+    \ddot\delta_{\bm k} + 2H\dot\delta_{\bm k}
+    + \left(\frac{c_\sound^2 k^2}{a^2} - 4\pi G\bar\rho\right)\delta_{\bm k} = 0 .
+    \label{eq:early-growth}
+\end{equation}
+分界波数 $k_\jeans$ 使括号为零，相应的物理波长称为 Jeans 长度，
+\begin{equation}
+    \lambda_\jeans = \frac{2\pi a}{k_\jeans}
+        = c_\sound\sqrt{\frac{\pi}{G\bar\rho}}.
+    \label{eq:early-jeans}
+\end{equation}
+波长越短，同一密度反差造成的压强梯度越大。远短于 Jeans 长度的模式主要作声学振荡，远长于它的模式则容许引力增长。声速和密度随时间变化，同一共动波长可在不同阶段分处两侧。
+
+\paragraph{增长率有多大}
+在物质占优、压强可忽略的平直背景中，$a\propto t^{2/3}$，$4\pi G\bar\rho = 3H^2/2 = 2/(3t^2)$。试取 $\delta_{\bm k}\propto t^s$，代入式\eqref{eq:early-growth}，
+\[
+    s(s - 1) + \frac43s - \frac23 = 0.
+\]
+两根为 $2/3$ 和 $-1$，于是
+\begin{equation}
+    \delta_{\bm k}(a) = A_{\bm k}a + B_{\bm k}a^{-3/2}.
+    \label{eq:early-modes}
+\end{equation}
+膨胀使增长解成为幂律。若一个模式在 $z \simeq 1090$ 时的物质密度反差为 $10^{-5}$，即使此后一直按 $a$ 增长，今天也只有约 $0.011$，还未达到 $\abs{\delta}\sim 1$ 的非线性阶段。这里特意假定了物质密度反差的初值。微波背景测得的是光子温差，不能把它直接指定为所有物质的密度反差。
+
+光子能通过自由电子拖动普通物质，却很少与冷暗物质交换动量。冷暗物质在光子退耦以前便可产生引力势阱。它的亚视界扰动在辐射占优期增长缓慢，到物质占优期开始显著增长。普通物质在摆脱辐射拖曳后向已有势阱汇聚。若有多种非相对论组分，式\eqref{eq:early-linear}中的源应改为 $\textstyle 4\pi Ga^2\sum_j\bar\rho_j\delta_j$。这样即使某一组分起初很均匀，也会因其他组分的引力而增长。到晚期，正的宇宙学常量增大了给定物质密度下的 $H$，却没有相应的成团项，增长也就慢于 $a$。
+
+\paragraph{光子与重子流体中的声音}
+从最后散射前的一小团等离子体出发。光子频繁散射将动量传给电子，电子又靠电磁作用带动离子。若散射时间远短于一个振荡周期，两组分便近似有同一本动速度。令 $\delta_\gamma = \delta\varepsilon_\gamma/\bar\varepsilon_\gamma$，$\delta_\baryon = \delta\rho_\baryon/\bar\rho_\baryon$。在绝热压缩中重子数与光子数的比不变，$n_\gamma\propto T^3$ 而 $\varepsilon_\gamma\propto T^4$，于是
+\[
+    \delta_\baryon = 3\frac{\delta T}{T}
+         = \frac34\delta_\gamma .
+\]
+压强几乎全由光子提供。重子却增加了随压缩而改变的总能量。由理想流体的能动张量\eqref{eq:gr-perfect}，小速度下动量密度为 $(\varepsilon + p)\bm u/c^2$，其中速度的系数为惯性密度。因光子有 $p_\gamma = \varepsilon_\gamma/3$，重子压强却可忽略，两种惯性密度之比为
+\[
+    R_\baryon = \frac{\bar\varepsilon_\baryon + \bar p_\baryon}
+                            {\bar\varepsilon_\gamma + \bar p_\gamma}
+       \simeq \frac{3\bar\rho_\baryon c^2}{4\bar\varepsilon_\gamma}.
+\]
+在同一压缩中，用压强增量除以总能量密度的增量即可求声速，
+\begin{equation}
+    c_\sound^2 = c^2\frac{\delta p}{\delta\varepsilon}
+         = c^2\frac{\bar\varepsilon_\gamma\delta_\gamma/3}
+         {\bar\varepsilon_\gamma\delta_\gamma + \bar\varepsilon_\baryon\delta_\baryon}
+         = \frac{c^2}{3(1 + R_\baryon)} .
+    \label{eq:early-sound}
+\end{equation}
+由式\eqref{eq:friedmann-components}，重子和光子的能量密度分别按 $a^{-3}$ 和 $a^{-4}$ 变化，故 $R_\baryon\propto a$，声速随之降低。用氘丰度求得的 $\rho_{\baryon0}$ 和黑体谱积分给出的 $\varepsilon_{\gamma0}$，可估计最后散射时的负载，
+\[
+    R_\baryon(z_*) = \frac{3\rho_{\baryon0}c^2}
+                           {4\varepsilon_{\gamma0}(1 + z_*)}
+       \simeq 0.62,\qquad
+    c_\sound(z_*) \simeq 0.45c .
+\]
+
+\paragraph{一次压缩和一次稀疏}
+沿用共形时间 $\d\eta = \d t/a$，撇号表示对 $\eta$ 求导，记 $\mathcal H = a'/a$。考察一个亚视界平面波，略去光子扩散和各向异性应力，并近似取无量纲引力势 $\Psi = \phi/c^2$ 不随时间变化。将本征温度扰动记为 $\Theta = \delta_\gamma/4$，用 $\vartheta = \i\bm k\cdot\bm u$ 表示共动速度散度的 Fourier 振幅。下式省去波矢下标。由 $\delta_\baryon = 3\Theta$ 及重子数守恒，
+\[
+    \Theta' = -\frac13\vartheta .
+\]
+光子压强梯度除以光子的惯性密度给出 $-c^2\grad\Theta$，加上重子的惯性后，这一加速度还要除以 $1 + R_\baryon$。自由重子的速度有膨胀衰减项 $\mathcal H\bm u$，辐射的能流和背景惯性密度都按 $a^{-4}$ 变化，故辐射的速度没有这一项。把散射对光子的力密度乘以 $a$，再除以光子的惯性密度，记所得项为 $\bm f$。用 $\bm u_\gamma,\bm u_\baryon$ 表示两种速度，先将动量方程分别写成
+\begin{align*}
+    \bm u_\gamma' &= -c^2\grad(\Theta + \Psi) + \bm f,\\
+    R_\baryon(\bm u_\baryon' + \mathcal H\bm u_\baryon)
+       &= -R_\baryon c^2\grad\Psi - \bm f .
+\end{align*}
+第二行也按光子的惯性密度归一，故散射交换的内力恰好抵消。相加以后再取紧耦合极限 $\bm u_\gamma \simeq \bm u_\baryon \simeq \bm u$，对平面波取散度得到
+\[
+    (1 + R_\baryon)\vartheta' + \mathcal H R_\baryon\vartheta
+       = c^2 k^2\Theta + (1 + R_\baryon)c^2 k^2\Psi .
+\]
+代入 $\vartheta = -3\Theta'$ 和 $R_\baryon' = \mathcal H R_\baryon$，得受迫振子方程
+\begin{equation}
+    \Theta'' + \frac{R_\baryon'}{1 + R_\baryon}\Theta'
+           + k^2 c_\sound^2\Theta = -\frac{c^2k^2}{3}\Psi .
+    \label{eq:early-oscillator}
+\end{equation}
+在一段振荡中暂把 $R_\baryon$ 取作常量。设初速度为零，初始温度振幅为 $\Theta_\initial$，初始时刻取为 $\eta = 0$。常量特解为 $\Theta_\equilibrium = -c^2\Psi/(3c_\sound^2) = -(1 + R_\baryon)\Psi$。令 $X = \Theta - \Theta_\equilibrium$，则 $X'' + k^2 c_\sound^2 X = 0$，由初始静止知 $X = X_\initial\cos(kc_\sound\eta)$。还原为温度扰动，得
+\begin{equation}
+    \Theta + \Psi = [\Theta_\initial + (1 + R_\baryon)\Psi]
+       \cos(kc_\sound\eta) - R_\baryon\Psi .
+    \label{eq:early-loading}
+\end{equation}
+左端加上 $\Psi$ 是因为光子从势阱爬出还要受到引力红移，观测者所在处的共同修正已略去。若 $\Psi < 0$，重子使振荡中心向正温差一侧偏移，增强压缩峰相对于稀疏峰的振幅。这一效应称为重子负载（baryon loading）。%
+\footnote{紧耦合近似、势阱的演化和观测温度的投影见 \href{https://arxiv.org/abs/astro-ph/0110414}{Hu 与 Dodelson（2002）}。式\eqref{eq:early-loading}用于辨认峰高交替的物理原因，不足以精确预报各峰的位置。}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{early-sound}
+    \caption[声学振荡与球面声波的传播]{同一声学过程的两种表示。
+    (a) 令 $\Psi < 0$、$\Theta_\initial = -2\Psi/3$，比较两种固定负载下相位相同时的有效温差。
+    (b) 同一球面声波在两个时刻的位置。虚线标出较早的波前，箭头表示波前向外传播，外层球壳的共动半径为 $r_\sound$。}
+    \label{fig:early-sound}
+\end{figure}
+
+\paragraph{从声波相位到天球角度}
+将不同波矢的平面波叠加成一个局部过密区，压缩波便从这里向四周传播，如\figref{fig:early-sound}\,(b) 所示。
+声波壳层以初始密度峰为中心，最后散射面则以观测者为中心。
+在一小段时间 $\d t$ 内，声波相对于介质走过物理距离 $c_\sound\d t$，相应的共动距离为 $c_\sound\d t/a$。
+从早期积累到红移 $z$ 的距离称为共动声学视界（sound horizon），
+\begin{equation}
+    r_\sound(z) = \int_0^{t(z)}\frac{c_\sound(t')}{a(t')}\d t'
+        = \int_z^\infty\frac{c_\sound(z')}{H(z')}\d z' .
+    \label{eq:early-horizon}
+\end{equation}
+等式右端使用 $\d t/a = -\d z/H(z)$。若声速变化缓慢，式\eqref{eq:early-loading}的相位相应地改为 $kr_\sound$。绝热增长模给不同波长的振荡以相干的起始条件。在最后散射这个共同的时刻，$kr_\sound(z_*)\simeq j\pi$ 的各模式依次处于最大压缩或最大稀疏，$j$ 为正整数。初相位若完全随机，许多方向平均以后便难以保留这种起伏。
+
+在天空中直接观测的是角度。记 $r_* = r_\sound(z_*)$，由式\eqref{eq:cos-distances}，光子出发时的物理长度 $a_*r_*$ 和角直径距离 $a_*D_\transverseComoving(z_*)$ 含有相同因子。因而声学视界的张角以及相应的角波数间隔为
+\begin{equation}
+    \theta_* = \frac{r_*}{D_\transverseComoving(z_*)},\qquad
+    \ell_\acoustic = \frac{\pi}{\theta_*}.
+    \label{eq:early-angle}
+\end{equation}
+后一式可由天球上一小片区域理解。
+横向波数 $k_\perp$ 的模式在角距离 $\theta$ 内改变相位 $k_\perp D_\transverseComoving\theta$，故角波数 $\ell \simeq k_\perp D_\transverseComoving$。
+在\figref{fig:early-projection}\,(b) 中，两条竖虚线相隔 $\theta_*$，其间上图的波形占半个周期，下图恰好占一个周期。
+相邻两个极值对应的波数相差 $\pi/r_*$，投影到天球上，角波数便相差 $\pi/\theta_*$。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.92\linewidth]{early-projection}
+    \caption[最后散射面上声学尺度的投影]{最后散射面上声学尺度的投影。
+    (a) 以共动长度标出一段声学视界 $r_*$，张角已放大。
+    (b) 在同一时刻沿天球取一条短弧，画出满足 $k_\perp r_* = \pi, 2\pi$ 的两个横向模式，振幅已归一化。}
+    \label{fig:early-projection}
+\end{figure}
+
+\paragraph{怎样从温度图测出峰列}
+\figref{fig:early-skies}\,(a) 中大小不等的斑块由许多尺度的温度起伏叠加而成。将扣除单极和偶极项以后的温度差记为 $\D T(\uvec n)$，直接以开尔文为单位。对单位球面上的正交归一球谐函数 $Y_{\ell m}$，有
+\begin{align*}
+    \D T(\uvec n) &= \sum_{\ell=2}^\infty\sum_{m=-\ell}^{\ell}
+                 a_{\ell m}Y_{\ell m}(\uvec n),\\
+    a_{\ell m} &= \int \D T(\uvec n)Y_{\ell m}^*(\uvec n)\d\Omega .
+\end{align*}
+旋转坐标轴会将同一 $\ell$ 下不同 $m$ 的系数相互混合，却保持模方之和不变。对于无噪声的全天图，定义温度角功率谱（angular power spectrum）的估计量
+\begin{equation}
+    \widehat C_\ell = \frac{1}{2\ell + 1}\sum_{m=-\ell}^{\ell}
+        \abs{a_{\ell m}}^2 .
+    \label{eq:early-cl}
+\end{equation}
+若统计性质各向同性，记其系综平均为 $C_\ell$。由正交性，全天平均的温差平方在系综平均后为
+\[
+    \frac{1}{4\pi}\int\ave{(\D T)^2}\d\Omega
+        = \sum_{\ell=2}^\infty\frac{2\ell + 1}{4\pi}C_\ell .
+\]
+在 $\ell$ 较大时，$\d\ell = \ell\d\ln\ell$，故每单位对数间隔对方差的贡献近似为 $\ell^2 C_\ell/(2\pi)$。通常将纵坐标取为
+\begin{equation}
+    \mathcal D_\ell = \frac{\ell(\ell + 1)}{2\pi}C_\ell .
+    \label{eq:early-dl}
+\end{equation}
+实际处理还要扣除前景、校正天线波束对小尺度信号的平滑，并处理部分天区被遮蔽造成的模式混合。即使仪器没有噪声，单个天空在每个 $\ell$ 处也只提供 $2\ell + 1$ 个实自由度。对各向同性的 Gaussian 涨落，模方和服从相应的 $\chi^2$ 分布，故全天理想测量的相对标准差为 $\sqrt{2/(2\ell + 1)}$，这项限制称为宇宙方差（cosmic variance）。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.96\linewidth]{early-planck}
+    \caption[Planck 2018 温度角功率谱]{Planck 2018 温度角功率谱。(a) 圆点及误差棒是 83 个分箱的温度自相关谱，曲线取自发布的平直 $\Lambda$CDM 最佳拟合模型，前三个峰旁标出相应的 $\ell$。(b) 每箱测量值与该箱拟合值之差除以所列标准差。分箱之间可以相关，残差仅供逐点比较。}
+    \label{fig:early-planck}
+\end{figure}
+
+在\figref{fig:early-planck}的理论曲线上，前三个峰分别位于 $\ell \simeq \astPeaks$。观测点则给出各个角波数区间的平均值，不能直接将最高点的横坐标当成峰位。利用整列峰来拟合声学尺度，Planck 温度、偏振及透镜数据在平直 $\Lambda$CDM 模型下给出%
+\footnote{实测分箱谱和理论谱取自 \href{https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/}{Planck 公开数据第 3 版}中的 TT binned 和 Base Power Spectrum。参数采用 \href{https://arxiv.org/abs/1807.06209}{Planck 2018 results VI，表 2} 中含透镜重建、未加入星系声学距离的结果。}
+\[
+    100\theta_* = 1.04110 \pm 0.00031,\qquad
+    r_* = (144.43 \pm 0.26)\,\unit{\mega\parsec}.
+\]
+于是 $\ell_\acoustic \simeq 302$，而第一峰的位置约为 $\astPeakOne$。式\eqref{eq:early-angle}所估计的是峰列的特征间隔。早期引力势的变化也会驱动振子，且观测还叠加了流体速度造成的 Doppler 项及不同传播方向的投影。光子的平均自由程虽小却有限，许多次散射的随机行走又会逐渐抹去短波长的温差。这些效应共同决定峰的位置和高低。
+
+峰列给出的重子密度为 $\omega_\baryon = \astPlanckB \pm 0.00015$。前面由氘给出的是 $0.02233 \pm 0.00036$。一个测量利用头几分钟内核反应的速率，另一个利用几十万年后重子给光子流体增加的惯性。两者使用不同的观测数据，但都依赖对膨胀史、相对论性粒子成分等的假定。它们的一致性还检验了两个时期之间重子与光子数目比近似不变的假设。
+
+第五章以星系和星系团的引力估计总质量。这里还能从早期宇宙独立估计，普通物质在全部物质中占多大比例。同一组 Planck 拟合给出 $h = \astPlanckH$、$\Omega_{\matter0} = \astPlanckM$，因而
+\[
+    \frac{\Omega_{\baryon0}}{\Omega_{\matter0}}
+       = \frac{\omega_\baryon}{h^2\Omega_{\matter0}}
+       \simeq \frac{\astPlanckB}{\astPlanckH^2 \times \astPlanckM} \simeq \astBaryonRatio .
+\]
+这个比值的分母包括暗物质，不含真空能。即使漏计了十分暗弱的恒星，核合成和声学振荡仍会计入构成它们的重子。在上述模型下，宇宙平均约有六分之一的物质可以由重子组成。单个星系团有限半径内的重子比例还会受到气体流出以及观测范围的影响。
+
+\paragraph{星系之间的优先间距}
+在\figref{fig:early-sound}\,(b) 中，冷暗物质主要留在深蓝色的中心附近，重子则在向外传播的波前附近受到压缩。
+光子逐渐脱离物质时，重子还会短暂受到残余辐射的拖曳。
+记这种拖曳失效的特征红移为 $z_\dragEpoch$，将该时刻的共动声学视界记为 $r_\dragEpoch$。
+沿用上述 Planck 拟合，
+\[
+    z_\dragEpoch \simeq 1060,\qquad
+    r_\dragEpoch = r_\sound(z_\dragEpoch) \simeq \qty{\astDragScale}{\mega\parsec}.
+\]
+拖曳结束稍晚，所以 $r_\dragEpoch$ 略大于 $r_*$。随后的引力增长使中心和球壳附近都稍易形成星系。在许多相互叠加的波源中，无法逐个辨认这样的球壳。但以一个星系为中心向外数，附近另一个星系落在 $r_\dragEpoch$ 左右的概率应略有增加。
+
+设星系的平均共动数密度为 $\bar n$，已在原点找到一个星系，距它 $s$ 到 $s + \d s$ 的球壳内，期望的邻居数为
+\begin{equation}
+    \d N = 4\pi s^2\d s\,\bar n[1 + \xi(s)] .
+    \label{eq:early-pairs}
+\end{equation}
+$\xi(s)$ 称为两点相关函数。计数时必须除去球壳本身体积随 $s^2$ 增大的效应。还要按巡天的天区边界、红移分布和观测完整度产生随机点表。若 $DD,DR,RR$ 分别是同一间距箱内的星系对、星系与随机点对、随机点对计数，各自除以相应的总配对数，常用的 Landy--Szalay 估计量为
+\[
+    \hat\xi(s) = \frac{DD - 2DR + RR}{RR}.
+\]
+分子相当于将两处星系数分别扣去随机背景后再相乘，分母补偿实际能容纳这类星系对的观测区域。2005 年，Eisenstein 等在 Sloan 数字巡天的亮红星系相关函数中，于约 $100h^{-1}\,\unit{\mega\parsec}$ 处探测到一个宽峰。这一统计特征称为重子声学振荡（baryon acoustic oscillations，BAO）。%
+\footnote{见 \href{https://arxiv.org/abs/astro-ph/0501171}{Eisenstein 等（2005）}。用 $h \simeq 0.67$ 换算即约 $\qty{149}{\mega\parsec}$。峰形会因后期非线性演化和本动速度改变，精确测距用整段相关函数或功率谱拟合。}
+
+\paragraph{同一段长度的两个方向}
+暗能量光谱仪（Dark Energy Spectroscopic Instrument，DESI）巡天同时记录大量星系的方向与红移。
+在较窄的红移范围内，可比较两类星系对，如\figref{fig:early-bao}\,(a) 中横向的 $AB$ 和沿视线的 $AC$。
+此处恢复一般的背景曲率，仍以 $D_\transverseComoving = S_k(\chi)$ 表示横向共动距离。
+对红移相近而相隔小角 $\D\theta$ 的两星系，横向共动间距约为 $D_\transverseComoving\D\theta$。
+对方向相近而红移相差 $\D z$ 的一对，由径向光路得共动间距 $\D\chi \simeq c\D z/H(z)$。
+将声学尺度分别代入，记 $D_\hubble(z) = c/H(z)$，得
+\begin{subequations}\label{eq:early-bao}
+\begin{align}
+    \D\theta_\BAO &\simeq \frac{r_\dragEpoch}{D_\transverseComoving(z)},\\
+    \D z_\BAO &\simeq \frac{r_\dragEpoch}{D_\hubble(z)} .
+\end{align}
+\end{subequations}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.95\linewidth]{early-bao}
+    \caption[由星系对测量距离与膨胀率]{由星系对测量距离与膨胀率。
+    (a) 在平直空间中取共动间距 $AB = AC = r_\dragEpoch$。
+    从 $O$ 看，$A,B$ 的红移同为 $z$，角距为 $\D\theta$。
+    $A,C$ 方向相同，红移相差 $\D z$。
+    (b) DESI 第一年数据给出的两种距离比，误差棒为边缘标准差。
+    细线为用微波背景所定参数计算的平直 $\Lambda$CDM 预报。}
+    \label{fig:early-bao}
+\end{figure}
+
+\begin{example}{红移为 0.51 的星系样本}{early-desi}
+DESI 第一年巡天的一个亮红星系样本给出 $D_\transverseComoving/r_\dragEpoch = \astBaoM \pm \astBaoErrM$ 和 $D_\hubble/r_\dragEpoch = \astBaoHA \pm \astBaoErrH$。估计横向张角与径向红移差。若采用微波背景给出的 $r_\dragEpoch$，求距离与膨胀率。
+\begin{solution}
+两项测量各自取倒数便得
+\[
+    \D\theta_\BAO \simeq \frac{1}{\astBaoM}\,\unit{rad} \simeq \ang{\astBaoDeg},
+    \qquad \D z_\BAO \simeq \frac{1}{\astBaoHA} \simeq \astBaoDz .
+\]
+再用 $r_\dragEpoch = \qty{\astDragScale}{\mega\parsec}$ 标定，
+\begin{align*}
+    D_\transverseComoving &\simeq \astBaoM r_\dragEpoch \simeq \qty{\astBaoDistance}{\mega\parsec},\\
+    H(z) &\simeq \frac{c}{\astBaoHA r_\dragEpoch} \simeq
+            \qty{\astBaoRate}{\kilo\metre\per\second\per\mega\parsec}.
+\end{align*}
+两项的比值 $D_\transverseComoving/D_\hubble \simeq \astBaoRatio$ 与所用的声学长度无关。
+\end{solution}
+\end{example}
+
+\figref{fig:early-bao}\,(b) 比较了五组红移下的测量。%
+\footnote{数据取自 \href{https://arxiv.org/abs/2404.03002}{DESI 2024 VI，表 1} 中同时测得两种距离比的样本。最高红移点用到类星体光谱中的 Lyman $\alpha$ 森林，即沿途不同红移的中性氢在同一跃迁上形成的密集吸收线。这里用吸收的强弱追踪物质分布。两种距离的误差相关。图中曲线取 $h = \astPlanckH$、$\Omega_{\matter0} = \astPlanckM$、$r_\dragEpoch = \qty{\astDragScale}{\mega\parsec}$，在所示范围略去辐射。}
+微波背景的 $\theta_*$ 主要限定 $r_*/D_\transverseComoving(z_*)$。即使早期物理已将 $r_*$ 定得很准，不同的空间曲率和低红移膨胀史仍可能给出同一 $D_\transverseComoving(z_*)$。在多个中间红移处，径向星系对约束局部的 $H(z)$，横向星系对则约束先把 $c/H$ 沿途积分、再经 $S_k$ 变换所得的距离。
+
+回到式\eqref{eq:cos-S}的几何记号，以下 $k$ 仍表示今天的空间截面曲率。可以直接比较这两列读数。令 $X = D_\transverseComoving/r_\dragEpoch$、$Y = D_\hubble/r_\dragEpoch$，对 $X$ 求导。由式\eqref{eq:cos-chi}，$\d X/\d z = S_k'(\chi)Y$。再用 $(S_k')^2 = 1 - kS_k^2$ 消去导数，得到
+\begin{equation}
+    \left(\frac{1}{Y}\dv{X}{z}\right)^2 = 1 - kr_\dragEpoch^2X^2 .
+    \label{eq:early-curvature}
+\end{equation}
+平直空间中，$X$ 的增量应等于 $Y$ 曲线下的面积。以图中前四组观测为例，从 $z = \astBaoZA$ 到 $\astBaoZD$，横向距离比增加了 $\astBaoEnd - \astBaoM = \astBaoDelta$。在这段红移内，四个径向距离比依次为 $\astBaoHA$、$\astBaoHB$、$\astBaoHC$、$\astBaoHD$，中间两个红移为 $\astBaoZB$ 和 $\astBaoZC$。用三个梯形估算面积，得到
+\[
+    \int_{\astBaoZA}^{\astBaoZD}Y(z)\d z
+    \simeq \astBaoTerms
+    \simeq \astBaoArea .
+\]
+两次读数相差约 $\astBaoDiff$，仅末端的横向距离比就有 $\astBaoEndError$ 的标准差。这个粗略检验与平直空间相容。精确限制曲率还要拟合红移区间内的变化，计入各项测量的协方差。
+
+第一章里，两个地点的日影给出了地球表面一段路程所对的圆心角。要从角度求出地球半径，还得有人量出这段路程。现在把望远镜对准红移约为 $0.51$ 的星系，直接记录的仍是方向与谱线的位置。相隔约四度的星系对略多于平滑分布的预期。标定这个角度所对应的长度，用到的是早期等离子体中的声速，以及从声波开始传播到辐射拖曳结束所经历的膨胀。把那些光谱按另一种方式配对，选取方向相近、红移不同的星系，又能用刚才的面积比较来检验空间的几何性质。

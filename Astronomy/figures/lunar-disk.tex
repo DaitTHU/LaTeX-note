@@ -1,0 +1,75 @@
+% !TeX root = tikz.tex
+% 以月面半径为单位。本影和月面的直径比取自双站摄影例题的历表。
+% 山谷中的月偏食和量弓高的放大图共用食甚时的两心间距和轨迹倾角。
+\pgfmathsetmacro{\astUmbraR}{\astShadowSize/\astMoonSize}
+\def\astPartialOffset{2.40}
+% 取升交点附近的月食，黄北朝上。月心相对地影向左略偏上。
+% 计入地影的周年运动，截面上轨迹的倾角约为 5.5 度。
+\def\astEclipseTilt{-5.5}
+
+% 在垂直于地影轴的截面内，以影心为原点，铜红色只涂在月面与本影的交集。
+\newcommand{\astShadowMoon}[1]{%
+    \fill[moonFace] (#1) circle (1);
+    \begin{scope}
+        \clip (#1) circle (1);
+        \fill[moonCopper] (0,0) circle (\astUmbraR);
+    \end{scope}
+    \draw[moon outline,preaction={draw=white,line width=1.5pt}] (#1) circle (1);}
+
+\newcommand{\astLunarMarkings}{%
+    \begin{scope}[fill=nightSky!74!black,fill opacity=.145]
+        \fill (-.98,.24) .. controls (-.84,.48) and (-.75,.41) .. (-.69,.60)
+            .. controls (-.53,.69) and (-.51,.35) .. (-.44,.32)
+            .. controls (-.46,.16) and (-.34,.12) .. (-.52,.03)
+            .. controls (-.61,-.01) and (-.40,-.14) .. (-.58,-.27)
+            .. controls (-.76,-.44) and (-.86,-.24) .. (-.89,-.18)
+            .. controls (-.93,-.02) and (-.83,.11) .. (-.98,.24);
+        \fill (-.49,.56) .. controls (-.33,.83) and (.04,.67) .. (.06,.46)
+            .. controls (.12,.25) and (-.13,.17) .. (-.29,.22)
+            .. controls (-.52,.29) and (-.61,.39) .. (-.49,.56);
+        \fill (.11,.49) .. controls (.18,.68) and (.46,.56) .. (.47,.39)
+            .. controls (.55,.23) and (.26,.14) .. (.17,.25)
+            .. controls (.06,.32) and (.07,.40) .. (.11,.49);
+        \fill (.22,.13) .. controls (.23,.31) and (.44,.17) .. (.52,.20)
+            .. controls (.66,.10) and (.54,-.05) .. (.41,-.10)
+            .. controls (.23,-.12) and (.10,-.06) .. (.22,.13);
+        \fill (.39,-.12) ellipse (.105 and .095) (.76,.27) ellipse (.096 and .12)
+            (-.55,-.37) ellipse (.094 and .083);
+        \fill (.59,-.02) .. controls (.61,.07) and (.77,.08) .. (.78,-.08)
+            .. controls (.71,-.10) and (.68,-.29) .. (.58,-.16) -- cycle;
+        \fill (-.45,-.19) .. controls (-.39,.01) and (-.16,-.09) .. (-.06,-.04)
+            .. controls (.15,-.10) and (-.08,-.31) .. (-.18,-.27)
+            .. controls (-.29,-.29) and (-.42,-.34) .. (-.45,-.19);
+        \draw[draw=nightSky,draw opacity=.11,line width=1.6pt]
+            (-.60,.71) .. controls (-.36,.85) and (-.05,.80) .. (.27,.72);
+    \end{scope}
+    \foreach \x/\y/\r in {-.83/.13/.04,-.33/.73/.031,-.57/.38/.02,.64/.47/.047,
+        .14/-.34/.065,.21/-.34/.031,-.3/-.56/.03,.31/-.71/.045,.52/-.47/.038,
+        -.5/-.73/.042,-.24/-.81/.049,.06/-.57/.032,-.74/-.47/.031,.36/.08/.027}{
+        \fill[white,opacity=.125] (\x,\y) circle (\r);
+        \fill[moonNight,opacity=.14] ({\x+.006},{\y+.005}) circle ({.73*\r});
+    }
+    \foreach \angle/\len in {15/.5,45/.42,78/.55,101/.36,129/.41,162/.55,204/.27,292/.22,326/.38}
+        \fill[white,opacity=.14] (-.16,-.62) ++({\angle+90}:.014)
+            -- ++({\angle-1.7}:\len) -- (-.16,-.62) -- cycle;
+    \fill[white,opacity=.36] (-.16,-.62) circle (.032) (-.35,.14) circle (.029);}
+
+% 全食和偏食共用相对于地影中心的月面明暗分布。径向渐变在 25 bp 处达到绘图半径，
+% 这里取绘图半径为本影半径的 1.5 倍，故影缘在 16.67 bp 处。
+\pgfdeclareradialshading{astLunarShadow}{\pgfpointorigin}{
+    color(0bp)=(moonCopper!46!black);
+    color(8bp)=(moonCopper);
+    color(16.15bp)=(moonCopper!78!sunFace);
+    color(16.67bp)=(moonCopper!68!moonFace);
+    color(17.55bp)=(moonFace!76!moonRim);
+    color(19.5bp)=(moonFace);
+    color(25bp)=(white);
+    color(50bp)=(white)}
+
+% 从地球看月面。以月心为原点，参数为本影中心的坐标。
+\newcommand{\astEclipsedFace}[1]{%
+    \begin{scope}
+        \clip (0,0) circle (1);
+        \shade[shading=astLunarShadow] (#1) circle ({1.5*\astUmbraR});
+        \astLunarMarkings
+    \end{scope}}

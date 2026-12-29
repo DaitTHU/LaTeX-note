@@ -1,0 +1,135 @@
+% !TeX root = tikz.tex
+\begin{tikzpicture}
+  \label{geo-fall}
+  \begin{scope}
+    \draw[guide,rounded corners=3pt] (-2.08,-.4) rectangle (2.08,2.12);
+    \draw[skyBlue,thick,rounded corners=3pt] (-2.08,.54) rectangle (2.08,3.06);
+    \draw[motion,skyBlue] (2.47,.1)--(2.47,2.5) node[right,midway] {$a$};
+    \foreach \x in {-.94,.94}{
+      \fill[skyTeal] (\x,1.34) circle(.095);
+    }
+    \draw[<->] (-.84,1.34)--(.84,1.34) node[above,midway] {$L$};
+    \node[skyBlue] at (0,2.58) {稍后};
+    \node[skyGrey] at (0,.04) {初始};
+    \astPanelTitle{0,-1.12}{a}{加速舱与两颗自由小球}
+  \end{scope}
+  \begin{scope}[shift={(7.3,0)}]
+    \begin{scope}
+      \clip (-2.75,-.5) rectangle (2.75,.84);
+      \filldraw[earth disk] (0,-3.3) circle (4);
+    \end{scope}
+    \foreach \s in {-1,1}{
+      \draw[guide] ({1.45*\s},2.95)--({.65*\s},-.5);
+      \draw[motion,skyBlue] ({1.45*\s},2.95)--({1.02*\s},1.1);
+      \filldraw[fill=skyTeal!18,draw=skyTeal] ({1.45*\s},2.95) circle (.088);
+      \fill[skyTeal] ({1.02*\s},1.1) circle (.09);
+    }
+    \draw[<->] (-1.32,2.95)--(1.32,2.95) node[above,midway] {$L$};
+    \draw[<->] (-.9,1.1)--(.9,1.1) node[above,midway] {$L'$};
+    \node[earthRim] at (0,.1) {地面};
+    \astPanelTitle{0,-1.12}{b}{球对称场中的自由下落}
+  \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{geo-clocks}
+  \begin{scope}
+    \fill[skyBlue!10] (-2.32,2.32)--(0,0)--(2.32,2.32)--cycle;
+    \fill[skyGrey!9] (-1.48,-1.48)--(0,0)--(1.48,-1.48)--cycle;
+    \draw[->] (-2.6,0)--(2.71,0) node[right] {$X$};
+    \draw[->] (0,-1.67)--(0,2.84) node[above] {$cT$};
+    \draw[sunlight] (-1.48,-1.48)--(2.32,2.32) (1.48,-1.48)--(-2.32,2.32);
+    \draw[motion,skyTeal] (-.65,-1.48)--(1.02,2.32);
+    \fill (0,0) circle (1.6pt) node[below right=1pt,xshift=12pt] {$O$};
+    \node[skyTeal] at (.87,2.65) {钟};
+    \node[skyBlue] at (-.72,1.51) {未来};
+    \node[skyGrey] at (1.87,.56) {类空};
+    \astPanelTitle{0,-2.25}{a}{光锥的一个截面}
+  \end{scope}
+  % Z+b 为横坐标，cT 为纵坐标，b=2, h=1.36（图长单位）。
+  \begin{scope}[shift={(4.98,0)}]
+    \draw[->] (-.26,0)--(4.96,0) node[right] {$Z+b$};
+    \draw[->] (0,-1.67)--(0,2.84) node[above] {$cT$};
+    \draw[guide] (0,0)--(4.35,2.61) (0,0)--(4.35,-1.305);
+    \foreach \b/\lab/\clr in {2/A/skyBlue,3.36/B/skyTeal}{
+      \draw[\clr,line width=1pt] plot[variable=\t,domain=-1.52:2.82,samples=60]
+        ({sqrt(\b*\b+\t*\t)},\t) node[above] {$\lab$};
+      \fill[\clr] (\b,0) circle (1.7pt);
+    }
+    \draw[<->] (2,0)--(3.36,0) node[midway,below=1pt] {$h$};
+    \draw[motion,lightInk] (2,0)--(3.8224,1.8224) node[pos=.45,sloped,above=1pt] {光};
+    \astPanelTitle{2.45,-2.25}{b}{加速舱两端的世界线}
+  \end{scope}
+\end{tikzpicture}
+
+% 从赤道上方约 20 度看球。A、B 的经度相差 90 度。
+\begin{tikzpicture}
+  \label{geo-transport}
+  \begin{scope}
+    \coordinate (A) at (-1.65,-1.12);
+    \coordinate (B) at (1.65,-1.12);
+    \coordinate (C) at (0,1.58);
+    \filldraw[draw=skyGrey,fill=skyPaper] (A)--(B)--(C)--cycle;
+    \foreach \p/\lab/\pos in {A/A/below,B/B/below,C/C/right}{
+      \fill (\p) circle (1.65pt) node[\pos] {$\lab$};
+      \draw[motion,skyBlue] (\p)--++(0,.82);}
+    \draw[motion,skyTeal] ($(A)!.34!(B)$)--($(A)!.65!(B)$);
+    \draw[motion,skyTeal] ($(B)!.34!(C)$)--($(B)!.65!(C)$);
+    \draw[motion,skyTeal] ($(C)!.34!(A)$)--($(C)!.65!(A)$);
+    \astPanelTitle{0,-2.78}{a}{平面}
+  \end{scope}
+  \begin{scope}[shift={(6.53,0)}]
+    \coordinate (A) at (-1.485,-.508);
+    \coordinate (B) at (1.485,-.508);
+    \coordinate (N) at (0,1.974);
+    \filldraw[fill=skyPaper,draw=skyGrey] (0,0) circle (2.1);
+    \draw[guide] (2.1,0) arc (0:180:2.1 and .718);
+    \draw[reference line] (-2.1,0) arc (180:360:2.1 and .718);
+    \tikzset{walk/.style={skyTeal,line width=1pt,postaction={decorate},
+      decoration={markings,mark=at position .59 with {\arrow{Stealth[length=2mm]}}}}}
+    \draw[walk] (A) arc(225:315:2.1 and .718);
+    \draw[walk] plot[variable=\t,domain=0:90,samples=32] ({1.485*cos(\t)},{1.974*sin(\t)-.508*cos(\t)});
+    \draw[walk] plot[variable=\t,domain=90:0,samples=32] ({-1.485*cos(\t)},{1.974*sin(\t)-.508*cos(\t)});
+    \foreach \p/\pos in {A/below,B/below,N/above right}{
+      \fill (\p) circle (1.7pt) node[\pos,outer sep=1.4pt] {$\p$};}
+    \draw[motion,skyBlue] (A)--++(0,.94);
+    \draw[motion,skyBlue] (B)--++(0,.94);
+    \draw[motion,skyBlue] (N)--++(-.707,.242);
+    \draw[motion,skyRed] (A)--++(-.707,.242);
+    \astPanelTitle{0,-2.78}{b}{球面}
+  \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{geo-tide}
+  \begin{scope}
+    \draw[skyBlue,thick] (.4,-.2) to[out=95,in=-105] (1.12,4);
+    \draw[skyBlue,thick] (3.9,-.2) to[out=85,in=-75] (3.18,4);
+    \draw[guide] (-.05,1)--(4.32,1);
+    \draw[guide] (-.05,2.72)--(4.32,2.72);
+    \path[name path=geoU] (.4,-.2) to[out=95,in=-105] (1.12,4);
+    \path[name path=geoV] (3.9,-.2) to[out=85,in=-75] (3.18,4);
+    \path[name path=geoT] (-.05,1)--(4.32,1);
+    \path[name path=geoS] (-.05,2.72)--(4.32,2.72);
+    \path[name intersections={of=geoT and geoU,by=A}];
+    \path[name intersections={of=geoT and geoV,by=B}];
+    \path[name intersections={of=geoS and geoU,by=C}];
+    \draw[motion,skyTeal] (A)--(B) node[midway,below] {$\xi\d s$};
+    \draw[motion,skyRed] (A)--(C) node[midway,left] {$U\d\tau$};
+    \fill (A) circle (1.6pt);
+    \node at (1.12,4.26) {$s$};
+    \node at (3.18,4.26) {$s+\d s$};
+    \astPanelTitle{2.15,-1.06}{a}{相邻的两条测地线}
+  \end{scope}
+  \begin{scope}[shift={(9.44,1.93)}]
+    \draw[guide] (0,0) circle(1.62);
+    \draw[skyTeal!67] (0,0) ellipse (1.25 and 2.36);
+    \foreach \a in {0,30,...,330}{
+      \fill[skyGrey!70] (\a:1.62) circle(1.35pt);
+      \draw[-{Stealth[length=1.65mm]},skyBlue,thick] (\a:1.62)--({1.25*cos(\a)},{2.36*sin(\a)});
+    }
+    \fill (0,0) circle(1.7pt) node[below] {$O$};
+    \draw[->] (2.2,-1.18)--(2.2,1.3) node[above] {径向};
+    \astPanelTitle{0,-2.99}{b}{自由下落的小球环}
+  \end{scope}
+\end{tikzpicture}

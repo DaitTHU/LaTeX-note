@@ -1,0 +1,239 @@
+% !TeX root = tikz.tex
+% \astGR... 曲线由 spherical.tex 开头载入。积分初始条件 u(0)=0, u'(0)=r_g/b。
+\begin{tikzpicture}
+  \label{bh-rays}
+  \begin{scope}[x=.322cm,y=.322cm]
+    \draw[skyGold,densely dashed,thick] (0,0) circle[radius=.966cm];
+    \begin{scope}
+      \clip (-9.5,-7.5) rectangle (9.5,7.5);
+      \draw[skyBlue,thick] \astGREscape;
+      \draw[skyTeal,thick] \astGRCritical;
+      \draw[skyRed,thick] \astGRCapture;
+    \end{scope}
+    \draw[motion,skyBlue] (-8.1,6.61)--(-6.2,6.55);
+    \draw[motion,skyTeal] (-8.1,5.15)--(-6.2,5.10);
+    \draw[motion,skyRed] (-8.1,4.28)--(-6.2,4.24);
+    \fill[skyInk] (0,0) circle[radius=.644cm];
+    \draw[skyGrey] (-7.6,-2.28)--(-4.2,-2.28)--(-1.53,-1.29);
+    \node[anchor=east] at (-7.45,-2.28) {视界};
+    \draw[skyGold] (-6,-4.13)--(-3.41,-4.13)--(-1.5,-2.6);
+    \node[anchor=east,skyGold!80!black] at (-5.8,-4.13) {光子球};
+    \node[skyBlue] at (7.43,5.67) {逃逸};
+    \node[skyTeal,anchor=west] at (3.04,-1.9) {临界};
+    \node[skyRed] at (-6.23,2.94) {俘获};
+  \end{scope}
+  \begin{scope}[shift={(7.5,0)}]
+    \fill[skyPaper] (-3.19,-2.42) rectangle (3.19,2.42);
+    \fill[skyInk] (0,0) circle(1.673);
+    \draw[white,<->] (0,0)--(1.67,0) node[midway,above] {$b_\critical$};
+    \fill[white] (0,0) circle(1.25pt);
+    \draw[skyGrey] (-1.61,-2.02)--(1.61,-2.02)
+      (-1.61,-2.11)--(-1.61,-1.93) (1.61,-2.11)--(1.61,-1.93);
+    \node[below,inner sep=1.4pt] at (0,-2.02) {$10r_\gravRadius$};
+  \end{scope}
+  \begin{scope}[shift={(-6.09,0)}]
+    \clip (-2.42,-2.42) rectangle (2.42,2.42);
+    \node[inner sep=0pt] {\includegraphics[height=4.84cm]{observations/eso1907a.jpg}};
+  \end{scope}
+  \astPanelTitle{-6.09,-2.98}{a}{M87$^*$ 的射电图像}
+  \astPanelTitle{0,-2.98}{b}{光线的三种去向}
+  \astPanelTitle{7.5,-2.98}{c}{远处的像平面}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{bh-orbits}
+  \begin{scope}[x=.364cm,y=15cm]
+    \draw[->] (0,0)--(16.9,0) node[below] {$r/r_\gravRadius$};
+    \draw[->] (0,0)--(0,.28) node[above] {$V_1$};
+    \foreach \x in {4,6,9,12,15}
+       \draw ({\x-3},0)--++(0,-.005) node[below] {$\x$};
+    \foreach \y/\val in {0/0.8,.1/0.9,.2/1.0}
+       \draw (0,\y)--++(-.24,0) node[left] {$\val$};
+    \begin{scope}
+      \clip (0,0) rectangle (16.7,.28);
+      \draw[skyBlue,thick,domain=3:19.4,variable=\x,samples=100]
+        plot ({\x-3},{(1-2/\x)*(1+16/(\x*\x))-.8});
+      \draw[skyTeal,thick,domain=3:19.4,variable=\x,samples=100]
+        plot ({\x-3},{(1-2/\x)*(1+12/(\x*\x))-.8});
+    \end{scope}
+    \foreach \x/\y/\c in {1/.2/skyBlue,9/.12593/skyBlue,3/.088889/skyTeal}{
+      \draw[guide] (\x,0)--(\x,\y);
+      \fill[\c] (\x,\y) circle(1.75pt);
+    }
+    \node[skyBlue] at (8.2,.20) {$\ell/r_\gravRadius = 4$};
+    \node[skyTeal] at (12.61,.049) {$\ell/r_\gravRadius = \sqrt{12}$};
+  \end{scope}
+  \begin{scope}[shift={(7.65,0)},x=5.38cm,y=.42cm]
+    \draw[->] (0,0)--(1.14,0) node[below] {$\chi$};
+    \draw[->] (0,0)--(0,10) node[above] {$r_\marginalOrbit/r_\gravRadius$};
+    \foreach \x in {0,0.5,1}
+       \draw (\x,0)--++(0,-.18) node[below] {$\x$};
+    \foreach \y in {1,3,6,9}
+       \draw (0,\y)--++(-.016,0) node[left] {$\y$};
+    \draw[guide] (0,1)--(1,1)--(1,9)--(0,9);
+    \draw[skyBlue,thick,variable=\x,domain=6:1,samples=72]
+       plot ({sqrt(\x)*(4-sqrt(3*\x-2))/3},\x);
+    \draw[skyTeal,thick,variable=\x,domain=6:9,samples=60]
+       plot ({sqrt(\x)*(sqrt(3*\x-2)-4)/3},\x);
+    \fill (0,6) circle(1.8pt);
+    \node[skyBlue] at (.43,3.01) {顺行};
+    \node[skyTeal] at (.43,8.42) {逆行};
+  \end{scope}
+  \astPanelTitle{2.9,-.98}{a}{无自转黑洞的有效势}
+  \astPanelTitle{10.23,-.98}{b}{自旋与轨道稳定性}
+\end{tikzpicture}
+
+% 像平面的横、纵坐标以 r_g 为单位。标记点与像素用同一条光线方程。
+\begin{tikzpicture}[x=.275cm,y=.275cm,
+  tracer/.style={white,line width=.46pt,preaction={draw=black!80,opacity=.57,line width=1.15pt}},
+  mark image/.style={tracer,fill=none}]
+  \label{bh-disk}
+  \node[inner sep=0] at (0,1) {\includegraphics[width=15.4cm]{../generated/accretion.png}};
+  \coordinate (A) at (\astDiskUpper);
+  \coordinate (B) at (\astDiskLower);
+  \coordinate (N) at (-10,-2.2);
+  \draw[tracer,shorten <=3pt] (A)--(-13.8,10.9)--(-16.3,10.9)
+    node[left] {远侧上表面 $A$};
+  \draw[tracer,shorten <=3pt] (B)--(12.4,-9.4)--(14.9,-9.4)
+    node[right] {远侧下表面 $B$};
+  \draw[tracer,shorten <=3pt] (N)--(-14.8,-7.8)--(-17.3,-7.8)
+    node[left] {近侧盘面};
+  \foreach \p in {A,B,N} \draw[mark image] (\p) circle[radius=2.6pt];
+  \draw[white,line width=.75pt] (18,10.5)--(23,10.5) node[midway,above] {$5r_\gravRadius$};
+  \draw[white] (18,10.1)--(18,10.9) (23,10.1)--(23,10.9);
+\end{tikzpicture}
+
+% GWOSC 公开校准应变及首次探测报告图 1 第一行，数据来源和显示变换见 gw150914.py。
+\input{../generated/gw150914.tex}
+\begin{tikzpicture}[x=.062cm]
+  \label{gw-strain}
+  \begin{scope}[yshift=3.25cm]
+    \node[panel,anchor=west] at (250,.9) {(a)\enspace 两站的校准应变};
+    \draw[skyBlue,thick] (345,.9)--(354,.9) node[right] {Livingston (L1)};
+    \draw[skyRed,thick] (403,.9)--(412,.9) node[right] {Hanford (H1)};
+    \foreach \t in {275,300,...,450}
+      \draw[skyGrey!22,thin] (\t,-1.5)--(\t,.5);
+    \draw[skyGrey!65,thin] (250,0)--(450,0);
+    \draw (250,.5)--(250,-1.5)--(450,-1.5);
+    \foreach \h in {-1.5,-1,-0.5,0,0.5}
+      \draw (250,\h)--++(-1.2,0) node[left] {$\h$};
+    \node[rotate=90] at (229,-.5) {$10^{18}h_\detector$};
+    \draw[skyBlue,semithick] \astGWCalibratedL;
+    \draw[skyRed,semithick] \astGWCalibratedH;
+  \end{scope}
+  \begin{scope}[y=1.2cm]
+    \foreach \t in {275,300,...,450}
+      \draw[skyGrey!22,thin] (\t,-1.25)--(\t,1.18);
+    \draw[skyGrey!65,thin] (250,0)--(450,0);
+    \draw (250,1.18)--(250,-1.25)--(450,-1.25);
+    \foreach \h in {-1,0,1}
+      \draw (250,\h)--++(-1.2,0) node[left] {$\h$};
+    \node[rotate=90] at (229,0) {$10^{21}h_\detector$};
+    \foreach \t in {250,275,...,450}
+      \draw (\t,-1.25)--++(0,-.07) node[below] {$\t$};
+    \node[right] at (454,-1.25) {$t/\unit{ms}$};
+    \node[panel,anchor=west,fill=white] at (254,.92) {(b)\enspace 滤波后对齐的波形};
+    \draw[skyRed,thick] \astGWObservedH;
+    \draw[skyBlue,thick] \astGWObservedL;
+  \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{gw-detector}
+  % 各列相隔四分之一周期。换到偏振主轴后，质点的初始方位角也须相应变换。
+  \foreach \y/\ang/\letter/\q in {1.04/0/a/+,-1.04/45/b/\times}{
+    \node[panel,anchor=east] at (-.99,\y) {(\letter)\enspace $h_\q$};
+    \foreach \x/\a/\b in {0/.87/.41,2.26/.64/.64,4.52/.41/.87}{
+      \begin{scope}[shift={(\x,\y)}]
+        \draw[skyGrey!55,thin] (-.98,0)--(.98,0) (0,-.98)--(0,.98);
+        \draw[guide] (0,0) circle(.64);
+        \begin{scope}[rotate=\ang]
+          \draw[skyBlue,semithick] (0,0) ellipse (\a cm and \b cm);
+          \foreach \t in {45,90,...,315}
+            \fill[skyBlue] ({\a*cos(\t-\ang)},{\b*sin(\t-\ang)}) circle(1.6pt);
+          \fill[skyRed] ({\a*cos(-\ang)},{\b*sin(-\ang)}) circle(2.1pt);
+        \end{scope}
+      \end{scope}
+    }
+  }
+  \node[above] at (3.19,1.04) {$x$};
+  \node[left] at (2.26,1.94) {$y$};
+  \foreach \x/\t in {0/0,2.26/{T/4},4.52/{T/2}}
+    \node[subpanel] at (\x,-2.38) {$t = \t$};
+  \draw[skyGrey!30] (5.92,-1.98)--(5.92,1.98);
+  \begin{scope}[shift={(8.3,-.69)}]
+    \draw[skyInk,thick] (2.72,-.43)--(2.72,.43) (-.43,2.52)--(.43,2.52);
+    \foreach \j in {-.36,-.24,...,.36}{
+      \draw[skyInk,thin] (2.72,\j)--++(.12,.07) (\j,2.52)--++(.07,.12);
+    }
+    \node[skyInk,draw,fill=skyPaper,rounded corners=1pt] (L) at (-1.44,.065) {激光器};
+    \draw[sunlight] (L.east)--(2.72,.065) (2.72,-.065)--(-.065,-.065)
+      (.065,.065)--(.065,2.52) (-.065,2.52)--(-.065,-.67);
+    \draw[lightInk,->,thick] (-.95,.065)--(-.57,.065);
+    \draw[lightInk,->,thick] (.59,.065)--(1.65,.065);
+    \draw[lightInk,->,thick] (1.66,-.065)--(.58,-.065);
+    \draw[lightInk,->,thick] (.065,.82)--(.065,1.71);
+    \draw[lightInk,->,thick] (-.065,1.72)--(-.065,.84);
+    \draw[lightInk,->,thick] (-.065,-.24)--(-.065,-.63);
+    \draw[skyInk,very thick,densely dashed] (-.37,-.37)--(.37,.37);
+    \node[skyInk,draw,fill=skyPaper,inner sep=2pt] (D) at (-.065,-.92) {探测器};
+    \draw[skyInk,->] (D.east)--++(.56,0) node[right] {读出};
+    \node[skyGrey,anchor=east] at (-.31,.65) {分束面};
+    \draw[skyGrey,thin] (-.45,.53)--(.145,.145);
+    \node[right] at (.11,1.34) {$L_v$};
+    \node[above] at (1.49,.11) {$L_u$};
+    \node[right] at (.52,2.51) {端镜};
+    \node[above] at (2.77,.44) {端镜};
+  \end{scope}
+  \astPanelTitle{8.96,-2.38}{c}{两臂往返光程的比较}
+\end{tikzpicture}
+
+% 读自 LIGO/Virgo, arXiv:1608.01940, Fig. 3，前 9 点。两图使用相同的横坐标。
+\begin{tikzpicture}
+  \label{gw-sweep}
+  \foreach \dx/\k/\labely in {0/1/{f/\unit{Hz}},7.52/2/{10^5(f/\unit{Hz})^{-8/3}}}{
+    \begin{scope}[xshift=\dx cm,x=.072cm]
+      \draw[->] (0,0)--(85,0) node[below] {$t/\unit{ms}$};
+      \draw[->] (0,0)--(0,4.14) node[above] {$\labely$};
+      \foreach \x in {340,360,380,400}
+        \draw ({\x-340},0)--++(0,-.08) node[below] {$\x$};
+      \ifnum\k=1
+        \foreach \y in {40,80,120}
+          \draw (0,{\y*.03})--++(-1.19,0) node[left] {$\y$};
+      \else
+        \foreach \y in {1,2,3,4,5}
+          \draw (0,{\y*.75})--++(-1.19,0) node[left] {$\y$};
+        \draw[modelInk,thick,xshift=-24.48cm,yscale=.75] \astGwLine;
+      \fi
+      \foreach \x/\f/\y in \astGwPoints{
+        \ifnum\k=1
+          \fill[dataInk] ({\x-340},{\f*.03}) circle(2.1pt);
+        \else
+          \fill[dataInk] ({\x-340},{\y*.75}) circle(2.1pt);
+        \fi
+      }
+    \end{scope}
+  }
+  \astPanelTitle{2.79,-.96}{a}{频率读数}
+  \astPanelTitle{10.31,-.96}{b}{旋近阶段的斜率}
+\end{tikzpicture}
+
+% 纵坐标相对于等周期预报。星历原点和印刷刻度的换算见 analysis/relativity.py。
+\begin{tikzpicture}[x=.343cm,y=.104cm]
+  \label{gw-periastron}
+  \foreach \year in {1975,1980,...,2005}{
+    \draw[skyGrey!18] (\year-1975,-46)--(\year-1975,2);
+    \draw (\year-1975,-46)--++(0,-.7) node[below] {$\year$};}
+  \foreach \v in {0,-10,...,-40}{
+    \draw[skyGrey!18] (-2,\v)--(33,\v);
+    \draw (-2,\v)--++(-.2,0) node[left] {$\v$};}
+  \draw[->] (-2,-46)--(34,-46) node[right] {年份};
+  \draw[->] (-2,-46)--(-2,4) node[right] {$\D t_\periapsis/\unit{s}$};
+  \draw[guide] (-2,0)--(33,0) node[above left] {轨道周期不变};
+  \draw[modelInk,very thick] plot coordinates {\astDecayCurve};
+  \foreach \t/\v/\lo/\hi in \astDecayMarks{
+    \draw[skyInk] (\t,\lo)--(\t,\hi);
+    \fill[skyInk] (\t,\v) circle(1.45pt);}
+  \draw[modelInk] (17,-27)--(22,-27)--(24,-25.6);
+  \node[modelInk,left] at (17,-27){广义相对论预言};
+\end{tikzpicture}

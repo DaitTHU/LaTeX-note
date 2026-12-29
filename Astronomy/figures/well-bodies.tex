@@ -1,0 +1,133 @@
+% !TeX root = tikz.tex
+  % 盘面图案是示意。取单位球，用同一侧光照；土星环分前后两段。
+  \colorlet{ochre}{jovianBelt!77!skyGold}
+  \colorlet{sand}{jupiterFace!60!venusFace}
+  \colorlet{sea}{earthRim!91!skyMotion}
+  \definecolor{land}{HTML}{8BAA6C}
+  \colorlet{icy}{uranusOrbit!46!white}
+  \colorlet{deep}{neptuneOrbit}
+  \definecolor{wellInk}{HTML}{376886}
+  \def\shadeSphere{%
+    \foreach \j in {1,...,20}{
+      \fill[even odd rule,skyInk!46!black,opacity=.055] (0,0) circle(1)
+        (-.32,.33) circle({1.47-.043*\j});}
+    \foreach \j in {1,...,9}{
+      \fill[white,opacity=.025] (-.35,.39) circle({.76-.072*\j});}}
+  \def\belts#1{%
+    \foreach \h/\w/\tone in {#1}{
+      \fill[\tone] (-1.1,\h)
+        .. controls +(.59,-.10) and +(-.69,-.08) .. (1.1,\h)
+        -- ++(0,\w) .. controls +(-.57,-.115) and +(.75,-.045) .. ++(-2.2,0) -- cycle;}}
+  \def\faceJupiter{%
+    \fill[sand!57!white] (0,0) circle(1);
+    \belts{.82/.24/skyGrey!70!ochre,.72/.11/ochre!67!skyGrey,.625/.082/sand!67!skyGrey,
+      .573/.04/ochre!67!skyGrey,.479/.069/ochre!65!sand,.425/.042/skyGrey!57!sand,
+      .309/.098/sand,.184/.138/ochre!94!black,.234/.056/ochre!60!sand,.153/.043/ochre!50!sand,
+      .088/.025/skyGrey!38!sand,.038/.036/sand,-.054/.054/ochre!25!sand,
+      -.164/.106/ochre!88!skyInk,-.24/.102/ochre!70!sand,-.27/.036/ochre!85!skyInk,
+      -.40/.074/skyGrey!45!sand,-.53/.092/ochre!70!sand,-.57/.035/skyGrey!73!ochre,
+      -.68/.11/ochre!45!sand,-.8/.12/skyGrey!40!ochre,-1/.20/skyGrey!65!ochre}
+    \foreach \x/\y/\rx in {-.72/.17/.086,.4/.19/.11,-.44/-.42/.082,.53/-.38/.054,
+                             .61/.41/.065,-.16/.43/.048,-.19/-.56/.036,.32/-.56/.046}
+      \fill[white!80!sand] (\x,\y) ellipse ({\rx} and .022);
+    \begin{scope}[shift={(-.32,-.293)},rotate=-6]
+      \fill[sand!45!white] (0,0) ellipse (.275 and .123);
+      \fill[ochre!80!sand] (0,0) ellipse (.209 and .092);
+      \fill[skyRed!82!ochre] (0,.006) ellipse (.161 and .069);
+      \fill[ochre!70!skyRed] (.032,.02) ellipse (.114 and .04);
+    \end{scope}}
+  \def\faceSaturn{%
+    \fill[sand!85!white] (0,0) circle(1);
+    \belts{.8/.24/skyGrey!50!ochre,.68/.13/ochre!53!sand,.48/.2/skyGrey!34!sand,
+      .39/.09/ochre!60!sand,.315/.061/ochre!27!sand,.25/.03/ochre!42!sand,
+      .068/.115/sand!60!white,-.08/.08/sand,-.29/.14/ochre!30!sand,-.44/.058/skyGrey!40!sand,
+      -.66/.14/ochre!40!sand,-1/.29/ochre!56!skyGrey}
+    \fill[skyInk,opacity=.2] (-1,-.12) .. controls (-.56,-.48) and (.56,-.51) .. (1,-.25)
+      --(1,-.39) .. controls (.56,-.64) and (-.56,-.6) .. (-1,-.24)--cycle;}
+  \def\rings#1{%
+    \begin{scope}
+      \clip (-2.4,0) rectangle (2.4,#1);
+      \foreach \r/\s/\tone in {2.27/2.205/skyGrey!63!sand,2.2/2.04/ochre!36!moonFace,
+        2.03/1.98/skyGrey!65!sand,1.91/1.76/sand!72!white,1.76/1.59/sand!66!skyGrey,
+        1.58/1.49/ochre!40!moonFace,1.48/1.27/skyGrey!65!sand}
+        \fill[even odd rule,\tone] (0,0) ellipse ({\r} and {.239*\r})
+          (0,0) ellipse ({\s} and {.239*\s});
+    \end{scope}}
+  \def\faceUranus{%
+    \fill[icy] (0,0) circle(1);
+    \belts{.44/.64/icy!52!white,.23/.2/icy!80!white,.08/.05/icy!91!white,
+      -.45/.15/icy!88!sea,-1/.48/icy!75!sea}}
+  \def\faceNeptune{%
+    \fill[deep!85!sea] (0,0) circle(1);
+    \belts{.63/.41/deep!70!sea,.27/.22/deep!90!icy,.16/.05/sea!68!icy,
+      -.27/.23/deep,-.62/.18/deep!88!skyInk,-1/.36/deep!84!icy}
+    \fill[skyInk!66!deep] (-.21,-.22) ellipse (.23 and .095);
+    \fill[moonFace] (-.10,-.12) ellipse (.12 and .025) (.51,-.47) ellipse (.18 and .022);}
+  \def\faceEarth{%
+    \fill[sea] (0,0) circle(1);
+    \foreach \coast in \astEarthCoasts{
+      \fill[land] plot coordinates {\coast} --cycle;
+      \begin{scope}
+        \clip plot coordinates {\coast} --cycle;
+        \fill[sand!78!land] (-.38,.43) ellipse (.58 and .18);
+        \fill[white] (-1,.92) rectangle (1,1);
+      \end{scope}}
+    \fill[white] (-.65,-.98)--(-.14,-.94)--(.2,-.96)--(.61,-.94)--(0,-1.25)--cycle;
+    \foreach \x/\y/\s in {-.93/.44/.73,.27/.64/.48,-.94/-.47/.67,.14/-.33/.58,-.18/-.60/.43}{
+      \begin{scope}[shift={(\x,\y)},scale=\s]
+        \fill[white,opacity=.85] (-.18,.08) .. controls (.44,-.26) and (.54,.31) .. (1,.07)
+          .. controls (.44,.17) and (.41,-.32) .. cycle;
+      \end{scope}}}
+  \def\faceVenus{%
+    \fill[venusFace] (0,0) circle(1);
+    \foreach \h in {-.82,-.36,.08,.52,.87}
+      \fill[ochre!69!sand] (-1,\h) .. controls +(.62,-.32) and +(-.77,.19) .. (1,\h)
+        .. controls +(-.86,-.14) and +(.84,-.38) .. cycle;
+    \foreach \h in {-.68,-.12,.38,.71}
+      \fill[white,opacity=.63] (-1,\h) .. controls +(.9,.12) and +(-.44,-.41) .. (1,\h)
+        .. controls +(-.52,-.33) and +(.81,-.11) .. cycle;}
+  \def\faceMars{%
+    \fill[marsFace!70!marsOrbit] (0,0) circle(1);
+    \fill[ochre!58!skyInk] (-.82,.1)--(-.34,-.07)--(-.13,.23)--(.12,.08)--(.7,-.42)
+      --(.41,-.48)--(-.02,-.23)--(-.58,-.27)--cycle;
+    \fill[sand] (.25,.47) ellipse (.47 and .1);
+    \fill[moonFace] (0,.96) ellipse (.59 and .16);}
+  \def\craters#1#2{%
+    \fill[#1] (0,0) circle(1);
+    \foreach \x/\y/\r in {-.25/.36/.28,.31/.42/.17,.53/-.21/.24,-.62/-.13/.13,
+      -.28/-.44/.18,.06/-.13/.09,.54/.73/.06,-.81/.38/.08,.16/-.81/.075}{
+      \fill[#2!52!white] (\x,\y) circle(\r);
+      \fill[#2] ({\x-.14*\r},{\y+.16*\r}) circle({.94*\r});}}
+  \def\faceMercury{\craters{mercuryOrbit!76!moonFace}{skyInk!50!sand}}
+  \def\faceMoon{%
+    \fill[moonFace!66!moonRim] (0,0) circle(1);
+    \foreach \x/\y/\r in {-.29/.39/.32,.2/.34/.21,.38/.06/.20,.72/.29/.12,
+      -.64/.07/.26,-.36/-.18/.18,.57/-.21/.12,-.69/.44/.14}
+      \fill[moonRim!75!moonFace] (\x,\y) circle(\r);
+    \fill[moonFace] (-.14,-.60) circle(.085) (-.25,.07) circle(.057);}
+  \def\faceIo{\craters{sunFace}{ochre}}
+  \def\faceGanymede{%
+    \fill[sand!40!skyGrey] (0,0) circle(1);
+    \fill[skyInk!58!sand] (-.48,.62) circle(.41) (.56,-.18) circle(.3);
+    \foreach \h in {-.72,-.59,-.07,.05,.57}{
+      \fill[moonFace!73!sand] (-1,\h) .. controls (0,{\h-.37}) and (.5,{\h+.47}) .. (1,\h)
+        .. controls (.5,{\h+.53}) and (0,{\h-.26}) .. cycle;}
+    \fill[white] (-.30,-.18) circle(.074) (.13,.41) circle(.05);}
+  \def\faceTitan{\fill[skyGold] (0,0) circle(1);\belts{.38/.68/sand!55!skyGold,-.5/.18/ochre!55!skyGold}}
+  \def\portrait#1#2#3{%
+    \begin{scope}[scale=\diskR,rotate=#2]
+      \ifnum#3=1 \rings{1}\fi
+      \begin{scope}
+        \clip (0,0) circle(1);
+        \csname face#1\endcsname
+        \shadeSphere
+      \end{scope}
+      \ifnum#3=1 \rings{-1}\fi
+    \end{scope}}
+  % 传入的半径和等效高度均以 1000 km 计，换成图上的毫米数。
+  \def\wellSize#1{%
+    \pgfmathsetmacro{\diskR}{\unitLength*\csname astWell#1Radius\endcsname}%
+    \pgfmathsetmacro{\wellH}{\unitLength*\csname astWell#1Height\endcsname}}
+  \def\wellNumber#1#2{%
+    \node[below,inner sep=1.5pt,text=wellInk] at (0,{#2-.7})
+      {$\num{\csname astWell#1Label\endcsname}$};}

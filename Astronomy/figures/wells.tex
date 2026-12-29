@@ -1,0 +1,62 @@
+% !TeX root = tikz.tex
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \label{flight-wells}
+  \input{well-bodies.tex}
+  % 天体下缘在 -H。两侧曲线沿圆面切向离开，在井口与水平线相切。
+  \def\bodyWell#1#2#3#4#5#6{%
+    \begin{scope}[shift={(#1,0)}]
+      \wellSize{#2}
+      \pgfmathsetmacro{\yc}{\diskR-\wellH}
+      % 让圆面下部贴住布面。接点距井底约 H/3，深井也在赤道以下相接。
+      \pgfmathsetmacro{\thetaC}{acos(max(.1,1-\wellH/(3*\diskR)))}
+      \pgfmathsetmacro{\xc}{\diskR*sin(\thetaC)}
+      \pgfmathsetmacro{\yt}{\yc-\diskR*cos(\thetaC)}
+      % 井口控制点在水平线上，靠近圆面的控制点在接点的切线上。
+      \pgfmathsetmacro{\shoulder}{#4-.48*(#4-\xc)}
+      \pgfmathsetmacro{\dx}{min(.42*(#4-\xc),-.58*\yt/tan(\thetaC))}
+      \pgfmathsetmacro{\ytan}{\yt+\dx*tan(\thetaC)}
+      \def\profile{(-#4,0) .. controls (-\shoulder,0) and ({-\xc-\dx},\ytan) .. (-\xc,\yt)
+         arc[start angle={-90-\thetaC},end angle={-90+\thetaC},radius=\diskR]
+         .. controls ({\xc+\dx},\ytan) and (\shoulder,0) .. (#4,0)}
+      \shade[top color=skyPaper,bottom color=skyBlue!32] \profile --cycle;
+      \draw[skyGrey,densely dashed,thin] (-#4,0)--(#4,0);
+      \foreach \v/\t in {1.1/19,.55/44}{
+        \draw[wellInk!\t,line width=.32pt,shift={(0,-\v)}] \profile;}
+      \draw[wellInk,line width=.6pt] \profile;
+      \begin{scope}[shift={(0,\yc)}]
+        \portrait{#2}{#5}{#6}
+      \end{scope}
+      \node[above,inner sep=1.5pt] at (0,{max(0,\yc+\diskR)+.85}) {#3};
+      \wellNumber{#2}{-\wellH-1.2}
+    \end{scope}}
+  \def\unitLength{.17}
+  \draw[skyGrey,semithick] (1,13)--(18,13) (1,12.2)--(1,13.8) (18,12.2)--(18,13.8)
+    node[midway,right,skyInk,font=\footnotesize] {$\qty{100000}{km}$};
+  \node[anchor=west,inner sep=0pt,wellInk,font=\footnotesize] at (1,18.5) {井深 $H/\unit{km}$};
+  \bodyWell{4.5}{Mercury}{水星}{4.5}{0}{0}
+  \bodyWell{13.5}{Venus}{金星}{4.5}{-20}{0}
+  \bodyWell{22.5}{Earth}{地球}{4.5}{0}{0}
+  \bodyWell{31.5}{Mars}{火星}{4.5}{12}{0}
+  \bodyWell{58}{Jupiter}{木星}{22}{-5}{0}
+  \bodyWell{100}{Saturn}{土星}{20}{20}{1}
+  \bodyWell{127.5}{Uranus}{天王星}{7.5}{79}{0}
+  \bodyWell{142.5}{Neptune}{海王星}{7.5}{-22}{0}
+  \wellSize{Jupiter}
+  \draw[skyGrey,densely dashed,thin] (37.5,-\wellH)--(58,-\wellH);
+  \draw[wellInk,{Stealth[length=1.45mm]}-{Stealth[length=1.45mm]},thin]
+    (37.5,0)--(37.5,-\wellH) node[midway,left] {$H$};
+  \begin{scope}[shift={(0,-57)}]
+    \def\unitLength{1.36}
+    \draw[skyGrey,semithick] (98,22)--(111.6,22) (98,21.2)--(98,22.8) (111.6,21.2)--(111.6,22.8)
+      node[midway,right,skyInk,font=\footnotesize] {$\qty{10000}{km}$};
+    \node[anchor=west,inner sep=0pt] at (98,28) {放大 $8$ 倍};
+    \bodyWell{7}{Mercury}{水星}{7}{0}{0}
+    \bodyWell{27}{Venus}{金星}{13}{-20}{0}
+    \bodyWell{53}{Earth}{地球}{13}{0}{0}
+    \bodyWell{74.5}{Mars}{火星}{8.5}{12}{0}
+    \bodyWell{91}{Moon}{月球}{8}{0}{0}
+    \bodyWell{107}{Io}{木卫一}{8}{0}{0}
+    \bodyWell{124}{Ganymede}{木卫三}{9}{-18}{0}
+    \bodyWell{141.5}{Titan}{土卫六}{8.5}{0}{0}
+  \end{scope}
+\end{tikzpicture}

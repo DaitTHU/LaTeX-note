@@ -1,0 +1,234 @@
+% !TeX root = ../AST.tex
+\section{双星与行星系统}\label{sec:binaries}
+
+\subsection{双星轨道与恒星质量、半径的测定}\label{subsec:binary-orbit}
+
+\paragraph{从相对位置辨认轨道}
+1844 年 Bessel 指出，天狼星（Sirius）的自行有偏离匀速运动的现象，可以用一个看不见的伴星来解释。1862 年 Alvan G. Clark 和他的父亲看到了这颗暗伴星。此后即使没有把整个系统的自行扣除干净，仍可以逐次量出暗星 B 相对于亮星 A 的方位和角距离。这类可以分辨两个星像的双星称为目视双星（visual binary）。%
+\footnote{发现史、天狼星的位置与轨道数据见 \href{https://arxiv.org/pdf/1703.10625}{Bond 等（2017），§1 及表 2、4、5}。\figref{fig:binary-sirius}中自 2010 年起的数据采用表 2 所列两种定心方法的平均值。}
+
+在\figref{fig:binary-sirius}\,(a) 中，北在上，东在左。由北向东量出位置角（position angle） $\psi$，再量出两星角距离 $\rho$，便有向北和向东的角位移
+\[
+    \theta_\north = \rho\cos\psi,\qquad \theta_\east = \rho\sin\psi .
+\]
+例如，1997 年 3 月测得 $\rho = \astSepFirst''$、$\psi = \ang{\astAngleFirst}$，故 B 在 A 的南偏西方向。到了 2016 年 8 月，$\rho = \astSepLast''$、$\psi = \ang{\astAngleLast}$，B 已经移到 A 的东偏北方向。把各年所得的点连起来，只得到轨道在天球切平面上的投影。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.96\linewidth]{binary-sirius}
+    \caption[天狼星 B 相对于 A 的运动]{天狼星 B 相对于 A 的运动。(a) 白点为 Hubble 空间望远镜的测量，曲线为用更长时间内的资料拟合的轨道投影。金色射线指向 2016 年的星位，左上角的短线标明 $5''$ 的尺度。(b) 沿轨道面法线看同一轨道。A 位于焦点，$C$ 是椭圆中心，金色线段为半长轴。}
+    \label{fig:binary-sirius}
+\end{figure}
+
+\paragraph{从角半长轴到质量}
+先设想轨道是圆。沿轨道角动量取法线，以它同指向观测者的方向所成的角 $i$ 表示倾角，取值从 $0$ 到 $\pi$。投影椭圆沿轨道面与天球切平面的交线方向的轴不缩短，垂直于交线的轴则缩短到原来的 $\abs{\cos i}$ 倍。对偏心轨道，长轴一般与交线不重合，不能直接把图上最长直径的一半当作真实半长轴所张的角。
+
+设相对轨道半长轴为 $a$，角半长轴为 $\alpha_\relative = a/d$（弧度），周期为 $P$。这里 $d$ 是双星系统的距离。把式\eqref{eq:grav-elements}中的参考面改取天球切平面，令 $x$ 向北、$y$ 向东，取相对运动由近侧穿向远侧的交点为起点，$\Omega$ 为该交点的位置角，$\omega$ 为近星点幅角。在轨道面内从交线量起的方位角为 $u = \omega + f$，其中 $f$ 是真近点角。把沿交线和垂直于交线的投影记为 $X,Y$，则
+\begin{equation}
+\begin{aligned}
+    X &= \alpha_\relative (r/a)\cos u,\qquad Y = \alpha_\relative (r/a)\sin u\cos i,\\
+    \theta_\north &= X\cos\Omega - Y\sin\Omega,\qquad
+    \theta_\east = X\sin\Omega + Y\cos\Omega .
+\end{aligned}
+\label{eq:binary-sky}
+\end{equation}
+开始拟合时，先试选周期、偏心率 $e$ 和近星点通过时刻，由式\eqref{eq:orbit-kepler}逐日求出偏近点角 $\mathcal E$。按式\eqref{eq:orbit-param}，以 $a$ 为单位的轨道面内坐标为
+\[
+    \frac{r}{a}\cos f = \cos\mathcal E - e,\qquad
+    \frac{r}{a}\sin f = \sqrt{1 - e^2}\sin\mathcal E .
+\]
+由两分量的模长及辐角求得 $r/a$ 和 $f$，再按式\eqref{eq:binary-sky}计算北、东两方向的角位移。改变轨道要素，使所有观测时刻的两坐标残差尽量小，即能估计 $\alpha_\relative$、$P$、$i$ 等量。若只有天球上的位置，把轨道关于天球切平面反射，投影仍然相同，须再测视向速度才能辨别哪个交点处的运动是远离观测者的。
+
+周年视差 $\varpi$ 以 $a_\earth = \qty{1}{\astronomicalunit}$ 为基线，故 $\alpha_\relative/\varpi = a/a_\earth$。与式\eqref{eq:grav-totalmass}合用，得到
+\begin{equation}
+    M_1 + M_2 = \frac{4\pi^2}{GP^2}
+    \left(\frac{\alpha_\relative}{\varpi}a_\earth\right)^3 .
+    \label{eq:binary-mass}
+\end{equation}
+两角取相同单位。以年、天文单位和太阳质量为单位时，可用地球的轨道作比较，略去地球质量及年长定义所引入的小差别。
+
+\begin{example}{天狼星两成员的质量}{binary-sirius}
+天狼星的相对轨道拟合给出 $\alpha_\relative = \astSiriusMajor''$、周期 $\astSiriusPeriod$ 年，周年视差为 $\astSiriusParallax''$。另以远处的参考星为准，扣除系统的自行和周年视差，测得 A 绕质心运动的角半长轴为 $\alpha_\starA = \astSiriusAaxis''$，求两星各自的质量。
+\begin{solution}
+先由角度比求半长轴，得 $a \simeq \qty{\astSiriusAxis}{\astronomicalunit}$。相对于日地系统，
+\[
+    \frac{M_\starA + M_\starB}{M_\sun}
+    \simeq \frac{\astSiriusAxis^3}{\astSiriusPeriod^2} \simeq \astSiriusTotal .
+\]
+由质心条件 $M_\starA a_\starA = M_\starB a_\starB$ 及 $a = a_\starA + a_\starB$，
+\[
+    \frac{M_\starB}{M_\starA + M_\starB}
+    = \frac{a_\starA}{a}
+    = \frac{\astSiriusAaxis}{\astSiriusMajor} \simeq \astSiriusRatio.
+\]
+所以 $M_\starB \simeq \astSiriusB M_\sun$，$M_\starA \simeq \astSiriusA M_\sun$。虽然 B 远比 A 暗，质量却约为 A 的一半。式\eqref{eq:binary-mass}还说明，单是视差的相对误差就会在总质量中放大约三倍。
+\end{solution}
+\end{example}
+
+\paragraph{两组移动的谱线}
+有些双星在望远镜中只有一个光斑，光谱却显示两组谱线。它们接近、重合、分开，然后又以相反的次序重现。将两组谱线各自相对于实验室波长的位移代入式\eqref{eq:photo-doppler}，便可得到两条视向速度曲线。这类系统称为双线分光双星（double-lined spectroscopic binary）。
+
+先看圆轨道。设质心的视向速度为 $\gamma$，两星绕质心的轨道半径为 $a_1,a_2$。转过相同的角度，两星所走的路程与各自的半径成正比。把速率 $2\pi a_j/P$ 投影到视线方向，最大投影为 $K_j = (2\pi a_j/P)\sin i$。测得一周中的最大与最小视向速度，取两者之差的一半，就得到速度半振幅 $K_j$。取星 1 的视向速度从下向上穿过 $\gamma$ 的时刻为相位零点。两颗星在质心两侧，如\figref{fig:binary-rv} 所示，
+\[
+    v_{r,1} - \gamma = K_1\sin(2\pi t/P),\qquad
+    v_{r,2} - \gamma = -K_2\sin(2\pi t/P).
+\]
+由质心条件即得
+\[
+    \frac{K_1}{K_2} = \frac{a_1}{a_2} = \frac{M_2}{M_1}.
+\]
+只要两组谱线都能测出，便可在尚不知道倾角的情况下确定质量比。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{binary-rv}
+    \caption[圆轨道双星的谱线与光变]{圆轨道双星的谱线与光变。各排共用相位 $t/P$。
+    上排俯视轨道，观测者在图下方。青色为星 1，紫色为星 2，取 $K_2 = 2K_1$。
+    第二排每隔八分之一周画出 $\hydrogen\beta$ 附近的窄段光谱。线心位移已放大，向左为蓝移，黑色表示两线重合。
+    深色底上画出从地球看到的两星圆面，下方标出食甚时的相对通量。
+    设两星圆面各自均匀，星心间距为 $\astEclipseSep R_1$，星 2 的半径和单位投影面积的亮度分别为星 1 的 $\astEclipseK$ 和 $\astEclipseRatio$ 倍。}
+    \label{fig:binary-rv}
+\end{figure}
+
+\paragraph{偏心轨道的速度半振幅}
+对任一成员，取 $z$ 轴沿视线背离观测者，令 $r_j$ 为到质心的距离，$a_j$ 为绕质心公转的半长轴。近星点幅角 $\omega_j$ 从穿过天球切平面向远处运动的交点量起。相对于质心的坐标为 $z_j = r_j\sin(\omega_j + f)\sin i$。由 $r_j = p_j/(1 + e\cos f)$、$p_j = a_j(1 - e^2)$ 及面积定律，
+\[
+    h_j = r_j^2\dot f = \frac{2\pi a_j^2\sqrt{1 - e^2}}{P},\qquad
+    \dot r_j = \frac{h_j}{p_j}e\sin f,\qquad
+    r_j\dot f = \frac{h_j}{p_j}(1 + e\cos f).
+\]
+对 $z_j$ 求导，记 $u_j = \omega_j + f$，便有
+\begin{align*}
+    v_{r,j} - \gamma &= (\dot r_j\sin u_j + r_j\dot f\cos u_j)\sin i\\
+    &= \frac{h_j\sin i}{p_j}
+    [\cos u_j + e(\sin f\sin u_j + \cos f\cos u_j)] .
+\end{align*}
+方括号中乘 $e$ 的项为 $\cos\omega_j$。于是
+\begin{subequations}\label{eq:binary-amplitude}
+\begin{align}
+    v_{r,j} &= \gamma + K_j[\cos(\omega_j + f) + e\cos\omega_j],\\
+    K_j &= \frac{2\pi a_j\sin i}{P\sqrt{1 - e^2}}.
+\end{align}
+\end{subequations}
+一周中 $\cos(\omega_j + f)$ 取遍 $[-1,1]$，故 $K_j$ 仍为极大、极小速度之差的一半，两者的中点则为 $\gamma + eK_j\cos\omega_j$。两星的 $\omega_j$ 相差 $\pi$，所以速度半振幅之比仍给出反质量比。将两半振幅相加，先求出 $a\sin i = P\sqrt{1 - e^2}(K_1 + K_2)/(2\pi)$。代回两体周期公式，得
+\[
+    (M_1 + M_2)\sin^3 i =
+    \frac{4\pi^2(a\sin i)^3}{GP^2} =
+    \frac{P(1 - e^2)^{3/2}}{2\pi G}(K_1 + K_2)^3 .
+\]
+星 1 的质量占总质量的 $K_2/(K_1 + K_2)$。据此分配总质量，得
+\begin{subequations}\label{eq:binary-dynamical}
+\begin{align}
+    M_1\sin^3 i &= \frac{P(1 - e^2)^{3/2}}{2\pi G} (K_1 + K_2)^2 K_2 ,\\
+    M_2\sin^3 i &= \frac{P(1 - e^2)^{3/2}}{2\pi G} (K_1 + K_2)^2 K_1 .
+\end{align}
+\end{subequations}
+
+若只能测到星 1 的谱线，以 $a_1 = aM_2/(M_1 + M_2)$ 消去 $a_1$，得到单线分光双星的\textbf{质量函数}（mass function）
+\begin{equation}
+    \mathcal F = \frac{P K_1^3(1 - e^2)^{3/2}}{2\pi G}
+    = \frac{M_2^3\sin^3 i}{(M_1 + M_2)^2}.
+    \label{eq:binary-function}
+\end{equation}
+固定 $M_1$ 时，$M_2^3/(M_1 + M_2)^2$ 随 $M_2$ 单调增加。对同一实测 $\mathcal F$，取 $\sin i = 1$ 给出伴星质量的下限。正面看去的轨道即使速度很大，视向分量也可以很小。
+
+\paragraph{由食的时刻求倾角与半径}
+若视线接近轨道面，两星会周期性地相互遮挡，称为食双星（eclipsing binary）。
+回看\figref{fig:binary-rv}，在四分之一周和四分之三周处，两组谱线分得最开，两星在天空中也相距最远。
+半周和一周处，两星的视向速度都等于 $\gamma$，重叠的圆面面积也相同。
+半周时，星 2 从面亮度较高的星 1 前方经过，减光较深，称为主食。
+再过半周，星 2 完全隐入星 1 背后，只剩下星 1 的谱线，减光较浅，称为次食。
+以时间为横坐标、两星合计通量为纵坐标所作的图称为光变曲线（light curve）。假定圆轨道、星体均为球形，星 2 较小，令 $k = R_2/R_1$。把两星投影圆心相距最近的时刻记为 $t_\midEclipse$，以 $R_1$ 为单位的最近距离称为碰撞参数（impact parameter） $b$。如\figref{fig:binary-transit}\,(a)，两圆面开始相交及最终分离时，圆心投影距离等于 $R_1 + R_2$，称为第一次、第四次接触。若小圆面能完全进入大圆面，另有两次内切，圆心距为 $R_1 - R_2$。从第一次到第四次接触的时长记为 $T_{14}$，从第二次到第三次接触记为 $T_{23}$。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.95\linewidth]{binary-transit}
+    \caption[暗伴星遮掩恒星时的光变]{暗伴星经过一颗均匀发光的恒星前方。(a) 四个空心圆表示接触时的位置，深色圆表示食甚。取 $k = 0.20$、$b = 0.45$，图中把一小段投影轨道近似画成直线。(b) 以投影圆面重叠的面积计算通量。$F_0$ 为食外的通量。两图中的编号一一对应。}
+    \label{fig:binary-transit}
+\end{figure}
+
+暂忽略临边昏暗和来自第三颗星的光。取 $b < 1 - k$，保证有两次内切。两星在食外分别贡献通量 $F_1,F_2$。星 2 从星 1 前方通过时，食甚时遮住星 1 圆面的比例为 $\pi R_2^2/(\pi R_1^2) = k^2$，挡去的通量为 $k^2 F_1$。星 2 完全转到星 1 背后时，其自身的光全部消失。故两次食相对于食外的最大减光比例为
+\[
+    D_1 = \frac{k^2 F_1}{F_1 + F_2},\qquad
+    D_2 = \frac{F_2}{F_1 + F_2},\qquad
+    k^2 = \frac{D_1}{1 - D_2}.
+\]
+要分别求出 $R_1,R_2$，还须用食的时长。从食甚起算相位角 $\phi = 2\pi(t - t_\midEclipse)/P$。取天球平面内的两轴分别平行和垂直于交线，则圆心相对坐标可取 $x = a\sin\phi$、$y = a\cos i\cos\phi$。以 $R_1$ 为单位，记 $A = a/R_1$，令 $\phi = 0$ 即得 $b = A\abs{\cos i}$。故
+\begin{equation}
+    \frac{x^2 + y^2}{R_1^2} = A^2\sin^2\phi + b^2\cos^2\phi
+    = b^2 + (A^2 - b^2)\sin^2\phi .
+    \label{eq:binary-impact}
+\end{equation}
+圆轨道的接触时刻关于 $t_\midEclipse$ 对称，故第一次与第四次接触对应相位 $\mp\pi T_{14}/P$。相应地，外切与内切时 $\sin^2\phi$ 的值分别为
+\[
+    s_{14} = \sin^2(\pi T_{14}/P),\qquad
+    s_{23} = \sin^2(\pi T_{23}/P).
+\]
+将圆心距代入式\eqref{eq:binary-impact}，两种相切条件为
+\begin{align*}
+    (1 + k)^2 &= b^2 + (A^2 - b^2)s_{14},\\
+    (1 - k)^2 &= b^2 + (A^2 - b^2)s_{23}.
+\end{align*}
+记 $Q = A^2 - b^2$，两式相减消去 $b^2$ 的常数项，依次解得
+\begin{equation}
+    Q = \frac{4k}{s_{14} - s_{23}},\qquad
+    b^2 = (1 + k)^2 - Qs_{14},\qquad
+    A^2 = Q + b^2 .
+    \label{eq:binary-radii}
+\end{equation}
+由 $\abs{\cos i} = b/A$ 求出 $\sin i$，再用双线分光轨道给出的 $a\sin i$ 和式\eqref{eq:binary-dynamical}，即可求出 $a$、两星质量及 $R_1 = a/A$、$R_2 = kR_1$，全程无须先测周年视差。若在食甚时两圆面也只有部分重叠，内切的时刻就不存在，式\eqref{eq:binary-radii}也随之失效。实际拟合还要同时考虑临边昏暗、偏心率及潮汐造成的形变。
+
+\subsection{系外行星的视向速度法与凌星法}\label{subsec:binary-planet}
+
+\paragraph{由光谱预告减光时刻}
+1999 年，对恒星 HD 209458 的光谱测量显示，视向速度约每 $3.52$ 日重复一次。对近圆轨道，恒星从远离转为趋近时，它距观测者最远，伴星恰在近侧。若轨道倾角合适，此时伴星应从恒星前方经过，称为凌星（transit）。Charbonneau 等按分光轨道预报的时刻观测，分别在 9 月 9 日和 16 日记录到减光。两次减光中心相隔约两个轨道周期。%
+\footnote{见 \href{https://arxiv.org/pdf/astro-ph/9911436}{Charbonneau 等（2000），图 1、2}与 \href{https://arxiv.org/pdf/astro-ph/0001284}{Mazeh 等（2000），表 1}。两文所取恒星半径略有差异。以下在同一组给定的恒星参数下估算。}
+
+将恒星和行星的质量 $M_\star,m_\planet$ 代入式\eqref{eq:binary-function}，解得恒星的视向速度半振幅
+\begin{equation}
+    K_\star = \left(\frac{2\pi G}{P}\right)^{1/3}
+    \frac{m_\planet\sin i}{(M_\star + m_\planet)^{2/3}}
+    \frac{1}{\sqrt{1 - e^2}}.
+    \label{eq:binary-planet-rv}
+\end{equation}
+在 $m_\planet \ll M_\star$ 时，给定 $M_\star$ 便可估计 $m_\planet\sin i$。若行星的可见光贡献可忽略，令 $k = R_\planet/R_\star$，对非掠过的凌星及均匀亮度的恒星，减光深度为 $\delta = k^2$。圆轨道时由式\eqref{eq:binary-impact}解出总持续时间，
+\begin{equation}
+    T_{14} = \frac{P}{\pi}
+    \arcsin\left[\frac{R_\star}{a}
+    \frac{\sqrt{(1 + k)^2 - b^2}}{\sin i}\right],\qquad
+    b = \frac{a}{R_\star}\abs{\cos i}.
+    \label{eq:binary-transit}
+\end{equation}
+若 $R_\star/a \ll 1$ 且 $i$ 接近 $\ang{90}$，上式约为弦长 $2R_\star\sqrt{(1 + k)^2 - b^2}$ 除以速率 $2\pi a/P$。若恒星有临边昏暗，行星在圆面中央挡住的光多于在边缘挡住的光，光变曲线的底部便不再平坦。%
+\footnote{凌星的几何关系及不同光度模型见 \href{https://arxiv.org/abs/1001.2010}{Winn，Transits and Occultations}。}
+
+\begin{example}{HD 209458 的伴星}{binary-planet}
+取实测 $P = \qty{\astHdPeriod}{\day}$、$K_\star = \qty{\astHdSpeed}{m/s}$，近似取 $e = 0$。采用 $M_\star = \astHdM M_\sun$、$R_\star = \astHdR R_\sun$ 时，早期光变曲线拟合给出 $i \simeq \ang{\astHdInclination}$、$R_\planet \simeq \astHdPlanet R_\jupiter$。求伴星质量并估计凌星深度和时长。下标 $\jupiter$ 表示木星。
+\begin{solution}
+周期约为 $\qty{\astHdSeconds}{s}$，$\sin i \simeq \astHdSin$。略去式\eqref{eq:binary-planet-rv}分母中的行星质量，
+\[
+    m_\planet \simeq \frac{K_\star}{\sin i}
+    \left(\frac{P M_\star^2}{2\pi G}\right)^{1/3}
+    \simeq \qty{\astHdMass}{kg} \simeq \astHdJupiter M_\jupiter.
+\]
+取 $R_\jupiter = \qty{71492}{km}$、$R_\sun = \qty{695700}{km}$。由两体周期公式，
+\[
+    a \simeq \left(\frac{GM_\star P^2}{4\pi^2}\right)^{1/3}
+    \simeq \qty{\astHdAxis}{m},\qquad
+    a/R_\star \simeq \astHdScale .
+\]
+因此 $k \simeq \astHdRatio$、$b \simeq \astHdImpact$，满足 $b < 1 - k$。
+均匀圆面的减光深度约为 $\astHdDepth\%$，式\eqref{eq:binary-transit}给出 $T_{14} \simeq \qty{\astHdTime}{h}$。
+这两项都用到了由光变曲线拟合的半径比。
+\end{solution}
+\end{example}
+
+\paragraph{凌星候选体与选择效应}
+若一对食双星只有边缘相互遮挡，即使两个星体都很大，减光仍可很浅。另一种情形是望远镜未能分开背景食双星和较亮的前景星。设双星在食外只占总通量的 $2\%$，一次食使双星自身暗去一半，合并后的减光恰为 $1\%$，若误认为行星凌星就会推出 $k \simeq 0.1$。可分别叠加奇数次和偶数次减光，比较深度和颜色，再检查减光期间星像中心有无偏移。高角分辨率成像可寻找邻星，分光观测可查找第二组谱线并限制伴星质量。单凭曲线呈 V 形也不能排除掠过的行星。%
+\footnote{参见 \href{https://science.nasa.gov/universe/exoplanets/follow-that-planet-how-astronomers-chase-new-worlds-in-tess-data/}{NASA 对 TESS 候选体后续观测的介绍}。}
+
+若轨道法线在球面上各向同性，倾角在 $i$ 至 $i + \d i$ 间的概率等于相应球带面积占单位球面积的比例，即 $2\pi\sin i\d i/(4\pi) = \sin i\d i/2$，所以 $\abs{\cos i}$ 在 $[0,1]$ 上均匀分布。圆轨道发生凌星需 $b < 1 + k$，几何概率为
+\[
+    \P_{\mathrm{tr}} = \frac{R_\star + R_\planet}{a}.
+\]
+上例约为 $12\%$。轨道越小，发生凌星的概率越高，同一观测时间内重复出现的次数也越多。大行星使减光更深，质量较大的近轨道行星又使 $K_\star$ 较大。估计某类行星在恒星中的出现率时，须把这些几何和探测上的选择效应计入。

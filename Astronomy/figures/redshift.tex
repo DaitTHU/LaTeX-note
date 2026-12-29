@@ -1,0 +1,245 @@
+% !TeX root = tikz.tex
+\input{../generated/cosmology_data.tex}
+
+\begin{tikzpicture}\label{cos-lines}
+    \foreach \y/\name in {2.39/静止系,.88/接收端}{
+        \node[left] at (0,\y) {\name};
+        \fill[spectralDark] (0,\y-.32) rectangle (11.3,\y+.32);
+    }
+    \foreach \lam/\id in \astBalmer{
+        \pgfmathsetmacro{\a}{(\lam-390)/28}
+        \pgfmathsetmacro{\received}{\astSpectralFactor*\lam}
+        \pgfmathsetmacro{\b}{(\received-390)/28}
+        \draw[skyGrey,densely dashed] (\a,2.07) -- (\b,1.20);
+        \astEmissionLine{\a}{2.39}{\lam}{.32}
+        \astEmissionLine{\b}{.88}{\received}{.32}
+        \node[above] at (\a,2.71) {$\hydrogen\id$};
+    }
+    \draw[->] (0,0) -- (11.53,0) node[right] {$\lambda/\unit{nm}$};
+    \foreach \t in {400,450,...,700}
+        \draw ({(\t-390)/28},0) -- ++(0,-.10) node[below] {$\t$};
+\end{tikzpicture}
+
+\begin{tikzpicture}\label{cos-hubble}
+    \foreach \panel/\shift in {0/0,1/7.4}{
+        \begin{scope}[xshift=\shift cm]
+        \ifnum\panel=0
+            \def\lo{-300}\def\hi{1200}\def\ys{.0029}
+            \def\ticks{-300,0,300,600,900,1200}
+            \def\title{v}\def\labeltext{原表速度}
+        \else
+            \def\lo{-600}\def\hi{600}\def\ys{.003625}
+            \def\ticks{-600,-300,0,300,600}
+            \def\title{(v - \hat K d)}\def\labeltext{速度残差}
+        \fi
+        \node[anchor=west] at (-.26,4.88) {$\title/(\unit{km.s^{-1}})$};
+        \draw[->] (0,0) -- (0,4.61);
+        \draw[->] (0,0) -- (5.63,0);
+        \foreach \x in {0,0.5,1,1.5,2}
+            \draw (2.54*\x,0) -- ++(0,-.09) node[below] {$\x$};
+        \node at (4.9,-.72) {$d/\Mpc$};
+        \foreach \v in \ticks{
+            \draw (0,{(\v-\lo)*\ys}) -- ++(-.08,0) node[left] {$\v$};
+            \ifnum\v=0 \draw[guide] (0,{-\lo*\ys}) -- ++(5.5,0);\fi
+        }
+        \ifnum\panel=0
+            \draw[skyTeal,thick] (0,.87) -- (5.36,{.87+(5.36/2.54)*\astHubbleK*.0029});
+            \astPanelTitle{2.65,-1.20}{a}{\labeltext}
+        \else
+            \astPanelTitle{2.65,-1.20}{b}{\labeltext}
+        \fi
+        \foreach \x/\v/\res/\kind in \cosmoHubble{
+            \ifnum\panel=0 \let\val\v \else \let\val\res \fi
+            \if V\kind
+                \draw[fill=skyGold,draw=white,line width=.3pt]
+                     (2.54*\x,{(\val-\lo)*\ys}) ++(-.077,-.077) rectangle ++(.154,.154);
+            \else
+                \draw[fill=skyBlue,draw=white,line width=.3pt]
+                     (2.54*\x,{(\val-\lo)*\ys}) circle (2.05pt);
+            \fi
+        }
+        \end{scope}
+    }
+\end{tikzpicture}
+
+\begin{tikzpicture}\label{cos-comoving}
+    \foreach \dx/\origin in {0/A,7/B}{
+        \begin{scope}[xshift=\dx cm]
+            \draw[skyGrey!40,rounded corners=3pt] (-3.12,-2.04) rectangle (3.12,2.04);
+            \if A\origin \def\h{-.69}\def\v{-.26}\else \def\h{.69}\def\v{.26}\fi
+            \foreach \x/\y/\id in {-.69/-.26/A,.69/.26/B,-1.68/.99/C,1.67/-.93/D,
+                -.06/1.16/E,-.33/-1.12/F,1.52/.43/G,-1.6/-.68/H}{
+                \coordinate (P) at ({\x+.45*\h},{\y+.45*\v});
+                \coordinate (Q) at ({1.45*\x},{1.45*\y});
+                \ifx\origin\id \else
+                    \draw[skyGrey,thin] (P) -- (Q);
+                    \draw[skyBlue,fill=white] (P) circle (.064);
+                \fi
+                \fill[skyTeal] (Q) circle (.076);
+                \if A\id \node[skyInk,below=1.6mm] at (Q) {$A$};\fi
+                \if B\id \node[skyInk,above=1.6mm] at (Q) {$B$};\fi
+            }
+            \draw[angleGold,thick] ({1.45*\h},{1.45*\v}) circle (.155);
+        \end{scope}
+    }
+    \astPanelTitle{0,-2.56}{a}{以 $A$ 为原点}
+    \astPanelTitle{7,-2.56}{b}{以 $B$ 为原点}
+\end{tikzpicture}
+
+\begin{tikzpicture}\label{cos-curvature}
+    \begin{scope}[shift={(2.6,2.3)}]
+        \fill[skyPaper] (0,0) circle (2.15);
+        \draw[planeInk] (0,0) circle (2.15);
+        \coordinate (O) at (0,0); \coordinate (N) at (0,2.15);
+        \coordinate (P) at (32:2.15); \coordinate (M) at (O |- P);
+        \draw[guide] (-2.15,0) arc (180:0:2.15 and .39);
+        \draw[reference line] (-2.15,0) arc (180:360:2.15 and .39);
+        \draw[skyTeal,dashed] (P) arc (0:180:{2.15*cos(32)} and .33);
+        \draw[skyTeal,thick] (P) arc (0:-180:{2.15*cos(32)} and .33);
+        \astAngle{P--O--N}{5mm}{}
+        \draw[reference line] (0,-2.15) -- (N) node[above] {$N$};
+        \draw[skyTeal,thick] (M) -- (P) node[pos=.34,above=3.3mm] {$S_k$};
+        \astRightAngle[1.65mm]{O--M--P}
+        \draw[skyInk] (O) -- (P);
+        \draw[skyInk,thin] (32:1.42) -- (1.93,.46) -- (2.42,.46) node[right] {$R_\curvature$};
+        \draw[angleGold,line width=1.6pt] (P) arc (32:90:2.15) node[midway,above right] {$\chi$};
+        \fill (O) circle (.043) node[below left] {$O$};
+        \fill (P) circle (.05) node[right] {$P$};
+        \draw[angleMain,thin] (61:.41) -- (-.38,.70) node[left] {$\chi/R_\curvature$};
+    \end{scope}
+    \begin{scope}[shift={(7,0)},x=2.5cm,y=1.22cm]
+        \draw[->] (0,0) -- (2.24,0) node[right] {$\chi/R_\curvature$};
+        \draw[->] (0,0) -- (0,3.86) node[above] {$S_k/R_\curvature$};
+        \foreach \x in {0.5,1,1.5,2} \draw (\x,0) -- ++(0,-.065) node[below] {$\x$};
+        \foreach \y in {1,2,3} \draw (0,\y) -- ++(-.04,0) node[left] {$\y$};
+        \draw[skyGrey,dashed,thick] (0,0) -- (2,2) node[right] {$k = 0$};
+        \draw[curve,domain=0:2,samples=51] plot (\x,{sinh(\x)}) node[right] {$k < 0$};
+        \draw[skyTeal,thick,domain=0:2,samples=51] plot (\x,{sin(deg(\x))}) node[right] {$k > 0$};
+    \end{scope}
+    \astPanelTitle{2.6,-.91}{a}{球面上的两种长度}
+    \astPanelTitle{9.65,-.91}{b}{径向距离与横向尺度}
+\end{tikzpicture}
+
+\begin{tikzpicture}\label{cos-null}
+    % eta runs from 0 to 1. t is proportional to eta^3.
+    \foreach \pow/\dx/\var in {1/0/\eta,3/7.2/t}{
+      \begin{scope}[xshift=\dx cm]
+        \draw[->] (0,0) -- (5.22,0) node[right] {$\chi$};
+        \draw[->] (0,0) -- (0,4.9) node[above] {$\var$};
+        \draw[reference line] (4.42,0) -- (4.42,4.78);
+        \node[below] at (0,0) {接收};
+        \node[below] at (4.42,0) {发射};
+        \foreach \u/\col in {.875/skyBlue,1/skyTeal}{
+            \draw[\col,line width=1pt,domain=1:0,samples=40]
+                plot ({4.42*\x},{4.52*(\u-.4*\x)^\pow});
+            \fill[\col] (0,{4.52*\u^\pow}) circle (1.7pt);
+            \fill[\col] (4.42,{4.52*(\u-.4)^\pow}) circle (1.7pt);
+        }
+        \foreach \x/\u/\s/\anch/\id in {0/1/-1/left/0,4.42/.6/1/right/{\emitted}}{
+            \draw[angleGold,thick] (\x,{4.52*\u^\pow}) -- ++(.18*\s,0)
+                -- ({\x+.18*\s},{4.52*(\u-.125)^\pow})
+                node[midway,\anch] {$\D\var_{\id}$} -- ++(-.18*\s,0);
+        }
+      \end{scope}
+    }
+    \astPanelTitle{2.17,-.97}{a}{共形时间}
+    \astPanelTitle{9.37,-.97}{b}{宇宙时}
+\end{tikzpicture}
+
+\begin{tikzpicture}\label{cos-clocks}
+    \begin{scope}[x=.149cm,y=.125cm]
+        \draw[->] (0,-6) -- (37,-6);
+        \draw[->] (0,-6) -- (0,34) node[above] {$t_\spectral/\unit{d}$};
+        \foreach \x in {0,10,20,30}
+            \draw (\x,-6) -- ++(0,-2pt) node[below] {$\x$};
+        \foreach \y in {0,10,20,30}
+            \draw (0,\y) -- ++(-2pt,0) node[left] {$\y$};
+        \node at (18,-12) {$\D t_0/\unit{d}$};
+        \draw[reference line,dashed] (0,\astClockStart) -- ({32-\astClockStart},32);
+        \draw[modelInk,thick] (0,\astClockStart) -- (34,{34/\astClockFactor+\astClockStart});
+        \foreach \x/\v/\s in \cosmoPhases{
+            \draw[dataInk,thick] (\x,\v-\s) -- ++(0,2*\s)
+                ++(-2.3pt,0) -- ++(4.6pt,0) (\x,\v-\s) ++(-2.3pt,0) -- ++(4.6pt,0);
+            \fill[dataInk] (\x,\v) circle (2.15pt);
+        }
+        \node[skyGrey] at (12,25) {斜率 $1$};
+        \node[modelInk] at (25,7) {斜率 $0.735$};
+    \end{scope}
+    \begin{scope}[xshift=7.4cm,x=7.90cm,y=4.45cm]
+        \draw[->] (0,-.75cm) -- (.76,-.75cm) node[right] {$z$};
+        \draw[->] (0,-.75cm) -- (0,.96) node[above] {$\D t_\spectral/\D t_0$};
+        \foreach \x in {0,0.2,0.4,0.6}
+            \draw (\x,-.75cm) -- ++(0,-2.5pt) node[below] {$\x$};
+        \begin{scope}[yshift=-.75cm]
+            \foreach \y in {0.2,0.4,0.6,0.8,1}
+                \draw (0,\y) -- ++(-2pt,0) node[left] {$\y$};
+            \draw[reference line,dashed] (0,1) -- (.72,1);
+            \draw[modelInk,thick,domain=0:.72] plot (\x,{1/(1+\x)});
+            \foreach \x/\v/\s in \cosmoRates{
+                \draw[dataInk!73] (\x,\v-\s) -- ++(0,2*\s);
+                \fill[dataInk] (\x,\v) circle (1.8pt);
+            }
+            \node[modelInk] at (.25,.39) {$1/(1+z)$};
+        \end{scope}
+    \end{scope}
+    \astPanelTitle{2.61,-2.05}{a}{SN 1997ex 的光谱年龄}
+    \astPanelTitle{10.25,-2.05}{b}{光谱演化速率}
+\end{tikzpicture}
+
+\begin{tikzpicture}\label{cos-distances}
+    \foreach \dx/\scale in {0/.74,7.3/13.9}{
+      \begin{scope}[xshift=\dx cm,x=1.3cm,y=\scale cm]
+        \draw[->] (0,0) -- (4.37,0) node[right] {$z$};
+        \foreach \x in {1,...,4} \draw (\x,0) -- ++(0,-2pt) node[below] {$\x$};
+        \ifdim\dx pt=0pt
+            \draw[->] (0,0) -- (0,5.93) node[above] {$H_0 D/c$};
+            \foreach \y in {1,...,5} \draw (0,\y) -- ++(-2pt,0) node[left] {$\y$};
+            \draw[curve] plot coordinates \cosmoLuminosity node[left=5pt] {$D_\luminosity$};
+            \draw[skyGold,thick] plot coordinates \cosmoRadial node[above left] {$\chi$};
+            \draw[skyTeal,thick] plot coordinates \cosmoAngle node[above left] {$D_\angularDiameter$};
+        \else
+            \draw[->] (0,0) -- (0,.319) node[above] {$H_0 D_\angularDiameter/c$};
+            \foreach \y in {.1,.2,.3} \draw (0,\y) -- ++(-2pt,0) node[left] {$0\y$};
+            \draw[guide] (1.25,0) -- (1.25,{8/27});
+            \draw[skyTeal,thick] plot coordinates \cosmoAngle;
+            \fill[skyTeal] (1.25,{8/27}) circle (1.8pt);
+            \node[above right] at (1.25,{8/27}) {$z = 1.25$};
+        \fi
+      \end{scope}
+    }
+    \astPanelTitle{2.56,-.96}{a}{三种距离}
+    \astPanelTitle{9.86,-.96}{b}{角直径距离}
+\end{tikzpicture}
+
+% 平直切片内的两个球面截面。左图以观测者为球心，右图以光源为球心。
+\begin{tikzpicture}
+    \label{cos-beams}
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (-10:4.13);
+    \coordinate (B) at (10:4.13);
+    \fill[skyBlue!7] (O)--(A)--(B)--cycle;
+    \draw[skyBlue!63,semithick] (-30:4.13) arc(-30:30:4.13);
+    \draw[sight] (A)--(O)--(B);
+    % 短尺为直线段。端点在同一球面上，尺与中央视线垂直。
+    \draw[skyRed,line width=1.35pt] (A)--(B) node[midway,right=4pt] {$\ell$};
+    \foreach \p in {A,B}
+        \draw[skyRed,thick] ($(\p)+(-.105,0)$)--($(\p)+(.105,0)$);
+    \astAngle{A--O--B}{12mm}{\delta\theta}
+    \filldraw[skyBlue,draw=white] (O) circle(2.7pt) node[left=2pt] {$O$};
+    \draw[guide] (0,-.14)--(0,-2.62) (4.13,-.88)--(4.13,-2.62);
+    \draw[<->,semithick] (0,-2.52)--(4.13,-2.52) node[midway,above] {$a(t_\emitted)\chi$};
+    \begin{scope}[shift={(13,0)}]
+        \shade[left color=sunFace!9,right color=sunFace!32] (0,0)--(160:6.1) arc(160:200:6.1)--cycle;
+        \foreach \a in {160,170,...,200}{
+            \draw[lightInk!77,semithick] (0,0)--(\a:6.1);
+            \draw[sunlight,->] (\a:4.37)--(\a:4.83);}
+        \draw[skyTeal,very thick] (158:6.1) arc(158:202:6.1);
+        \path[orbit name={skyTeal}{接收时的波前}] (200:6.26) arc(200:160:6.26);
+        \path[sun disk] (0,0) circle(4pt) node[right=4pt] {光源};
+        \filldraw[skyBlue,draw=white] (-6.1,0) circle(2.7pt) node[above right=1pt] {$O$};
+        \draw[guide] (0,-.19)--(0,-2.62) (-6.1,-.15)--(-6.1,-2.62);
+        \draw[<->,semithick] (0,-2.52)--(-6.1,-2.52) node[midway,above] {$a_0\chi$};
+    \end{scope}
+    \astPanelTitle{2,-3.15}{a}{以观测者为球心}
+    \astPanelTitle{9.93,-3.15}{b}{以光源为球心}
+\end{tikzpicture}

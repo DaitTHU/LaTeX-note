@@ -1,0 +1,225 @@
+% !TeX root = tikz.tex
+% 日月食和测量本影的图共用正投影。视线从垂直于影轴的方向向太阳转 46 度。
+% 横坐标是投影距离，影轴方向缩短为 cos 倍，横截面的水平半径缩短为 sin 倍。
+\newcommand{\astEclipseView}{%
+    \def\viewAngle{46}
+    \pgfmathsetmacro{\viewSin}{sin(\viewAngle)}
+    \pgfmathsetmacro{\viewCos}{cos(\viewAngle)}}
+\newcommand{\astEclipseSun}{%
+    \shade[inner color=sunFace!38!white,outer color=sunFace!76!sunRim,draw=sunRim]
+        (0,0) circle (\sunRadius);}
+% 从影轴侧面斜看月球。昼夜界线投影成半椭圆，月球轮廓始终是圆。
+\newcommand{\astEclipseMoonNight}[1]{%
+    \fill[moonNight] (0,-#1) arc (-90:90:#1)
+        arc[start angle=90,end angle=-90,x radius={#1*\viewSin},y radius=#1] -- cycle;}
+% 先画地影，地球遮住它的近端。
+\newcommand{\astEclipseEarth}{%
+    \begin{scope}[shift={(\earthX,0)},scale=\earthRadius]
+        \begin{scope}
+            \clip (0,0) circle (1);
+            \shade[inner color=earthFace,outer color=earthRim!57!earthFace]
+                (-.37,.18) circle (1.51);
+            \begin{scope}[rotate=-17]
+                \foreach \a in {-60,-30,0,30,60}
+                    \draw[earthRim!52!white,line width=.28pt] ({-cos(\a)},{.991*sin(\a)})
+                        arc[start angle=180,end angle=360,x radius={cos(\a)},y radius={.134*cos(\a)}];
+                \foreach \a in {-65,-40,-20,0,20,40,65}
+                    \draw[earthRim!52!white,line width=.28pt]
+                        plot[domain=-90:90,samples=34] ({sin(\a)*cos(\x)},
+                        {.991*sin(\x) - .134*cos(\a)*cos(\x)});
+            \end{scope}
+            \fill[earthNight,fill opacity=.87] (0,-1) arc (-90:90:1)
+                arc[start angle=90,end angle=-90,x radius=\viewSin,y radius=1] -- cycle;
+        \end{scope}
+        \draw[surface] (0,0) circle (1);
+    \end{scope}}
+
+% 由两球的外公切线（q = -1）或内公切线（q = 1）求投影斜角和空间半顶角。
+\newcommand{\astConeAngles}[2]{%
+    \pgfmathsetmacro{\kproj}{(\sunRadius + \q*#2)/#1}
+    \pgfmathsetmacro{\cproj}{sqrt(1 - \kproj*\kproj)}
+    \pgfmathsetmacro{\pcone}{\kproj*\viewCos}
+    \pgfmathsetmacro{\ccone}{sqrt(1 - \pcone*\pcone)}}
+% 横截面投影为椭圆。锥面轮廓在切点处与椭圆的近侧弧相接。
+\newcommand{\astConeSection}{%
+    \pgfmathsetmacro{\cutRx}{\cutR*\viewSin}
+    \pgfmathsetmacro{\thetaCut}{90 + atan(\q*\kproj*\viewSin/\cproj)}
+    \pgfmathsetmacro{\endX}{\cutX + \cutRx*cos(\thetaCut)}
+    \pgfmathsetmacro{\endY}{\cutR*sin(\thetaCut)}}
+
+% #1、#2 为遮光天体的投影横坐标和半径。#3 为 1 时将月影截在地球表面。
+\newcommand{\astEclipseCones}[3]{%
+    \foreach \q/\kind in {1/pen,-1/umbra}{
+        \astConeAngles{#1}{#2}
+        \pgfmathsetmacro{\tx}{#1 - \q*#2*\kproj}
+        \pgfmathsetmacro{\ty}{#2*\cproj}
+        \foreach \side in {-1,1}
+            \draw[limb ray #3] ({\sunRadius*\kproj},{-\side*\q*\sunRadius*\cproj})
+                -- (\tx,{\side*\ty});
+        \ifnum#3=1
+            % 联立影锥与地球面方程，取迎光一侧的交圈。
+            \pgfmathsetmacro{\offsetR}{#2 + \q*\kproj*(\earthX - #1)}
+            \pgfmathsetmacro{\cutR}{\offsetR*\ccone - \q*\pcone*sqrt(\earthRadius^2 - \offsetR^2)}
+            \pgfmathsetmacro{\cutX}{\earthX - \viewCos*sqrt(\earthRadius^2 - \cutR^2)}
+        \else
+            \pgfmathsetmacro{\cutX}{\earthX + 4.85}
+            \pgfmathsetmacro{\cutR}{(#2 + \q*\kproj*(\cutX - #1))/\ccone}
+        \fi
+        \astConeSection
+        \path[\kind\space cone] (\tx,\ty) -- (\endX,\endY)
+            arc[start angle=\thetaCut,end angle=-\thetaCut,x radius=\cutRx,y radius=\cutR]
+            -- (\tx,-\ty);
+        \ifnum#3=1
+            \path[\kind\space footprint] (\cutX,0) ellipse[x radius=\cutRx,y radius=\cutR];
+            \ifnum\q=1
+                \path (\tx,\ty) -- (\endX,\endY)
+                    node[pos=.53,sloped,below=.3pt,font=\footnotesize,inner sep=.7pt] {半影};
+            \fi
+        \else
+            \draw[skyInk,draw opacity=.50,densely dashed,thin] (\endX,\endY)
+                arc[start angle=\thetaCut,end angle={360 - \thetaCut},x radius=\cutRx,y radius=\cutR];
+        \fi
+    }}
+
+\begin{tikzpicture}[
+    font=\normalsize,
+    pen cone/.style={penumbra fill,draw=skyGrey!78,line width=.43pt},
+    umbra cone/.style={umbra fill,draw=castShadow,line width=.48pt},
+    pen footprint/.style={fill=castShadow,fill opacity=.26,draw=skyGrey,thin},
+    umbra footprint/.style={fill=nightSky,fill opacity=.78,draw=nightSky,thin},
+    limb ray 0/.style={draw=lightInk!78,line width=.50pt},
+    limb ray 1/.style={draw=lightInk,line width=.62pt},
+    site/.style={draw=white,line width=.55pt,fill=skyRed!85!black}]
+    \label{per-cones}
+    \def\sunRadius{1.42}
+    \def\earthRadius{1.22}
+    \def\moonRadius{.38}
+    \def\earthX{9.50}
+    \astEclipseView
+    \foreach \panel/\direction/\dy in {0/-1/0,1/1/-5.50}{
+        \begin{scope}[shift={(0,\dy)}]
+            \pgfmathsetmacro{\moonX}{\earthX + \direction*2.38}
+            \astEclipseCones{\earthX}{\earthRadius}{0}
+            \astEclipseEarth
+            \node at ({\earthX + .36*\earthRadius},0) {地球};
+            \node at (11.65,1.48) {半影};
+            \node at (11.65,.78) {本影};
+            \ifnum\panel=0
+                \astEclipseCones{\moonX}{\moonRadius}{1}
+                \node[font=\footnotesize] at (7.9,0) {本影};
+                \pgfmathsetmacro{\axisX}{\earthX - \viewCos*\earthRadius}
+                \pgfmathsetmacro{\siteX}{\earthX - \viewCos*sqrt(\earthRadius^2 - .53^2)}
+                \draw[skyInk,thin] (\axisX,0) -- (9.04,1.44) node[above] {日全食};
+                \draw[skyInk,thin] (\siteX,-.53) -- (9.04,-1.44) node[below] {日偏食};
+                \path[site] (\axisX,0) circle (1.65pt);
+                \path[site] (\siteX,-.53) circle (1.65pt);
+                \astPanelTitle{4.32,-1.82}{a}{日食}
+            \else
+                \astPanelTitle{4.32,-1.82}{b}{月食}
+            \fi
+            \begin{scope}[shift={(\moonX,0)}]
+                \ifnum\panel=0
+                    \path[moon disk] (0,0) circle (\moonRadius);
+                    \node at (0,-.90) {月球};
+                \else
+                    % 月球在地影内，朝向地球的一面只受到很弱的折射光照明。
+                    \begin{scope}
+                        \clip (0,0) circle (\moonRadius);
+                        \shade[eclipsed moon] (-.18,.06) circle (.60);
+                    \end{scope}
+                    \draw[moonNight] (0,0) circle (\moonRadius);
+                    \node at (0,-.78) {月球};
+                \fi
+                \astEclipseMoonNight{\moonRadius}
+            \end{scope}
+            \astEclipseSun
+            \node[angleGold!72!black] at (0,0) {太阳};
+        \end{scope}
+    }
+\end{tikzpicture}
+
+\input{../generated/eclipse-maps.tex}
+\newcommand{\astSolarGrid}{%
+    \foreach \lon in {-60,-30,...,60}
+        \draw[eclipse grid] (\lon,-47) -- (\lon,57);
+    \foreach \lat in {-30,0,30}
+        \draw[eclipse grid] (-90,\lat) -- (90,\lat);}
+\newcommand{\astLunarGrid}{%
+    \foreach \lon in {-120,-60,...,120}
+        \draw[eclipse grid] (\lon,-90) -- (\lon,90);
+    \foreach \lat in {-60,-30,...,60}
+        \draw[eclipse grid] (-180,\lat) -- (180,\lat);}
+% 等距圆柱投影。两幅图中横坐标均为东经，纵坐标为北纬，单位为度。
+\colorlet{flightRed}{skyRed!85!black}
+\colorlet{mapDay}{sunFace!17!white}
+\colorlet{mapNight}{earthRim!34!earthFace}
+\colorlet{mapShadow}{castShadow!13!mapDay}
+\begin{tikzpicture}[
+    eclipse coast/.style={draw=skyInk!86,line width=.40pt},
+    eclipse grid/.style={draw=skyGrey!48,densely dotted,line width=.34pt},
+    eclipse night/.style={fill=mapNight},
+    eclipse partial/.style={fill=castShadow,fill opacity=.13,draw=earthRim!85,
+        dashed,line width=.50pt},
+    eclipse track/.style={fill=nightSky,fill opacity=.10},
+    eclipse exposure/.style={fill=nightSky,fill opacity=.066},
+    eclipse spot/.style={fill=nightSky,draw=white,line width=.35pt},
+    eclipse flight/.style={draw=flightRed,line width=.86pt,
+        preaction={draw=white,line width=1.47pt}},
+    airport/.style={text=flightRed!80!black,font=\footnotesize,inner sep=1pt,fill=mapShadow},
+    eclipse visible/.style={draw=horizonInk!80!black,line width=.7pt},
+    station/.style={text=skyInk,font=\footnotesize,inner sep=1pt},
+    time/.style={font=\small,inner sep=1.1pt,fill=mapShadow},
+    tick/.style={font=\footnotesize,inner sep=2.2pt}]
+    \label{per-eclipse-maps}
+    \begin{scope}[x=.08cm,y=.08cm]
+        \begin{scope}
+            \clip (-90,-47) rectangle (90,57);
+            \fill[mapDay] (-90,-47) rectangle (90,57);
+            \astSolarRegion
+        \end{scope}
+        \draw[skyGrey,thin] (-90,-47) rectangle (90,57);
+        \foreach \lon in {30,60}{
+            \node[tick,below] at (-\lon,-47) {$\lon^\circ\west$};
+            \node[tick,below] at (\lon,-47) {$\lon^\circ\east$};
+        }
+        \node[tick,below] at (0,-47) {$0^\circ$};
+        \node[tick,left] at (-90,30) {$30^\circ\north$};
+        \node[tick,left] at (-90,0) {$0^\circ$};
+        \node[tick,left] at (-90,-30) {$30^\circ\south$};
+        \foreach \i/\pos/\dx in {0/above/0,1/above/3,2/below/0,3/above/0,4/below left/0}
+            \node[time,\pos=8pt,xshift=\dx pt] at (umbra\i) {\astUmbraTime{\i}};
+        \foreach \p in {LasPalmas,FortLamy}
+            \filldraw[fill=flightRed,draw=white,line width=.4pt] (\p) circle[radius=1.6pt];
+        \node[airport,left=3pt] at (LasPalmas) {LPA};
+        \node[airport,below=3pt] at (FortLamy) {FTL};
+        \node[earthRim] at (-41,36) {偏食区};
+        \path (-40,13.1) -- (-22,18.7) node[midway,sloped,below=4pt] {全食带};
+        \astPanelTitle{0,-58.5}{a}{1973 年 6 月 30 日的日全食（昼夜按世界时 \astUmbraTime{2} 绘制）}
+    \end{scope}
+    \begin{scope}[yshift=-9.02cm,x=.04cm,y=.04cm]
+        \begin{scope}
+            \clip (-180,-90) rectangle (180,90);
+            \fill[mapDay] (-180,-90) rectangle (180,90);
+            \astLunarRegion
+        \end{scope}
+        \draw[skyGrey,thin] (-180,-90) rectangle (180,90);
+        \foreach \lon in {60,120}{
+            \node[tick,below] at (-\lon,-90) {$\lon^\circ\west$};
+            \node[tick,below] at (\lon,-90) {$\lon^\circ\east$};
+        }
+        \foreach \lat in {30,60}{
+            \node[tick,left] at (-180,\lat) {$\lat^\circ\north$};
+            \node[tick,left] at (-180,-\lat) {$\lat^\circ\south$};
+        }
+        \node[tick,below] at (0,-90) {$0^\circ$};
+        \node[tick,left] at (-180,0) {$0^\circ$};
+        \path (rise0) -- (rise1) node[midway,sloped,above=2pt,horizonInk!72!black] {月出};
+        \path (set0) -- (set1) node[midway,sloped,above=2pt,horizonInk!72!black] {月没};
+        \node at (83,-38) {可见月全食};
+        \draw[skyInk,thin] (lunarA) -- (9,-22) node[station,left] {Pretoria};
+        \node[station,right=2pt,yshift=-1pt] at (lunarB) {Riesa};
+        \foreach \p in {lunarA,lunarB}
+            \filldraw[fill=flightRed,draw=white,line width=.4pt] (\p) circle[radius=1.65pt];
+        \astPanelTitle{0,-113}{b}{2011 年 6 月 15 日的月全食（食甚，世界时 \astLunarTime）}
+    \end{scope}
+\end{tikzpicture}

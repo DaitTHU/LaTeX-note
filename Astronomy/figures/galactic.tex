@@ -1,0 +1,259 @@
+% !TeX root = tikz.tex
+\input{../generated/galactic-data.tex}
+\begin{tikzpicture}
+  \label{gal-sky}
+  \fill[sky field] (0,0) ellipse (4 and 2);
+  \draw[skyMotion!56!nightSky,very thin] (-4,0)--(4,0) (0,-2)--(0,2);
+  \galStarMap
+  \node[above] at (0,2){北银极};
+  \node[below] at (0,-2){南银极};
+  \node[above left,skyGrey] at (-2.75,1.49){$l = \ang{90}$};
+  \draw[skyGrey,thin] (-2.85,1.64)--(-2.80,1.51);
+  \draw[sunFace!75,densely dotted] (-2.80,1.43)--(-2.165,.07);
+  \fill[sunFace] (-2.165,0) circle(1.45pt);
+  \begin{scope}[shift={(5.03,-1.57)},x=4.52cm,y=.012cm]
+    \foreach \y in {0,100,200,300}{
+      \draw[skyGrey!30] (0,\y)--(1,\y);
+      \node[left] at (0,\y){$\y$};}
+    \foreach \n [count=\k from 0] in \astGalBins{
+      \fill[dataInk!74] ({\k/10+.006},0) rectangle ({\k/10+.094},\n);}
+    \draw[modelInk,dashed,thick] (0,\astGalExpected)--(1,\astGalExpected);
+    \node[modelInk,above] at (.77,\astGalExpected){$\astGalExpected$};
+    \draw[skyGrey,->] (0,0)--(0,330) node[right]{星数};
+    \draw[skyGrey,->] (0,0)--(1.09,0);
+    \foreach \x in {0,0.2,0.4,0.6,0.8,1}{
+      \node[below] at (\x,0) {$\x$};}
+    \node at (.5,-58){$\abs{\sin b}$};
+  \end{scope}
+  \astPanelTitle{0,-2.95}{a}{亮星的银道坐标}
+  \astPanelTitle{7.27,-2.95}{b}{等面积天区的计数}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{gal-cone}
+  \begin{scope}[shift={(0,1.37)}]
+    \foreach \a/\r in {0/5.6,69/2.56}{
+      \begin{scope}[rotate=\a]
+        \fill[skyBlue!7] (0,0)--(-11:\r) arc(-11:11:\r)--cycle;
+        \draw[skyBlue] (0,0)--(-11:\r) arc(-11:11:\r)--cycle;
+        \draw[guide] (0,0)--(\r,0);
+        \draw[angleMain,thick] (-11:.87) arc(-11:11:.87);
+      \end{scope}}
+    \fill[skyBlue!37] (-11:3.8) arc(-11:11:3.8)--(11:4.2) arc(11:-11:4.2)--cycle;
+    \draw[skyBlue] (-11:3.8) arc(-11:11:3.8) (-11:4.2) arc(-11:11:4.2);
+    \draw[skyInk,<->] (0,-1.17)--(3.8,-1.17) node[midway,above] {$s$};
+    \draw[guide] (3.8,0)--(3.8,-1.33) (0,0)--(0,-1.33);
+    \draw[skyBlue] (4,.46)--(4.4,1.39)--(4.86,1.39) node[right] {$\d s$};
+    \node[angleMain] at (1.33,.53){$\Omega$};
+    \node[angleMain] at (-.1,1.37){$\Omega$};
+    \path[sun mark] (0,0) circle(.062) node[below left,skyInk] {$O$};
+    \node at (3.3,2.12) {$\d V = \Omega s^2\d s$};
+  \end{scope}
+  \begin{scope}[shift={(9.99,1.95)}]
+    \draw[fill=skyBlue!10,draw=skyBlue] (0,0) ellipse (3.31 and .94);
+    \draw[guide] (-3.31,0)--(3.31,0);
+    \draw[skyTeal,dashed,thick] (1.08,0) circle(1.81);
+    \draw[skyTeal,<->,thick] (-.73,0)--(2.89,0);
+    \draw[skyBlue,<->,thick] (1.08,-.889)--(1.08,.889);
+    \path[sun mark] (1.08,0) circle(.067) node[above right,skyInk] {$O$};
+    \fill (0,0) circle(.041) node[below] {$C$};
+    \path[orbit name={skyTeal}{观测极限}] (1.08,0) ++(144:1.95) arc (144:88:1.95);
+    \path (1.08,0) ++(96:2.26);
+  \end{scope}
+  \astPanelTitle{2.85,-.49}{a}{等立体角的视场}
+  \astPanelTitle{9.99,-.49}{b}{从盘内向外看}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{gal-extinction}
+  \foreach \q in {0,1}{
+    \begin{scope}[shift={(\q*7.25,0)},x=.534cm,y=.327cm]
+      \foreach \x in {0,2,4,6,8,10}{
+        \draw[skyGrey] (\x,0)--(\x,-.14) node[below] {$\x$};}
+      \node at (5,-2.37) {$s/\kpc$};
+      \draw[skyGrey,->] (0,0)--(11,0);
+      \draw[skyGrey,->] (0,0)--(0,11.89);
+      \ifnum\q=0
+        \node[right] at (0,11.74){$A$};
+        \foreach \y in {0,2,...,10}{
+          \draw[skyGrey!20] (0,\y)--(10,\y);
+          \node[left] at (0,\y){$\y$};}
+        \draw[skyRed,thick] (0,0)--(10,10);
+        \draw[skyBlue,thick] plot[domain=0:10,samples=61] (\x,{.1*(1-exp(-min(15,10*\x)))});
+        \draw[skyTeal,thick] plot[domain=0:10,samples=61] (\x,{.1/sin(3)*(1-exp(-\x*sin(3)/.1))});
+        \foreach \y/\b/\col in {9.2/0/skyRed,7.4/3/skyTeal,5.6/90/skyBlue}{
+          \draw[\col,line width=1.15pt] (.59,\y)--(1.64,\y) node[right] {$b = \ang{\b}$};}
+      \else
+        \node[right] at (0,11.74){$m$};
+        \foreach \y/\n in {0/8,2/10,4/12,6/14,8/16,10/18}{
+          \draw[skyGrey!20] (0,\y)--(10,\y);
+          \node[left] at (0,\y){$\n$};}
+        \draw[skyGrey,densely dashed] (0,7)--(10.47,7) node[right] {$15$};
+        \begin{scope}
+          \clip (0,0) rectangle (10.05,11.35);
+          \draw[skyRed,thick] plot[domain=.26:5.62,samples=77] (\x,{2+5*ln(\x)/ln(10)+\x});
+          \draw[skyBlue,thick] plot[domain=.26:10,samples=92] (\x,{2+5*ln(\x)/ln(10)+.1*(1-exp(-min(15,10*\x)))});
+          \draw[skyTeal,thick] plot[domain=.26:10,samples=92] (\x,{2+5*ln(\x)/ln(10)+.1/sin(3)*(1-exp(-\x*sin(3)/.1))});
+        \end{scope}
+        \foreach \x/\col in {2.78/skyRed,4.51/skyTeal,9.55/skyBlue}{
+          \draw[\col!60,densely dotted] (\x,0)--(\x,7);
+          \fill[\col] (\x,7) circle(1.65pt);}
+      \fi
+    \end{scope}}
+  \astPanelTitle{2.67,-1.36}{a}{沿视线累积的消光}
+  \astPanelTitle{9.92,-1.36}{b}{视星等限与可见距离}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{gal-clusters}
+  \def\galPoint#1#2#3{\fill[skyBlue,opacity=.78] (#1,\ifnum\q=0 #2\else #3\fi) circle(1.07pt);}
+  \foreach \q/\axis in {0/y,1/z}{
+    \begin{scope}[shift={(\q*7.15,0)},x=.132cm,y=.132cm]
+      \foreach \t in {-10,0,10,20}{
+        \draw[skyGrey!17] (\t,-20)--(\t,20);
+        \node[below] at (\t,-20){$\t$};}
+      \foreach \t in {-20,-10,0,10,20}{
+        \draw[skyGrey!17] (-12,\t)--(28,\t);
+        \node[left] at (-12,\t){$\t$};}
+      \draw[skyGrey,->] (-12,-20)--(31,-20);
+      \draw[skyGrey,->] (-12,-20)--(-12,23) node[right] {$\axis/\kpc$};
+      \node at (8,-25.72) {$x/\kpc$};
+      \draw[skyRed,densely dashed] (\astClusterX,-20)--(\astClusterX,20);
+      \galGlobular
+      \path[sun mark] (0,0) circle(2.3pt);
+      \node[skyRed,right] at (\astClusterX,17.8){$x = \astClusterX$};
+    \end{scope}}
+  \astPanelTitle{1.05,-4.04}{a}{银道面投影}
+  \astPanelTitle{8.2,-4.04}{b}{过银心与太阳的截面投影}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{gal-leavitt}
+  \def\galObs#1#2#3#4{%
+        \pgfmathsetmacro{\Xg}{\q==0 ? #2/60 : ln(#2)/ln(10)}
+        \fill[lightInk] (\Xg,17-#3) circle(1.64pt);
+        \draw[skyBlue,fill=white,line width=.6pt] (\Xg,17-#4) circle(1.38pt);}
+  \foreach \q in {0,1}{
+    \begin{scope}[shift={(\q*7.25,0)},x=2.51cm,y=.681cm]
+      \foreach \m in {11,12,...,16}{
+        \draw[skyGrey!22] (0,17-\m)--(2.18,17-\m);
+        \node[left] at (0,17-\m) {$\m$};}
+      \draw[skyGrey,->] (0,0)--(2.33,0);
+      \draw[skyGrey,->] (0,0)--(0,6.9) node[right]{照相星等};
+      \ifnum\q=0
+        \foreach \x in {0,30,60,90,120}{
+          \draw[skyGrey] (\x/60,0)--++(0,-.08) node[below] {$\x$};}
+        \node at (1.12,-1.13) {$P/\unit{\day}$};
+        \draw[lightInk,thick] (.98,2.1)--(1.28,2.1) node[right]{极大光};
+        \draw[skyBlue,thick] (.98,1.24)--(1.28,1.24) node[right]{极小光};
+      \else
+        \foreach \x in {0,0.5,1,1.5,2}{
+          \draw[skyGrey] (\x,0)--++(0,-.08) node[below] {$\x$};}
+        \node at (1.1,-1.13){$\log_{10}(P/\unit{\day})$};
+        \draw[lightInk] \astMaxLine;
+        \draw[skyBlue] \astMinLine;
+      \fi
+      \galLeavitt
+    \end{scope}}
+  \astPanelTitle{2.8,-1.42}{a}{等间隔的周期}
+  \astPanelTitle{10.05,-1.42}{b}{等比例的周期}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{gal-v1}
+  \node[inner sep=0pt] at (0,0) {\includegraphics[width=12cm]{observations/opo1115d.jpg}};
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{gal-fold}
+  \def\galEpoch#1#2#3{%
+    \ifnum\q=0 \def\x{#1}\else \def\x{#2}\fi
+    \draw[white,fill=skyBlue,line width=.25pt] (\x,{19.6-#3}) circle (1.85pt);}
+  \foreach \q in {0,1}{
+    \begin{scope}[xshift={\q*7.1cm},x=5.32cm,y=2.62cm]
+      \draw[->] (0,0) -- (1.10,0) node[right] {$\phi$};
+      \draw[->] (0,0) -- (0,1.76) node[above] {$m_\photographic$};
+      \foreach \t in {0,0.2,0.4,0.6,0.8,1}
+        \draw (\t,0) -- ++(0,-2pt) node[below] {$\t$};
+      \foreach \m in {18.0,18.5,19.0,19.5}{
+        \draw[skyGrey!26] (0,{19.6-\m}) node[left,skyInk] {$\m$} -- (1,{19.6-\m});}
+      \draw[guide] (1,0) -- (1,1.60);
+      \galPhases
+    \end{scope}}
+  \astPanelTitle{2.66,-.98}{a}{$P = \qty{31.000}{\day}$}
+  \astPanelTitle{9.76,-.98}{b}{$P = \qty{\astFoldPeriod}{\day}$}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{gal-ladder}
+    \def\galObs#1#2#3#4{%
+          \pgfmathsetmacro{\Xg}{ln(#2)/ln(10)}
+          \pgfmathsetmacro{\Yg}{21-#3+\astDirectR*(#3-#4)}
+          \fill[skyTeal] (\Xg,\Yg) circle(1.46pt);}
+  \foreach \q in {0,1}{
+    \begin{scope}[shift={(\q*7.12,0)},x=3.94cm,y=.754cm]
+      \foreach \x in {0.6,0.9,1.2,1.5,1.8}{
+        \draw[skyGrey] (\x,0)--++(0,-.08) node[below] {$\x$};}
+      \draw[skyGrey,->] (.48,0)--(1.91,0);
+      \draw[skyGrey,->] (.48,0)--(.48,5.57);
+      \node at (1.16,-1.02) {$\log_{10}(P/\unit{\day})$};
+      \foreach \y in {1,2,...,5}{
+        \draw[skyGrey!22] (.48,\y)--(1.8,\y);
+        \pgfmathtruncatemacro{\nm}{\q==0 ? -3-\y : 21-\y}
+        \node[left] at (.48,\y){$\nm$};}
+      \ifnum\q=0
+        \node[right] at (.5,5.43) {$M_W$};
+        \draw[skyBlue,thick] (.56,{\astBenedictLine-\astDirectSlope*.44})--(1.57,{\astBenedictLine+\astDirectSlope*.57});
+        % Benedict et al., Tables 2 and 11: log P and M_W with LKH corrections.
+        \foreach \x/\m in \astBenedict{
+          \fill[skyBlue] (\x,\m-3) circle(1.55pt);}
+      \else
+        \node[right] at (.5,5.43) {$W$};
+        \draw[skyTeal,thick] (.69,{\astDirectLine-\astDirectSlope*.31})--(1.77,{\astDirectLine+\astDirectSlope*.77});
+        \galDirect
+        \draw[skyRed] (\astDirectPoint)--(1.23,1.44) node[right] {V7381};
+        \fill[skyRed] (\astDirectPoint) circle(2pt);
+      \fi
+    \end{scope}}
+  \astPanelTitle{4.57,-1.42}{a}{银河系}
+  \astPanelTitle{11.69,-1.42}{b}{M31}
+\end{tikzpicture}
+
+% 两种正投影共用银心与太阳连线。四个星团为同一组示意位置。
+% 每个正方形横跨 40 kpc，+x 向右。标记沿用上一图的日心坐标。
+\begin{tikzpicture}[x=.19cm,y=.19cm,
+    leader/.style={white,line width=.44pt,preaction={draw=black!90,opacity=.68,line width=1.16pt}},
+    pin/.style={line width=.9pt,preaction={draw=black!80,line width=1.85pt}}]
+  \label{gal-structure}
+  \node[inner sep=0] at (20,0) {\includegraphics[width=15.2cm]{../generated/galaxy.png}};
+  \draw[white,line width=3pt] (20,-20)--(20,20);
+  \foreach \panel/\height in {0/\astExampleGY,1/\astExampleGZ}{
+    \begin{scope}[shift={({40*\panel},0)}]
+      \coordinate (Sun) at (-\astSgrDistance,0);
+      \coordinate (G) at ({\astExampleGX-\astSgrDistance},\height);
+      \draw[leader,sunFace,shorten <=4pt] (Sun)--(-14,-9)--(-16,-9) node[below] {太阳};
+      \draw[pin,sunFace] (Sun) circle[radius=3.4pt];
+      \fill[sunFace] (Sun) circle[radius=1.65pt];
+      \draw[leader,skyMotion,shorten <=4pt] (G)--(-11.8,14.2)--(-17.7,14.2)
+        node[above right] {NGC\,5466};
+      \draw[leader] (-.51,0)--(.51,0) (0,-.51)--(0,.51);
+      \ifnum\panel=0
+        \draw[leader] (6.9,9.3)--(12.5,14.2)--(15.8,14.2) node[above] {旋臂};
+        \draw[leader] (3.26,-1.66)--(11.6,-13)--(14.5,-13) node[right] {棒};
+      \else
+        \draw[leader] (1,1.5)--(5.6,8.4)--(8.1,8.4) node[right] {核球};
+        \draw[leader] (11.1,.16)--(13.1,4.7)--(14.1,4.7) node[right] {银盘};
+        \draw[white!74,thin,densely dashed] (-\astSgrDistance,-1)--(-\astSgrDistance,-5.6)
+          (0,-.9)--(0,-5.6);
+        \draw[white,<->] (-\astSgrDistance,-5)--(0,-5) node[midway,below] {$R_0$};
+        \node[white] at (2,-10.8) {恒星晕};
+        \draw[white,line width=.7pt] (11.5,-16.3)--(16.5,-16.3) node[midway,above] {$5\,\kpc$};
+        \draw[white] (11.5,-16.9)--(11.5,-15.7) (16.5,-16.9)--(16.5,-15.7);
+      \fi
+      \draw[pin,skyMotion,fill=nightSky] (G) circle[radius=3.6pt];
+      \foreach \a/\r/\size in {0/0/.96,37/1.64/.51,167/1.76/.62,281/1.72/.55,96/2.18/.33,219/2.3/.34,336/2.46/.33}
+        \fill[white] (G) ++(\a:\r pt) circle[radius=\size pt];
+    \end{scope}}
+  \astPanelTitle{0,-23.1}{a}{从北银极俯视}
+  \astPanelTitle{40,-23.1}{b}{沿银道面侧视}
+\end{tikzpicture}

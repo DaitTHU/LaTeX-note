@@ -1,0 +1,399 @@
+% !TeX root = ../AST.tex
+\section{恒星测光与光谱分析}\label{sec:photometry}
+
+\subsection{辐射通量、光度与星等}\label{subsec:photo-magnitude}
+
+\paragraph{同一对星在两幅图像上的明暗}
+按\figref{fig:astro-orion}在夜空中找到分处四边形对角的两颗星，肉眼就能看出它们的颜色不同。参宿四（Betelgeuse）呈橙红色，参宿七（Rigel）呈蓝白色。在目视波段，两者都很亮。若在望远镜前加一块主要让蓝光通过的滤光片，参宿四相对于参宿七会暗得多。要定量比较两颗星的亮度，首先须指明观测的波段。\figref{fig:photo-colour}用 $B$ 表示蓝光通带，用 $V$ 表示目视通带。
+
+晴夜用肉眼比较两星，可以直接排出明暗次序。对一颗亮度变化的星，还可以在附近选两颗亮度稳定的星，记下它何时由比第一颗暗变为比第一颗亮，何时又超过第二颗。这样的记录已能追踪变光的周期。要得到两星的亮度比，恒星测光（stellar photometry）还须把比较化为可重复的读数。在一张数字图像上，以星像中心为圆心画一个圆，称为测光孔径。在周围无其他星的圆环内量出每个像素平均的天空背景 $b$。若已扣除仪器本身的信号，孔径内共有 $n$ 个像素，读数为 $C_i$，则曝光时间 $t$ 内恒星贡献的平均计数率为
+\[
+    \dot N = \frac{1}{t}\left(\sum_{i=1}^n C_i - nb\right).
+\]
+孔径过小会漏掉星像外围的光，过大又会计入过多天空背景的起伏。将同一视场内的目标星与一颗亮度已知的标准星相比较，两者同时受大气透明度变化的影响，取比值可以消去共同的乘法因子。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.92\linewidth]{photo-colour}
+    \caption[从星像到两星的亮度比]{从星像到两星的亮度比。(a) 圆内包括星光和天光，浅蓝色圆环用来估计天光。(b) 分别在两个通带内把参宿七的信号归一为 1，比较参宿四与它的比值。}
+    \label{fig:photo-colour}
+\end{figure}
+
+\paragraph{光度与视亮度}
+恒星每秒向外辐射的总能量称为它的\textbf{光度}（luminosity） $L$，单位为瓦。
+望远镜能收到其中多少，既取决于物镜的面积，也取决于恒星的距离。
+垂直于光线的单位面积上收到的辐射功率称为\textbf{辐射通量密度}（radiative flux，天文学中常简称通量） $F$，单位为 $\unit{W/m^2}$。
+
+把恒星看成稳定的点光源，以它为球心，分别作半径为 $d$、$2d$、$3d$ 的球面。
+如\figref{fig:photo-spreading}，取张角一定的一束光，它在三个球面上截出的图形彼此相似。
+对应的弧长之比为 $1:2:3$，面积之比便是 $1:4:9$。
+若途中没有吸收或散射，每秒穿过这三片球面的能量相同。
+对于各向同性的光源，功率 $L$ 均匀地分布在面积为 $4\pi d^2$ 的球面上，因而
+\begin{equation}
+    F = \frac{L}{4\pi d^2}.
+    \label{eq:photo-flux}
+\end{equation}
+这就是视亮度的\textbf{平方反比律}。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.85\linewidth]{photo-spreading}
+    \caption[视亮度的平方反比律]{同一束星光穿过半径为 $d$、$2d$、$3d$ 的三个同心球面。
+    每小格的实际面积都是 $S$，三个青色小格每秒收到的能量之比为 $1:1/4:1/9$。}
+    \label{fig:photo-spreading}
+\end{figure}
+
+\paragraph{从辐射通量到计数率}
+设地球大气层外的通量密度为 $F$，其中波长从 $\lambda$ 到 $\lambda + \d\lambda$ 的部分为 $F_\lambda\d\lambda$。
+面积为 $A$ 的物镜正对恒星时，若没有大气和仪器的损耗，在这段波长内收到的功率为 $AF_\lambda\d\lambda$。
+每个光子的能量为 $hc/\lambda$，其中 $h$ 为 Planck 常量。
+用这段波长内的功率除以单个光子的能量，就得到每秒入射的光子数。
+在通带（passband） $X$ 中，设光子穿过大气、光学系统并被探测到的概率为 $Q_X(\lambda)$，则计数率为
+\begin{equation}
+    \dot N_X = A\intRplus F_\lambda Q_X(\lambda)\frac{\lambda}{hc}\d\lambda .
+    \label{eq:photo-counts}
+\end{equation}
+同一辐射功率在长波处对应更多光子。比较不同仪器的计数率时，需用不同颜色的标准星标定通带响应。以下用 $f_X$ 表示归算到同一测光系统、地球大气层外的通带信号。
+
+\paragraph{星等的间隔与零点}
+古代星表用一等、二等直到六等区分从亮到暗的恒星。1856 年 Pogson 建议用固定的亮度比规定相邻两等的间隔。现代星等制取五等之差恰对应 $100$ 倍的通量比。%
+\footnote{星等制沿革见 \href{https://assets.cambridge.org/97811071/31743/excerpt/9781107131743_excerpt.pdf}{Introduction to Planetary Photometry，§1.3.4}。}
+设亮一等时信号增至原来的 $q$ 倍。从六等到一等，信号就增至原来的 $q^5$ 倍，故
+\[
+    q^5 = 100 = 10^2,\qquad q = 10^{2/5} = 10^{0.4} \simeq 2.512 .
+\]
+用 $m_X$ 表示在通带 $X$ 中测得的\textbf{视星等}（apparent magnitude）。
+星等数每增加一等，信号就要除以 $q$。
+因此同一通带内两颗星的信号之比为
+\begin{subequations}\label{eq:photo-mag}
+\begin{equation}
+    \frac{f_{X,1}}{f_{X,2}} = q^{-(m_{X,1} - m_{X,2})}
+    = 10^{-0.4(m_{X,1} - m_{X,2})}.
+    \label{eq:photo-ratio}
+\end{equation}
+反过来，对信号比取常用对数，再乘以 $-1/0.4 = -2.5$，就得到星等差。
+若以零等所对应的信号 $f_{X,0}$ 为比较标准，便得到视星等本身，
+\begin{align}
+    m_{X,1} - m_{X,2} &= -2.5\log_{10}\frac{f_{X,1}}{f_{X,2}}, \label{eq:photo-diff}\\
+    m_X &= -2.5\log_{10}\frac{f_X}{f_{X,0}} . \label{eq:photo-apparent}
+\end{align}
+\end{subequations}
+
+以 $1,2$ 分别标记参宿四和参宿七，由式\eqref{eq:photo-ratio}得\figref{fig:photo-colour}\,(b) 中的亮度比，%
+\footnote{两颗星的代表值取自\href{https://oberon.roma1.infn.it/alessandro/astro2014/Astronomia014_5.pdf}{Sapienza Università di Roma 的测光讲义，第 51 页}。参宿四是变星，数值会随观测日期改变。}
+\begin{align*}
+    \frac{f_{V,1}}{f_{V,2}} &= 10^{-0.4(\astBetelV - \astRigelV)} \simeq \astFluxV,\\
+    \frac{f_{B,1}}{f_{B,2}} &= 10^{-0.4(\astBetelB - \astRigelB)} \simeq \astFluxB .
+\end{align*}
+同一颗星的两个通带星等之差称为\textbf{色指数}（colour index），常简记 $B - V = m_B - m_V$。参宿四的 $B - V$ 为 $\astBetelColour$，参宿七的为 $\astRigelColour$。两个通带有各自的零点，色指数为零只说明通带信号比与零点信号比相同。
+
+\paragraph{从视亮度推断距离}
+在一个地点观测，仅凭星点的方向和视亮度无法确定距离。
+如\figref{fig:photo-same-flux}，沿同一条视线，距离 $d$ 处光度为 $L$ 的星与距离 $3d$ 处光度为 $9L$ 的星，由式\eqref{eq:photo-flux}算出的 $F$ 相同。
+若两星的光谱形状相同，沿途又无吸收或散射，换用滤光片也无法分辨这两种情形。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.9\linewidth]{photo-same-flux}
+    \caption[近处的暗星和远处的亮星]{同一个星点的两种解释。
+    (a) 两行分别画出光源和观测者 $O$ 的相对位置。(b) 望远镜分辨不出恒星的圆面，两种情形下图心的星点同样亮，位置也相同。}
+    \label{fig:photo-same-flux}
+\end{figure}
+
+由式\eqref{eq:astro-parsec}，近星的周年视差是远星的三倍。
+若能测出视差，便可先定距离，再求光度。
+若观测基线太短，视差小到测不出来，则可设法先定光度，再由视亮度推算距离。
+第五章将用一类变星的光变周期估计它们的光度。
+
+\paragraph{绝对星等、距离模数与星际消光}
+要用星等比较恒星本身的发光本领，可以设想把它们放在同一距离上。
+约定恒星在 $d_0 = \qty{10}{\parsec}$ 处、途中没有星际物质时的视星等为它的\textbf{绝对星等}（absolute magnitude） $M_X$。
+实际沿途的尘埃使部分星光被吸收或散射出视线，造成的星等增加量记为 $A_X$，称为星际消光（interstellar extinction）。
+以 $f_X^\circ(d)$ 表示没有消光时的信号。
+先用式\eqref{eq:photo-ratio}求消光后剩下的比例，再用平方反比律比较两个距离处的信号，得到
+\[
+    \frac{f_X(d)}{f_X^\circ(d_0)}
+    = \frac{f_X(d)}{f_X^\circ(d)}\frac{f_X^\circ(d)}{f_X^\circ(d_0)}
+    = 10^{-0.4 A_X}\left(\frac{d_0}{d}\right)^2 .
+\]
+由式\eqref{eq:photo-diff}，左端的信号比对应视星等与绝对星等之差，即该通带的视距离模数（apparent distance modulus） $\mu_X$。
+右端的距离比带有平方，取对数后便给出系数 $2 \times 2.5 = 5$。
+把只含距离的部分称为几何距离模数或真距离模数（true distance modulus） $\mu_0$，则
+\begin{equation}
+    \mu_X = m_X - M_X = \mu_0 + A_X,\qquad
+    \mu_0 = 5\log_{10}\frac{d}{\qty{10}{\parsec}} .
+    \label{eq:photo-modulus}
+\end{equation}
+若误把一等消光全部归于距离，所得距离将偏大，达到真值的 $10^{1/5} \simeq 1.58$ 倍。对 $B,V$ 两式相减，距离项消去，留下色余（colour excess）
+\begin{equation}
+    E(B - V) = (B - V) - (B - V)_0 = A_B - A_V ,
+    \label{eq:photo-reddening}
+\end{equation}
+其中 $(B - V)_0 = M_B - M_V$ 为本征色指数。一般星际尘埃对蓝光的消光更强，故星色变红，称为红化（reddening）。仅凭较大的 $B - V$ 难以区分温度较低和红化较强这两种情形。若从谱线判得本征颜色，还需给定消光曲线，才能从色余推出 $A_V$。
+
+\paragraph{全波段光度与有效温度}
+把全部波长的能量通量用于定义星等，所得为热星等（bolometric magnitude）。从绝对星等 $M_X$ 换算到绝对热星等的差值 $\bolCorr_X = M_\bolometric - M_X$ 称为热改正（bolometric correction）。热星等零点选定后，由星等差得
+\begin{equation}
+    \frac{L}{L_\sun} = 10^{-0.4(M_X + \bolCorr_X - M_{\bolometric,\sun})}.
+    \label{eq:photo-bc}
+\end{equation}
+对名义太阳光度，取 $M_{\bolometric,\sun} \simeq 4.74$。%
+\footnote{见 \href{https://www.iau.org/static/resolutions/IAU2015_English.pdf}{IAU 2015 年决议 B2、B3}。}
+很热的星在紫外波段发出大量能量，很冷的星在红外波段发出大量能量。即使 $M_V$ 相同，它们所需的热改正也可能大不相同。
+
+设半径为 $R$ 的球形恒星表面每单位面积辐射的总功率，等于同样面积的黑体在温度 $T_\eff$ 下辐射的总功率。
+以 $\sigma$ 表示 Stefan–Boltzmann 常量，由 Stefan–Boltzmann 定律定义恒星的\textbf{有效温度}（effective temperature），
+\begin{equation}
+    L = 4\pi R^2\sigma T_\eff^4 .
+    \label{eq:photo-teff}
+\end{equation}
+这里无须假定每一波长上的辐射都服从黑体谱。干涉仪通过测量干涉条纹的反差来推断角直径，拟合时需假定星面亮度从中心到边缘如何变化。设经此改正所得的角直径为 $\Theta \simeq 2R/d$，将上式代入式\eqref{eq:photo-flux}，得到
+\[
+    F = \frac{\Theta^2}{4}\sigma T_\eff^4,\qquad
+    T_\eff = \left(\frac{4F}{\sigma\Theta^2}\right)^{1/4}.
+\]
+$\Theta$ 以弧度计，$F$ 取已改正消光的全波段通量密度。距离在这项测温中恰好消去。为了解释角直径的改正，先考察一颗能够直接分辨其表面的恒星。
+
+\subsection{辐射转移与恒星大气}\label{subsec:photo-transfer}
+
+\paragraph{从太阳圆面看不同深度}
+在可见光连续谱中比较日面上相同视面积的两个小区域，越靠近边缘，通常越暗，称为\textbf{临边昏暗}（limb darkening）。从日面中心射来的光近乎沿当地铅直方向出射，从边缘射来的光则斜穿太阳大气。假定一层大气厚度为 $\D z$，光线与向外法线的夹角为 $\theta$，记 $\mu = \cos\theta$。在局部可以看作平面的范围内，同一层气体内的路程从 $\D z$ 增加至 $\D z/\mu$。斜射时，遮住更深层所需的铅直厚度因而更小。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.99\linewidth]{photo-limb}
+    \caption[太阳连续谱的临边昏暗]{太阳连续谱的临边昏暗。(a) 依据波长 $\qty{\astLimbWave}{nm}$ 附近的观测拟合式画出日面，颜色为示意。(b) 两条光线在同样长的路程上穿过的铅直厚度不同。(c) 蓝线为同一拟合式，虚线对应等温、不透明且只含热吸收和发射的大气。}
+    \label{fig:photo-limb}
+\end{figure}
+
+\paragraph{沿光线的能量收支}
+要说明来自哪些方向的光穿过了一个小面元，可将这些方向标在半径 $r$ 的球面上。球面上一小片面积除以 $r^2$，称为它在球心所张的\textbf{立体角}（solid angle） $\d\Omega$，单位为球面度（steradian，sr）。以面元法线为极轴，极角为 $\theta$，方位角为 $\phi$。球面小格的两边长分别为 $r\d\theta$ 和 $r\sin\theta\d\phi$，故 $\d\Omega = \sin\theta\d\theta\d\phi$，整个球面对应 $4\pi$ 球面度。
+
+设面元的面积为 $\d A$，沿光线方向看去，其投影面积为 $\d A\cos\theta$。在 $\d t$ 内，通过它的、落在频率间隔 $\d\nu$ 和立体角 $\d\Omega$ 内的辐射能量定义了比强度（specific intensity） $I_\nu$，
+\begin{equation}
+    \d E = I_\nu \cos\theta \d A \d\Omega \d\nu \d t .
+    \label{eq:photo-intensity}
+\end{equation}
+这是穿过正面时的写法。把反向辐射按负号计入，再对所有方向积分，若辐射场关于法线轴对称，对 $\phi$ 积分给出 $2\pi$。再用 $\d\mu = -\sin\theta\d\theta$，沿法线的净通量密度为
+\[
+    F_\nu = \int_{4\pi} I_\nu\mu \d\Omega
+          = 2\pi\int_{-1}^1 I_\nu(\mu)\mu \d\mu .
+\]
+若在同一点从各个方向射来的辐射一样强，两个半球的贡献就恰好抵消，净通量为零。
+\figref{fig:photo-spreading}中的恒星虽向各方向均匀发光，球面上任一点收到的星光却都来自恒星所在的方向，因而有向外的净通量。
+
+沿光线的传播方向量路程 $s$。光束走过 $\d s$，被吸收或散射出去的比例为 $\chi_\nu \d s$，由物质发射及其他方向散射进来的强度为 $j_\nu \d s$。$\chi_\nu$ 是每单位长度的消光系数，常写成密度 $\rho$ 与单位质量消光系数 $\kappa_\nu$ 的乘积。以 $S_\nu = j_\nu/\chi_\nu$ 定义源函数（source function），得到稳态\textbf{辐射转移方程}（radiative transfer equation）
+\begin{equation}
+    \dv{I_\nu}{s} = -\chi_\nu I_\nu + j_\nu
+    = \chi_\nu(S_\nu - I_\nu).
+    \label{eq:photo-transfer}
+\end{equation}
+若 $S_\nu$ 为常量，对 $I_\nu - S_\nu$ 分离变量，沿全程积分，记 $\mathcal T_\nu = \int\chi_\nu\d s$，则
+\begin{equation}
+    I_{\nu,\outgoing} = I_{\nu,\incoming}\e^{-\mathcal T_\nu}
+                       + S_\nu(1 - \e^{-\mathcal T_\nu}).
+    \label{eq:photo-slab}
+\end{equation}
+无量纲的 $\mathcal T_\nu$ 称为沿光路的光学深度（optical depth）。$\mathcal T_\nu \ll 1$ 时，强度的增量约为 $(S_\nu - I_{\nu,\incoming})\mathcal T_\nu$。$\mathcal T_\nu \gg 1$ 时，几乎看不见背景，出射强度趋于该层的源函数。
+
+\paragraph{平面平行大气的出射强度}
+令 $z$ 向外增加，把大气顶端定为铅直光学深度的零点，向内积分，
+\[
+    \tau_\nu(z) = \int_z^\infty \chi_\nu(z')\d z',\qquad
+    \d\tau_\nu = -\chi_\nu \d z = -\mu\chi_\nu \d s .
+\]
+因此式\eqref{eq:photo-transfer}化为 $\mu \d I_\nu/\d\tau_\nu = I_\nu - S_\nu$。对出射光取 $\mu > 0$，乘以积分因子即得
+\[
+    \dd{\tau_\nu}(I_\nu\e^{-\tau_\nu/\mu})
+    = -\frac{S_\nu}{\mu}\e^{-\tau_\nu/\mu}.
+\]
+从 $0$ 积至足够深处，若 $I_\nu\e^{-\tau_\nu/\mu}$ 在下边界可忽略，则
+\begin{equation}
+    I_\nu(0,\mu) = \int_0^\infty S_\nu(t,\mu)\e^{-t/\mu}\frac{\d t}{\mu}.
+    \label{eq:photo-formal}
+\end{equation}
+这里 $t$ 是铅直光学深度。取 $x = t/\mu$，权重变为 $\e^{-x}\d x$，积分为 $1$。铅直深度的加权平均为
+\[
+    \intRplus t\e^{-t/\mu}\frac{\d t}{\mu}
+    = \mu\intRplus x\e^{-x}\d x = \mu .
+\]
+若源函数与方向无关且在主要贡献层内近似线性，取 $S_\nu(t) = a_\nu + b_\nu t$，则
+\begin{equation}
+    I_\nu(0,\mu) = a_\nu + b_\nu\mu = S_\nu(\mu).
+    \label{eq:photo-eb}
+\end{equation}
+这称为 Eddington–Barbier 关系。光来自一定厚度内的许多层。式中 $S_\nu(\mu)$ 表示在 $\tau_\nu = \mu$ 处取值，只有在线性近似下这个值才恰好等于加权平均。
+
+\paragraph{由强度梯度推断温度梯度}
+球面法线沿半径方向，故在日面投影上，离中心 $r = R\sin\theta$ 处有 $\mu = \sqrt{1 - r^2/R^2}$。在\figref{fig:photo-limb}所取波长，$\mu = 0.5$ 处的强度约为中心的 $\astLimbHalf$。%
+\footnote{采用 \href{https://www.physics.hmc.edu/faculty/esin/a101/limbdarkening.pdf}{Hestroffer 与 Magnan（1998），表 1} 所列 Pierce 与 Slaughter 的五次多项式拟合系数。靠近最外缘时需留意拟合误差和大气的球面几何。}
+以中心与该点拟合式\eqref{eq:photo-eb}，有
+\[
+    \frac{a_\nu + 0.5 b_\nu}{a_\nu + b_\nu} \simeq \astLimbHalf,\qquad
+    \frac{b_\nu}{a_\nu + b_\nu} \simeq 0.552.
+\]
+可见源函数向内增大。若碰撞足以使原子的激发和电离接近按当地温度、密度所定的平衡值，称为局域热力学平衡（local thermodynamic equilibrium，LTE）。此时真吸收所对应的热源函数是 Planck 函数
+\[
+    B_\nu(T) = \frac{2h\nu^3}{c^2}\frac{1}{\exp[h\nu/(\kB T)] - 1} .
+\]
+在真吸收占优的连续谱区，$S_\nu \simeq B_\nu(T)$ 随 $T$ 单调增加，因而观测支持光球层内深处较热的温度分布。若大气等温，上述近似给出与方向无关的强度，即使斜穿时路程更长，也无法解释临边昏暗。
+
+再从整颗星看这一效应。记 $I_\nu(0,1)$ 为圆面中心的强度。由式\eqref{eq:photo-eb}，线性近似下有
+\[
+    \frac{I_\nu(0,\mu)}{I_\nu(0,1)} = 1 - u_\nu(1 - \mu),\qquad
+    u_\nu = \frac{b_\nu}{a_\nu + b_\nu}.
+\]
+在 $d \gg R$ 处，圆环 $r$ 至 $r + \d r$ 张开立体角 $2\pi r\d r/d^2$。用 $r\d r = -R^2\mu\d\mu$ 换元，忽略星际消光，观测者收到的通量密度为
+\[
+    F_{\nu,\observed}
+    = \frac{2\pi R^2}{d^2}\int_0^1 I_\nu(0,\mu)\mu\d\mu
+    = \pi\left(\frac{R}{d}\right)^2 I_\nu(0,1)\left(1 - \frac{u_\nu}{3}\right).
+\]
+同样大小的面积，被遮去的部分越靠近圆面中心，损失的通量就越多。下节从掩食时的亮度变化推断两星半径，也会用到这一点。
+
+在高层稀薄气体中，辐射跃迁可能比碰撞更频繁，原子布居随远处射来的辐射而改变。即使热发射部分仍可按 LTE 处理，若有同频、各向同性的散射，散射源函数也应取各方向的平均强度 $\textstyle J_\nu = (4\pi)^{-1}\int I_\nu\d\Omega$。设消光中真吸收所占比例为 $\epsilon_\nu$，将两项相加得
+\[
+    S_\nu = \epsilon_\nu B_\nu(T) + (1 - \epsilon_\nu)J_\nu .
+\]
+散射占优时需联立求解各方向的辐射转移，不能直接把观测强度代入 Planck 公式求当地气体温度。
+
+\subsection{谱线形成与化学丰度}\label{subsec:photo-lines}
+
+\paragraph{太阳暗线和实验室亮线}
+把太阳像的一小部分投在狭缝上，令狭缝发出的光先经准直，再经棱镜或光栅分光，最后在焦面上得到许多按波长排列的狭缝像。Fraunhofer 记录的太阳光谱中有许多固定的暗线，其中黄光区的一对称为 D 线。若改用含钠的火焰作光源，在相同的两个位置上会出现亮线。1859 年 Kirchhoff 研究了火焰亮线在强背景光下变暗的现象，借以解释太阳光谱中的暗线。%
+\footnote{见\href{https://dingler.bbaw.de/articles/ar156012.html}{Kirchhoff 在 1859 年 10 月报告的火焰实验}。两条线的空气波长据 \href{https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable3.htm}{NIST 中性钠谱线表}，分别为 $\qty{\astSodiumBlue}{nm}$ 和 $\qty{\astSodiumRed}{nm}$。}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.98\linewidth]{photo-sodium}
+    \caption[光栅光谱仪与钠双线]{光谱仪与钠双线。
+    (a) 透射光栅分开两种波长的黄光，成像透镜使它们分别会聚，方向差已放大。
+    (b) 钠焰的两条亮线与太阳暗线一一对齐。线宽与明暗为示意。}
+    \label{fig:photo-sodium}
+\end{figure}
+
+取\figref{fig:photo-sodium}\,(b) 中波长较短的一条钠线，把蒸气看作均匀的一层。
+从附近的连续谱移向线心，光学深度 $\mathcal T_\nu$ 增大。
+由式\eqref{eq:photo-slab}，
+\[
+    I_{\nu,\outgoing} - I_{\nu,\incoming}
+    = (S_\nu - I_{\nu,\incoming})(1 - \e^{-\mathcal T_\nu}).
+\]
+\figref{fig:photo-slab-rays}中，撤去背景光源，气层自身的辐射显出发射线（emission line）。
+若 $I_{\nu,\incoming} > S_\nu$，气层发出的光少于从原方向移去的光，便显出吸收线（absorption line）。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.88\linewidth]{photo-slab-rays}
+    \caption[同一条钠线的发射与吸收]{同一条钠线的发射与吸收。
+    上排无气层，中、下两排只改变背景。
+    曲线共用强度标尺，谱带与曲线共用波长轴（$\nu = c/\lambda$）。
+    线宽已放大，暗背景上的谱带已提亮。}
+    \label{fig:photo-slab-rays}
+\end{figure}
+
+对温度连续变化的光球，线心处消光系数较大，自顶端向内不必走很远便达到 $\tau_\nu \sim 1$。若温度随高度降低且热发射占优，线心所见层比邻近连续谱所见层冷，因而显暗。确定元素时，还要检验它的多条谱线能否按同一个波长比换算后同时对齐。
+
+\paragraph{有多少原子能够吸收}
+在恒星光谱的照相底片上，即使没有亮度标定，也能比较相邻几条暗线的深浅。
+Annie J. Cannon 等人根据这种差别对恒星分类。
+
+常见的\textbf{光谱型}（spectral type）按有效温度由高到低依次为 O、B、A、F、G、K、M。
+
+\begin{astobservation}
+    沿\figref{fig:photo-sequence}中的三条虚线从上往下看，氢的 Balmer 吸收线先增强，在 A 型星附近最强，随后又减弱。%
+    \footnote{不同光谱型的实际底片和谱线比较见 \href{https://library.cfa.harvard.edu/cecilia-payne-gaposchkin/stellar-spectra-and-quantum-mechanics}{Harvard Wolbach Library 的光谱资料}及 \href{https://openstax.org/books/astronomy/pages/17-3-the-spectra-of-stars-and-brown-dwarfs}{OpenStax，Astronomy，§17.3}。}
+\end{astobservation}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.93\linewidth]{photo-sequence}
+    \caption[不同光谱型的主序星]{不同光谱型的恒星。
+    取自 \href{https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/pickles-atlas.html}{Pickles 经验光谱库}，各行都是主序星（光度级 V）。
+    各波长的通量密度除以左右各 $\qty{10}{nm}$ 范围内的第 $90$ 百分位数，各行纵向比例相同。
+    下方谱带按波长近似着色，暗线对应曲线的凹口，反差已增强。
+    虚线标出三条氢线的实验室波长。}
+    \label{fig:photo-sequence}
+\end{figure}
+
+同一种元素的谱线随温度改变，须先考察有多少原子处在能够吸收这束光的状态。
+氢的 Balmer 吸收线来自中性氢原子从第二能级跃迁到主量子数 $n \ge 3$ 的能级。设在电离级 $j$ 中，各能级相对于该级基态的能量为 $E_{ji}$，简并度为 $g_{ji}$。在 LTE 下，同一电离级内各能级的数密度服从 Boltzmann 分布，
+\begin{equation}
+    \frac{n_{ji}}{n_j} = \frac{g_{ji}\e^{-E_{ji}/(\kB T)}}{U_j(T)},\qquad
+    U_j(T) = \sum_i g_{ji}\e^{-E_{ji}/(\kB T)} .
+    \label{eq:photo-excitation}
+\end{equation}
+$U_j$ 是内配分函数，$n_j$ 是该电离级的总数密度。以下还需求相邻电离级之间的数目之比。
+
+\paragraph{Saha 电离方程}
+把电离反应写成 $X^j \rightleftharpoons X^{j+1} + \electron^-$，电离能记为 $\mathcal I_j$。对非简并、相互作用可忽略的粒子种类 $s$，记热波长为 $\lambda_s = h/\sqrt{2\pi m_s\kB T}$，基态能量在共同能量标度上的值为 $E_s^0$。体积 $V$ 内 $N_s$ 个同类粒子的经典配分函数及化学势为
+\begin{align*}
+    Z_s &= \frac{1}{N_s!}
+    \left(\frac{VU_s}{\lambda_s^3}\e^{-E_s^0/(\kB T)}\right)^{N_s},\\
+    \mu_s &= -\kB T\pv{\ln Z_s}{N_s}
+    \simeq E_s^0 + \kB T\ln\frac{n_s\lambda_s^3}{U_s}.
+\end{align*}
+这里 $n_s = N_s/V$。第二式用到了 Stirling 近似，导数取定温、定容。反应向右进行一次，$N_j$ 减一，$N_{j+1},N_\electron$ 各增一。自由能对反应进度的导数为零，要求 $\mu_j = \mu_{j+1} + \mu_\electron$。代入上式并用 $E_{j+1}^0 + E_\electron^0 - E_j^0 = \mathcal I_j$，得
+\[
+    \frac{n_{j+1}n_\electron}{n_j} =
+    \frac{U_{j+1}U_\electron}{U_j}
+    \frac{\lambda_j^3}{\lambda_{j+1}^3\lambda_\electron^3}
+    \e^{-\mathcal I_j/(\kB T)} .
+\]
+电离前后重粒子的质量近似相等，电子的两个自旋态给出 $U_\electron = 2$。于是得到 Saha 方程
+\begin{equation}
+    \frac{n_{j+1}n_\electron}{n_j}
+    \simeq \frac{2U_{j+1}}{U_j}
+    \left(\frac{2\pi m_\electron\kB T}{h^2}\right)^{3/2}
+    \e^{-\mathcal I_j/(\kB T)} .
+    \label{eq:photo-saha}
+\end{equation}
+在给定温度下，电子密度越大，电离级较高的粒子所占比例越小。求实际大气中的电离度时，还需由所有元素的电离状态和电中性条件共同确定 $n_\electron$。
+
+\paragraph{氢线为何在中间温度最强}
+记中性氢、质子和第二能级氢原子的数密度为 $n_\neutralH,n_\proton,n_2$，氢核总数密度为 $n_\hydrogen = n_\neutralH + n_\proton$。忽略分子和原子核自旋，近似取 $U_\neutralH \simeq 2$、$U_\proton = 1$。主量子数为 $n$ 的氢原子能级简并度为 $2n^2$。由式\eqref{eq:photo-excitation}和\eqref{eq:photo-saha}分别求得
+\begin{gather*}
+    \frac{n_2}{n_\neutralH} \simeq 4\exp\left(-\frac{\qty{10.2}{eV}}{\kB T}\right),\\
+    \frac{n_\neutralH}{n_\hydrogen} = \frac{1}{1 + n_\proton/n_\neutralH},\qquad
+    \frac{n_\proton}{n_\neutralH} \simeq
+    \frac{1}{n_\electron\lambda_\electron^3}\exp\left(-\frac{\qty{13.6}{eV}}{\kB T}\right).
+\end{gather*}
+在\figref{fig:photo-hydrogen}\,(a) 中固定 $n_\electron = \qty{1e20}{m^{-3}}$，将温度从 $\qty{6000}{K}$ 升至 $\qty{10000}{K}$，两比例的乘积 $n_2/n_\hydrogen = (n_2/n_\neutralH)(n_\neutralH/n_\hydrogen)$ 从 $\astHydrogenLow \times 10^{-8}$ 升至 $\astHydrogenMid \times 10^{-6}$。再升至 $\qty{15000}{K}$ 时，虽有更大比例的中性氢被激发，中性氢本身却只剩约万分之八，乘积降至 $\astHydrogenHigh \times 10^{-6}$。这解释了 Balmer 吸收线在 A 型星中很强的一项主要原因。这里改变的是一层气体的温度，实际谱线还取决于大气分层和连续谱的消光系数。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.95\linewidth]{photo-hydrogen}
+    \caption[氢原子的能级布居与吸收线强度]{从能级布居到线强。(a) 固定电子密度计算的第二能级氢原子占全部氢核的比例。(b) 纵坐标为除以连续谱后的通量密度，$\lambda_0$ 为静止谱线的中心波长。吸收线缺少的面积与右侧矩形面积相等，矩形的宽度即等值宽度。}
+    \label{fig:photo-hydrogen}
+\end{figure}
+
+\paragraph{线心、轮廓与等值宽度}
+用实验室光源标定波长后，可逐条测量星光中谱线中心的波长 $\lambda_\observed$，再同静止光源中相同跃迁的波长 $\lambda_0$ 比较。两者须采用同一波长标尺。定义
+\begin{equation}
+    z = \frac{\lambda_\observed - \lambda_0}{\lambda_0},\qquad
+    1 + z = \frac{\lambda_\observed}{\lambda_0}.
+    \label{eq:photo-redshift}
+\end{equation}
+$z > 0$ 即波长变长，称为\textbf{红移}（redshift）。$z < 0$ 时波长变短，称为\textbf{蓝移}（blueshift）。例如取钠双线的波长作比较，若两条线都向长波方向移动约 $\qty{0.059}{nm}$，则各自测得的 $z$ 都约为 $10^{-4}$。这个比值可以直接测定。除光源和观测者的相对运动外，引力场和宇宙膨胀也能改变波长。
+
+先考察波长变化只由相对运动引起的情形。沿视线的速度分量称为视向速度（radial velocity） $v_r$，以远离为正。若相对速率远小于 $c$，忽略时间膨胀的二阶效应，光源发出相邻两个波峰的时间间隔约为 $\lambda_0/c$。在这段时间内，光程增加 $v_r\lambda_0/c$，两波峰到达的时间间隔便增加了 $v_r\lambda_0/c^2$。乘以 $c$ 得波长的增量，故低速 Doppler 公式为
+\begin{equation}
+    v_r \simeq cz .
+    \label{eq:photo-doppler}
+\end{equation}
+上例对应的退行速度约为 $\qty{30}{km/s}$。要比较不同季节的测量，还须将观测者随地球运动所引起的位移改正到同一参考系。
+
+若不同原子的视向速度有热运动造成的离散，一维 Maxwell 分布的标准差为 $\sqrt{\kB T/m}$，对应的波长标准差为 $(\lambda_0/c)\sqrt{\kB T/m}$。自然寿命和碰撞还会产生较宽的 Lorentz 线翼。恒星自转使一侧趋近、另一侧远离，积分整个视圆面同样会展宽谱线。测量时还要计入光谱仪对单色光的响应。
+
+用邻近连续谱内插得 $F_{\lambda,\continuum}$，将吸收线缺少的面积折算为完全吸收的矩形宽度，称为等值宽度（equivalent width），
+\begin{equation}
+    W_\lambda = \int_\spectralLine\left(1 - \frac{F_\lambda}{F_{\lambda,\continuum}}\right)\d\lambda .
+    \label{eq:photo-ew}
+\end{equation}
+设均匀背景前有一层发射可忽略的气体，处于跃迁下能级的原子沿单位截面积的数目为 $N_l$，吸收截面为 $\sigma_\lambda$，则谱线贡献的光学深度为 $\mathcal T_\lambda = N_l\sigma_\lambda$。由式\eqref{eq:photo-slab}，若整条线均满足 $N_l\sigma_\lambda \ll 1$，则
+\[
+    W_\lambda = \int_\spectralLine(1 - \e^{-N_l\sigma_\lambda})\d\lambda
+    \simeq N_l\int_\spectralLine\sigma_\lambda\d\lambda .
+\]
+因此弱线的等值宽度给出下能级的柱数密度。先按激发和电离比例改正，才能估计该元素的总柱数密度，进而与氢比较求出丰度。若线心已近全黑，增加原子主要使线翼变深，等值宽度与柱数密度不再成正比。实际分析恒星时要在分层大气内求解式\eqref{eq:photo-transfer}，用同一套丰度同时重现不同激发能、电离级和强度的谱线。%
+\footnote{有关大气模型、谱线轮廓及等值宽度随丰度的变化，参见 \href{https://www.astro.uvic.ca/~tatum/stellatm.html}{Tatum 的 Stellar Atmospheres，第 9 至 11 章}。}

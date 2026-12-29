@@ -1,0 +1,215 @@
+% !TeX root = tikz.tex
+% 两次春分共用黄道面。正投影 (x,y,z) -> (x,y sin h + z cos h)，观察者在黄道面北侧、y 轴负向上方。
+\begin{tikzpicture}
+    \label{per-years}
+    \def\halfShift{38}
+    \def\alt{33}
+    \def\obliq{23.44}
+    \def\yearR{5.95}
+    \def\diskR{1.78}
+    \def\earthR{.745}
+    \def\sunR{.425}
+    \def\axisR{2.95}
+    \pgfmathsetmacro{\yearB}{\yearR*sin(\alt)}
+    \pgfmathsetmacro{\termB}{\earthR*sin(\halfShift)*cos(\alt)}
+    % 地心在 ±δ 方向。g 指向太阳，t 是天赤道在春分点处的东向切线，g × t 指向北天极。
+    \pgfmathsetmacro{\gx}{-cos(\halfShift)}
+    \pgfmathsetmacro{\gy}{-sin(\halfShift)*sin(\alt)}
+    \pgfmathsetmacro{\tx}{sin(\halfShift)*cos(\obliq)}
+    \pgfmathsetmacro{\ty}{\gx*cos(\obliq)*sin(\alt)-sin(\obliq)*cos(\alt)}
+    \pgfmathsetmacro{\axisX}{sin(\obliq)*sin(\halfShift)}
+    \pgfmathsetmacro{\axisY}{cos(\obliq)*cos(\alt)+\gx*sin(\obliq)*sin(\alt)}
+    \pgfmathsetmacro{\poleTilt}{atan2(\axisX,\axisY)}
+    \pgfmathsetmacro{\poleDepth}{cos(\obliq)*sin(\alt)-\gx*sin(\obliq)*cos(\alt)}
+    \pgfmathsetmacro{\geoAlt}{asin(\poleDepth)}
+    \coordinate (S) at (0,0);
+    \coordinate (E0) at (\halfShift:\yearR\space and \yearB);
+    \coordinate (E1) at (-\halfShift:\yearR\space and \yearB);
+    \foreach \k in {0,1}{
+        \coordinate (G\k) at ($(S)!-1.49!(E\k)$);
+        % 计入经过球面裁剪的赤道圆盘最右侧，给倾斜投影留出边界。
+        \path (E\k) ++(\diskR,0);
+    }
+    \def\seasons{1/0/priorInk,-1/1/equatorInk}
+    % 圆盘所在平面穿过球心。球面在盘前的部分由上半圆和朝向读者的半椭圆围成。
+    % 将投影法线转到局部纵轴，半椭圆的短半轴为球半径乘法线的视深分量。
+    \def\maskGlobe#1#2#3#4{%
+        \clip[overlay] (-10,-6) rectangle (10,6)
+            {[shift={(#1)},rotate=#2] (#4,0) arc(0:180:#4)
+                arc[start angle=180,end angle=360,x radius=#4,y radius={#4*(#3)}] -- cycle};}
+    \def\eclipticRim{(S) ellipse[x radius=\yearR,y radius=\yearB]}
+    \def\yearArc{(E0) arc (\halfShift:360-\halfShift:\yearR\space and \yearB)}
+    \def\restArc{(E1) arc (-\halfShift:\halfShift:\yearR\space and \yearB)}
+    \def\eqProject#1#2{\gx,#1*\gy,#1*\tx,\ty,(E#2)}
+    \def\eqArc#1{(#1:\diskR) arc(#1:#1+180:\diskR)}
+    \shade[inner color=sunFace!38!white,outer color=sunFace!76!sunRim,draw=sunRim] (S) circle (\sunR);
+    \foreach \sg/\k/\tone in \seasons{
+        % 晨昏线是以太阳方向为法线的大圆。
+        \begin{scope}[shift={(E\k)},rotate={atan2(\sg*\gy,\gx)}]
+            \begin{scope}
+                \clip (0,0) circle(\earthR);
+                \shade[inner color=earthFace,outer color=earthRim!57!earthFace]
+                    ({.39*\earthR},0) circle ({1.5*\earthR});
+            \end{scope}
+            \fill[earthNight,fill opacity=.92] (90:\earthR) arc(90:270:\earthR)
+                arc(270:270-\sg*180:\termB\space and \earthR) -- cycle;
+            \draw[surface] (0,0) circle(\earthR);
+        \end{scope}
+        \begin{scope}[shift={(E\k)},rotate={-\sg*\poleTilt},earthRim!53!white,line width=.30pt]
+            \foreach \lon in {-135,-90,...,180}{
+                \pgfmathsetmacro{\startLat}{atan2(-cos(\geoAlt)*cos(\lon),\poleDepth)}
+                \draw[domain=\startLat:90,samples=30,variable=\t]
+                    plot ({\earthR*cos(\t)*sin(\lon)},
+                          {\earthR*(sin(\t)*cos(\geoAlt)-cos(\t)*cos(\lon)*\poleDepth)});
+            }
+            \foreach \lat in {-30,0,30,60}{
+                \pgfmathsetmacro{\horizon}{acos(max(-1,-tan(\lat)*tan(\geoAlt)))}
+                \draw[domain=-\horizon:\horizon,samples=49,variable=\t]
+                    plot ({\earthR*cos(\lat)*sin(\t)},
+                          {\earthR*(sin(\lat)*cos(\geoAlt)-cos(\lat)*cos(\t)*\poleDepth)});
+            }
+        \end{scope}
+    }
+    % 赤道面沿日地连线分成两半。先画黄道面以下的一半，再画黄道面，最后画上半。
+    \foreach \start in {0,180}{
+        \ifnum\start=180
+            \begin{scope}[even odd rule]
+                \maskGlobe{E0}{0}{sin(\alt)}{\earthR}
+                \maskGlobe{E1}{0}{sin(\alt)}{\earthR}
+                \maskGlobe{S}{0}{sin(\alt)}{\sunR}
+                \fill[ecliptic plane] \eclipticRim;
+                % 日面与黄道面同为金色，略加深圆盘盖住的日面。
+                \fill[sunRim,fill opacity=.18] (S) circle (\sunR);
+                % 透过赤道面看见的边缘画虚线。地球是不透明的，先裁掉被球面挡住的线。
+                \draw[earthOrbit!80,semithick,densely dashed] \yearArc;
+                \draw[advanceInk,thick,densely dashed] \restArc;
+                \begin{scope}
+                    \clip[overlay] (-10,-6) rectangle (10,6) {[cm/.expanded={\eqProject{1}{0}}] \eqArc{180} -- cycle};
+                    \clip[overlay] (-10,-6) rectangle (10,6) {[cm/.expanded={\eqProject{-1}{1}}] \eqArc{180} -- cycle};
+                    \draw[earthOrbit,line width=1.08pt] \yearArc;
+                    \draw[advanceInk,line width=1.55pt] \restArc;
+                \end{scope}
+                \foreach \a in {59,105,188,278}
+                    \draw[earthOrbit,motion] (\a:\yearR\space and \yearB) arc(\a:\a+10:\yearR\space and \yearB);
+                \draw[advanceInk,motion] (-8:\yearR\space and \yearB) arc (-8:5:\yearR\space and \yearB);
+                \foreach \sg/\k/\tone in \seasons{
+                    \draw[\tone,thin,densely dotted] (E\k)--($(S)!{1+\diskR/\yearR}!(E\k)$);
+                    \draw[\tone,motion] (E\k)--(G\k);
+                }
+            \end{scope}
+        \fi
+        \foreach \sg/\k/\tone in \seasons{
+            \begin{scope}[even odd rule]
+                \maskGlobe{E\k}{-\sg*\poleTilt}{\poleDepth}{\earthR}
+                \fill[near plane=\tone,cm/.expanded={\eqProject{\sg}{\k}}] \eqArc{\start} -- cycle;
+                \ifnum\start=0
+                    \draw[\tone,semithick,densely dashed,cm/.expanded={\eqProject{\sg}{\k}}] \eqArc{0};
+                    \clip[overlay] (-10,-6) rectangle (10,6) \eclipticRim;
+                \fi
+                \draw[\tone,thick,cm/.expanded={\eqProject{\sg}{\k}}] \eqArc{\start};
+            \end{scope}
+        }
+    }
+    \node[skyInk,below=14pt] at (S) {太阳};
+    \path[orbit name={earthOrbit}{地球公转},decoration={raise=4pt}]
+        (103:\yearR\space and \yearB) arc (103:77:\yearR\space and \yearB);
+    \path[orbit name={eclipticInk}{黄道面},decoration={raise=10pt}]
+        (255:\yearR\space and \yearB) arc (255:285:\yearR\space and \yearB);
+    \draw[advanceInk,motion,shorten >=2pt,shorten <=2pt] (180+\halfShift:2.2 and {2.2*sin(\alt)})
+        arc (180+\halfShift:180-\halfShift:2.2 and {2.2*sin(\alt)});
+    \path[orbit name={advanceInk}{西移{$\D\psi$}}]
+        (180+\halfShift:2.36 and {2.2*sin(\alt)+.16})
+        arc (180+\halfShift:180-\halfShift:2.36 and {2.2*sin(\alt)+.16});
+    \pgfmathsetmacro{\coneR}{\axisR*sin(\obliq)}
+    \pgfmathsetmacro{\coneB}{\coneR*sin(\alt)}
+    \pgfmathsetmacro{\coneY}{\axisR*cos(\obliq)*cos(\alt)}
+    \foreach \sg/\k/\tone/\side/\pos in {1/0/priorInk/right/below,-1/1/equatorInk/left/above}{
+        \path[\tone] (S)--(G\k) node[pos=.85,sloped,\pos=2pt] {指向 $\gamma_\k$};
+        \begin{scope}[shift={(E\k)}]
+            % 由地心向黄北极和天极所作的射线都从可见球面开始。
+            \coordinate (K) at (0,{\earthR*cos(\alt)});
+            \draw[skyGrey,densely dashed,semithick,->] (K) -- (0,{\axisR*cos(\alt)+.89-1.23*\k})
+                \ifnum\k=0 node[above=1pt] {黄北极}\fi;
+            \fill[skyGrey] (K) circle(.9pt);
+            % 在 E0 上方将两次地轴平移到同一原点比较。小圆是北天极的进动轨迹。
+            \ifnum\k=0
+                \fill[equatorInk] ({-\earthR*\axisX},{\earthR*\axisY}) circle(1pt);
+                \draw[equatorInk,densely dashed,thick] ({-\earthR*\axisX},{\earthR*\axisY}) --
+                    ({-\axisR*\axisX},{\axisR*\axisY});
+                \begin{scope}[shift={(0,\coneY)}]
+                    \draw[advanceInk!70,densely dotted] (0,0) ellipse[x radius=\coneR,y radius=\coneB];
+                    % 在进动圆平面内标出绕黄道法线转过的角度。
+                    \draw[advanceInk!75,thin,fill=advanceInk,fill opacity=.10] (-90+\halfShift:\coneR\space and \coneB)
+                        -- (0,0) -- (-90-\halfShift:\coneR\space and \coneB)
+                        arc(-90-\halfShift:-90+\halfShift:\coneR\space and \coneB);
+                    \node[advanceInk] at (.45,.14) {$\D\psi$};
+                    \fill[equatorInk] (-90-\halfShift:\coneR\space and \coneB) circle(1.65pt)
+                        node[equatorInk,left=3pt,yshift=-3pt] {$N_1$};
+                    \draw[advanceInk,motion,shorten <=2pt,shorten >=2pt] (-90+\halfShift:\coneR\space and \coneB)
+                        arc(-90+\halfShift:-90-\halfShift:\coneR\space and \coneB);
+                \end{scope}
+            \fi
+            \draw[\tone,motion] ({\sg*\earthR*\axisX},{\earthR*\axisY}) --
+                ({\sg*\axisR*\axisX},{\axisR*\axisY}) node[\side=3pt,yshift=-3pt] {$N_\k$};
+            % 在地轴与黄道面法线所在平面内画黄赤交角的投影。
+            \ifnum\k=1
+                \draw[angleMain,semithick,domain=0:\obliq,variable=\u,samples=18]
+                    plot ({-2.31*sin(\halfShift)*sin(\u)},
+                          {2.31*(cos(\alt)*cos(\u)+\gx*sin(\alt)*sin(\u))});
+                \node[angleMain] at (-.215,1.11) {$\varepsilon$};
+            \fi
+            \path[rotate={-\sg*\poleTilt},orbit name={\tone}{赤道面},decoration={raise=3pt}]
+                (246:\diskR\space and {\diskR*\poleDepth})
+                arc (246:294:\diskR\space and {\diskR*\poleDepth});
+            \node[skyInk] at (1.22,0) {$E_\k$};
+        \end{scope}
+    }
+\end{tikzpicture}
+
+% 与日长图共用起始方向。E1 是满一个恒星月时的地心，E2 是下一次朔时的地心。
+\begin{tikzpicture}
+    \label{per-months}
+    \pgfmathsetmacro{\shiftM}{360*\astSiderealMonth/\astSiderealYear}
+    \pgfmathsetmacro{\shiftS}{360*\astSynMean/\astSiderealYear}
+    \def\yearR{11.35}
+    \def\moonR{1.83}
+    \coordinate (S) at (0,0);
+    \coordinate (E0) at (\yearR,0);
+    \coordinate (E1) at (\shiftM:\yearR);
+    \coordinate (E2) at (\shiftS:\yearR);
+    \coordinate (M0) at ($(E0)+(180:\moonR)$);
+    \coordinate (M1) at ($(E2)+(180:\moonR)$);
+    \coordinate (M2) at ($(E2)+(180+\shiftS:\moonR)$);
+    \draw[earth orbit] (E0) arc (0:\shiftS:\yearR);
+    \draw[earthOrbit,motion] (10:\yearR) arc (10:\shiftS-10:\yearR);
+    \path[orbit name={earthOrbit}{公转}] (\shiftS-10:{\yearR-.42}) arc (\shiftS-10:10:{\yearR-.42});
+    \draw[lunarOrbit!65,line width=.65pt] (E0) circle(\moonR);
+    \draw[lunarOrbit!65,line width=.65pt] (E2) circle(\moonR);
+    \astAngle[angle color=angleAlt,angle eccentricity=1.46]{E0--S--E1}{17mm}{\ang{\astMoonArc}}
+    \astDirectedAngle[angle eccentricity=1.81]{M1--E2--M2}{7.16mm}{\ang{\astSynArc}}
+    \draw[sunRim,thin,densely dashed] (S)--(E1) node[pos=.51,sloped,below=2pt,angleGold] {一恒星月后};
+    \draw[sunlight] (E0)--(S) node[midway,sloped,below=2pt,angleGold] {起初的朔}
+        --(E2) node[pos=.43,sloped,above=2pt,angleGold] {下一次朔};
+    \draw[sightInk,densely dashed,semithick,->] (E2)--++(-9.77,0)
+        node[pos=.77,sloped,above=2pt] {起初的地月方向};
+    \path[sun disk] (S) circle(.475) node[skyInk] {$S$};
+    \begin{scope}[shift={(E2)}]
+        \draw[moon path] (180+\shiftS:\moonR) arc(180+\shiftS:540:\moonR);
+        \foreach \a in {244,344,76,149}
+            \draw[lunarOrbit,motion] (\a:\moonR) arc(\a:\a+14:\moonR);
+        \path[orbit name={lunarOrbit}{月球绕地}]
+            (120:{\moonR+.16}) arc(120:60:{\moonR+.16});
+        \path (90:{\moonR+.48});
+        \draw[angleMain,line width=1.75pt] (180:\moonR) arc(180:180+\shiftS:\moonR);
+        \draw[angleMain,motion] (186:\moonR) arc(186:180+\shiftS-6:\moonR);
+    \end{scope}
+    \litEarth{E0}{.255}{180}
+    \litEarth{E2}{.255}{180+\shiftS}
+    \node[right=8pt] at (E0) {$E_0$};
+    \node[right=8pt] at (E2) {$E_2$};
+    \fill[skyInk] (E1) circle(1.65pt) node[right=2pt,yshift=-3pt] {$E_1$};
+    \path[moon disk] (M0) circle(.121) node[above right=2pt,skyInk] {$M_0$};
+    \path[moon disk] (M2) circle(.121) node[left=5pt,yshift=3pt,skyInk] {$M_2$};
+    \filldraw[fill=white,draw=lunarOrbit,thick] (M1) circle(.106)
+        node[above right=3pt,skyInk] {$M'_1$};
+\end{tikzpicture}

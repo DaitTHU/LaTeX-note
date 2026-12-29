@@ -1,0 +1,407 @@
+% !TeX root = tikz.tex
+\begin{tikzpicture}
+  \label{meas-horizon}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (37:1.93);
+  \coordinate (N) at ($(P)+(0,2.25)$);
+  \coordinate (H) at ($(P)+(127:2.55)$);
+  \coordinate (E) at (2.76,0);
+  \path[earth disk] (O) circle (1.93);
+  \astAngle{E--O--P}{8mm}{\varphi}
+  \astAngle{N--P--H}{8mm}{\varphi}
+  \draw[guide,equatorInk] (-2.17,0) -- (E) node[pos=.235,sloped,below=1pt] {赤道};
+  \draw[guide] (0,-2.1) -- (0,2.44) node[above left] {北极};
+  \draw[skyInk,->] (O) -- (37:3.55) node[right] {天顶};
+  \draw[horizonInk,thick] (H) node[left] {北} -- ($(P)+(-53:1.82)$)
+    node[pos=.85,sloped,above=1pt] {地平线};
+  \draw[sightInk,motion] (P) -- (N) node[above] {北天极};
+  \astRightAngle{H--P--O}
+  \fill (O) circle (1.5pt) node[below left] {$O$};
+  \fill (P) circle (1.5pt) node[right=6pt] {$P$};
+  \begin{scope}[shift={(7.9,-.72)}]
+    \coordinate (V) at (0,0);
+    \coordinate (Z) at (0,3.95);
+    \coordinate (T) at (0,2.47);
+    \coordinate (F) at (1.9,0);
+    \coordinate (S) at (-2.5,3.25);
+    \fill[ground] (-2.6,0) rectangle (2.57,-.21);
+    \astAngle{Z--V--S}{9mm}{z}
+    \draw[surface] (-2.6,0) node[left] {南} -- (2.57,0) node[right] {北};
+    \draw[guide] (V) -- (Z) node[above] {天顶};
+    \draw[sunlight,->] (S) -- (V) node[pos=.23,sloped,above=1pt,text=lightInk!88!black] {日光};
+    \draw[sunlight] (-1.14,3.952) -- (T) -- (F);
+    \draw[shadow] (V) -- (F);
+    \draw[gnomon] (T) -- (V);
+    \node at (.29,1.34) {$H$};
+    \fill (V) circle (1.5pt) node[below left=4pt] {$P$};
+    \draw[castShadow,<->] (0,-.47) -- node[below] {$\ell$} (1.9,-.47);
+    \draw[guide] (F) -- (1.9,-.62);
+    \astRightAngle{F--V--T}
+  \end{scope}
+  \astPanel{.66,-2.62}{a}
+  \astPanel{7.9,-2.62}{b}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{meas-stations}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (90:3.2);
+  \coordinate (B) at (60:3.2);
+  \coordinate (C) at (30:3.2);
+  \fill[ground] (O) -- (112:3.2) arc (112:11:3.2) -- cycle;
+  \astAngle{B--O--A}{7.5mm}{\alpha}
+  \draw[surface] (112:3.2) arc (112:11:3.2);
+  \draw[skyTeal,very thick] (A) arc (90:30:3.2);
+  \draw[skyInk] (A) -- (O) -- (C) (O) -- (B);
+  \foreach \Pnt/\angl in {A/90,B/60,C/30}{
+    \coordinate (Sun\Pnt) at (\Pnt |- 0,5.05);
+    \coordinate (Rod\Pnt) at (\angl:4.95);
+  }
+  \astAngle{RodB--B--SunB}{7.5mm}{\alpha}
+  \astAngle[angle color=angleAlt]{RodC--C--SunC}{7.5mm}{2\alpha}
+  \foreach \Pnt/\angl in {A/90,B/60,C/30}{
+    \draw[sunlight,->] (Sun\Pnt) -- (Sun\Pnt |- 0,4.65);
+    \draw[sunlight] (Sun\Pnt |- 0,4.65) -- (\Pnt);
+    \draw[gnomon] (\Pnt) -- (\angl:4.48);
+    \fill[skyInk] (\Pnt) circle (1.5pt);
+  }
+  \node[below left=1pt] at (A) {$A$};
+  \node[left=4pt,yshift=-4pt] at (B) {$B$};
+  \node[below=5pt] at (C) {$C$};
+  \fill (O) circle (1.5pt) node[below left] {$O$};
+  \node[skyTeal] at (75:2.93) {$s$};
+  \node[skyTeal] at (45:2.93) {$s$};
+  \node[left] at (0,1.83) {$R_\earth$};
+  \begin{scope}[shift={(6.16,.65)}]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (2.1,0);
+    \coordinate (C) at (4.2,0);
+    \coordinate (Q) at (0,{2.1/tan(30)});
+    \fill[ground] (-.56,0) rectangle (4.95,-.23);
+    \draw[surface] (-.56,0) -- (4.95,0);
+    \foreach \Pnt in {A,B,C}
+      \coordinate (Rod\Pnt) at ($(\Pnt)+(0,1.28)$);
+    \astAngle{RodB--B--Q}{7.5mm}{\alpha}
+    \astAngle[angle color=angleAlt]{RodC--C--Q}{7.5mm}{u_C}
+    \foreach \Pnt in {A,B,C}{
+      \draw[sunlight,->] (Q) -- ($(Q)!.53!(\Pnt)$);
+      \draw[sunlight] ($(Q)!.53!(\Pnt)$) -- (\Pnt);
+      \draw[gnomon] (\Pnt) -- (Rod\Pnt);
+      \fill (\Pnt) circle (1.5pt) node[below=5pt] {$\Pnt$};
+    }
+    \fill[sunFace!20] (Q) circle (.25);
+    \path[sun mark] (Q) circle (.11) node[right=6pt,text=skyInk] {点光源};
+    \draw[<->,skyGrey] (-.42,0) -- node[left] {$H_0$} (-.42,{2.1/tan(30)});
+    \draw[skyTeal,<->,thick] (0,-.84) -- node[below] {$s$} (2.1,-.84);
+    \draw[skyTeal,<->,thick] (2.1,-.84) -- node[below] {$s$} (4.2,-.84);
+  \end{scope}
+  \astPanelTitle{1.53,-1.1}{a}{球面与平行光}
+  \astPanelTitle{8.26,-1.1}{b}{平面与近处光源}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{meas-parallax}
+  \coordinate (O) at (0,0);
+  \coordinate (M) at (7.15,0);
+  \def\earthR{1.62}
+  \coordinate (A) at (-27:\earthR);
+  \coordinate (B) at (67:\earthR);
+  \coordinate (F) at (-2.04,0 |- B);
+  \coordinate (G) at (-2.04,0 |- A);
+  % 取月心位于地影轴上的情形。平行光下，本影边界平行于 OM。
+  \path[umbra fill] (0,-\earthR) rectangle (7.92,\earthR);
+  \foreach \y in {-\earthR,\earthR}{
+    \draw[sunlight,semithick,->] (-2.79,\y) -- (-.76,\y);
+    \draw[sunlight,semithick] (-.76,\y) -- (0,\y);
+    \draw[castShadow!65,thin] (0,\y) -- (7.92,\y);
+  }
+  \node[lightInk!88!black,above] at (-1.61,\earthR) {太阳光};
+  \node[castShadow] at (4.34,-1.04) {地球本影};
+  \fill[earthFace] (O) circle (\earthR);
+  \fill[earthNight,fill opacity=.22] (0,-\earthR) arc (-90:90:\earthR) -- cycle;
+  \draw[surface] (O) circle (\earthR);
+  \draw[guide] (B) -- (F) (A) -- (G);
+  \draw[skyTeal,line width=1.35pt] (A) -- node[left=2pt] {$\bm B$} (B);
+  \astSmallAngle{B--M--A}{13mm}{5.33,1.15}{above}{\psi}
+  \fill[moonCopper] (M) circle (.35);
+  \fill[moonNight] (M) ++(0,-.35) arc (-90:90:.35) -- cycle;
+  \draw[moon outline] (M) circle (.35);
+  \draw[skyInk,thin] (O) -- (M);
+  \draw[skyTeal,thick,<->] (G) -- (F);
+  \astRightAngle{A--G--F}
+  \node[skyTeal,left] at (-2.04,.4) {$B_\perp$};
+  \draw[skyBlue,thick,preaction={draw=white,line width=1.35pt}] (A) -- (M);
+  \draw[skyViolet,thick,preaction={draw=white,line width=1.35pt}] (B) -- (M);
+  \fill[skyBlue] (A) circle (1.8pt) node[below right] {$A$};
+  \fill[skyViolet] (B) circle (1.8pt) node[above=4.5pt] {$B$};
+  \fill (O) circle (1.5pt) node[below left] {$O$};
+  \fill[white] (M) circle (1.5pt) node[above=11pt,text=skyInk] {$M$};
+  \draw[guide] (O) -- (0,-1.99) (M) -- (7.15,-1.99);
+  \draw[skyInk,<->] (0,-1.86) -- node[below] {$d_\moon$} (7.15,-1.86);
+  \begin{scope}[shift={(10.14,0)}]
+    \fill[sky field] (-1.85,-2.1) rectangle (1.85,2.1);
+    \foreach \x/\y/\rad in {-1.44/1.28/.027,-1.27/-.83/.034,-.1/-1.84/.026,.07/.12/.033,
+      -.88/.09/.022,-1.15/1.78/.025,-.31/1.64/.023,.73/1.57/.033,
+      1.55/.54/.032,.94/-.52/.026,.47/-1.67/.045,-1.6/-.12/.042,
+      -.98/-.31/.026,.29/.4/.015,1.53/-1.58/.023,1.4/1.66/.029,
+      .35/1.23/.027,-1.58/-1.83/.023,1.67/-.24/.022}{
+      \fill[white!88!skyInk] (\x,\y) circle (\rad);
+    }
+    % 月面直径取 1，间距用例题中按背景星配准后的读数。
+    \pgfmathsetmacro{\offsetY}{\astMoonOffset/2}
+    \foreach \y in {\offsetY,-\offsetY}{
+      \begin{scope}[shift={(-.5,\y)}]
+        \begin{scope}[scale=.5]
+          \astEclipsedFace{0,0}
+        \end{scope}
+        \draw[white,thick] (-.08,0) -- (.08,0) (0,-.08) -- (0,.08);
+      \end{scope}
+    }
+    \draw[white!80,densely dotted] (0,\offsetY) -- (1.32,\offsetY) (0,-\offsetY) -- (1.32,-\offsetY);
+    \draw[skyAngle,<->] (1.25,-\offsetY) -- node[right] {$\psi$} (1.25,\offsetY);
+    \node[skyMotion] at (.52,1.15) {$A$ 站};
+    \node[skyViolet!40!white] at (.52,-1.15) {$B$ 站};
+    \draw[white,->] (-1.53,.49) -- (-1.53,1.03) node[above] {北};
+    \draw[white,<->] (-1,-1.56) -- node[below] {$\Theta_\moon$} (0,-1.56);
+  \end{scope}
+  \astPanel{2.38,-2.68}{a}
+  \astPanel{10.14,-2.68}{b}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{meas-shadow}
+  % 正对地影截面，以月球半径为单位，沿弦和弦的中垂线取坐标。
+  \pgfmathsetmacro{\chordY}{(1 + \astPartialOffset^2 - \astUmbraR^2)/(2*\astPartialOffset)}
+  \pgfmathsetmacro{\halfChord}{sqrt(1 - (\chordY)^2)}
+  \begin{scope}[scale=.70,font=\normalsize]
+    \astEclipseView
+    \def\sunRadius{2.92}
+    \def\earthRadius{2.06}
+    \def\earthX{5.52}
+    \def\cutX{9.78}
+    \def\q{-1}
+    \astConeAngles{\earthX}{\earthRadius}
+    \pgfmathsetmacro{\apexX}{\sunRadius/\kproj}
+    \pgfmathsetmacro{\cutR}{(\sunRadius - \cutX*\kproj)/\ccone}
+    \astConeSection
+    \coordinate (S) at (0,0);
+    \coordinate (O) at (\earthX,0);
+    \coordinate (T) at (\apexX,0);
+    \coordinate (D) at (\cutX,0);
+    \coordinate (P) at ({\sunRadius*\kproj},{\sunRadius*\cproj});
+    \coordinate (Q) at ($(O)+({\earthRadius*\kproj},{\earthRadius*\cproj})$);
+    \coordinate (Qm) at ($(O)+({\earthRadius*\kproj},{-\earthRadius*\cproj})$);
+
+    % 从地球到月球处画出本影，截面以远的锥体减淡，保留两条母线至锥顶。
+    \fill[nightSky,opacity=.12] (Q) -- (T) -- (Qm) -- cycle;
+    \fill[nightSky,opacity=.23] (Q) -- (\endX,\endY)
+      arc[start angle=\thetaCut,end angle=-\thetaCut,x radius=\cutRx,y radius=\cutR]
+      -- (Qm) -- cycle;
+    \draw[sunlight] (P) -- (T) -- ({\sunRadius*\kproj},{-\sunRadius*\cproj});
+    \astEclipseSun
+    \astEclipseEarth
+    \draw[skyInk!55,thin] (S) -- (T);
+    \draw (S) -- node[left] {$R_\sun$} (P) (O) -- node[left] {$R_\earth$} (Q);
+    \astRightAngle{S--P--T}
+    \astRightAngle{O--Q--T}
+    \fill (S) circle (1.5pt) node[below right] {$S$};
+    \fill (O) circle (1.5pt) node[below right] {$O$};
+    \fill (T) circle (1.5pt) node[above right] {$T$};
+
+    % 在经过切线和影轴的平面内作半顶角的圆弧，再与影锥一起投影。
+    \pgfmathsetmacro{\betaAngle}{asin(\pcone)}
+    \pgfmathsetmacro{\arcR}{2.4/\viewCos}
+    \begin{scope}[shift={(T)},cm={-\viewCos,0,\kproj*\viewSin^2/\ccone,\cproj/\ccone,(0,0)}]
+      \fill[angleMain,opacity=.17] (0,0) -- (0:\arcR) arc (0:\betaAngle:\arcR) -- cycle;
+      \draw[angleMain,semithick] (0:\arcR) arc (0:\betaAngle:\arcR);
+      \coordinate (angleMid) at ({\betaAngle/2}:\arcR);
+    \end{scope}
+    \draw[angleMain,thin] (angleMid) -- ++(-.32,.68) node[above] {$\beta$};
+
+    % 截面的竖直半径在正投影下不变。
+    \fill[castShadow,opacity=.25] (D) ellipse[x radius=\cutRx,y radius=\cutR];
+    \draw[skyInk,semithick,densely dashed] (\endX,\endY)
+      arc[start angle=\thetaCut,end angle={360 - \thetaCut},x radius=\cutRx,y radius=\cutR];
+    \draw[castShadow,thick] (\endX,\endY)
+      arc[start angle=\thetaCut,end angle=-\thetaCut,x radius=\cutRx,y radius=\cutR];
+    \draw[skyTeal!48!black,very thick] (D) -- ++(0,\cutR)
+      node[midway,right,inner sep=1.4pt] {$R_\umbra$};
+    \fill[white] (D) circle (1.45pt);
+    \path[orbit name={skyInk}{|\small|本影},decoration={raise=3pt}]
+      (D) ++(186:\cutRx\space and \cutR) arc (186:114:\cutRx\space and \cutR);
+
+    % 沿影轴看，初亏和复圆时月缘与本影外切。只对月心轨迹施加截面的缩短。
+    \pgfmathsetmacro{\moonR}{\cutR/\astUmbraR}
+    \pgfmathsetmacro{\contactX}{sqrt((\astUmbraR + 1)^2 - \astPartialOffset^2)}
+    \begin{scope}[shift={(D)},xscale=\viewSin,scale=\moonR,rotate=\astEclipseTilt]
+      \coordinate (First) at (\contactX,-\astPartialOffset);
+      \coordinate (Moon) at (0,-\astPartialOffset);
+      \coordinate (Last) at (-\contactX,-\astPartialOffset);
+      \coordinate (PathIn) at ({\contactX + 2.65},-\astPartialOffset);
+      \coordinate (PathOut) at ({-\contactX - 3},-\astPartialOffset);
+    \end{scope}
+    % 球的正投影保持半径。三个时刻共用斜视图中的昼夜界线。
+    \foreach \pos/\atMax in {First/0,Moon/1,Last/0}{
+      \begin{scope}[shift={(\pos)},scale=\moonR]
+        \begin{scope}
+          \clip (0,0) circle (1);
+          \shade[inner color=white,outer color=moonFace!60!moonRim] (-.26,.18) circle (1.35);
+          \ifnum\atMax=1
+            % 在月球尺度内忽略本影半径的变化。沿影轴看，影弧上的点 (u,v)
+            % 在向阳半球上的深度为 w。斜看时只保留可见的弧段，其余沿左轮廓封口。
+            \pgfmathsetmacro{\us}{-\astPartialOffset*sin(\astEclipseTilt)}
+            \pgfmathsetmacro{\vs}{\astPartialOffset*cos(\astEclipseTilt)}
+            \pgfmathsetmacro{\uMid}{-\chordY*sin(\astEclipseTilt)}
+            \pgfmathsetmacro{\duChord}{\halfChord*cos(\astEclipseTilt)}
+            \tikzset{declare function={
+              arcV(\u)=\vs - sqrt(\astUmbraR^2 - (\u - \us)^2);
+              arcW(\u,\v)=sqrt(max(0,1 - (\u)^2 - (\v)^2));
+              arcX(\u,\v,\w)=ifthenelse(\u*\viewCos + \w*\viewSin < 0,
+                -sqrt(1 - (\v)^2),\u*\viewSin - \w*\viewCos);
+            }}
+            \clip (-1.1,0) -- plot[domain={\uMid - \duChord}:{\uMid + \duChord},samples=61,variable=\u]
+              ({arcX(\u,arcV(\u),arcW(\u,arcV(\u)))},{arcV(\u)})
+              -- (1.1,0) -- (1.1,1.1) -- (-1.1,1.1) -- cycle;
+            \shade[eclipsed moon] (-.47,.16) circle (1.58);
+          \fi
+        \end{scope}
+        \astEclipseMoonNight{1}
+      \end{scope}
+    }
+    \draw[lunarOrbit,semithick,dash pattern=on 2.3pt off 1.6pt]
+      (First) circle (\moonR) (Last) circle (\moonR);
+    \draw[moon outline,preaction={draw=white,line width=1.5pt}] (Moon) circle (\moonR);
+    \coordinate (Exit) at ($(Last)!\moonR cm!(PathOut)$);
+    \draw[lunarOrbit,thin] (PathIn) -- (Exit);
+    \draw[lunarOrbit,motion] (Exit) -- (PathOut);
+    \draw[skyLunar,thin] ($(Moon)!\moonR cm!(First)$) -- ($(Moon)!\moonR cm!(Last)$);
+    \fill[lunarOrbit,draw=white,thin] (Moon) circle (1.6pt);
+    \begin{scope}[font=\small,every node/.style={inner sep=1pt,below}]
+      \node at ($(First)+(.22,-.64)$) {初亏};
+      \node at ($(Moon)+(0,-.64)$) {食甚};
+      \node at ($(Last)+(-.22,-.85)$) {复圆};
+    \end{scope}
+
+    \draw[guide] (0,-\sunRadius) -- (0,-3.66) (\earthX,-\earthRadius) -- (\earthX,-3.66)
+      (T) -- (\apexX,-3.66);
+    \draw[<->] (0,-3.48) -- node[below] {$d_\sun$} (\earthX,-3.48);
+    \draw[<->] (\earthX,-3.48) -- node[below] {$L$} (\apexX,-3.48);
+    \draw[guide] (\earthX,\earthRadius) -- (\earthX,3.24) ($(D)+(0,\cutR)$) -- (\cutX,3.24);
+    \draw[<->] (\earthX,3.06) -- node[above] {$d_\moon$} (\cutX,3.06);
+  \end{scope}
+  \begin{scope}[shift={(15.60,-1.10)},scale=1.70,font=\normalsize]
+    % 月面和影缘与山谷中所见的月偏食同向、同比例。局部 y 轴由月心指向影心。
+    \coordinate (V) at ({90 + \astEclipseTilt}:\astPartialOffset);
+    \astEclipsedFace{V}
+    \draw[moon outline] (0,0) circle (1);
+    \begin{scope}[rotate=\astEclipseTilt]
+      \coordinate (C) at (0,\chordY);
+      \coordinate (ArcMid) at (0,{\astPartialOffset - \astUmbraR});
+      \coordinate (L) at (-\halfChord,\chordY);
+      \coordinate (R) at (\halfChord,\chordY);
+    \end{scope}
+    \begin{scope}
+      \clip (0,0) circle (1);
+      \draw[castShadow,semithick] (V) circle (\astUmbraR);
+    \end{scope}
+    \draw[skyInk,thin,preaction={draw=white,line width=1.05pt}] (C) -- (V) -- (R);
+    \path (V) -- (R) node[pos=.37,sloped,above] {$r$};
+    \path (V) -- (C) node[pos=.34,sloped,above] {$r - b$};
+    \pic[draw=white,thin,angle radius=1.9mm] {right angle=V--C--R};
+    \draw[skyTeal,thin,preaction={draw=white,line width=1.1pt}] (L) -- (C);
+    \draw[skyTeal,very thick,preaction={draw=white,line width=2pt}] (C) -- (R)
+      node[pos=.5,sloped,above,white] {$a$};
+    \draw[skyRed!85!black,line width=1.35pt,preaction={draw=white,line width=2.3pt}] (C) -- (ArcMid);
+    \draw[skyRed!85!black,thin] ($(C)!.5!(ArcMid)$) -- (.48,-.52) node[below right=-2pt] {$b$};
+    \fill[castShadow] (V) circle (1.15pt) node[left] {影心};
+    \fill[skyTeal,draw=white,thin] (L) circle (1.35pt) (R) circle (1.35pt);
+  \end{scope}
+  \astPanel{5.54,-3.46}{a}
+  \astPanel{15.60,-3.46}{b}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{meas-half}
+  \coordinate (O) at (0,0);
+  \coordinate (M) at (0,2.64);
+  \coordinate (S) at (6.54,2.64);
+  \astAngle{S--O--M}{7.3mm}{\varepsilon}
+  \astAngle[angle color=angleAlt]{M--S--O}{11mm}{\delta}
+  \path[earth disk] (O) circle (.35);
+  \halfmoon{M}{.35}
+  \path[sun disk] (S) circle (.57);
+  \draw[sight] (M)--(O)--(S);
+  \draw[sunlight] (S)--(M);
+  \draw[sunlight,->] (4.64,2.64)--(1.42,2.64) node[midway,sloped,above,lightInk] {日光};
+  \astRightAngle[4.4mm]{O--M--S}
+  \path (O)--(M) node[midway,left=2pt] {$d_\moon$};
+  \path (O)--(S) node[midway,sloped,below=2pt] {$d_\sun$};
+  \foreach \p in {O,M,S} \fill (\p) circle (1.4pt);
+  \node[below=10pt] at (O) {地心 $O$};
+  \node[left=10pt] at (M) {月心 $M$};
+  \node[above=17pt] at (S) {日心 $S$};
+  \begin{scope}[shift={(8.57,-.08)},x=.248cm,y=.0055cm]
+    \foreach \v in {200,400,600}{
+      \draw[skyGrey!26,thin] (0,\v) -- (17,\v);
+      \node[left] at (0,\v) {$\v$};
+    }
+    \draw[->] (0,0) -- (0,705) node[above] {$d_\sun/d_\moon$};
+    \draw[->] (0,0) -- (18,0);
+    \foreach \k in {5,10,15}{
+      \draw (\k,0) -- ++(0,-.07cm) node[below] {$\k$};
+    }
+    \node[below,angleAlt] at (17.7,-12) {$\delta/\unit{\arcminute}$};
+    \draw[curve,very thick] plot[smooth,domain=5.1:17,samples=65]
+        (\x,{3437.74677/\x});
+    \draw[guide] (9,0) -- (9,382) -- (0,382)
+      (10,0) -- (10,344) -- (0,344);
+    \fill[skyRed] (9,382) circle (1.8pt);
+    \fill[skyRed] (10,344) circle (1.8pt);
+    \draw[skyRed] (9,382) -- (11.8,525) node[right] {$382$};
+    \draw[skyRed] (10,344) -- (7,211) node[below left] {$344$};
+  \end{scope}
+  \astPanel{2.93,-1.18}{a}
+  \astPanel{10.65,-1.18}{b}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{meas-station}
+  \tikzset{centre sight/.style={skyBlue,densely dashed,thick},
+           station sight/.style={skyTeal,line width=.9pt}}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (1.7,0);
+  \coordinate (X) at (3.77,3.19);
+  \coordinate (Z) at (4.51,0);
+  \path[earth disk] (O) circle (1.7);
+  \astAngle{Z--P--X}{8mm}{z_X}
+  \astAngle[angle color=angleAlt]{O--X--P}{16mm}{p_X}
+  \draw[skyInk,->] (O)--(Z) node[below] {天顶};
+  \path (O)--(P) node[midway,below] {$R_\earth$};
+  \draw[centre sight] (O)--(X);
+  \draw[station sight] (P)--(X);
+  \fill[skyBlue] (O) circle(1.7pt) node[below left] {$O$};
+  \fill[skyTeal] (P) circle(1.7pt) node[below right] {$P$};
+  \fill (X) circle(1.6pt) node[above] {$X$};
+  \begin{scope}[shift={(7.48,0)}]
+    \coordinate (O) at (-1.1,-.58);
+    \coordinate (P) at (0,0);
+    \coordinate (M) at (0,3.05);
+    \coordinate (S) at (4.13,3.05);
+    \path[earth disk] (O) circle ({sqrt(1.1^2 + .58^2)});
+    \path[sun disk] (S) circle (.43);
+    \halfmoon{M}{.31}
+    \astAngle{S--P--M}{8.6mm}{\varepsilon_P}
+    \draw[skyInk] (O)--(P);
+    \draw[sunlight] (S)--(M);
+    \draw[centre sight] (M)--(O)--(S);
+    \draw[station sight] (M)--(P)--(S);
+    \astRightAngle[4mm]{P--M--S}
+    \fill[skyBlue] (O) circle(1.7pt) node[below left] {$O$};
+    \fill[skyTeal] (P) circle(1.7pt) node[below right=2pt] {$P$};
+    \foreach \p in {M,S} \fill (\p) circle (1.4pt);
+    \node[above=9pt] at (M) {$M$};
+    \node[right=12pt] at (S) {$S$};
+  \end{scope}
+  \astPanel{1.4,-2.34}{a}
+  \astPanel{8.8,-2.34}{b}
+\end{tikzpicture}

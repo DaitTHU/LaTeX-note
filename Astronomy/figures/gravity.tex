@@ -1,0 +1,236 @@
+% !TeX root = tikz.tex
+\begin{tikzpicture}
+  \label{grav-fall}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (0,4);
+  \coordinate (B) at (41:4);
+  \coordinate (P) at (3.4208,4);
+  \coordinate (H) at (B|-A);
+  \astAngle{B--O--A}{9.6mm}{\theta}
+  \fill[forceInk!12] (A) arc(90:41:4)--(H)--cycle;
+  \draw[skyGrey] (A)--(O)--(B) node[pos=.58,below right] {$d_\moon$};
+  \draw[guide] (O)--(-.93,4) (A)--(-1.22,4);
+  \draw[moon path] (107:4) arc(107:27:4);
+  \draw[lunarOrbit,motion] (79:4) arc(79:56:4);
+  \draw[velocityInk,motion] (A)--(P) node[above,midway] {无引力};
+  \draw[forceInk,motion] (H)--(B) node[right,midway] {$y$};
+  \astRightAngle{A--H--B}
+  \path[earth disk] (O) circle(.28);
+  \node[left] at (-.3,0) {地心 $O$};
+  \foreach \p/\pos in {A/above left,B/left}
+    \path[moon disk] (\p) circle(2.9pt) node[\pos] {$\p$};
+  \foreach \p/\pos in {P/above right,H/above}
+    \fill (\p) circle(1.8pt) node[\pos] {$\p$};
+  \begin{scope}[shift={(5.05,0)}]
+    \draw[skyGrey!30] (-.53,-.2)--(-.53,4.28);
+    \foreach \yy/\h/\dt/\acc/\s/\tone in {2.88/地面/1/g/4.90/earthOrbit,.46/月球/60/{g/60^2}/4.88/lunarOrbit}
+    {
+      \begin{scope}[yshift=\yy cm]
+        \node[panel,anchor=west] at (0,1.19) {\h};
+        \node[anchor=west] at (1.12,1.19) {$\D t = \qty{\dt}{s}$};
+        \node[forceInk,anchor=east] at (6.85,1.19) {$a \simeq \acc$};
+        \draw[guide] (.23,.64)--(5.68,.64);
+        \pgfmathsetmacro{\fall}{1.15*\s/4.90}
+        \foreach \j in {0,1,...,6}
+        {
+          \fill[\tone!65] ({.23+.84*\j},{.64-\fall*(\j/6)^2}) circle(1.65pt);
+        }
+        \draw[thick,\tone,domain=0:6,variable=\t,samples=30]
+          plot ({.23+.84*\t},{.64-\fall*(\t/6)^2});
+        \draw[forceInk,<->] (5.54,.64)--(5.54,{.64-\fall}) node[midway,right] {$\qty{\s}{m}$};
+      \end{scope}
+    }
+  \end{scope}
+  \astPanelTitle{1.1,-.84}{a}{月球偏离切线}
+  \astPanelTitle{8.40,-.84}{b}{地面与月球的下落距离}
+\end{tikzpicture}
+
+\input{halley.tex}
+
+% 正投影。基矢依次沿升交点、黄道面内垂直于交线的方向和黄北极。
+\begin{tikzpicture}
+  \label{grav-elements}
+  \def\az{-49}
+  \def\alt{35}
+  \def\inc{43}
+  \def\nodeLon{56}
+  \def\peri{53}
+  \def\argQ{75}
+  \def\ex{.21}
+  \def\semiLatus{4.75}
+  \def\diskR{6.15}
+  \tikzset{declare function={
+    exx(\t,\a) = cos(\az)*cos(\t) - sin(\az)*sin(\t)*cos(\a);
+    eyy(\t,\a) = sin(\alt)*(sin(\az)*cos(\t) + cos(\az)*sin(\t)*cos(\a))
+                   + cos(\alt)*sin(\t)*sin(\a);
+    dist(\t) = \semiLatus/(1+\ex*cos(\t-\peri));
+    ox(\t) = dist(\t)*exx(\t,\inc);
+    oy(\t) = dist(\t)*eyy(\t,\inc);
+  },orbital sheet/.style={fill=orbitInk,fill opacity=.21},
+    axis/.style={skyInk,semithick,-{Stealth[length=1.95mm]}}}
+  \coordinate (O) at (0,0);
+  \coordinate (N) at ({ox(0)},{oy(0)});
+  \coordinate (D) at ({ox(180)},{oy(180)});
+  \coordinate (P) at ({ox(\peri)},{oy(\peri)});
+  \coordinate (Q) at ({ox(\argQ)},{oy(\argQ)});
+  \coordinate (F) at ($(O)!{dist(\argQ)*cos(\argQ)/dist(0)}!(N)$);
+  \coordinate (H) at ($(Q)-(0,{dist(\argQ)*sin(\argQ)*sin(\inc)*cos(\alt)})$);
+  % 同一条投影曲线同时用作填色边界和遮挡区。先画细虚线，再在遮挡区外描实线。
+  \def\lowerOrbit{plot[domain=180:360,samples=101,variable=\t] ({ox(\t)},{oy(\t)})}
+  \def\upperOrbit{plot[domain=0:180,samples=101,variable=\t] ({ox(\t)},{oy(\t)})}
+  \def\eclipticRim{(O) ellipse[x radius=\diskR,y radius={\diskR*sin(\alt)}]}
+  \fill[orbital sheet] \lowerOrbit -- cycle;
+  \draw[orbitInk,thick,densely dashed] \lowerOrbit;
+  \begin{scope}[even odd rule]
+    \clip[overlay] (-8,-6) rectangle (8,6) \eclipticRim;
+    \draw[orbitInk,line width=1.05pt] \lowerOrbit;
+  \end{scope}
+  \fill[ecliptic plane] \eclipticRim;
+  \draw[eclipticInk,thick,densely dashed] \eclipticRim;
+  \begin{scope}[even odd rule]
+    \clip[overlay] (-8,-6) rectangle (8,6) \upperOrbit -- cycle;
+    \draw[eclipticInk,line width=1pt] \eclipticRim;
+  \end{scope}
+  \path[orbit name={eclipticInk}{黄道面},decoration={raise=4pt}]
+        (163:\diskR\space and {\diskR*sin(\alt)}) arc (163:139:{\diskR} and {\diskR*sin(\alt)});
+  \draw[skyGrey,thin] (D) -- (O);
+  \foreach \k/\a/\name/\pos in {6.85/-\nodeLon/{x\ \text{（春分点方向）}}/below,6.85/{90-\nodeLon}/y/right}{
+    \draw[axis] (O)--({\k*exx(\a,0)},{\k*eyy(\a,0)}) node[\pos] {$\name$};
+  }
+  \draw[skyBlue,line width=1pt] (F)--(H);
+  \draw[angleGold,ast turn,thick] plot[domain=-\nodeLon:0,samples=32,variable=\t]
+    ({2.75*exx(\t,0)},{2.75*eyy(\t,0)});
+  \node[angleGold] at ({3.47*exx(-\nodeLon/2,0)},{3.47*eyy(-\nodeLon/2,0)}) {$\Omega$};
+  \fill[near plane=orbitInk] \upperOrbit -- cycle;
+  \draw[orbitInk,line width=1.05pt] \upperOrbit;
+  \draw[orbitInk,motion] plot[domain=100:118,samples=14,variable=\t] ({ox(\t)},{oy(\t)});
+  \path[orbit name={orbitInk}{行星轨道},decoration={raise=4pt}]
+      plot[domain=166:142,samples=25,variable=\t] ({ox(\t)},{oy(\t)});
+  \draw[axis] (O) -- (0,4.58) node[left] {$z$};
+  \draw[skyInk,semithick] (O)--(N);
+  \draw[orbitInk,very thick] (O)--(F);
+  \draw[skyInk,motion] (O)--(Q) node[pos=.49,sloped,above=1pt] {$r$};
+  \draw[skyTeal,line width=1pt] (F)--(Q);
+  \draw[skyRed,line width=1pt] (H)--(Q) node[pos=.20,right,inner sep=1.65pt] {$Z$};
+  \draw[skyInk,semithick] (O)--(P);
+  \foreach \start/\stop/\name/\tone in {0/\peri/\omega/orbitInk,\peri/\argQ/f/angleAlt}{
+    \draw[\tone,ast turn,thick] plot[domain=\start:\stop,samples=28,variable=\t]
+      ({2.56*exx(\t,\inc)},{2.56*eyy(\t,\inc)});
+    \node[\tone] at ({3.1*exx((\start+\stop)/2,\inc)},{3.1*eyy((\start+\stop)/2,\inc)}) {$\name$};
+  }
+  \begin{scope}[shift={(F)}]
+    \fill[angleMain,fill opacity=.15] (0,0) -- plot[domain=0:\inc,samples=20,variable=\a]
+      ({0.88*exx(90,\a)},{0.88*eyy(90,\a)}) -- cycle;
+    \draw[angleMain,thick] plot[domain=0:\inc,samples=20,variable=\a]
+      ({0.88*exx(90,\a)},{0.88*eyy(90,\a)});
+    \node[angleMain] at ({1.20*exx(90,\inc/2)},{1.20*eyy(90,\inc/2)}) {$i$};
+  \end{scope}
+  % 两个方角也按各自所在的平面投影。
+  \draw[rightAngleInk] ($(F)+({-.29*exx(0,0)},{-.29*eyy(0,0)})$) -- ++({.29*exx(90,0)},{.29*eyy(90,0)}) -- ($(F)+({.29*exx(90,0)},{.29*eyy(90,0)})$);
+  \draw[rightAngleInk] ($(H)!.21cm!(F)$) -- ++(0,.20) -- ($(H)+(0,.20)$);
+  \path[sun disk] (O) circle (.148) node[left=4pt,skyInk] {$O$};
+  \fill[skyInk] (F) circle (1.55pt) node[below left] {$F$};
+  \fill[skyBlue] (H) circle (1.65pt) node[below right] {$H$};
+  \fill[nodeInk] (N) circle (2pt) node[below right] {升交点 $N$};
+  \fill[nodeInk] (D) circle (1.7pt) node[right=12pt,yshift=4pt] {降交点};
+  \fill[skyInk] (P) circle (1.65pt) node[right=1pt] {近日点 $P$};
+  \shade[inner color=white!56!orbitInk,outer color=orbitInk,draw=skyInk] (Q) circle (.102);
+  \node[above right=9pt,yshift=5pt,xshift=-3pt] at (Q) {行星 $Q$};
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{grav-tides}
+  \foreach \xx/\id/\ttl in {0/a/太阳引力场,7.25/b/相对于地心的潮汐场}
+  {
+    \begin{scope}[xshift=\xx cm]
+      \astPanelTitle{0,-2.38}{\id}{\ttl}
+      \draw[skyGrey!60,dashed] (-2.65,0)--(2.73,0);
+      \path[earth disk] (0,0) circle(1.47);
+      \draw[skyGrey!60,dashed] (0,1.86)--(0,-1.86);
+      \node[sunRim!87!black] at (2.46,1.32) {向日};
+      \draw[motion,sunRim] (2.02,1.05)--(2.92,1.05);
+      \foreach \a in {0,30,...,330}
+      {
+        \coordinate (K) at (\a:1.47);
+        \ifdim\xx pt=0pt
+          \pgfmathsetmacro{\dx}{6-1.47*cos(\a)}
+          \pgfmathsetmacro{\dy}{-1.47*sin(\a)}
+          \pgfmathsetmacro{\ratio}{25/(sqrt(\dx*\dx+\dy*\dy))^3}
+          \draw[motion,forceInk] (K)--++({\ratio*\dx},{\ratio*\dy});
+        \else
+          \draw[motion,forceInk] (K)--++({.92*cos(\a)},{-.46*sin(\a)});
+        \fi
+        \fill[skyInk] (K) circle(1.15pt);
+      }
+      \path[earth mark] (0,0) circle(1.8pt) node[below left] {$O$};
+      \ifdim\xx pt=0pt
+        \draw[motion,earthRim] (0,0)--(.69444,0);
+      \else
+        \node[forceInk,font=\footnotesize] at (0,1.95) {压缩};
+        \node[forceInk,font=\footnotesize] at (-2.08,.29) {伸长};
+      \fi
+    \end{scope}
+  }
+  \draw[skyGrey!30] (3.53,-1.72)--(3.53,2.05);
+\end{tikzpicture}
+
+% 全图长宽等比例。近景取两幅全图中同一矩形，横纵各放大十倍。
+\begin{tikzpicture}
+  \label{grav-lagrange}
+  \input{../generated/gravity.tex}
+  \definecolor{forbidden}{RGB}{236,232,244}
+  \definecolor{limitInk}{RGB}{93,65,136}
+  \tikzset{
+    region/.style={fill=forbidden,even odd rule,draw=limitInk,semithick},
+    equilibrium/.style={fill=skyRed,draw=white,line width=.45pt}}
+  \foreach \move/\id/\value/\state/\offset in {
+      0/a/\astJacobiClosed/分离/0,
+      7.1/b/\astJacobiOpen/相通/-6.5}{
+    \begin{scope}[xshift=\move cm]
+      \begin{scope}[x=1.625cm,y=1.625cm]
+        \ifdim\move pt=0pt
+          \path[region] plot[smooth cycle,tension=.48] coordinates {\astLobeClosedA}
+                        plot[smooth cycle,tension=.48] coordinates {\astLobeClosedB}
+                        plot[smooth cycle,tension=.48] coordinates {\astLobeClosedC};
+        \else
+          \path[region] plot[smooth cycle,tension=.48] coordinates {\astLobeOpenA}
+                        plot[smooth cycle,tension=.48] coordinates {\astLobeOpenB};
+        \fi
+        \draw[guide] (-1.65,0)--(1.65,0);
+        \draw[skyGrey!85,dashed,thin] (-.1,0)--(.4,.866)--(.9,0)--(.4,-.866)--cycle;
+        \shade[ball color=skyBlue!80,draw=skyInk,thin] (-.1,0) circle[radius=.09];
+        \shade[ball color=skyTeal!88,draw=skyInk,thin] (.9,0) circle[radius=.054];
+        \node[below left] at (-.13,-.04) {$m_1$};
+        \node[below,inner sep=1pt] at (1.015,-.244) {$m_2$};
+        \node[limitInk] at (-.48,.93) {禁区};
+        \foreach \xx/\yy/\num/\pos in {\astLagrangeSecond/0/2/above,
+           \astLagrangeThird/0/3/above,.4/.866/4/above,.4/-.866/5/below}{
+          \filldraw[equilibrium] (\xx,\yy) circle (1.85pt) node[\pos,skyInk] {$L_{\num}$};}
+        \draw[skyInk,line width=.68pt,preaction={draw=white,line width=1.6pt}] \astLagrangeWindow;
+        \filldraw[equilibrium] (\astLagrangeFirst,0) circle (1.85pt);
+        \node[above,inner sep=.5pt] at (.565,.195) {$L_1$};
+      \end{scope}
+      \astPanelTitle{0,-2.98}{\id}{$C_\jacobi = \value$，可达区\state}
+      \begin{scope}[yshift=-5.25cm]
+        \begin{scope}
+          \clip (-3.25,-1.95) rectangle (3.25,1.95);
+          \node[anchor=north west,inner sep=0pt] at ({-3.25+\offset},1.95)
+            {\includegraphics[width=13cm]{../generated/jacobi.pdf}};
+        \end{scope}
+        \draw[skyGrey,thin] (-3.25,-1.95) rectangle (3.25,1.95);
+        \filldraw[equilibrium] ({6.5*\astLagrangeOffset},0) circle (2.1pt)
+          node[above=1pt,skyInk] {$L_1$};
+        \draw[skyInk,semithick,|-|,preaction={draw=white,line width=1.4pt}] (-2.96,-1.57)--++(1.625,0)
+          node[midway,above,inner sep=2pt,fill=white,fill opacity=.85,text opacity=1] {$0.1a$};
+      \end{scope}
+    \end{scope}}
+  \node[right,inner sep=0pt] at (-3.24,-7.72) {$2U(L_1) \simeq \astJacobiCritical$};
+  \node[left] at (3.19,-7.70) {速率 $\sqrt{2U - C_\jacobi}$};
+  \begin{scope}
+    \clip (3.32,-7.71) rectangle (10.33,-7.55);
+    \node[anchor=south west,inner sep=0pt] at (3.32,-7.71)
+      {\includegraphics[width=7.01cm]{../generated/jacobi.pdf}};
+  \end{scope}
+  \foreach \v in {0,0.2,0.4,0.6,0.8,1}
+    \draw (3.32+7.01*\v,-7.71)--++(0,-.07) node[below,inner sep=1.5pt] {$\v$};
+\end{tikzpicture}

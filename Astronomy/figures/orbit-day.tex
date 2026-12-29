@@ -1,0 +1,55 @@
+% !TeX root = tikz.tex
+% 从黄道北侧俯视。两次平正午之间地球公转 α，测站自转 2π + α。图中放大 α。
+\begin{tikzpicture}
+    \label{per-days}
+    \def\dayTurn{30}
+    \def\yearR{10.95}
+    \def\earthR{1.4}
+    \def\turnR{1.72}
+    \tikzset{
+        star direction/.style={sightInk,densely dashed,semithick,-{Stealth[length=2mm]}},
+        station/.style={fill=skyRed,draw=white,line width=.42pt}
+    }
+    \coordinate (S) at (0,0);
+    \coordinate (E0) at (\yearR,0);
+    \coordinate (Es) at (\dayTurn:\yearR);
+    \coordinate (F0) at (-2.22,0);
+    \coordinate (Fs) at (F0 |- Es);
+    \coordinate (P0) at ($(E0)+(180:\earthR)$);
+    \coordinate (P1) at ($(Es)+(180:\earthR)$);
+    \coordinate (P2) at ($(Es)+(180+\dayTurn:\earthR)$);
+    \draw[earth orbit] (E0) arc (0:\dayTurn:\yearR);
+    \draw[earthOrbit,motion] (9:\yearR) arc (9:\dayTurn-10:\yearR);
+    \path[orbit name={earthOrbit}{公转}] (19:{\yearR-.42}) arc (19:10:{\yearR-.42});
+    \litEarth{E0}{\earthR}{180}
+    \litEarth{Es}{\earthR}{180+\dayTurn}
+    \astAngle{E0--S--Es}{17mm}{\alpha}
+    \astDirectedAngle[angle eccentricity=1.51]{P1--Es--P2}{6.25mm}{\alpha}
+    \draw[sunlight] (E0)--(S) node[midway,sloped,below=2pt,angleGold] {起初的平正午}
+        --(Es) node[pos=.44,sloped,above=2pt,angleGold] {下一次平正午};
+    \draw[star direction] (S)--(F0);
+    \draw[star direction] (Es)--(Fs);
+    \foreach \p in {F0,Fs}
+        \node[anchor=south west,sightInk] at (\p) {恒星方向};
+    \path[sun disk] (S) circle (.475) node[skyInk] {$S$};
+    \begin{scope}[shift={(Es)}]
+        \draw[spinInk,thick] (180+\dayTurn:\turnR) arc(180+\dayTurn:540:\turnR);
+        \foreach \a in {256,344,76,156}
+            \draw[spinInk,motion] (\a:\turnR) arc (\a:\a+15:\turnR);
+        \path[orbit name={spinInk}{自转}] (108:{\turnR+.16}) arc(108:72:{\turnR+.16});
+        \path (90:{\turnR+.48});
+        \draw[angleMain,motion] (180:\turnR) arc(180:180+\dayTurn:\turnR);
+        \path[orbit name={angleMain}{补转}] (180:{\turnR+.43}) arc(180:180+\dayTurn:{\turnR+.43});
+    \end{scope}
+    \foreach \p/\lab in {E0/0,Es/\meanSolar}{
+        \filldraw[fill=white,draw=skyInk,thin] (\p) circle(1.8pt)
+            node[right=2pt,white] {$E_{\lab}$};
+    }
+    \node at ($(E0)+(-.66,.51)$) {昼};
+    \node[white] at ($(E0)+(.66,.51)$) {夜};
+    \path[station] (P0) circle(2.5pt) node[above left=2pt,skyInk] {$P_0$};
+    \path[station] (P2) circle(2.5pt) node[right=4pt,yshift=-2pt,skyInk] {$P_\meanSolar$};
+    % 一恒星日后测站的向径平移到下一次平正午的地心，不改变方向。
+    \filldraw[draw=skyRed,fill=white,thick] (P1) circle(2.3pt)
+        node[above right=2pt,skyInk] {$P'_\sidereal$};
+\end{tikzpicture}

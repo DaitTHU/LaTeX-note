@@ -1,0 +1,106 @@
+% !TeX root = tikz.tex
+% 原始 Clementine JPEG 正投影的月盘内切于整幅图，两个半球共用尺度。
+\definecolor{lunarRim}{HTML}{9FE3FF}
+\definecolor{lunarLanding}{HTML}{FFDA73}
+\definecolor{lunarPlate}{HTML}{0A1728}
+\tikzset{
+  lunar text/.style={text=white,font=\small,inner xsep=1.35pt,inner ysep=1.2pt},
+  lunar name/.style={lunar text,text=lunarRim!78!white,font=\sffamily\small\bfseries},
+  lunar code/.style={lunar text,text=lunarLanding,font=\sffamily\small\bfseries},
+  lunar line/.style={line width=.54pt,preaction={draw=lunarPlate,line width=1.25pt,opacity=.68}},
+  lunar point/.style={draw=lunarPlate,line width=.75pt,fill=lunarLanding}
+}
+\newcommand{\astLunarSea}[2]{\coordinate (moonId#1) at (#2);}
+\newcommand{\astLunarCrater}[4]{%
+  \coordinate (moonId#1) at (#2);
+  \expandafter\gdef\csname astLunarName#1\endcsname{#3}%
+  \draw[lunar line,lunarRim,name path global=rim#1] plot coordinates {#4} -- cycle;}
+\newcommand{\astLunarSite}[2]{%
+  \coordinate (moonId#1) at (#2);
+  \node[lunar point,circle,inner sep=0pt,minimum size=4.7pt] (site#1) at (moonId#1) {};}
+\newcommand{\lunarNameAt}[2]{%
+  \node[lunar name] (moonLabel#1) at (#2) {\csname astLunarName#1\endcsname};
+  % 沿标注方向与正投影后的坑缘求交，文字移动时引线两端随之更新。
+  \path[name path=radial] (moonId#1)--(moonLabel#1.center);
+  \path[name intersections={of=radial and rim#1,by=rimEnd}];
+  \draw[lunar line,lunarRim] (rimEnd)--(moonLabel#1);}
+\newcommand{\lunarSiteAt}[2]{%
+  \node[lunar code] (moonLabel#1) at (#2) {#1};
+  \draw[lunar line,lunarLanding] (site#1)--(moonLabel#1);}
+\newcommand{\lunarBase}[2]{%
+  \node[inner sep=0pt] at (0,0) {\includegraphics[width=14.4cm]{observations/moon-#1.jpg}};
+  \node[anchor=north west,white,font=\small] at (-7.02,7.02) {中央经线 $#2^\circ$};
+  \draw[white,-{Stealth[length=1.9mm]}] (5.8,5.92)--(5.8,6.58) node[above,white,font=\small] {北};
+  \draw[white,-{Stealth[length=1.9mm]}] (5.8,5.92)--(6.46,5.92) node[right,white,font=\small] {东};
+  \draw[lunarRim,semithick] (-6.69,-6.70) circle[radius=3pt];
+  \node[lunarRim,right,font=\small] at (-6.54,-6.70) {环形山};
+  \filldraw[lunar point] (5.18,-6.70) circle[radius=2.35pt];
+  \node[lunarLanding,right,font=\small] at (5.33,-6.70) {着陆点};}
+
+\begin{tikzpicture}
+  \label{moon-near}
+  \lunarBase{PIA00302}{0}
+  \begin{scope}[x=7.2cm,y=7.2cm]
+    \astLunarNearPoints
+  \end{scope}
+  \node[lunar text,yshift=3pt] at (moonId3674) {冷海};
+  \node[lunar text,xshift=-6pt] at (moonId3678) {雨海};
+  \node[lunar text,yshift=-12pt] at (moonId4395) {风暴洋};
+  \node[lunar text] at (moonId3686) {澄海};
+  \node[lunar text] at (moonId3691) {静海};
+  \node[lunar text,yshift=4pt] at (moonId3671) {危海};
+  \node[lunar text,xshift=-15pt] at (moonId3673) {丰富海};
+  \node[lunar text] at (moonId3683) {酒海};
+  \node[lunar text] at (moonId3684) {云海};
+  \node[lunar text] at (moonId3677) {湿海};
+  \lunarNameAt{4757}{-1.97,5.93}
+  \lunarNameAt{382}{3.02,5.82}
+  \lunarNameAt{380}{-5.07,3.70}
+  \lunarNameAt{2990}{-5.57,1.16}
+  \lunarNameAt{1296}{-2.00,2.10}
+  \lunarNameAt{2252}{-5.98,-1.62}
+  \lunarNameAt{4860}{-.03,-2.05}
+  \lunarNameAt{5965}{2.50,-2.48}
+  \lunarNameAt{3273}{5.83,-2.43}
+  \lunarNameAt{6163}{.17,-4.58}
+  \lunarNameAt{1236}{.55,-6.21}
+  \lunarSiteAt{C5}{-5.36,5.48}
+  \lunarSiteAt{C3}{-2.62,5.00}
+  \lunarSiteAt{S1}{-5.58,.09}
+  \lunarSiteAt{A11}{2.25,.55}
+  \lunarSiteAt{A12}{-3.47,-.90}
+  \lunarSiteAt{A14}{-1.62,-1.02}
+  \lunarSiteAt{A15}{-.31,3.14}
+  \lunarSiteAt{A16}{1.22,-.96}
+  \lunarSiteAt{A17}{4.11,2.95}
+  \lunarSiteAt{L16}{5.03,-.10}
+  \lunarSiteAt{L20}{5.08,.57}
+  \lunarSiteAt{L24}{5.18,1.51}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{moon-far}
+  \lunarBase{PIA00304}{180}
+  \begin{scope}[x=7.2cm,y=7.2cm]
+    \astLunarFarPoints
+  \end{scope}
+  \node[lunar text,yshift=-17pt] at (moonId3682) {莫斯科海};
+  \node[lunar text,xshift=-22pt] at (moonId3679) {智海};
+  \lunarNameAt{2172}{-5.83,5.80}
+  \lunarNameAt{753}{4.53,6.38}
+  \lunarNameAt{990}{-1.06,5.75}
+  \lunarNameAt{2781}{3.10,3.50}
+  \lunarNameAt{3837}{-4.78,1.98}
+  \lunarNameAt{2482}{5.52,1.85}
+  \lunarNameAt{3090}{3.36,-1.97}
+  \lunarNameAt{1381}{.82,.30}
+  \lunarNameAt{119}{.42,-2.29}
+  \lunarNameAt{2054}{-2.51,-1.38}
+  \lunarNameAt{6108}{-4.94,-3.65}
+  \lunarNameAt{326}{4.68,-4.40}
+  \lunarNameAt{6440}{-2.12,-4.99}
+  \lunarNameAt{4749}{-4.78,-6.04}
+  \lunarNameAt{5381}{.49,-6.74}
+  \lunarSiteAt{C4}{.88,-5.53}
+  \lunarSiteAt{C6}{2.79,-5.74}
+\end{tikzpicture}

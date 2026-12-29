@@ -1,0 +1,365 @@
+% !TeX root = tikz.tex
+\input{../generated/early-data.tex}
+
+\begin{tikzpicture}
+  \label{early-radiometer}
+  % Schematic only. Both inputs are measured with the same receiver.
+  \path[sky field,rounded corners=2pt] (-.16,3.6) rectangle (2.6,4.44);
+  \node[white] at (1.22,4.03) {天空};
+  \foreach \x in {.58,1.22,1.86} \draw[skyBlue,motion] (\x,3.58)--(\x,2.91);
+  \filldraw[fill=skyBlue!8,draw=skyBlue,thick] (.22,2.72)--(.98,1.51)--(1.46,1.51)--(2.22,2.72);
+  \draw[skyBlue,thick] (.98,1.51)--(.98,1.23)--(1.46,1.23)--(1.46,1.51);
+  \node[skyBlue] at (1.22,2.42) {天线};
+  \filldraw[fill=skyGrey!16,draw=skyInk] (-.12,-.34) rectangle (2.56,.58);
+  \node at (1.22,.12) {参考源 $T_\reference$};
+  \draw[thick] (1.22,1.23)--(1.22,.98)--(2.81,.98)--(2.81,1.82);
+  \draw[thick] (2.56,.12)--(2.81,.12)--(2.81,.47);
+  \foreach \y in {1.82,.47} \fill (2.81,\y) circle(1.5pt);
+  \draw[skyTeal,very thick] (2.81,1.82)--(3.51,1.14);
+  \draw[skyTeal,densely dashed] (2.81,.47)--(3.51,1.14);
+  \draw[->,thick] (3.51,1.14)--(4.12,1.14);
+  \filldraw[fill=skyTeal!8,draw=skyTeal] (4.12,.61) rectangle (6.09,1.67);
+  \node at (5.105,1.14) {接收机};
+  \draw[skyTeal,motion] (5.105,1.67)--(5.105,2.54);
+  \draw[skyGrey,rounded corners=2pt,fill=skyPaper] (3.78,2.57) rectangle (6.43,3.92);
+  \draw[skyTeal,thick] (4.03,3.49)--(4.53,3.49)--(4.53,3.01)--(5.05,3.01)
+    --(5.05,3.49)--(5.57,3.49)--(5.57,3.01)--(6.12,3.01);
+  \node at (5.105,4.27) {交替读数};
+  \node at (4.98,-.06) {$\D P \propto T_\antenna - T_\reference$};
+  \begin{scope}[xshift=8.1cm,x=1.82cm,y=1.38cm]
+    \draw[->] (0,0)--(3.18,0);
+    \draw[->] (0,0)--(0,3.06) node[above] {$T_\antenna/\unit{K}$};
+    \foreach \x/\lab in {0/0,1/100,2/200,3/300}
+      \draw (\x,0)--++(0,-.05) node[below] {$\lab$};
+    \foreach \y in {1,2} \draw (0,\y)--++(-.04,0) node[left] {$\y$};
+    \draw[guide] (0,2.725)--(3,2.725) node[pos=.68,above,skyInk] {$T = \qty{2.725}{K}$};
+    \draw[skyBlue,very thick] plot coordinates {\earlyAntenna};
+    \draw[skyTeal,->] (.86,2.27) node[right] {$\qty{4.08}{GHz}$}--(.055,2.62);
+    \fill[skyTeal] (.0408,2.628) circle(2pt);
+    \node at (1.56,-.53) {$\nu/\unit{GHz}$};
+  \end{scope}
+  \astPanelTitle{3.08,-1.36}{a}{天线与参考源}
+  \astPanelTitle{10.86,-1.36}{b}{天线温度}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{early-firas}
+  \begin{scope}[x=.90cm,y=1.04cm]
+    \draw[->] (0,0)--(7.00,0);
+    \draw[->] (0,0)--(0,4.29) node[above,xshift=1.16cm] {$I_\nu/(\mathrm{MJy}\,\mathrm{sr}^{-1})$};
+    \foreach \x/\lab in {0/0,2/200,4/400,6/600}
+      \draw (\x,0)--++(0,-.064) node[below] {$\lab$};
+    \foreach \y/\lab in {1/100,2/200,3/300,4/400}
+      \draw (0,\y)--++(-.075,0) node[left] {$\lab$};
+    \draw[modelInk,very thick] plot coordinates {\earlyBlackbody};
+    \draw[dataInk] plot[only marks,mark=*,mark size=1.13pt] coordinates {\earlyFiras};
+    \draw[modelInk,very thick] (3.66,3.58)--++(.61,0) node[right,skyInk] {黑体谱};
+    \fill[dataInk] (3.96,3.03) circle(1.3pt) node[right,skyInk,xshift=7pt] {FIRAS};
+    \node at (3.42,-.81) {$\nu/\unit{GHz}$};
+    \astPanelTitle{3.42,-1.43}{a}{天空平均谱}
+  \end{scope}
+  \begin{scope}[shift={(7.83,2.16)},x=.90cm,y=.69cm]
+    \fill[skyTeal!10] (0,-1) rectangle (6.72,1);
+    \draw[skyGrey!60] (0,0)--(6.72,0);
+    \draw[->] (0,-3.13)--(7,-3.13);
+    \draw[->] (0,-3.13)--(0,3.33) node[above,xshift=.61cm] {$\D I_\nu/\sigma_\nu$};
+    \foreach \x/\lab in {0/0,2/200,4/400,6/600}
+       \draw (\x,-3.13)--++(0,-.096) node[below] {$\lab$};
+    \foreach \y in {-2,0,2} \draw (0,\y)--++(-.075,0) node[left] {$\y$};
+    \draw[skyTeal] plot[only marks,mark=*,mark size=1.20pt] coordinates {\earlyDif};
+    \node at (3.42,-4.35) {$\nu/\unit{GHz}$};
+    \astPanelTitle{3.42,-5.285}{b}{以标准差为单位的残差}
+  \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{early-freeze}
+  \begin{scope}[x=2.87cm,y=.90cm]
+    \draw[->] (0,0)--(2.15,0);
+    \draw[->] (0,0)--(0,5.27) node[above] {相对速率};
+    \foreach \x/\lab in {0/3,1/1,2/{1/3}}
+      \draw (\x,0)--++(0,-.08) node[below] {$\lab$};
+    \foreach \y/\lab in {.5/{1/81},2.5/1,4.5/81}
+      \draw (0,\y)--++(-.03,0) node[left] {$\lab$};
+    \draw[guide] (0,2.5)--(2,2.5) (1,0)--(1,5.02);
+    \draw[skyBlue,very thick] (0,3.5)--(2,1.5) node[right] {$H$};
+    \draw[skyRed,very thick] (0,5)--(2,0);
+    \node[skyRed] at (.54,4.56) {$\Gamma_\weak$};
+    \fill (1,2.5) circle(2pt);
+    \node at (1.24,2.87) {冻结};
+    \node at (1,-.87) {$T/T_\freezeout$};
+  \end{scope}
+  \begin{scope}[shift={(10.23,2.25)}]
+    \foreach \row in {0,1,2,3}{
+      \foreach \col in {0,1,2,3}{
+        \path[fill=skyBlue!14,draw=skyBlue] (-2.79+.52*\col,.78-.52*\row) circle(.20);
+      }
+    }
+    \foreach \x/\y in {-2.27/.26,-1.75/-.26} \fill[skyTeal] (\x,\y) circle(.21);
+    \draw[skyInk,rounded corners=3pt] (-2.53,-.52) rectangle (-1.49,.52);
+    \draw[motion] (-1,0)--(-.21,0);
+    \foreach \y in {-.26,.26}
+      \foreach \x in {.22,.74}
+        \path[fill=skyBlue!14,draw=skyBlue] (\x,\y) circle(.20);
+    \foreach \x/\y in {.22/.26,.74/-.26} \fill[skyTeal] (\x,\y) circle(.21);
+    \draw[skyInk,rounded corners=3pt] (-.04,-.52) rectangle (1,.52);
+    \node at (.48,-1.34) {$^4\helium$};
+    \foreach \row in {0,1,2,3}
+      \foreach \col in {0,1,2}
+        \path[fill=skyBlue!14,draw=skyBlue] (1.52+.52*\col,.78-.52*\row) circle(.20);
+    \node at (2.04,-1.34) {$12\,\hydrogen$};
+    \path[fill=skyBlue!14,draw=skyBlue] (-1.36,1.83) circle(.19) node[right,xshift=6pt] {质子};
+    \fill[skyTeal] (.51,1.83) circle(.19) node[right,xshift=6pt,skyInk] {中子};
+  \end{scope}
+  \astPanelTitle{2.87,-1.48}{a}{降温与冻结（双对数）}
+  \astPanelTitle{10.23,-1.48}{b}{核子计数}
+\end{tikzpicture}
+
+% 两图均按 cosmic_shells.py 的投影取剖面。长轴方向 (-.6,.8)，短轴缩为 .56 倍。
+\newcommand{\earlyShellCut}[3]{%
+  \begin{scope}
+    \clip (-2.983,-2.983) rectangle (2.983,2.983);
+    \node[inner sep=0pt] at (#1*2.9868,0)
+      {\includegraphics[width=11.9472cm]{../generated/cosmic-shells.pdf}};
+  \end{scope}
+  \tikzset{declare function={
+    shellX(\t)=2.62*(.448*cos(\t)-.6*sin(\t));
+    shellY(\t)=2.62*(.336*cos(\t)+.8*sin(\t));}}
+  \path[orbit name={#2}{#3},decoration={raise=6pt}]
+    plot[variable=\t,domain=63:-46,samples=75] ({shellX(\t)},{shellY(\t)});
+}
+
+\begin{tikzpicture}
+  \label{early-decoupling}
+  \begin{scope}[x=2.64cm,y=4.04cm]
+    \draw[->] (0,0)--(2.27,0);
+    \draw[->] (0,0)--(0,1.14) node[above] {$x_\electron$};
+    \foreach \x/\lab in {.2/4500,.7/4000,1.2/3500,1.7/3000}
+      \draw (\x,0)--++(0,-.02) node[below,font=\footnotesize] {$\lab$};
+    \foreach \y in {0,0.5,1} \draw (0,\y)--++(-.03,0) node[left] {$\y$};
+    \draw[guide] (.7,0)--(.7,.894)--(0,.894) (1.2,0)--(1.2,.165)--(0,.165);
+    \draw[skyTeal,very thick] plot coordinates {\earlySaha};
+    \draw[skyGrey,motion] (1.22,.74)--(2.03,.74) node[midway,above] {降温};
+    \node at (1.05,-.2) {$T/\unit{K}$};
+  \end{scope}
+  \begin{scope}[shift={(9.47,2.08)}]
+    \earlyShellCut{1}{skyBlue}{最后散射面}
+    \coordinate (O) at (0,0);
+    \foreach \t/\turn/\side in {55/110/1,128/151/-.82,208/248/.86,300/332/-1}{
+      \coordinate (P) at ({shellX(\t)},{shellY(\t)});
+      \begin{scope}[shift={(P)},rotate=\turn,yscale=\side]
+        \draw[sightInk,line width=.6pt,preaction={draw=white,line width=1.7pt}]
+          (0,0)--(.22,.08)--(.27,-.16)--(.46,-.04)--(.38,.17)--(.61,.20)
+          --(.68,.06)--(.55,-.03)--(.78,-.10)--(.86,.07);
+      \end{scope}
+      \draw[lightInk,motion] (P)--($(O)!.33cm!(P)$);
+      \filldraw[fill=skyGold,draw=white,thick] (P) circle(2.55pt);
+    }
+    \path (0,0)--({shellX(300)},{shellY(300)})
+      node[pos=.55,sloped,above=1pt,inner sep=1pt,lightInk] {自由传播};
+    \draw[skyInk,preaction={draw=white,line width=1.6pt}]
+      (O)--(2.02,.27)--(2.22,.27) node[right] {观测者 $O$};
+    \fill (O) circle(2pt);
+  \end{scope}
+  \astPanelTitle{2.77,-1.45}{a}{平衡电离度}
+  \astPanelTitle{9.47,-1.45}{b}{向观测者传播的光子}
+\end{tikzpicture}
+
+
+\begin{tikzpicture}
+  \label{early-growth}
+  \begin{scope}[yshift=2.05cm]
+    \foreach \x/\r/\s/\labeltext in {1/.93/.91/早期,4.93/1.74/1.47/晚期}{
+      \begin{scope}[xshift=\x cm]
+        \draw[guide] (0,0) circle(\r);
+        \filldraw[fill=skyBlue!9,draw=skyBlue] (0,0) circle(\s);
+        \foreach \a/\f in {11/.24,94/.39,181/.30,254/.45,338/.69,34/.76,79/.81,124/.71,169/.76,214/.73,296/.74}{
+           \fill[skyBlue] (\a:{\s*\f}) circle(1.47pt);
+        }
+        \node at (0,-2.14) {\labeltext};
+      \end{scope}
+    }
+    \draw[skyTeal,motion] (2.14,0)--(2.95,0);
+    \path[orbit name={skyGrey}{均匀膨胀}] (4.93,0) ++(101:1.88) arc (101:45:1.88);
+  \end{scope}
+  \begin{scope}[xshift=8.05cm,x=1.58cm,y=1.02cm]
+    \draw[->] (0,0)--(3.4,0);
+    \draw[->] (0,0)--(0,4.38) node[above] {$\delta/\delta_\initial$};
+    \foreach \x in {1,2,3,4}
+      \draw (\x-1,0)--++(0,-.06) node[below] {$\x$};
+    \foreach \y in {0,1,2,3,4}
+      \draw (0,\y)--++(-.044,0) node[left] {$\y$};
+    \draw[skyBlue,very thick] (0,1)--(3,4) node[pos=.67,sloped,above=1pt] {$a/a_\initial$};
+    \draw[skyTeal,very thick,domain=1:4,samples=50] plot ({\x-1},{pow(\x,-1.5)});
+    \node[skyTeal] at (2,.93) {$(a/a_\initial)^{-3/2}$};
+    \fill (0,1) circle(1.6pt);
+    \node at (1.6,-.79) {$a/a_\initial$};
+  \end{scope}
+  \astPanelTitle{3.38,-1.40}{a}{相同质量的物质团}
+  \astPanelTitle{10.59,-1.40}{b}{增长与衰减}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{early-sound}
+  \begin{scope}[x=2.05cm,y=2.14cm]
+    \draw[->] (0,0)--(3.31,0);
+    \draw[->] (0,-.59)--(0,1.84) node[above,xshift=.86cm] {$(\Theta + \Psi)/\abs{\Psi}$};
+    \foreach \x/\lab in {0/0,1/\pi,2/{2\pi},3/{3\pi}}{
+      \draw[skyGrey] (\x,0)--++(0,-.043);
+      \node at (\x,-.74) {$\lab$};
+    }
+    \foreach \x in {1,3} \draw[guide] (\x,-.30)--(\x,1.58);
+    \foreach \y in {0,0.6,1.2}
+      \draw (0,\y)--++(-.03,0) node[left] {$\y$};
+    \draw[skyGrey,densely dashed] (0,.6)--(3.05,.6);
+    \draw[skyBlue,very thick,domain=0:3,samples=85] plot(\x,{-.33333*cos(180*\x)});
+    \draw[skyRed,very thick,domain=0:3,samples=85] plot(\x,{.6-.93333*cos(180*\x)});
+    \node[skyRed] at (1.00,1.78) {压缩};
+    \node[skyBlue] at (2.00,-.50) {稀疏};
+    \node[skyRed] at (2.09,1.25) {$R_\baryon = 0.6$};
+    \node[skyBlue] at (2.10,.32) {$R_\baryon = 0$};
+    \node at (1.59,-1.04) {$k c_\sound\eta$};
+  \end{scope}
+  \begin{scope}[shift={(10.47,1.24)}]
+    \earlyShellCut{-1}{skyTeal}{声波壳层}
+    \coordinate (C) at (0,0);
+    \foreach \t in {43,119,194,247}{
+      \coordinate (P) at ({shellX(\t)},{shellY(\t)});
+      \draw[skyTeal,motion] ($(C)!.54!(P)$)--($(C)!.94!(P)$);
+    }
+    \draw[skyTeal,densely dashed] plot[variable=\t,domain=0:360,samples=97]
+       ({.5*shellX(\t)},{.5*shellY(\t)});
+    \draw[->,thick] (C)--({shellX(301)},{shellY(301)}) node[pos=.66,above=2pt] {$r_\sound$};
+    \draw[skyInk,preaction={draw=white,line width=1.6pt}]
+      (C)--(2.02,.27)--(2.22,.27) node[right] {密度峰};
+    \filldraw[fill=skyInk,draw=white] (C) circle(2pt);
+  \end{scope}
+  \astPanelTitle{3.22,-2.78}{a}{给定波数的振荡}
+  \astPanelTitle{10.47,-2.78}{b}{从密度峰向外传播的声波}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{early-planck}
+  \begin{scope}[x=5.24cm,y=.86cm]
+    \foreach \y/\lab in {0/0,2/2000,4/4000,6/6000}{
+      \draw[skyGrey!21] (0,\y)--(2.50,\y);
+      \draw (0,\y)--++(-.014,0) node[left] {$\lab$};
+    }
+    \draw[->] (0,0)--(2.59,0);
+    \draw[->] (0,0)--(0,6.65) node[above,xshift=1.0cm] {$\mathcal D_\ell/\unit{\micro K\squared}$};
+    \foreach \x/\lab in {0/0,.5/500,1/1000,1.5/1500,2/2000,2.5/2500}
+      \draw (\x,0)--++(0,-.073) node[below] {$\lab$};
+    \draw[modelInk,line width=1.0pt] plot coordinates {\earlyTheory};
+    \begin{scope}[dataInk,line width=.50pt]
+      \earlyPlanckErrors
+      \draw plot[only marks,mark=*,mark size=1.05pt] coordinates {\earlyPlanck};
+    \end{scope}
+    \foreach \x/\y/\lab in \astPeakLabels{
+      \node[above] at (\x,\y) {$\lab$};
+    }
+    \fill[dataInk] (1.63,5.42) circle(1.4pt) node[right,skyInk,xshift=7pt] {Planck 2018};
+    \draw[modelInk,very thick] (1.56,4.65)--(1.70,4.65) node[right,skyInk] {模型};
+    \node at (2.67,-.04) {$\ell$};
+    \astPanelTitle{1.25,-1.11}{a}{温度角功率谱}
+  \end{scope}
+  \begin{scope}[shift={(0,-2.67)},x=5.24cm,y=.38cm]
+    \fill[skyTeal!10] (0,-1) rectangle (2.5,1);
+    \draw[skyGrey!65] (0,0)--(2.5,0);
+    \foreach \y in {-2,0,2}
+      \draw (0,\y)--++(-.014,0) node[left] {$\y$};
+    \draw[->] (0,-3.10)--(2.59,-3.10);
+    \draw[->] (0,-3.10)--(0,3.21);
+    \foreach \x/\lab in {0/0,.5/500,1/1000,1.5/1500,2/2000,2.5/2500}
+      \draw (\x,-3.10)--++(0,-.16) node[below] {$\lab$};
+    \draw[skyTeal] plot[only marks,mark=*,mark size=1.18pt] coordinates {\earlyResidual};
+    \node at (2.67,-3.17) {$\ell$};
+    \astPanelTitle{1.25,-5.85}{b}{以标准差为单位的残差}
+  \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{early-bao}
+  % 横向标尺为弦 AB，AC 取同一长度。两条虚弧分别通过 A、C。
+  \def\rNear{4.12}
+  \pgfmathsetmacro{\rFar}{\rNear + 2*\rNear*sin((45 - 20)/2)}
+  \coordinate (O) at (.24,.43);
+  \coordinate (A) at ($(O)+(20:\rNear)$);
+  \coordinate (B) at ($(O)+(45:\rNear)$);
+  \coordinate (C) at ($(O)+(20:\rFar)$);
+  \fill[skyTeal!6] (O)--(A)--(B)--cycle;
+  \fill[skyRed!6] (A)--(C) arc(20:6:\rFar)--($(O)+(6:\rNear)$) arc(6:20:\rNear);
+  \astAngle[angle color=skyTeal,angle eccentricity=1.37]{A--O--B}{13.9mm}{\D\theta}
+  \draw[guide] (O)++(3:\rNear) arc(3:62:\rNear) node[above,skyGrey] {$z$};
+  \draw[guide] (O)++(3:\rFar) arc(3:35:\rFar) node[above,skyGrey] {$z + \D z$};
+  \draw[sight] (B)--(O)--(A) node[pos=.59,sloped,below=1pt] {$D_\transverseComoving$};
+  \draw[skyTeal,line width=1.35pt] (A)--(B) node[midway,above right=2pt] {$r_\dragEpoch$};
+  \draw[skyRed,line width=1.35pt] (A)--(C) node[midway,above left] {$r_\dragEpoch$};
+  \foreach \id/\pos in {O/below left,A/below left,B/above,C/above right}
+    \filldraw[skyInk,draw=white] (\id) circle(2.35pt) node[\pos=1pt] {$\id$};
+  \draw[skyRed,<->,semithick] ($(O)+(6:\rNear)$)--($(O)+(6:\rFar)$) node[below,midway] {$\D z$};
+  \begin{scope}[xshift=7.82cm,x=2.33cm,y=1.07cm]
+    \draw[->] (0,0)--(2.68,0) node[right] {$z$};
+    \draw[->] (0,0)--(0,4.68) node[above] {$D/r_\dragEpoch$};
+    \foreach \x in {0,0.5,1,1.5,2,2.5}
+      \draw (\x,0)--++(0,-.064) node[below] {$\x$};
+    \foreach \y/\lab in {1/10,2/20,3/30,4/40}{
+      \draw[skyGrey!18] (0,\y)--(2.51,\y);
+      \draw (0,\y)--++(-.029,0) node[left] {$\lab$};
+    }
+    \begin{scope}[skyTeal]
+      \draw[semithick] plot coordinates {\earlyAcross};
+      \earlyBaoMErrors
+      \draw plot[only marks,mark=*,mark size=1.31pt] coordinates {\earlyBaoM};
+      \node at (1.37,3.60) {$D_\transverseComoving/r_\dragEpoch$};
+    \end{scope}
+    \begin{scope}[skyRed]
+      \draw[semithick] plot coordinates {\earlyRadial};
+      \earlyBaoHErrors
+      \draw plot[only marks,mark=*,mark size=1.4pt] coordinates {\earlyBaoH};
+      \node at (1.72,.56) {$D_\hubble/r_\dragEpoch$};
+    \end{scope}
+  \end{scope}
+  \astPanelTitle{3.06,-.99}{a}{横向与径向的星系对}
+  \astPanelTitle{10.76,-.99}{b}{DESI 第一年观测}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{early-skies}
+  % ESA 发布图两侧为社交媒体版留边。只取椭圆星图，原图署名在题注中。
+  \begin{scope}
+    \clip (0,0) rectangle (9.6,5);
+    \node[inner sep=0pt] at (4.8,3.003) {\includegraphics[width=12.97cm]{observations/planck-social.jpg}};
+  \end{scope}
+  \node[inner sep=0pt] at (12.39,2.5) {\includegraphics[height=5cm]{observations/orangepie.jpg}};
+  \astPanelTitle{4.8,-.56}{a}{微波背景的全天温差}
+  \astPanelTitle{12.39,-.56}{b}{星系红移巡天切片}
+\end{tikzpicture}
+
+% 固定最后散射的时刻，比较跨过同一段角距离时两个模式的空间相位差。
+\begin{tikzpicture}
+    \label{early-projection}
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (-10:5.24);
+    \coordinate (B) at (10:5.24);
+    \draw[skyBlue!55,thick] (-28:5.24) arc(-28:28:5.24);
+    \path[orbit name={skyBlue}{最后散射面}] (-27:5.56) arc(-27:27:5.56);
+    \fill[skyBlue!7] (O)--(A) arc(-10:10:5.24)--cycle;
+    \draw[sightInk] (A)--(O)--(B);
+    \draw[skyRed,very thick] (A) arc(-10:10:5.24) node[midway,left=3pt] {$r_*$};
+    \foreach \p in {A,B} \fill[skyRed] (\p) circle(2.5pt);
+    \astAngle{A--O--B}{12mm}{\theta_*}
+    \fill[skyInk] (O) circle(2.4pt) node[left] {$O$};
+    \draw[<->] (0,-1.69)--(5.24,-1.69) node[midway,below] {$D_\transverseComoving(z_*)$};
+    \draw[guide] (0,-.18)--(0,-1.83) (5.24,-1.02)--(5.24,-1.83);
+    \begin{scope}[shift={(8.34,0)},x=4.13cm]
+        \draw[guide] (0,-2.13)--(0,2.11) (1,-2.13)--(1,2.11);
+        \draw[angleMain,<->] (0,2)--(1,2) node[midway,above] {$\theta_*$};
+        \foreach \j/\y/\col in {1/.92/skyBlue,2/-1.05/skyTeal}{
+            \draw[->] (-.18,\y)--(1.22,\y) node[right] {$\theta$};
+            \draw[\col,very thick,samples=85,domain=-.17:1.17] plot (\x,{\y+.56*cos(180*\j*\x)});
+            \foreach \x in {0,1} \fill[\col] (\x,{\y+.56*cos(180*\j*\x)}) circle(2pt);
+            \node[\col,below] at (.5,\y-.64) {$\ell\theta_* = \ifnum\j=2 2\fi\pi$};}
+    \end{scope}
+    \astPanelTitle{2.67,-3.02}{a}{声学视界的张角}
+    \astPanelTitle{10.4,-3.02}{b}{横向模式的空间相位差}
+\end{tikzpicture}

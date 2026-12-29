@@ -1,0 +1,627 @@
+% !TeX root = ../AST.tex
+\section{恒星结构与演化}\label{sec:structure}
+
+\subsection{太阳能源与恒星结构方程}\label{subsec:stellar-structure}
+
+\paragraph{太阳能以现有光度辐射多久}
+十九世纪，测量太阳辐射可以从一只受光面涂黑的量热器做起。将受光面垂直于日光，交替照射和遮蔽，比较两种状态下仪器在同一温度附近的升温率。设总热容为 $C$，面积为 $A$，吸收率近于 $1$。若散热条件不变，两次热收支之差给出
+\[
+    F \simeq \frac{C}{A}(\dot T_\mathrm{on} - \dot T_\mathrm{off}).
+\]
+在大气稳定的一天内，太阳升得越高，日光穿过的大气越薄。对一个窄波段，设铅直光学深度为 $\tau$，太阳高度为 $h$，略去天空背景与散射进入仪器的光。当太阳离地平线较远时，近似把大气看作平面平行层。由式\eqref{eq:photo-slab}，地面与大气外的通量之比为
+\[
+    F(h)/F_0 = \exp(-\tau/\sin h).
+\]
+在同一波段取固定的通量标度 $F_\reference$，将 $\ln[F(h)/F_\reference]$ 对 $1/\sin h$ 作图，直线的斜率为 $-\tau$，外推到横坐标为零处，便可由截距求出 $F_0$。全波段须考虑大气透过率随波长的变化。将大气外总通量乘以地球轨道半径所对应的球面积，就得到太阳每秒向外辐射的能量。行星轨道给出 $GM_\sun$，太阳的视直径和日地距离给出 $R_\sun$。即使尚不了解原子核的结构，这几项读数也足以检验一个能源假说。若太阳缓慢收缩，引力势能的减少能否维持观测到的光度？
+
+先用现代数值复算 Kelvin 和 Helmholtz 所考虑的过程。%
+\footnote{关于十九世纪的能源估计，见 \href{https://openstax.org/books/astronomy-2e/pages/16-1-sources-of-sunshine-thermal-and-gravitational-energy}{OpenStax，Astronomy 2e，16.1}。这里的太阳半径、光度及引力参数取自 \href{https://arxiv.org/abs/1510.07674}{IAU 2015 年 B3 号决议}。}
+把半径 $r$ 以内已有的质量记为 $m(r)$。从无穷远处逐层搬入球壳，每加入质量 $\d m$，引力势能改变 $-Gm\d m/r$。以均匀密度球为例，$m = M(r/R)^3$，于是
+\[
+    W = -\int_0^M \frac{Gm}{r}\d m
+      = -\frac{3GM^2}{R^6}\int_0^R r^4\d r
+      = -\frac{3GM^2}{5R}.
+\]
+改变密度分布会改变数值系数。暂取引力势能的量级 $GM^2/R$，用光度 $L$ 去除，定义 Kelvin--Helmholtz 时间尺度
+\begin{equation}
+    t_\mathrm{KH} = \frac{GM^2}{RL}.
+    \label{eq:stellar-kh}
+\end{equation}
+太阳的 $M_\sun \simeq \qty{1.99e30}{kg}$，$R_\sun = \qty{6.957e8}{m}$，$L_\sun = \qty{\astRefLuminosity}{W}$，给出约 $3.1 \times 10^7$ 年。收缩释放的能量中还有一部分留在内部，使气体升温。下文将求出这一份额。
+
+放射性定年后来给出\href{https://science.nasa.gov/solar-system/solar-system-facts/}{太阳系}约 $4.6 \times 10^9$ 年的年龄。若以目前光度持续辐射这么久，需要的能量已达 $1.75 \times 10^{-4}M_\sun c^2$。原子质量的测量提供了另一个可直接比较的数。四个氢原子聚变成一个氦原子，质量减少约 $0.7\%$。若可消耗的氢占全星质量的比例为 $q$，略去中微子带走的少量能量，则
+\begin{equation}
+    t_\nuclear \simeq \frac{0.007qMc^2}{L}.
+    \label{eq:stellar-fuel}
+\end{equation}
+取 $q = 0.1$，太阳可维持约 $10^{10}$ 年。这个估计说明燃料储量足够。要知道核反应能否以所需速率进行，还须求中心的温度、密度和成分。
+
+\paragraph{薄球壳的受力和能量收支}
+考察一颗自转缓慢、磁力可以忽略的恒星。若演化时间远长于自由下落时间的量级 $(R^3/GM)^{1/2}$，在没有剧烈脉动的阶段可以逐时刻求静力平衡。以 $r$ 为自变量，记密度为 $\rho$，物质与辐射的总压强为 $P$，穿过同心球面的净向外光度为 $L_r$。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.91\linewidth]{stellar-shell}
+    \caption[恒星内部薄层的能量收支与受力]{恒星内部的薄层。(a) 两个同心球面之间的物质使向外传输的功率改变 $\d L_r$。(b) 沿半径截取横截面积相同的小柱，图中箭头为受力。外侧压强稍低，压强合力与引力平衡。}
+    \label{fig:stellar-shell}
+\end{figure}
+
+如\figref{fig:stellar-shell}，厚 $\d r$ 的球壳质量为 $4\pi r^2\rho\d r$。由式\eqref{eq:grav-shell}，半径 $r$ 以外的同心球壳在该处的引力相互抵消。记局部重力加速度的大小为 $g = Gm/r^2$，取径向向外为正。细柱底面积为 $A$，两端所受压力之和为 $-A\d P$，引力为 $-\rho Ag\d r$。令合力为零，便得
+\begin{subequations}
+\begin{align}
+    \dv{m}{r} &= 4\pi r^2\rho, \label{eq:stellar-mass}\\
+    \dv{P}{r} &= -\frac{Gm\rho}{r^2}. \label{eq:stellar-hydrostatic}
+\end{align}
+\end{subequations}
+静力平衡式可用来核对收缩过程中热能的变化。将式\eqref{eq:stellar-hydrostatic}两边乘以 $4\pi r^3\d r$ 再积分，左边分部积分，右边用 $\d m$ 代换，得到
+\[
+    4\pi R^3P(R) - 3\int P\d V = -\int_0^M\frac{Gm}{r}\d m = W.
+\]
+忽略表面压强，设压强主要来自单原子非相对论理想气体，则内能 $\textstyle U = (3/2)\int P\d V$。
+代入上式便得到\textbf{维里关系} $2U + W = 0$，总能量 $E = U + W = W/2$。
+在没有核反应供热时，恒星从一个平衡态收缩到另一个平衡态，释放的引力势能一半辐射出去，一半增加内能。因而一颗正在辐射失能的原恒星，其内部温度可以持续上升。
+
+令 $\epsilon_\nuclear$、$\epsilon_\nu$ 分别为单位质量、单位时间的核能释放量和逸出中微子带走的能量。记 $u$ 为比内能，核反应的静能变化已另计。跟随质量坐标 $m$ 固定的物质层，每单位质量吸收的热量要用于增加内能及对外做功。故两球面的光度差满足
+\[
+    \d L_r = \left[\epsilon_\nuclear - \epsilon_\nu
+    - \left(\pv{u}{t}\right)_m - P\left(\pv{(1/\rho)}{t}\right)_m\right]\d m .
+\]
+把两个时间导数项连同负号一起记为 $\epsilon_\gravitational$。由质量方程可得
+\begin{equation}
+    \dv{L_r}{r} = 4\pi r^2\rho
+        (\epsilon_\nuclear - \epsilon_\nu + \epsilon_\gravitational).
+    \label{eq:stellar-luminosity}
+\end{equation}
+在热平衡模型中取 $\epsilon_\gravitational = 0$。在没有局部热源和热汇的包层内，$L_r$ 为常量，单位面积通过的能流却按 $r^{-2}$ 减小。
+
+\paragraph{温度梯度与边界条件}
+定义沿恒星半径剖面的对数梯度 $\nabla = \d\ln T/\d\ln P$。用式\eqref{eq:stellar-hydrostatic}消去压强梯度，得到第四个结构方程
+\begin{equation}
+    \dv{T}{r} = -\frac{Gm\rho T}{r^2P}\nabla .
+    \label{eq:stellar-thermal}
+\end{equation}
+这里 $\nabla$ 是标量，由能量传输方式确定。给定各元素质量分数的分布，还需要状态方程、不透明度和核反应率。
+
+以恒星深处的热辐射为例，向内、向外传播的光所携带的能量几乎相等，净能流很小，辐射压却未必小。
+先把辐射场近似为各向同性的黑体辐射，记全波段的比强度为 $I$。
+由式\eqref{eq:photo-intensity}，只计穿过面元向外传播的光，对出射半球积分，按 Stefan--Boltzmann 定律有
+\[
+    2\pi I\int_0^1 w\d w = \pi I = \sigma T^4,\qquad w = \cos\theta .
+\]
+沿光线方向，光在 $\d t$ 内走过 $c\d t$，故每单位立体角的能量密度为 $I/c$。
+对整个球面积分，辐射能量密度为 $4\pi I/c = a_\radiation T^4$，其中 $a_\radiation = 4\sigma/c$。
+
+辐射压等于穿过面元的法向动量通量。
+能量为 $E$ 的光子，法向动量为 $(E/c)w$，法向速度为 $cw$，两者相乘得 $Ew^2$。
+因此相反方向的光对压强的贡献相加。
+光线相对于三个正交坐标轴的方向余弦的平方和为 $1$，由各向同性，每一项的平均值都是 $1/3$。
+因此辐射压为辐射能量密度的三分之一。
+加上完全电离、非简并的理想气体的压强，得到
+\[
+    P = \frac{\rho\kB T}{\mu m_\atomicMass} + \frac{a_\radiation T^4}{3}.
+\]
+$m_\atomicMass$ 是原子质量常量，$\mu m_\atomicMass$ 是包括电子在内的平均粒子质量。
+
+给定总质量 $M$，可试选中心压强和温度 $P_\central,T_\central$，由状态方程求 $\rho_\central$。中心满足 $m(0) = L_r(0) = 0$。为避开方程中的 $0/0$，在小半径处用
+\[
+    m \simeq \frac{4\pi}{3}\rho_\central r^3,\qquad
+    P \simeq P_\central - \frac{2\pi}{3}G\rho_\central^2r^2
+\]
+启动积分，$L_r$ 从中心单位质量的净产能率乘以 $m$ 起算。到 $m = M$ 处读出 $R,L$，由式\eqref{eq:photo-teff}求 $T_\eff$。
+
+表面处还须与恒星大气衔接。取单位质量不透明度 $\kappa$ 与频率无关的灰大气（grey atmosphere），略去散射，设局域热力学平衡成立。用 $\tau$ 表示从大气顶向内累积的光学深度。将 Planck 函数对频率积分，得总源函数 $S = \sigma T^4/\pi$。若近表面可写成 $S = A + B\tau$，由式\eqref{eq:photo-eb}，沿出射方向余弦 $w$ 所见的总强度为 $A + Bw$。表面没有入射辐射，故
+\[
+    \sigma T_\eff^4
+    = 2\pi\int_0^1 (A + Bw)w\d w
+    = \pi\left(A + \frac{2B}{3}\right)
+    = \pi S(2/3).
+\]
+这就给出在 $\tau = 2/3$ 处取 $T \simeq T_\eff$ 的理由。再将静力平衡式除以 $\d\tau/\d r = -\kappa\rho$，得 $\d P/\d\tau = g/\kappa$。若表层 $g$ 和 $\kappa$ 近似不变，大气顶压强及辐射压可忽略，同一深度处有 $P \simeq 2GM/(3\kappa R^2)$。调节两个中心试值，直至温度和压强同时与大气衔接。%
+\footnote{结构方程与热力学假设可参阅 Princeton 的\href{https://www.astro.princeton.edu/~burrows/classes/403/equations.virial.pdf}{恒星结构讲义}。演化计算还须随时间更新组成，并计入热能变化及物质混合。}
+
+\paragraph{多方球与 Lane--Emden 方程}
+先作一个可以完整求解的力学模型。若全星近似满足多方关系（polytropic relation） $P = K\rho^{1+1/n}$，$K$ 与多方指数 $n > 0$ 为常量，求压强与密度时便可暂时略去能量方程。将静力平衡式乘以 $r^2/\rho$，求导并用质量方程消去 $m$，得到
+\[
+    \frac{1}{r^2}\dv{}{r}\left(\frac{r^2}{\rho}\dv{P}{r}\right) = -4\pi G\rho .
+\]
+令 $\rho = \rho_\central\theta^n$，则 $\d P/\rho = (n + 1)K\rho_\central^{1/n}\d\theta$。再令 $r = \alpha\xi$，取
+\[
+    \alpha^2 = \frac{(n + 1)K}{4\pi G}\rho_\central^{1/n - 1},
+\]
+即可使等式两端的有量纲因子相同。约去它们便得 Lane--Emden 方程
+\begin{equation}
+    \frac{1}{\xi^2}\dv{}{\xi}\left(\xi^2\dv{\theta}{\xi}\right)
+        = -\theta^n,\qquad \theta(0) = 1,\quad \theta'(0) = 0 .
+    \label{eq:stellar-lane}
+\end{equation}
+第二个条件来自中心的球对称性。将 $\theta = 1 + b\xi^2 + \cdots$ 代回，常数项给出 $6b = -1$。取 $n = 1$ 时，$y = \xi\theta$ 满足 $y'' + y = 0$，$y(0) = 0$，$y'(0) = 1$，所以 $\theta = \sin\xi/\xi$，表面位于 $\xi_1 = \pi$。
+
+对有有限第一零点 $\xi_1$ 的模型，积分式\eqref{eq:stellar-lane}得到
+\[
+    m(r) = 4\pi\alpha^3\rho_\central \int_0^\xi \theta(s)^n s^2\d s
+          = -4\pi\alpha^3\rho_\central\xi^2\theta'(\xi).
+\]
+定义 $\omega_n = -\xi_1^2\theta'(\xi_1)$，便有
+\begin{equation}
+    R = \alpha\xi_1,\qquad M = 4\pi\alpha^3\rho_\central\omega_n.
+    \label{eq:stellar-poly}
+\end{equation}
+例如 $n = 1$ 时 $\omega_1 = \pi$，故指定 $M$ 和 $R$ 后，$K = 2GR^2/\pi$，$\rho_\central = \pi M/(4R^3)$，全星的 $\rho(r)$ 与 $P(r)$ 都已确定。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{stellar-poly}
+    \caption[多方球的密度与质量分布]{多方球的密度与质量分布。曲线由式\eqref{eq:stellar-lane}积分至密度首次降为零处，各按本身的表面半径归一化。虚线标出半径的一半，便于比较内部所含的质量。}
+    \label{fig:stellar-poly}
+\end{figure}
+
+\figref{fig:stellar-poly}中 $n$ 越大，给出的几个模型的质量越集中。可由平均密度 $\bar\rho = 3M/(4\pi R^3)$ 定量检验，$\rho_\central/\bar\rho = \xi_1^3/(3\omega_n)$。$n = 1$ 时这个比值约为 $3.29$，$n = 3$ 时已达 $54.2$。后面讨论白矮星时将用到同一组无量纲解。
+
+\subsection{核反应、能量输运与太阳内部的检验}\label{subsec:solar-interior}
+
+\paragraph{氢燃烧的两条途径}
+由维里关系，单位质量气体的热运动能量与 $GM_\sun/R_\sun$ 同量级，因而 $\kB T \sim \mu m_\atomicMass GM_\sun/R_\sun$。
+为估计 $\mu$，设氢、氦的质量分数分别为 $0.7$ 和 $0.3$。
+完全电离后，一个氢原子给出两个粒子，一个氦原子给出三个粒子，质量却约为氢原子的四倍。
+故 $1/\mu \simeq 2 \times 0.7 + 3 \times 0.3/4$，即 $\mu \simeq 0.6$，由此估得 $T$ 在千万开尔文量级。
+此时 $\kB T$ 仅为千电子伏量级，远低于两质子在几个飞米间距处的静电势能。核反应得以进行，既依赖高能尾部的粒子，也依赖量子隧穿。
+
+太阳中主要的反应途径称为质子--质子链（proton--proton chain，简称 pp 链）。以下 $\proton$、$^2\hydrogen$ 分别代表质子和氘核，$\electron^+$、$\nu_\electron$、$\gamma$ 分别代表正电子、电子中微子和光子。其中一个分支依次经历
+\begin{align*}
+    \proton + \proton &\longrightarrow {}^2\hydrogen + \electron^+ + \nu_\electron,\\
+    {}^2\hydrogen + \proton &\longrightarrow {}^3\helium + \gamma,\\
+    {}^3\helium + {}^3\helium
+        &\longrightarrow {}^4\helium + 2\proton .
+\end{align*}
+前两步各发生两次，末步返还两个质子。
+
+另一条途径是\textbf{碳氮氧循环}（CNO cycle）。从\figref{fig:stellar-cno}顶端的 ${}^{12}\carbon$ 出发，沿蓝色箭头顺时针读图。第一步俘获一个质子，放出光子，生成 ${}^{13}\nitrogen$。随后 ${}^{13}\nitrogen$ 发生 $\beta^+$ 衰变，放出正电子和电子中微子，变为 ${}^{13}\carbon$。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.54\linewidth]{stellar-cno}
+    \caption[碳氮氧主循环（CNO-I）]{碳氮氧主循环（CNO-I）。蓝色圆弧连接反应前后的原子核。每个黑点代表一次反应，青色箭头表示俘获质子，红色箭头表示放出的粒子。}
+    \label{fig:stellar-cno}
+\end{figure}
+
+最后一步，${}^{15}\nitrogen$ 俘获质子并放出一个 ${}^4\helium$ 核，重新生成 ${}^{12}\carbon$。将六步反应相加，碳、氮、氧各核在等式两边逐一抵消，因而只起催化作用。每完成一次循环，四个质子转变为一个氦核，同时放出两个正电子、两个电子中微子和光子。将正电子与环境电子的湮没计入，每生成一个氦核共释放约 $\qty{26.73}{MeV}$，其中一部分由中微子带走。%
+\footnote{Bethe 对恒星核反应的研究见 \href{https://physics.aps.org/story/v21/st3}{American Physical Society 的历史回顾}。太阳约 $99\%$ 的产能来自 pp 链，CNO 循环中微子的观测见 \href{https://www.nature.com/articles/s41586-020-2934-0}{Borexino Collaboration（2020）}。}
+
+两条途径随温度的变化相差很大。设两个反应核的电荷数为 $Z_1,Z_2$，约化质量为 $m_\reduced$。在低能非共振近似下，截面可写成
+\[
+    \sigma(E) = \frac{S(E)}{E}\exp\left(-\sqrt{E_\gamow/E}\right),\qquad
+    E_\gamow = 2m_\reduced c^2(\pi\alpha_\fineStructure Z_1Z_2)^2 .
+\]
+$\alpha_\fineStructure$ 为精细结构常量。将缓变的核反应因子 $S(E)$ 与 Coulomb 势垒的穿透概率分开，按相对速度 $v$ 的 Maxwell 分布平均。由于 $E = m_\reduced v^2/2$，相空间因子 $v^2\d v$ 与碰撞速率中的 $v$ 合起来正比于 $E\d E$，抵消了截面的 $1/E$。因而
+\[
+    \ave{\sigma v} \propto T^{-3/2}\int_0^\infty S(E)\e^{-f(E)}\d E,
+    \qquad f(E) = \frac{E}{\kB T} + \sqrt{\frac{E_\gamow}{E}} .
+\]
+由 $f'(E_0) = 0$ 得主要贡献所在的 Gamow 峰能量 $E_0 = [E_\gamow(\kB T)^2/4]^{1/3}$。在峰顶，$f(E_0) = 3E_0/(\kB T)$，$f''(E_0) = 3/(2E_0\kB T)$。二阶展开后，高斯积分给出正比于 $(E_0\kB T)^{1/2}$ 的宽度。略去 $S$ 的温度依赖，便有
+\begin{align}
+    \ave{\sigma v} &\propto T^{-2/3}\exp\left(-\frac{3E_0}{\kB T}\right),\\
+    \dv{\ln\ave{\sigma v}}{\ln T} &\simeq -\frac23 + \frac{E_0}{\kB T}.
+    \label{eq:stellar-gamow}
+\end{align}
+在 $\qty{1.5e7}{K}$ 附近，决定 pp 链速率的质子对给出约 $3.9$，而 CNO 循环的慢反应 $^{14}\nitrogen$ 俘获质子给出约 $20$。这是固定密度及成分下的局部斜率。温度越高，CNO 循环相对越重要，产能也越集中在高温核心。
+
+\paragraph{辐射扩散与对流}
+在光子平均自由程远小于温度变化尺度的区域，相邻两层的辐射几乎各向同性，稍热的内层向外发出的辐射略强。以 $\mu'$ 为光线与向外半径夹角的余弦，记 $\chi_\nu = \rho\kappa_\nu$。在局域热平衡及真吸收占优的近似下，将式\eqref{eq:photo-transfer}的源函数取为 Planck 函数 $B_\nu(T)$。在局部平面层内迭代一次，
+\[
+    I_\nu = B_\nu - \frac{\mu'}{\chi_\nu}\pv{I_\nu}{r}
+       \simeq B_\nu - \frac{\mu'}{\rho\kappa_\nu}
+               \pv{B_\nu}{T}\dv{T}{r}.
+\]
+计算向外净通量时，首项乘以 $\mu'$ 后为奇函数，次项含 $\int_{-1}^1{\mu'}^2\d\mu' = 2/3$。故
+\[
+    F_\nu = 2\pi\int_{-1}^1 I_\nu\mu'\d\mu'
+        = -\frac{4\pi}{3\rho\kappa_\nu}\pv{B_\nu}{T}\dv{T}{r}.
+\]
+透光较好的频段贡献较多。令 $w_\nu = \p B_\nu/\p T$，定义 Rosseland 平均不透明度
+\[
+    \frac{1}{\kappa_\rosseland} =
+    \frac{\int_0^\infty \kappa_\nu^{-1} w_\nu\d\nu}
+         {\int_0^\infty w_\nu\d\nu}.
+\]
+利用 $\textstyle\int_0^\infty B_\nu\d\nu = \sigma T^4/\pi$ 可得扩散通量。假定全部光度都由辐射传递，再把 $F_\radiative = L_r/(4\pi r^2)$ 所需的温度梯度与式\eqref{eq:stellar-thermal}比较，得到
+\begin{align}
+    F_\radiative &= -\frac{4a_\radiation c T^3}{3\kappa_\rosseland\rho}\dv{T}{r},\\
+    \nabla_\radiative &= \frac{3\kappa_\rosseland P L_r}{16\pi a_\radiation c Gm T^4}.
+    \label{eq:stellar-rad}
+\end{align}
+
+这条温度剖面是否稳定，可以考察一小团气体的运动。设成分均匀，气团上升时很快与外界达到压强平衡，来不及交换热量，沿绝热线降温。取 $\nabla_\adiabatic = (\p\ln T/\p\ln P)_s$，下标 $s$ 表示比熵不变。气团与环境从同一初态出发，经过 $\D\ln P < 0$ 的位移后，
+\[
+    \ln\frac{T_\mathrm{parcel}}{T_\mathrm{env}}
+    \simeq (\nabla_\adiabatic - \nabla_\radiative)\D\ln P .
+\]
+若 $\nabla_\radiative > \nabla_\adiabatic$，气团比周围热，在相同压强下密度较低，浮力使它继续上升。这就是成分均匀时的 Schwarzschild 对流不稳定判据。单原子理想气体沿绝热线有 $P\propto\rho^{5/3}$，由 $T \propto P/\rho$ 得 $T \propto P^{2/5}$，故 $\nabla_\adiabatic = 2/5$。对流充分发展后，实际梯度常接近绝热值，$L_r$ 由辐射与对流共同负担。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{stellar-convection}
+    \caption[对流稳定性与太阳内部的声线]{上升气团与太阳内部的探测。(a) $P_*,T_*$ 是固定的参照值。沿纵轴向上，压强降低。在同一压强处，绝热气团比不稳定的环境温度高，比稳定的环境温度低。(b) 振荡模式在太阳内部的声线路径示意。不同的下转向点使观测对不同深度敏感，浅色环为外部对流区。}
+    \label{fig:stellar-convection}
+\end{figure}
+
+太阳的核反应主要集中在核心。
+如\figref{fig:stellar-solar}所示，能量从核心向外传递，起初主要靠辐射扩散，进入外层后主要靠对流，到达光球又以辐射形式逸出。
+在光球的\href{https://science.nasa.gov/image-article/apod-2010-april-16-bright-points-on-the-quiet-sun/}{米粒组织}中，较热的气体从明亮的米粒中央上升，辐射冷却后沿米粒间的暗隙下沉。
+核反应产生的中微子很少与沿途的物质相互作用，可以从核心直接穿出太阳。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.82\linewidth]{stellar-solar}
+    \caption[太阳内部的能量输运]{太阳内部的能量输运示意。
+    折线表示能量经多次吸收、发射和散射向外传递。红、蓝箭头分别表示热气体上升和冷气体下沉。
+    扩散步长、对流胞和米粒均已放大。}
+    \label{fig:stellar-solar}
+\end{figure}
+
+\paragraph{用太阳振荡检验声速}
+对流区向内延伸到多深，可以从太阳内部声波的传播推断。
+在日面不同位置反复测量吸收线的 Doppler 位移，可见周期约五分钟的振荡。把速度场按球谐函数展开，可以分辨不同角阶 $\ell$ 的模式。在半径 $r$ 的球面上，球谐函数是球面 Laplace 算符的本征函数，本征值为 $-\ell(\ell + 1)/r^2$。与平面波的本征值 $-k_\horizontal^2$ 对照，便得水平波数的平方 $k_\horizontal^2 = \ell(\ell + 1)/r^2$。记径向波数为 $k_r$，角频率为 $\omega$，绝热声速满足 $c_\sound^2 = (\p P/\p\rho)_s$。在波长短于背景变化尺度、可以忽略浮力与声学截止频率时，由 $\omega^2 \simeq c_\sound^2(k_r^2 + k_\horizontal^2)$ 得
+\[
+    k_r^2 \simeq \frac{\omega^2}{c_\sound^2} - \frac{\ell(\ell + 1)}{r^2}.
+\]
+传播区内 $k_r^2 > 0$，当它降到零并将变为负值时，波动从振荡转为衰减，声线在这里转向。同一频率下，角阶大的模式通常只能探测较浅的层。对 $\ell = 0$ 的径向振荡，$k_r \simeq \omega/c_\sound$。当径向节点很多时，相邻两阶的边界相移接近，增加一个径向节点相当于在半径上多容纳半个波长，故
+\[
+    \D\left(\int_0^R k_r\d r\right)
+    \simeq 2\pi\D\nu\int_0^R\frac{\d r}{c_\sound} \simeq \pi.
+\]
+这里用了 $\omega = 2\pi\nu$。相邻频率的大间隔为
+\[
+    \D\nu \simeq \left(2\int_0^R\frac{\d r}{c_\sound}\right)^{-1}.
+\]
+大间隔只给出一个声波往返时间。联合不同角阶的频率，并用参考模型计算各层对频率的影响，才可反演声速剖面。这种方法称为日震学（helioseismology）。对流区底部温度梯度的变化在声速剖面上留下痕迹，据此测得底部半径约为 $(0.713 \pm 0.001)R_\sun$。%
+\footnote{见 \href{https://doi.org/10.1093/mnras/287.1.189}{Basu 与 Antia（1997）}。理想气体中 $c_\sound^2 \simeq \gamma\kB T/(\mu m_\atomicMass)$，故仅凭声速难以分别确定温度与平均粒子质量。}
+
+\paragraph{用中微子检验核反应和传播}
+在 pp 链的一条罕见分支中，$^3\helium$ 与 $^4\helium$ 结合成 $^7\mathrm{Be}$，后者俘获质子形成 $^8\boron$。$^8\boron$ 衰变产生的电子中微子能量较高，较易探测。早期实验测到的太阳电子中微子数少于预期。%
+\footnote{各分支的反应及早期氯实验见 \href{https://faculty.washington.edu/seattle/physics541/\%202010-reading/davis.pdf\#page=5}{Davis 的 Nobel 演讲}。}
+降低中心温度可以减少高能中微子的产生，传播中电子中微子转为其他味也会降低计数。区分两种解释需要在同一束中微子中分别测出电子味通量和总通量。
+
+\phantomsection\label{obj:sno}Sudbury 中微子观测站（SNO）以重水中的氘核为靶。太阳的 $^8\boron$ 中微子可通过两种弱相互作用分解氘核，
+\begin{align*}
+    \nu_\electron + {}^2\hydrogen &\longrightarrow \proton + \proton + \electron^-,\\
+    \nu_x + {}^2\hydrogen &\longrightarrow \proton + \neutron + \nu_x,
+           \qquad x = \electron,\mu,\tau .
+\end{align*}
+第一式为带电流反应（charged current，CC），在这个能区只响应电子味。第二式为中性流反应（neutral current，NC），对三种活跃味都有响应。探测器分别利用电子和中子俘获产生的信号，结合能谱、截面和效率将事例数换算为通量。按标准 $^8\boron$ 能谱，2002 年发表的电子味与总通量分别约为 $1.76$ 和 $5.09$，单位均为 $\qty{1e6}{\per\square\centi\metre\per\second}$。%
+\footnote{见 \href{https://arxiv.org/abs/nucl-ex/0204008}{SNO Collaboration（2002）}。论文联合各反应道并处理误差相关性，非电子味通量偏离零达 $5.3$ 个标准差。}
+电子味约占总量的 $35\%$。当时标准太阳模型在上述单位下预言的总通量约为 $5.05$，与中性流测量在误差范围内相符。若只降低太阳核心的反应率，两种反应道推得的通量应一起降低，仍无法解释它们的差额。因此即使不预先规定太阳产生多少中微子，也能由两种读数判定有一部分电子中微子在传播中转化成了其他味。
+
+\subsection{Hertzsprung–Russell 图与恒星演化}\label{subsec:hr-evolution}
+
+\paragraph{将星表中的恒星按光度和温度排列}
+回到\exmref{exm:binary-sirius}中的天狼星。
+轨道测量表明，暗伴星 B 的质量与太阳相近。
+若把 A、B 的光分别送入光谱仪，会发现 B 的表面温度还高于 A。
+要解释热星为何这样暗，可以先从两星各自的温度和光度推算它们的大小。%
+\footnote{天狼星的观测参数见 \href{https://arxiv.org/abs/1703.10625}{Bond 等（2017），第 8、9 节}，其中若干参数来自同一次光谱拟合，彼此相关。}
+
+\begin{example}{天狼星两成员的半径}{stellar-sirius}
+取 A 的有效温度与光度为 $\qty{\astSiriusTA}{K}$、$\astSiriusLA L_\sun$，B 的相应量为 $\qty{\astSiriusTB}{K}$、$\astSiriusLB L_\sun$。以太阳有效温度 $\qty{\astSolarTemperature}{K}$ 为参照，估计两星的半径和 B 的平均密度。
+\begin{solution}
+将式\eqref{eq:photo-teff}与太阳的相应关系相除，取平方根，得
+\[
+    \frac{R}{R_\sun} = \left(\frac{L}{L_\sun}\right)^{1/2}
+       \left(\frac{T_{\eff,\sun}}{T_\eff}\right)^2 .
+\]
+代入得到 $R_\starA \simeq \astSiriusRA R_\sun$，$R_\starB \simeq \astSiriusRB R_\sun \simeq \qty{\astSiriusKm}{km}$。用轨道给出的 $M_\starB = \astSiriusB M_\sun$，得
+\[
+    \bar\rho_\starB = \frac{3M_\starB}{4\pi R_\starB^3}
+        \simeq \qty{\astSiriusDensity}{kg/m^3}.
+\]
+B 每单位面积发出的功率约为 A 的 $\astSiriusPower$ 倍，面积却只有 A 的约四万五千分之一。
+\end{solution}
+\end{example}
+
+二十世纪初，已有一批恒星测得了视差、星等和光谱型。
+Hertzsprung 和 Russell 比较光谱型与绝对星等，发现同一光谱型的恒星有时相差许多星等。
+今天常把恒星按有效温度和总光度绘成\textbf{赫罗图}（Hertzsprung--Russell diagram，H--R 图），沿用高温在左的习惯。
+由多波段测光拟合恒星的辐射谱，可以估计有效温度和到达地球的总辐射通量。
+改正星际消光后，结合视差给出的距离，便能用式\eqref{eq:photo-flux}求得光度。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=\linewidth]{stellar-hr}
+    \caption[恒星在赫罗图上的分布]{恒星在赫罗图上的分布。颜色表示有效温度，星点密集处较亮。上缘标出主序星光谱型的大致温度范围。虚线为等半径线，圆圈标出太阳、天狼星双星和猎户座的两颗亮星。}
+    \label{fig:stellar-hr}
+\end{figure}
+
+\figref{fig:stellar-hr}中，太阳和天狼星 A 都在一条从左上延伸到右下的密集星带上，这条星带称为\textbf{主序}（main sequence）。
+沿 $\qty{4000}{K}$ 附近的竖线向上看，先遇到主序上的暗星，再遇到比它们亮数千倍的红巨星（red giant）。
+\phantomsection\label{obj:white-dwarf}在主序的左下方，还有一列白矮星（white dwarf），其中的热星像天狼星 B 一样，温度很高却很暗。%
+\footnote{图中合绘了 \href{https://doi.org/10.26093/cds/vizier.74710770}{McDonald 等（2017），表 2}的亮星、\href{https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=VI/156/mdwarfp}{Morrell 和 Naylor（2019）}的 M 型矮星及 \href{https://doi.org/10.26093/cds/vizier.18980084}{Kilic 等（2020）}的白矮星。
+后两组分别用星表半径及由表面重力 $g$、质量 $M$ 推得的 $R^2 = GM/g$，按式\eqref{eq:photo-teff}换算光度。
+三组样本的选取条件不同，点数之比不能用来推断各类恒星的数密度之比。}
+这些星列之间的间隔可以用半径来解释。
+将式\eqref{eq:photo-teff}与太阳的相应关系相比，取对数得
+\begin{equation}
+    \log_{10}\frac{L}{L_\sun}
+    = 2\log_{10}\frac{R}{R_\sun} + 4\log_{10}\frac{T_\eff}{T_{\eff,\sun}} .
+    \label{eq:stellar-hr-radius}
+\end{equation}
+固定半径，温度向右降低，光度也随之降低，故等半径线向右下方倾斜。
+固定温度，半径每增大十倍，光度增大百倍，恰好从一条虚线移到上方相邻的虚线。
+再看\figref{fig:astro-orion}中的参宿四和参宿七，两星的光度都在 $10^5L_\sun$ 量级。
+参宿四表面温度只有参宿七的三成左右，半径却约为后者的十倍。%
+\footnote{参宿七取 \href{https://doi.org/10.1088/0004-637X/747/2/108}{Moravveji 等（2012）}的估计。
+参宿四为变星，图中采用 \href{https://arxiv.org/abs/2207.04702}{Neuhäuser 等（2022）}讨论的 $\qty{\astBetelT}{K}$ 及距离取 $\qty{197}{\parsec}$ 时的光度。}
+
+\paragraph{星团提供的年龄比较}
+若星团沿视线的厚度远小于团的距离，便可对各成员使用同一个几何距离模数。
+若团内各方向的消光也相近，即使尚未测得距离，团内视星等之差也大致等于绝对星等之差。
+以色指数代替温度、通带星等代替总光度，就得到\textbf{色星等图}（colour--magnitude diagram）。
+\figref{fig:stellar-clusters}采用 Gaia 的宽通带星等 $G$ 和蓝、红两个通带的星等 $G_\gaiaBP,G_\gaiaRP$。
+越蓝的星越靠左，越亮的星越靠上。
+
+一个疏散星团中的恒星大致同时形成，初始的化学组成也很相近。
+给定这一组成和一个试探年龄，按初始质量的次序把模型预言的各点相连，所得曲线称为\textbf{等龄线}（isochrone）。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=\linewidth]{stellar-clusters}
+    \caption[昴星团与 M\,67 的色星等图和理论等龄线]{Gaia DR2 星团成员与理论等龄线。(a) 昴星团，\astPleiadesCount 颗。(b) M\,67，\astCancerCount 颗。星点按实测色指数着色，两图刻度相同。实线取文献的参考年龄，空心圆标出模型中恰好耗尽中心氢的恒星。虚线和点线只画出其他年龄在主序上段及转折附近的预言。}
+    \label{fig:stellar-clusters}
+\end{figure}
+
+\figref{fig:stellar-clusters}中，昴星团与 M\,67 的平均视差分别为 $\astPleiadesPlx$ 和 $\astCancerPlx$ 毫角秒，对应的 $\mu_0$ 分别为 $\astPleiadesMod$ 和 $\astCancerMod$。
+例如，昴星团样本中最亮一颗的 $G = \astPleiadesG$，蓝、红通带星等差为 $\astPleiadesColor$，故其坐标约为 $(\astPleiadesColor,\astPleiadesAbs)$。%
+\footnote{成员星和团视差取自 \href{https://doi.org/10.26093/cds/vizier.36160010}{Gaia Collaboration（2018），VizieR 星表 J/A+A/616/A10}，按源编号匹配 \href{https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=I/345/gaia2}{Gaia DR2}。两团分别选取距中心 $\ang{2.5}$、$\ang{1.2}$ 以内，$G < 14$、$G < 18$，个体视差分别在 $5$ 至 $10$、$0.4$ 至 $1.9$ 毫角秒之间且有颜色的成员。样本有亮度和空间截断，不能直接比较两团恒星总数。}
+
+先比较两图中的星点。
+两团的主序在图的右下方形状相近，昴星团的主序向左上延伸较远。
+M\,67 中沿主序向上数，到颜色约 $0.75$、纵坐标约 $3$ 处，密集的星列开始向右转折，更上方是低温而明亮的红巨星。
+位于主序上方约 $0.75$ 等的另一条稀疏星列可以部分来自未分辨的双星。
+两颗等亮星的通量之和对应的星等差恰为 $-2.5\log_{10}2 \simeq -0.753$。
+
+\paragraph{从质量推断主序寿命}
+取能由式\eqref{eq:binary-dynamical}确定质量的分离双星，分别量出两成员的光度，便可用动力学质量标定主序。
+对组成相似、质量范围有限的主序星，可用 $L/L_\sun \simeq (M/M_\sun)^\eta$ 作局部近似。
+例如只用太阳和天狼星 A，所得对数斜率为 $\ln(\astSiriusLA)/\ln(\astSiriusA) \simeq \astSiriusSlope$。
+斜率 $\eta$ 随所取的质量范围而变。
+这一关系也不适用于白矮星，例如天狼星 B 与太阳质量相近，光度却只有太阳的约 $1/40$。
+
+恒星在主序阶段主要靠核心的氢聚变供能。在 $q$ 相近且光度取主序期代表值的条件下，由式\eqref{eq:stellar-fuel}得
+\begin{equation}
+    \frac{t_\mainSeq}{t_{\mainSeq,\sun}}
+       \simeq \left(\frac{M}{M_\sun}\right)^{1-\eta}.
+    \label{eq:stellar-ms}
+\end{equation}
+若 $\eta > 1$，质量大的恒星较早耗尽中心的氢。在近于同时形成的星团中，刚耗尽核心氢的恒星所在位置称为主序转折点（turnoff）。由转折点的光度反推质量 $M_\turnoff$，就能估计团龄。比如假设 $M_\turnoff = 1.4M_\sun$，$\eta = 4$，则 $10^{10}/1.4^3$ 年约为 $3.6 \times 10^9$ 年。
+
+\paragraph{用等龄线测定团龄}
+图中星点只扣除了距离模数，仍然带有星际消光的影响。
+设模型给出的三个通带绝对星等为 $M_G,M_\gaiaBP,M_\gaiaRP$。
+将式\eqref{eq:photo-modulus}分别用于这三个通带，把蓝、红两式相减，得到等龄线上各点应有的观测坐标
+\begin{equation}
+    \begin{aligned}
+        G_\gaiaBP - G_\gaiaRP
+            &= M_\gaiaBP - M_\gaiaRP + A_\gaiaBP - A_\gaiaRP,\\
+        G - \mu_0 &= M_G + A_G .
+    \end{aligned}
+    \label{eq:stellar-cluster-cmd}
+\end{equation}
+尘埃使等龄线向右下方移动。
+宽通带内不同波长的辐射受消光的程度不同，故即使视线上的尘埃相同，各星的移动量也略有差别。%
+\footnote{两团的 $E(B - V)$ 分别取 $\astPleiadesEBV$、$\astCancerEBV$，取 $A_V = 3.1E(B - V)$。
+色余与参考年龄见 \href{https://arxiv.org/abs/1804.09378}{Gaia Collaboration（2018），表 2 及图 17、18}，原文采用 PARSEC 模型。
+本图采用与下文演化轨迹相同的 \href{https://mist.science/model_grids.html}{MIST v1.2} 太阳丰度、无自转模型，在相同演化阶段按年龄的对数插值。
+各通带的消光由 Gaia DR2Rev 热改正表按有效温度、表面重力和 $A_V$ 插值，取 $A_X = \bolCorr_X(0) - \bolCorr_X(A_V)$。}
+
+在\figref{fig:stellar-clusters}\,(b) 中，团龄从 $20$ 亿年增至 $56$ 亿年时，主序转折点向右下方移动。
+转折后通向红巨星支的近水平星列称为\textbf{亚巨星支}（subgiant branch）。
+
+先固定星团的距离、消光和初始组成，只改变模型的年龄。
+转折点附近的等龄线有弯折，同一色指数可能对应几个不同的星等。
+在弯折右侧，几条亚巨星支彼此分开，便于直接读数。
+沿 $G_\gaiaBP - G_\gaiaRP = 1$ 的竖线比较各条亚巨星支的高度。
+取 $20$、$35$ 和 $56$ 亿年，按式\eqref{eq:stellar-cluster-cmd}算得的 $G - \mu_0$ 依次约为 $\astSubgiantYounger$、$\astSubgiantRef$ 和 $\astSubgiantOlder$。
+这里的亚巨星集中在 $2.9$ 等附近，故三者中以 $35$ 亿年的曲线最接近观测。
+拟合时应比较整个转折区的形状，不能把左上方少数离群的蓝亮星当作主序上端。
+右下方的低质量星在这些年龄仍处于主序，光度和颜色变化很小。
+两图中实线在主序暗端都比观测偏蓝，调整年龄很难消除这一偏差。
+
+昴星团的情形不同。
+\figref{fig:stellar-clusters}\,(a) 中，$5$ 亿年的模型已经在较红处转折，难以解释左上方的一列蓝星。
+取 $1.1$ 亿年时，模型的转折点在 $G - \mu_0 \simeq \astPleiadesTurnG$，比本样本最亮的星还亮约 $1.4$ 等。
+因此这组观测还不足以从转折点精确读出团龄。
+昴星团的参考年龄来自独立的\href{https://doi.org/10.1088/0004-637X/813/2/108}{锂耗尽边界}（lithium depletion boundary）测量。
+在完全对流的低质量恒星中，质量较大的成员在收缩中较早达到锂燃烧所需的中心温度。
+对流把表面的锂不断带到中心消耗，因此在同龄成员中，光谱上锂吸收线消失的光度界限也能用来定年。
+
+\paragraph{一颗恒星在赫罗图上的演化}
+沿等龄线移动，比较的是年龄相同、初始质量不同的恒星。
+若固定一颗恒星的初始质量和化学组成，逐步计算核反应使各层组成发生的变化，并在各时刻求出恒星的结构，就得到随时间变化的光度和有效温度。
+把同一颗恒星在不同时刻的位置依次相连，便得到\textbf{演化轨迹}（evolutionary track）。%
+\footnote{采用 \href{https://mist.science/model_grids.html}{MIST v1.2} 的无自转模型，初始金属质量分数 $Z = 0.0143$。
+模型见 \href{https://arxiv.org/abs/1604.08592}{Choi 等（2016）}。
+按\href{https://mist.science/README_tables.pdf}{模型说明表 II}选取第 202、454、707 个演化点，分别标出主序起点、中心氢耗尽和中心氦耗尽。}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=\linewidth]{stellar-tracks}
+    \caption[不同质量恒星的演化轨迹]{恒星模型给出的演化轨迹。箭头指向年龄增大的方向。(a) 四颗星从主序起点到中心氦耗尽的演化。粗线为主序阶段，标注的质量为初始质量。(b) 从左图青色菱形处接续，直至白矮星开始冷却。两图共用光度刻度，右图的温度范围更宽。}
+    \label{fig:stellar-tracks}
+\end{figure}
+
+\figref{fig:stellar-tracks}\,(a) 中，连接各条轨迹的实心圆，就得到刚开始稳定燃烧氢的恒星所构成的\textbf{零龄主序}（zero-age main sequence）。
+从实心圆到空心圆，初始质量为 $1$、$3$、$7$ 和 $15$ 倍太阳质量的恒星分别经历约 $\astLifetimeOne$、$\astLifetimeThree$、$\astLifetimeSeven$ 和 $\astLifetimeFifteen$ 年。
+图上很长的一段轨迹却可能在很短的时间内走完。
+以 $15M_\sun$ 的模型为例，中心氢耗尽后，表面从 $\qty{15000}{K}$ 降到 $\qty{5000}{K}$ 只用了约 $\astCoolingTime \times 10^4$ 年。
+这一段几乎水平，光度变化很小，由式\eqref{eq:stellar-hr-radius}可知半径约增至原来的九倍。
+若同类恒星以近似恒定的速率形成，在某一时刻观测到的各阶段星数就与相应的停留时间成正比。
+这也是主序和红巨星支之间有些区域星点稀疏的原因之一。
+
+\paragraph{核心燃料与包层的响应}
+沿\figref{fig:stellar-tracks}中 $1M_\sun$ 的轨迹，恒星表面几次升温和降温，内部供能的部位也在改变。
+用式\eqref{eq:stellar-hr-radius}把这条轨迹上五个时刻的光度和有效温度换算成半径，便能看出包层随燃烧部位的改变而膨胀或收缩，如\figref{fig:stellar-fuel}所示。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.99\linewidth]{stellar-fuel}
+    \caption[初始质量为 $1M_\sun$ 的恒星从主序到白矮星的演化]{初始质量为 $1M_\sun$ 的恒星从主序到白矮星的演化。
+    上排标出模型半径，图上大小按半径的六次方根缩放。
+    下排分别放大内部结构，红色标出燃烧的核心或薄壳，各层厚度不按比例。
+    双壳层阶段内壳燃氦，外壳燃氢，两者的功率随时间改变。}
+    \label{fig:stellar-fuel}
+\end{figure}
+
+自引力气体云若能及时辐射压缩产生的热，内部压强就可能无力阻止坍缩。当中心变得不透明，收缩减慢，原恒星逐渐接近静力平衡。由维里关系，继续辐射失能使核心升温。中心氢聚变供热逐渐抵消表面辐射损失，恒星进入主序。若中心温度一时升高，反应加快，获得额外热量的非简并核心膨胀降温，反应随之减慢。
+
+对初始质量接近太阳的恒星，中心氢耗尽后，氦核收缩升温，外围的富氢薄壳继续聚变。
+包层膨胀，表面降温，光度升高，恒星沿红巨星支上移。
+氦燃烧经三氦反应合成碳，部分碳再俘获氦核形成氧。
+核心开始稳定燃氦时，$1M_\sun$ 的模型已从红巨星支顶端回到光度较低的位置。
+$7M_\sun$ 的模型在核心燃氦期间一度收缩，表面温度升至约 $\qty{\astBlueLoop}{K}$，随后又膨胀降温，形成图中向左折返的蓝回环（blue loop）。
+
+沿\figref{fig:stellar-tracks}\,(b) 继续跟踪 $1M_\sun$ 的恒星。
+中心氦耗尽后，氢、氦壳层先后供能，包层再次膨胀，强烈的质量损失逐渐剥去外层。
+高温碳氧核显露出来时，恒星在图上几乎水平向左移动。
+壳层燃烧衰弱后，光度迅速下降，恒星进入白矮星冷却序列，随后沿近于等半径的方向向右下方移动。
+这时模型的质量只剩约 $\astRemnantMass M_\sun$，由此可以理解为何同龄双星中先演化成白矮星的成员如今反而较轻。
+
+初始质量更大、核心足够热的恒星还能相继发生碳、氖、氧和硅燃烧。达到铁峰附近后，继续聚变难以释放能量。电子俘获使电子压强降低，重核光致分解又吸收能量，足够重的核心发生坍缩。若由此引发剧烈爆发，恒星会在短期内增亮许多等，并将大量物质抛出。这一类爆发称为核心坍缩超新星（core-collapse supernova）。中心残骸可能是中子星，也可能继续坍缩，形成连光也不能逃到远处的黑洞。初始质量、化学组成、质量损失和双星间的物质交换都会影响结局。%
+\footnote{低质量与大质量恒星的演化及观测证据见 \href{https://openstax.org/books/astronomy-2e/pages/22-summary}{OpenStax，Astronomy 2e，第 22 章}。}
+
+\subsection{简并物质与致密星}\label{subsec:compact-stars}
+
+\paragraph{白矮星的压强从何而来}
+将\exmref{exm:stellar-sirius}的密度换算为电子间距。完全电离的碳、氧平均每两个核子贡献一个自由电子。设每个电子分摊的质量为 $\mu_\electron m_\atomicMass$，则天狼星 B 的平均电子数密度约为 $n_\electron = \bar\rho_\starB/(2m_\atomicMass) \simeq \qty{8e35}{m^{-3}}$，平均间距仅约 $\qty{1e-12}{m}$。这样高的密度下，即便冷却到零温，电子仍须按 Pauli 不相容原理依次占据不同的动量态。
+
+设内部电子气强简并，以零温理想 Fermi 气体近似，忽略离子压强及 Coulomb 相互作用。每单位体积、每个自旋态在动量空间的态密度为 $(2\pi\hbar)^{-3}$。从原点填至 Fermi 动量 $p_\fermi$，计入两个自旋方向，得到
+\begin{equation}
+    n_\electron = \frac{2}{(2\pi\hbar)^3}\int_0^{p_\fermi}4\pi p^2\d p
+       = \frac{p_\fermi^3}{3\pi^2\hbar^3}
+       = \frac{\rho}{\mu_\electron m_\atomicMass}.
+    \label{eq:stellar-fermi}
+\end{equation}
+取垂直于 $x$ 轴的截面。压强等于单位面积、单位时间通过该截面的法向动量。各向同性给出角平均 $\ave{p_x v_x} = (p_x v_x + p_y v_y + p_z v_z)/3 = pv/3$，其中 $v = \d E/\d p$。由相对论色散关系，
+\begin{equation}
+    P = \frac{1}{3\pi^2\hbar^3}\int_0^{p_\fermi}p^3v(p)\d p,
+    \qquad v(p) = \frac{pc^2}{\sqrt{m_\electron^2c^4 + p^2c^2}}.
+    \label{eq:stellar-degenerate}
+\end{equation}
+当 $p_\fermi \ll m_\electron c$ 时，用 $v \simeq p/m_\electron$，积分正比于 $p_\fermi^5$。当 $p_\fermi \gg m_\electron c$ 时，主要贡献来自 $v \simeq c$ 的电子，积分正比于 $p_\fermi^4$。用式\eqref{eq:stellar-fermi}消去 $p_\fermi$，
+\begin{subequations}
+\begin{align}
+    P_\nonrel &= K_\nonrel\rho^{5/3},
+    & K_\nonrel &= \frac{(3\pi^2)^{2/3}\hbar^2}
+       {5m_\electron(\mu_\electron m_\atomicMass)^{5/3}},\\
+    P_\ultrarel &= K_\ultrarel\rho^{4/3},
+    & K_\ultrarel &= \frac{(3\pi^2)^{1/3}\hbar c}
+       {4(\mu_\electron m_\atomicMass)^{4/3}} .
+\end{align}
+\end{subequations}
+
+\paragraph{质量与半径的关系}
+两个极限分别对应 $n = 3/2$ 和 $n = 3$ 的多方球。由式\eqref{eq:stellar-poly}及 $\alpha$ 的定义，在给定 $n$ 时，
+\[
+    R \propto (K/G)^{1/2}\rho_\central^{(1-n)/(2n)},\qquad
+    M \propto (K/G)^{3/2}\rho_\central^{(3-n)/(2n)} .
+\]
+非相对论情形中，$R\propto\rho_\central^{-1/6}$，$M\propto\rho_\central^{1/2}$。消去中心密度，可得
+\begin{equation}
+    R \propto \frac{K_\nonrel}{G}M^{-1/3}.
+    \label{eq:stellar-wd-radius}
+\end{equation}
+同一组成下，质量越大的白矮星半径越小。随着中心密度上升，电子速度逐渐接近光速，压强对密度的依赖变弱。取 $n = 3$ 时，质量中 $\rho_\central$ 的幂次恰为零。用式\eqref{eq:stellar-lane}积分得 $\xi_1 \simeq \astLaneRadius$、$\omega_3 \simeq \astLaneMass$，从而得到理想模型的 Chandrasekhar 质量上限
+\begin{equation}
+    M_\chandrasekhar = 4\pi\omega_3\left(\frac{K_\ultrarel}{\pi G}\right)^{3/2}
+        \simeq \frac{\astChandraCoeff}{\mu_\electron^2}M_\sun .
+    \label{eq:chandra-limit}
+\end{equation}
+对碳氧白矮星，$\mu_\electron \simeq 2$，理想上限约为 $\astChandraMass M_\sun$。实际的稳定上限还受电子俘获、核反应和广义相对论等影响。%
+\footnote{多方模型与白矮星近似的比较见 Princeton 的\href{https://www.astro.princeton.edu/~burrows/classes/403/scale.poly.pdf}{多方球}与\href{https://www.astro.princeton.edu/~burrows/classes/403/white.dwarfs.pdf}{白矮星讲义}。}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{stellar-degeneracy}
+    \caption[零温电子气与白矮星的质量和半径]{零温电子气与白矮星。(a) 随 Fermi 动量增加，状态方程的对数斜率从 $5/3$ 过渡到 $4/3$。(b) 取 $\mu_\electron = 2$，实线用式\eqref{eq:stellar-degenerate}积分静力平衡方程，虚曲线为非相对论近似，竖线为理想质量上限。圆点为天狼星 B。}
+    \label{fig:stellar-degeneracy}
+\end{figure}
+
+\figref{fig:stellar-degeneracy}的连续过渡可以直接计算。令 $x = p_\fermi/(m_\electron c)$、$y = \sqrt{1 + x^2}$。由式\eqref{eq:stellar-degenerate}对上限求导，得 $\d P = n_\electron v(p_\fermi)\d p_\fermi = n_\electron m_\electron c^2\d y$。故
+\[
+    \dv{y}{r} = -\frac{\mu_\electron m_\atomicMass}{m_\electron c^2}\frac{Gm}{r^2},
+    \qquad
+    \rho = \frac{\mu_\electron m_\atomicMass(m_\electron c)^3}{3\pi^2\hbar^3}(y^2 - 1)^{3/2}.
+\]
+每选一个 $y_\central > 1$，将此式与质量方程联立，积分至 $y = 1$ 处，便得到图中的一对 $M,R$。天狼星 B 的平均密度已使 $x$ 接近 $1$，故单用非相对论近似会高估半径。
+
+\paragraph{从脉冲周期到平均密度}
+射电脉冲星（pulsar）的磁轴与自转轴通常不重合，磁极附近发出的窄波束随星体自转扫过天空。
+在\figref{fig:stellar-beam}中，磁轴从 $A$ 转到 $B$ 时，地球位于波束内，接收机记录到一个脉冲。
+波束每转一周扫过地球一次，故相邻两峰的间隔就是自转周期 $P_\spinPeriod$。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.98\linewidth]{stellar-beam}
+    \caption[脉冲星的灯塔模型]{脉冲星的灯塔模型。
+    (a) 蓝色椭圆是磁轴上一点的轨迹，橙色锥体表示射电波束。
+    (b) 波束强度由轴线向边缘递减，阴影宽度为磁轴扫过橙色弧段 $AB$ 所用的时间。}
+    \label{fig:stellar-beam}
+\end{figure}
+
+若赤道物质靠引力束缚，在球形 Newton 近似下，表面引力加速度应不小于所需向心加速度，
+\[
+    \frac{GM}{R^2} \gtrsim \left(\frac{2\pi}{P_\spinPeriod}\right)^2 R
+    \quad\Longrightarrow\quad
+    \bar\rho \gtrsim \frac{3\pi}{GP_\spinPeriod^2}.
+\]
+\phantomsection\label{obj:terzan}例如在球状星团 Terzan 5 中发现的 PSR J1748$-$2446ad 每秒自转 $716$ 周，给出 $\bar\rho \gtrsim \qty{7.2e16}{kg/m^3}$，远高于天狼星 B 的平均密度。%
+\footnote{见 \href{https://doi.org/10.1126/science.1123430}{Hessels 等（2006）}。这里忽略自转形变和相对论效应，只用来估计密度量级。}
+如此致密的天体以中子为主，压强还取决于核子间的强相互作用，不能沿用白矮星的电子气状态方程。
+
+\paragraph{用脉冲到达时刻量轨道}
+按\figref{fig:stellar-beam}\,(b) 中的自转周期逐个预报脉冲的到达时刻，再将实测时刻减去预报时刻。
+如果脉冲星绕双星质心运动，移到轨道远端时光程增大，脉冲就要晚到。
+这与第二章用木卫一食测光速的原理相同。
+这里光速已知，可以反过来测轨道的长度。
+
+以质心 $C$ 为原点，取远离地球为 $z$ 轴正方向。投影半径只依赖 $\sin i$，因此可以取 $i$ 和 $\pi - i$ 中较小的角，即轨道面与天球切平面所成的锐角或直角。如\figref{fig:stellar-timing}\,(a)，在半径为 $a_j$ 的圆轨道上，最大视向位移为 $a_j\sin i$。从星体通过 $z = 0$ 且向远处运动时起算相位 $\psi$，它在轨道面内垂直于交线的位移为 $a_j\sin\psi$。投影后得到几何光行时之差，即 Rømer 时延，
+\begin{equation}
+    \D t_\roemer = \frac{z}{c}
+      = x_j\sin\psi,\qquad x_j = \frac{a_j\sin i}{c}.
+    \label{eq:stellar-roemer}
+\end{equation}
+因此一条以秒为单位的计时曲线能给出投影半径。偏心轨道的半径和角速度都在变，要按 Kepler 方程逐个时刻拟合，$x_j$ 仍表示投影半长轴的光行时。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.92\linewidth]{stellar-timing}
+    \caption[双星中脉冲星的 Rømer 时延]{双星中一颗脉冲星的计时。
+    (a) 沿轨道面与天球切平面的交线看去，圆轨道投影成线段，金线表示从远端发出的信号。
+    (b) 只计几何光程，远端与近端的到达时刻残差相差 $2x_j$。}
+    \label{fig:stellar-timing}
+\end{figure}
+
+有些双星的轨道面几乎与视线平行。当脉冲星转到伴星背后时，脉冲从伴星近旁经过，还会由于伴星的引力比上述预报晚到。这一额外的传播时间称为 Shapiro 时延。它在一次公转中随相位变化的形状对 $i$ 很敏感。下例先采用计时拟合给出的 $\sin i$，\ssecref{subsec:tov}再从光的传播方程推导这种依赖关系。
+
+\begin{example}{由双脉冲星的到达时刻测质量}{stellar-double}
+在双脉冲星 PSR J0737$-$3039 中，两星公转使脉冲到达时刻提前或推迟。由到达时刻拟合出的投影半长轴用光行时表示，$x_j = a_j\sin i/c$。取 $x_\starA = \qty{\astPulseA}{s}$、$x_\starB = \qty{\astPulseB}{s}$，轨道周期 $P_\binaryOrbit = \qty{\astPulsePeriod}{\day}$。由近合时脉冲经过伴星引力场产生的 Shapiro 时延，取 $\sin i \simeq \astPulseSin$。估计两星质量。
+\begin{solution}
+由质心条件，两颗星的轨道半长轴与自身质量成反比。相对轨道的半长轴为
+\[
+    a = \frac{c(x_\starA + x_\starB)}{\sin i} \simeq \qty{\astPulseAxis}{m}.
+\]
+以 Kepler 关系作首阶估算，得
+\[
+    \frac{M_\starA + M_\starB}{M_\sun}
+      = \frac{4\pi^2 a^3}{GM_\sun P_\binaryOrbit^2} \simeq \astPulseTotal,\qquad
+    \frac{M_\starA}{M_\starB} = \frac{x_\starB}{x_\starA} \simeq \astPulseRatio .
+\]
+故 $M_\starA \simeq \astPulseMA M_\sun$，$M_\starB \simeq \astPulseMB M_\sun$。
+\end{solution}
+\end{example}
+
+上述数据取自 2006 年的计时观测。%
+\footnote{见 \href{https://arxiv.org/abs/astro-ph/0609417}{Kramer 等（2006），表 1}。例题用时延形状参数确定倾角，精确的计时分析还可利用近星点进动等独立约束。}
+两星间距远大于星体半径，故可在轨道尺度上使用 Newton 近似。对单颗星的静力平衡，需要另以星体半径估计引力场的强弱。定义致密度（compactness）
+\begin{equation}
+    \mathcal C = \frac{GM}{Rc^2}.
+    \label{eq:stellar-compactness}
+\end{equation}
+天狼星 B 的 $\mathcal C \simeq 2.7 \times 10^{-4}$，而质量 $1.4M_\sun$、半径取 $\qty{12}{km}$ 的中子星有 $\mathcal C \simeq 0.17$。用静力平衡方程估计典型压强，$P/\rho \sim GM/R$，可见在后一种情形下压强与静能密度之比也未必很小。要由给定状态方程预言中子星的最大质量，需要同时求解物质平衡和相对论引力场。

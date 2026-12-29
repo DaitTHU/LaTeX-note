@@ -1,0 +1,378 @@
+% !TeX root = ../AST.tex
+\section{星表与恒星距离}\label{sec:astrometry}
+\subsection{星座、天球坐标与历元}\label{subsec:astro-catalog}
+
+\paragraph{由亮星辨认天区}
+《史记·天官书》记参宿有“三星直者”，又记它们外侧有四颗星。在北半球中纬度冬季的晚间，面向南方，待三星移近子午圈，看到的排列就接近\figref{fig:astro-orion}。从三星向左下方找到天狼星，向右上方找到略带橙色的毕宿五。再回到三星，外侧左上方的参宿四和右下方的参宿七恰好分处四边形的一条对角线上。图中用目视波段的视星等 $V$ 标明亮度，数值越小，星越亮。其定量定义见\secref{sec:photometry}。%
+\footnote{古代记述见\href{https://www.ziyexing.com/files-5/shiji/shiji_27.htm}{《史记》卷二十七}。辨星方法参见香港太空馆\href{https://hk.space.museum/sc/web/spm/resources/teachers-corner/starry-sky-of-the-four-seasons.html}{《四季星空》}。本节两幅星图按 Hoffleit 和 Warren 的\href{https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=V/50}{《亮星星表》第五修订版}绘制，取 J2000.0 赤道位置和 $V$ 星等，使用\href{https://github.com/brettonw/YaleBrightStarCatalog}{星表的电子转录本}。图上连线只供辨认。}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.97\linewidth]{astro-orion}
+    \caption[猎户座附近的星空]{猎户座附近的星空。图心在天赤道上，北向上，东向左。星点大小表示视亮度，右下角为视星等标尺，取 $V \le 5.8$。参宿四、参宿七和毕宿五的色调为示意，金色虚线指示寻星方向。}
+    \label{fig:astro-orion}
+\end{figure}
+
+我国古代把容易辨认的星编组命名，每组称为一个\textbf{星官}。
+参宿是二十八宿之一，包含“参”“玉井”等星官。
+图中连起来的七颗亮星都属于“参”。
+中间三星从左到右依次为参宿一、参宿二、参宿三，外围四星为参宿四至参宿七。
+这些数字是星官内的编号，与星等无关。%
+\footnote{星官“参”及参宿内的其他星官见香港太空馆\href{https://hk.space.museum/sc/web/spm/resources/teachers-corner/constellations-and-myths/glossary-of-chinese-star-regions-asterisms-and-star-names.html}{《中国星区、星官及星名英译表》}，各星的编号见\href{https://hk.space.museum/sc/web/spm/resources/teachers-corner/constellations-and-myths/glossary-of-bright-stars.html}{《亮星中英对照表》}。}
+
+在西方星图上，中间三星构成猎户的腰带（Orion's Belt），参宿四和参宿七分别称为猎户座 $\alpha$ 星和猎户座 $\beta$ 星。
+国际天文学联合会将全天划分为 \href{https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx}{88 个有明确边界的天区}，每个天区称为一个\textbf{星座}（constellation）。
+七星之间的暗星即使不属于星官“参”，也在猎户座（Orion）内。
+同属一个星座的恒星在空间中未必相邻。\figref{fig:atlas-belt}在同一片星空上分别标出了星官和星座。
+
+\figref{fig:per-north}中的北斗七星同属大熊座（Ursa Major），摇光在斗柄末端。
+由斗口的天璇向天枢作直线，从天枢继续延长约五倍两星的间隔，便接近北极星（Polaris）。
+把\figref{fig:astro-pole}转到斗柄方向与所见相符，就能在北天极另一侧辨认仙后座的五颗亮星。
+北斗低近地平时，这五颗星往往更易看见。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.97\linewidth]{astro-pole}
+    \caption[以北天极为中心的星图]{以北天极为中心的星图，取 $V \le 5.6$。
+    十字为北天极，旁边的亮星为北极星。
+    从图心经过星点引射线，在图框上读出赤经，沿顺时针方向每小格增加 $1$ 时。
+    紫色同心圆旁标出赤纬。
+    图框下缘与地平线无关。}
+    \label{fig:astro-pole}
+\end{figure}
+
+\paragraph{以中天时刻和高度编制星表}
+\figref{fig:astro-pole}的图心是北天极，在\figref{fig:astro-meridian}\,(a) 中记为 $P$。
+如\figref{fig:earth-axis}所示，子午圈经过北天极 $P$ 和天顶 $Z$。
+相对于地面，子午圈不动，恒星绕天轴向西转动。
+
+从星位 $S$ 向天轴作垂线，垂足 $K$ 就是星轨的圆心。
+当半径 $KS$ 转到 $KT$ 时，恒星在最高点 $T$ 经过子午圈，称为上中天。
+再过半个恒星日，它在 $L$ 处再次经过子午圈，称为下中天。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.98\linewidth]{astro-meridian}
+    \caption[恒星经过当地子午圈]{恒星经过当地子午圈。
+    (a) 橙色为子午面，蓝色为地平面，两个紫点标出恒星升起和落下的位置。
+    紫色星轨在地平以上用粗线，地平以下用细线。
+    天球近侧的星轨用实线，背面用虚线。
+    (b) 从正东看，星轨投影为线段 $TL$，与天赤道的投影平行。
+    $M$ 是天赤道与子午圈在地平以上的交点。
+    图中恒星在天顶以南上中天。}
+    \label{fig:astro-meridian}
+\end{figure}
+
+观测时记下上中天的时刻和恒星离天顶的角距，并注明偏南还是偏北。
+暂略大气折射，从天顶向南量为正，向北量为负，所得有向天顶距记为 $z_\signedZenith$。
+在\figref{fig:astro-meridian}\,(b) 中，天轴垂直于天赤道面，故 $\angle MOZ$ 等于北天极的高度，即当地纬度 $\varphi$。
+从 $M$ 沿子午圈量到 $T$，向北为正，所得的角就是恒星的赤纬，故
+\begin{equation}
+    \delta = \varphi - z_\signedZenith,\qquad
+    \abs{z_\signedZenith} = \ang{90} - h .
+    \label{eq:astro-transit}
+\end{equation}
+这也说明为何记录中须保留南北。仅凭中天高度 $h$，可能有两个赤纬与之相符。
+
+取一颗已知位置的星为起点。将一个恒星日平分为 $24$ 恒星时。下一颗星若晚一恒星时上中天，天球就多转了 $\ang{15}$，第二颗星的时圈在第一颗星以东 $\ang{15}$。中国古代为二十八宿各选一颗\textbf{距星}，作为本宿的起点。天体相对于本宿距星向东量得的赤道弧称为入宿度，它距北天极的角度称为去极度。各段的宽度取决于相邻距星的位置，彼此不等。%
+\footnote{见香港太空馆\href{https://hk.space.museum/documents/24767716/27545922/astropark-exhibit-captions.pdf\#page=3}{天文公园展品说明}。与古籍数值比较时还要核对一周所分的度数。这里用现代角度表示同一几何关系。}
+
+若从春分点统一起算，沿天赤道向东量至天体的时圈，所得的角称为\textbf{赤经}（right ascension），记为 $\alpha$。常把一周写成 $24$ 时，每时分为 $60$ 分，每分再分为 $60$ 秒。赤经与赤纬合称赤道坐标（equatorial coordinates）。在同一坐标系中，入宿度相当于赤经差，去极度相当于 $\ang{90} - \delta$。
+
+当地子午圈上中天一侧的赤经称为当地恒星时（local sidereal time），记为 $\Theta$。
+天顶 $Z$ 就在这半个子午圈上，它的赤经也等于 $\Theta$，随地球自转而变。
+测站的地理经度则是从地球上的零度经线量起的，保持不变。
+天体的时角 $H$ 从这条子午线向西量，故
+\begin{equation}
+    H = \Theta - \alpha \pmod{2\pi}.
+    \label{eq:astro-hour}
+\end{equation}
+上中天时 $H = 0$。钟即使尚未校准零点，只要能测准恒星时的间隔，两次上中天的时差就能给出赤经差。
+
+\begin{example}{参宿七与参宿四的中天观测}{astro-rigel}
+在北纬 $\ang{40}$ 处，参宿七、参宿四依次在天顶以南上中天。两星高度分别为 $\astRigelAlt$、$\astBetelAlt$，相隔 $\astOrionMin$ 恒星分 $\astOrionSec$ 恒星秒。求两星的角距。数据由星表反算，已略去折射等影响。
+\begin{solution}
+由式\eqref{eq:astro-transit}求得 $\delta_1 = -\astRigelDec$，$\delta_2 = \astBetelDec$。将恒星时换为角度，
+\[
+    \D\alpha = \ang{15}\left(\frac{\astOrionMin}{60} + \frac{\astOrionSec}{3600}\right)
+    \simeq \ang{\astOrionRA}.
+\]
+取春分点为 $x$ 轴，每颗星的单位方向矢量为
+$\bm n = (\cos\delta\cos\alpha,\cos\delta\sin\alpha,\sin\delta)$。
+由两矢量的内积，角距 $\psi$ 满足
+\begin{equation}
+    \cos\psi = \sin\delta_1\sin\delta_2
+       + \cos\delta_1\cos\delta_2\cos(\alpha_2 - \alpha_1).
+    \label{eq:astro-distance}
+\end{equation}
+得 $\psi \simeq \ang{\astOrionSep}$。同法可算出天璇与天枢相距 $\ang{\astDipperSep}$，天枢与北极星相距 $\ang{\astPoleSep}$，以未舍入的角距相除，后一段约为前一段的 $\astPoleRatio$ 倍。
+\end{solution}
+\end{example}
+
+\paragraph{不同时期的星表}
+若将几个世纪前测得的赤经、赤纬同现代星表逐项相减，邻近许多星往往一同偏向某一方向。
+由\figref{fig:per-years}可见，地轴进动使天赤道和春分点相对于恒星移动。
+因此即使一颗恒星的方向保持不变，它的赤经和赤纬也会因岁差而改变。
+在地轴的长期进动上还叠加着较短周期的摆动，称为\textbf{章动}（nutation）。
+例如\figref{fig:astro-pole}上北极星距北天极约 $\ang{0.74}$，这个数值随年代而变。
+
+比较星表要分清两种日期。一种说明采用哪一时刻的平均赤道和春分点，一种说明所列星位对应的时刻，后者叫作星位的\textbf{历元}（epoch）。本节星图两者都取 J2000.0，即地球时 2000 年 1 月 1 日正午。地球时（Terrestrial Time，TT）是计算地心星历常用的均匀时标，与跟随地球自转的世界时 UT1 有别。现代星表也可以采用由遥远河外射电源等实现的固定参考架，并另列星位历元。%
+\footnote{坐标系、时标及由平均位置求视位置的改正见\href{https://spsweb.fltops.jpl.nasa.gov/portaldataops/mpg/MPG_Docs/Source\%20Docs/USNO_Circular_5.1.pdf}{美国海军天文台第 179 号通报}和 \href{https://gea.esac.esa.int/archive/documentation/GDR1/Data_processing/chap_cu3ast/sec_cu3ast_intro.html}{Gaia 天体测量说明}。精密计算时，平恒星时配合同日平春分点，视恒星时配合同日真春分点。}
+
+将两个星表归算到同一组坐标轴，相当于对各自的方向矢量施加旋转。旋转保持内积，故它本身不改变式\eqref{eq:astro-distance}中的角距。若还原到同一观测中心并改正光行差等效应后，两星的角距仍逐年改变，就需考察恒星相对于太阳系的运动。
+
+\subsectionstar{从地平观测到星图}\label{subsec:astro-chart}
+
+\paragraph{地平坐标与赤道坐标的互换}
+回到\figref{fig:astro-meridian}\,(a) 中恒星还在 $S$ 处的时刻。
+观测者量得它的高度 $h$ 和从正北向东起算的方位角 $A$。
+如\figref{fig:astro-triangle}，过 $S$ 和天顶 $Z$ 的大圆称为垂直圈，它在恒星下方与地平圈交于 $B$。
+过 $S$ 和北天极 $P$ 的时圈与天赤道交于靠近恒星的 $Q$。
+垂直圈、时圈和子午圈围成的球面三角形 $PZS$ 称为\textbf{天文三角形}。
+三边 $ZS$、$PS$ 和 $PZ$ 的弧长以角度表示，依次为 $\ang{90} - h$、$\ang{90} - \delta$ 和 $\ang{90} - \varphi$。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.99\linewidth]{astro-triangle}
+    \caption[同一星位的地平坐标与赤道坐标]{同一星位 $S$ 的两套坐标。
+    金线表示视线 $OS$，箭头表示量角的方向。
+    (a) 沿地平圈从北点经东点量至 $B$ 得方位角 $A$，从 $B$ 量至 $S$ 得高度 $h$。
+    (b) 恒星在子午圈以东，从 $M$ 沿天赤道向东量至 $Q$ 得 $-H$，从 $Q$ 向北量至 $S$ 得赤纬 $\delta$。}
+    \label{fig:astro-triangle}
+\end{figure}
+
+地平面和天赤道面相交于东西线，故两套坐标系可以共用指向正东的坐标轴。
+将同一条视线分别向两套坐标轴投影，就能把这两组角度联系起来。
+
+在\figref{fig:astro-triangle}\,(a) 中，从 $S$ 向地平面作垂线，垂足 $S'$ 落在半径 $OB$ 上。
+取 $OS = 1$，则 $OS' = \cos h$。
+沿东、北、天顶的三个分量为
+\[
+    s_\east = \cos h\sin A,\qquad s_\north = \cos h\cos A,\qquad s_\mathrm Z = \sin h .
+\]
+
+沿用\ssecref{subsec:earth-seasons}推算昼长时的坐标轴，$x$ 轴指向天赤道上正在上中天的点，$y$ 轴向东，$z$ 轴指向北天极。
+恒星在子午圈以西时 $H > 0$，故其方向矢量的第二个分量为负。
+天顶在 $xz$ 平面内，与 $x$ 轴成角 $\varphi$，其单位矢量为 $(\cos\varphi,0,\sin\varphi)$。
+在这个平面内从天顶向北再转 $\ang{90}$，即得正北方向 $(-\sin\varphi,0,\cos\varphi)$。
+按东、北、天顶的次序将三个单位矢量排成行，各与恒星方向作内积，便得
+\begin{equation}
+    \begin{bmatrix} \cos h\sin A \\ \cos h\cos A \\ \sin h \end{bmatrix}
+    =
+    \begin{bmatrix}
+        0 & 1 & 0 \\
+        -\sin\varphi & 0 & \cos\varphi \\
+        \cos\varphi & 0 & \sin\varphi
+    \end{bmatrix}
+    \begin{bmatrix} \cos\delta\cos H \\ -\cos\delta\sin H \\ \sin\delta \end{bmatrix}.
+    \label{eq:astro-horizon}
+\end{equation}
+末行正是式\eqref{eq:earth-altitude}。三行彼此正交且长度为一，左乘矩阵的转置即可反解。先由第三个分量求赤纬，再由前两个分量判定时角所在的象限，
+\begin{align*}
+    \sin\delta &= \cos\varphi\cos h\cos A + \sin\varphi\sin h,\\
+    H &= \operatorname{atan2}(-\cos h\sin A,\,
+    \cos\varphi\sin h - \sin\varphi\cos h\cos A).
+\end{align*}
+这里 $\operatorname{atan2}(y,x)$ 给出平面矢量 $(x,y)$ 的辐角，保留了两个分量各自的符号。最后由式\eqref{eq:astro-hour}求赤经。在天顶，方位角没有定义。在天极，指定一个赤经也失去了意义。
+
+\paragraph{由星表作图}
+\figref{fig:per-sphere}\,(a) 中，从观测者 $O$ 沿视线把恒星标在天球上。
+要把球面上的星位画到纸上，\figref{fig:astro-orion}和\figref{fig:astro-pole}都用了球极投影（stereographic projection）。
+以天枢为例，在\figref{fig:astro-projection}\,(a) 的单位天球上，取北天极 $C$ 为图心，将纸面放在 $C$ 处与天球相切。
+从南天极 $D$ 经过天枢的星位 $S$ 作射线，它与纸面的交点 $S'$ 就是天枢在星图上的位置。
+天枢的去极度 $\psi = \ang{90} - \delta$ 就是圆心角 $\angle COS$，同弧所对的圆周角 $\angle CDS = \psi/2$。
+由直角三角形 $DCS'$ 得投影点到图心的距离
+\[
+    r = 2\tan(\psi/2).
+\]
+在图心附近，$r \simeq \psi$，愈靠近边缘，相同角距画得愈长。斗口两星的角距和天枢到北极星的角距之比应由星表求得，直接拿尺在图上量只能作估计。
+
+一般地，设图心的单位矢量为 $\bm n_0$，在图心取向西、向北的切向单位矢量 $\bm e_\west,\bm e_\north$。
+从图心的对径点 $D$ 出发的射线上一点可写成 $\bm x = -\bm n_0 + t(\bm n + \bm n_0)$，其中 $\bm n$ 指向恒星。
+切平面上有 $\bm n_0 \cdot \bm x = 1$，解得 $t = 2/(1 + \bm n_0 \cdot \bm n)$。
+将 $\bm x - \bm n_0$ 投影到两轴上，便得到图纸坐标
+\[
+    (X,Y) = \frac{2}{1 + \bm n_0\cdot\bm n}
+       (\bm e_\west\cdot\bm n,\bm e_\north\cdot\bm n).
+\]
+\figref{fig:astro-orion}取图心赤经 $5$ 时 $40$ 分、赤纬 $\ang{0}$。
+以北天极为图心时，可以任选一条赤经线指向正右方。
+\figref{fig:earth-axis}\,(b)、\figref{fig:astro-pole}和\figref{fig:astro-projection}\,(b) 都选赤经 $12$ 时 $36$ 分的方向。
+相邻两条射线的赤经相差 $2$ 时，相邻两圈的赤纬相差 $\ang{10}$。
+将星图绕图心顺时针转 $\ang{30}$，就得到\figref{fig:per-north}中起初的方位。
+北天极附近的星离图心的距离只由它的去极度决定，故周日运动在图上表现为绕图心的转动。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.93\linewidth]{astro-projection}
+    \caption[天枢及其星轨的球极投影]{天枢的球极投影。两图采用相同的长度标尺。
+    (a) $DC = 2$，$CS' = r$。
+    (b) 天枢的去极度不变，因而它的星轨是以 $C$ 为圆心、$r$ 为半径的圆弧。
+    金色箭头对应\figref{fig:per-north}中的四小时，$S'$ 是这段时间正中的星位。}
+    \label{fig:astro-projection}
+\end{figure}
+
+\subsection{周年视差与恒星自行}\label{subsec:astro-parallax}
+
+\paragraph{量取近星与参考星的间隔}
+天鹅座 61（61 Cygni）在望远镜中分成两颗星。十九世纪初，人们已知这对星在天球上每年移动约 $5.2''$，十余年便能移动近一个角分。恒星相对于太阳系的运动在天球上造成的角速度称为\textbf{自行}（proper motion）。设恒星距离为 $d$，自行的大小为 $\mu$。若它横过视线的速度是 $v_\perp$，在很短的时间 $\D t$ 内走过 $v_\perp\D t$，相应的角位移近似为 $v_\perp\D t/d$。所以
+\[
+    \mu \simeq v_\perp/d.
+\]
+在横向速度相近的恒星中，自行大的较近。Bessel 据此选定天鹅座 61 搜寻周年视差。仅有自行还不能定距离，因为一颗遥远而运动极快的星也会有很大的自行。%
+\footnote{选星依据见\href{https://mathshistory.st-andrews.ac.uk/DSB/Bessel.pdf}{Bessel 传记}。分割物镜的构造见 Carnegie 天文台的\href{https://cosmology.carnegiescience.edu/timeline/1838/split-image-telescope.html}{仪器说明}。}
+
+Bessel 使用的量日仪（heliometer）将物镜沿直径分成两半，两半都能在焦面上形成完整星场的像。先将切口转到与待测两星的连线平行。若物镜焦距为 $f$，两星角距为 $\theta$，焦面上的间隔约为 $f\theta$。沿切口移动半片时，它形成的两个像一起平移。将一片所成的 $B_1$ 像与另一片所成的 $A_2$ 像调到重合，半片的相对位移便是 $s \simeq f\theta$。实际以已知角距标定测微螺旋，每晚比较同一对方向。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.96\linewidth]{astro-heliometer}
+    \caption[用量日仪测量两星的角距]{用量日仪测角距。(a) 两半物镜沿切口错开。(b) 上下两排为调节前后同一对星的像，中间两像重合时读数。(c) 从天鹅座 61 双星的中点向两颗参考星测量，双星内部间隔已放大。}
+    \label{fig:astro-heliometer}
+\end{figure}
+
+1838 年，天鹅座 61 的两个成员相距约 $16''$。Bessel 以两星的中点为准，取角距约 $462''$ 和 $706''$ 的两颗暗星 $a,b$ 作参照（\figref{fig:astro-heliometer}\,(c)）。视野中各星近乎共同的光行差大体抵消。两条量测方向接近垂直，若近星的位移碰巧与其中一条垂直，在另一条上仍可留下显著的信号。
+
+\paragraph{地球轨道在天球切平面上的投影}
+将式\eqref{eq:mod-parallax}中的周年视差 $p$ 改记为星表中常用的 $\varpi$，用弧度表示时有 $\varpi \simeq a_\earth/d$。近似地球绕日作半径为 $a_\earth$ 的圆周运动，保留 $a_\earth/d$ 的一阶项。以恒星黄经 $\lambda$ 所指的黄道面内方向为 $x$ 轴，向东转 $\ang{90}$ 为 $y$ 轴，黄北极为 $z$ 轴。若地球日心黄经为 $L$，记 $q = L - \lambda$，则
+\[
+    \bm r_\earth = a_\earth(\cos q,\sin q,0),\qquad
+    \bm n = (\cos\beta,0,\sin\beta),
+\]
+其中 $\beta$ 是恒星的黄纬。沿黄经增大的方向取单位矢量 $\bm e_\lambda = (0,1,0)$。对 $\bm n$ 关于 $\beta$ 求导，得沿黄纬增大的单位矢量 $\bm e_\beta = (-\sin\beta,0,\cos\beta)$。
+
+两者都同 $\bm n$ 垂直，故将式\eqref{eq:earth-parallax}投影到这两个方向时，沿 $\bm n$ 的一项自动消失。以弧度表示切平面上的位移，得
+\begin{subequations}\label{eq:astro-ellipse}
+\begin{align}
+    \xi &= \cos\beta\,\D\lambda
+       = -\frac{\bm r_\earth\cdot\bm e_\lambda}{d}
+       = -\varpi\sin q, \\
+    \eta &= \D\beta
+       = -\frac{\bm r_\earth\cdot\bm e_\beta}{d}
+       = \varpi\sin\beta\cos q.
+\end{align}
+\end{subequations}
+这里的 $\cos\beta$ 来自单位天球上纬圈的半径。同样的黄经差，靠近黄极时对应的弧长较短。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.86\linewidth]{astro-ellipse}
+    \caption[地球公转与恒星的视差椭圆]{视差椭圆。两图中相同数字标出相隔四分之一年的对应位置，蓝点对应一般时刻。(a) 从黄北极看地球轨道。(b) 切平面的横轴沿黄经增大方向取正。}
+    \label{fig:astro-ellipse}
+\end{figure}
+
+当 $0 < \abs{\beta} < \pi/2$ 时，消去 $q$ 得
+\[
+    \frac{\xi^2}{\varpi^2} + \frac{\eta^2}{\varpi^2\sin^2\beta} = 1.
+\]
+椭圆的半长轴就是周年视差。黄道上的恒星只沿一条线段来回移动。在黄极须另选两条正交的切向轴，投影是半径为 $\varpi$ 的圆。实际计算可以直接将星历给出的观测者位置代入投影式，椭圆轨道的偏心率和观测日期的不均匀都无须略去。
+
+\paragraph{秒差距}
+令 $a_\earth = \qty{1}{\astronomicalunit}$。一角秒为 $\pi/648000$ 弧度，因而在小角近似下，一段天文单位的基线张角为一角秒时，距离为 $648000/\pi$ 个天文单位。取此值为一\textbf{秒差距}（parsec，pc）。%
+\footnote{英文名称由 \textit{parallax} 和 \textit{second} 缩合而来。精确定义见\href{https://www.iau.org/static/resolutions/IAU2015_English.pdf\#page=5}{国际天文学联合会 2015 年决议 B2 注 4}。}
+由此得到
+\begin{equation}
+    \frac{d}{\unit{\parsec}} = \frac{1}{\varpi/\unit{\arcsecond}}.
+    \label{eq:astro-parsec}
+\end{equation}
+例如 $\varpi = 0.1''$ 对应 $\qty{10}{\parsec}$。光在真空中走一个儒略年（$365.25$ 日）的路程称为一光年（light-year，ly）。用光速乘以 $365.25\times86400$ 秒，可得一光年约为 $\qty{9.461e15}{m}$，一秒差距约合 $3.26$ 光年。
+
+若测得 $\varpi$ 的标准差为 $\sigma_\varpi$，且 $\sigma_\varpi \ll \varpi$，线性传播给出 $\sigma_d/d \simeq \sigma_\varpi/\varpi$。当视差与误差相当时，取倒数会使距离误差很不对称。噪声甚至可能使拟合的视差为负，此时须从观测误差模型出发估计距离。
+
+\paragraph{用不同时刻的观测分离自行和视差}
+\figref{fig:astro-motion}中，以地球日心黄经恰等于恒星黄经的时刻为计时起点，取沿黄经增大的自行分量为 $\mu$，另一分量为零。将自行与式\eqref{eq:astro-ellipse}的位移相加，得 $X = \mu t + \xi$、$Y = \eta$。逐年比较同一季节的红点，位移几乎全由自行造成。扣除这项匀速运动后，再将不同季节的观测叠在一起，就能读出视差椭圆。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.97\linewidth]{astro-motion}
+    \caption[从星位变化中分离自行和周年视差]{三年间的模拟星位。取 $\beta = \ang{30}$、$\varpi = 0.20''$，自行沿横轴每年 $0.45''$。(a) 横轴与纵轴比例不同，虚线为只含自行的轨迹，数字表示经过的年数。(b) 两轴等比例，每月取一点，同一季节的观测重合。}
+    \label{fig:astro-motion}
+\end{figure}
+
+换用赤道坐标，在选定方向附近取向东、向北的切向单位矢量 $\bm e_\alpha,\bm e_\delta$。设星位相对选定方向的两分量为 $X,Y$，参考历元为 $t_0$。在观测期内忽略视线方向和距离的变化对自行的影响，令
+$\mu_{\alpha *} = \dot\alpha\cos\delta$，$\mu_\delta = \dot\delta$。
+第 $i$ 次观测的无量纲视差因子由已知的观测者位置 $\bm r_i$ 决定，
+\[
+    P_i = -\bm e_\alpha\cdot\bm r_i/a_\earth,\qquad
+    Q_i = -\bm e_\delta\cdot\bm r_i/a_\earth.
+\]
+同一颗星只有一个距离，故两个方向的年周期项共用一个系数。令 $\D t_i = t_i - t_0$，则观测方程为
+\begin{equation}
+    \begin{bmatrix} X_i\\Y_i \end{bmatrix}
+    =
+    \begin{bmatrix}
+        1 & 0 & \D t_i & 0 & P_i\\
+        0 & 1 & 0 & \D t_i & Q_i
+    \end{bmatrix}
+    \begin{bmatrix}
+        X_0\\Y_0\\\mu_{\alpha *}\\\mu_\delta\\\varpi
+    \end{bmatrix}
+    + \bm\epsilon_i .
+    \label{eq:astro-fit}
+\end{equation}
+这里 $\bm\epsilon_i$ 表示测量误差。两个初始位置分量、两个自行分量和视差合称五个天体测量参数。精密星表还需计入观测者绕太阳系质心的实际运动、相对论光偏折和仪器姿态等。%
+\footnote{见 \href{https://gea.esac.esa.int/archive/documentation/GDR1/Data_processing/chap_cu3ast/sec_cu3ast_intro.html}{Gaia 的天体测量模型}。Gaia 的单次扫描主要给出沿扫描方向的投影，扫描方向也参与决定解的精度。}
+
+为考察观测日期对精度的影响，先假定各次观测的各分量误差相互独立，均值为零，标准差同为 $\sigma$。将式\eqref{eq:astro-fit}逐次叠放，记合并后的观测列为 $\bm y$，矩阵前四列为 $B$，末列为 $\bm P$。将前四个未知量合写为 $\bm b$。给定 $\varpi$ 后，令残差模方 $\norm{\bm y - \varpi\bm P - B\bm b}^2$ 对 $\bm b$ 的各分量的偏导数为零，得
+\[
+    B\transp B\widehat{\bm b} = B\transp(\bm y - \varpi\bm P).
+\]
+只要有两个不同的观测时刻，$B$ 的四列即线性无关。解出 $\widehat{\bm b}$ 回代，发现从每个方向的读数中扣掉常量和线性趋势，相当于左乘矩阵
+\[
+    K = I - B(B\transp B)\inv B\transp.
+\]
+因此，拟合后的残差为 $K\bm y - \varpi K\bm P$。将其模方对 $\varpi$ 求导并令导数为零，得到
+\begin{equation}
+    \widehat{\varpi}
+    = \frac{(K\bm P)\cdot(K\bm y)}{\norm{K\bm P}^2}.
+    \label{eq:astro-lsq}
+\end{equation}
+由于 $K\transp = K$ 且 $K^2 = K$，分子也可写成 $(K\bm P)\cdot\bm y$。独立误差相加时方差按权重的平方累加，故分子的标准差为 $\sigma\norm{K\bm P}$，视差的标准差为 $\sigma_\varpi = \sigma/\norm{K\bm P}$。每年只在同一天观测，$\bm P$ 在各坐标中近乎常量，分母趋近于零。若观测只延续几个星期，正弦曲线的一小段又很像直线，也会被 $K$ 几乎全部扣掉。跨季节的观测保留了曲率，跨年度的观测则有助于确定直线的斜率。
+
+\begin{example}{由三个时刻的读数求视差}{astro-three}
+在一个方向上，间隔半年取得三次位置读数 $0.42''$、$0.35''$、$0.88''$，对应的视差因子依次为 $1,-1,1$。设自行不变，求自行在此方向的分量和恒星的距离。
+\begin{solution}
+首末读数的视差项相消，得自行每年 $0.46''$。首末读数的平均值 $0.65''$ 与中间读数所含的匀速位移相同，而视差项恰好反号，因而 $2\varpi = 0.65'' - 0.35'' = 0.30''$，得 $d \simeq \qty{6.67}{\parsec}$。三次读数恰好确定三个未知量，尚无多余的观测可以检验匀速假设。
+\end{solution}
+\end{example}
+
+\paragraph{天鹅座 61 的测量结果}
+量日仪量得的是沿两星连线的相对位移。设切平面内的单位矢量 $\bm u$ 从参考星指向目标星，原来的角距为 $\rho$，两星位置之差改变了 $\D\bm x$。若 $\norm{\D\bm x} \ll \rho$，展开模长得
+\[
+    \norm{\rho\bm u + \D\bm x} - \rho
+    = \sqrt{\rho^2 + 2\rho\bm u\cdot\D\bm x + \norm{\D\bm x}^2} - \rho
+    \simeq \bm u\cdot\D\bm x .
+\]
+小视场内两星的视差因子近乎相同，故投影后的周期项系数为 $\varpi_\star - \varpi_\reference$。分别用两颗参考星所得的结果和后来对原始读数的重新拟合列在\tabref{tab:astro-bessel}中。%
+
+\begin{table}[htbp]
+    \centering
+    \caption{天鹅座 61 的相对视差。后两列的单位均为角秒。}
+    \label{tab:astro-bessel}
+    \begin{tabular}{ccc}
+        \toprule
+        所用参考星 & Bessel（1838） & Reid 与 Menten 重新拟合 \\
+        \midrule
+        \astBesselRows
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+先用两组结果的算术平均值估计视差。若两组误差独立，把表中所列的中误差作为标准差，
+\begin{align*}
+    \bar\varpi &= (\astBesselA'' + \astBesselB'')/2 = \astBesselMean'',\\
+    \sigma_{\bar\varpi} &= \sqrt{(\astBesselErrorA'')^2 + (\astBesselErrorB'')^2}/2
+    \simeq \astBesselStd''.
+\end{align*}
+Bessel 按两组观测各自的权重联合求解，得到 $\astBesselP''$，换算成距离约为 $\qty{\astBesselD}{\parsec}$，形式标准差约为 $\qty{\astBesselDErr}{\parsec}$。%
+\footnote{见 \href{https://articles.adsabs.harvard.edu/pdf/1838MNRAS...4..152B\#page=6}{Bessel（1838）第 157 页}和 \href{https://arxiv.org/pdf/2009.11913\#page=3}{Reid 与 Menten 的复拟合，表 1}。}
+
+然而两颗参考星给出的视差差了 $\astBesselDiff''$，约为差值标准差的 $\astBesselZ$ 倍。若全由参考星引起，$b$ 的视差须比 $a$ 大约 $\astBesselDiff''$。Gaia 后来测得 $\varpi_b \simeq \astCygRefB''$、$\varpi_a \simeq \astCygRefA''$。差值既小得多，符号也相反。
+
+还有一条线索就在当年的观测记录中。将 $b$ 的读数减去按自行和视差拟合的值，1837 年秋冬至次年初所得的差几乎全为负，1838 年春夏却大多为正。若一格对应的角度随温度变化，同样的相对刻度误差在 $706''$ 的长间隔上产生的角距误差比在 $462''$ 上大。气温也有周年变化，它的影响可以混入视差因子。\href{https://articles.adsabs.harvard.edu/pdf/1840AN.....17..257B\#page=9}{Bessel 将观测延长至 1840 年}后，给出了含未知温度改正参数 $k$ 的结果，按参考星分列及合并分别为
+\begin{align*}
+    \varpi_a^\relative(k) &= (\astTempModelA)'',\\
+    \varpi_b^\relative(k) &= (\astTempModelB)'',\\
+    \varpi(k) &= (\astTempModelC)''.
+\end{align*}
+用 Gaia 的测量值 $\astModernCyg''$ 反求，得 $k \simeq \astTempK$。将它代入两组各自的改正式，分别得 $\astTempA''$ 和 $\astTempB''$，二者的差已缩小到 $\astTempDiff''$。这项复算用现代距离标定了 $k$，说明温度效应足以解释相当一部分差异。若要单靠当年的读数定出距离，还需要独立的仪器温度标定，或在相同视差因子下取得不同温度的观测。

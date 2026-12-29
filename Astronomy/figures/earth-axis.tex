@@ -1,0 +1,147 @@
+% !TeX root = tikz.tex
+% 沿黄道面与赤道面的交线看。视线同时垂直地轴和黄道面法线，交角不缩短。
+\begin{tikzpicture}
+  \label{earth-axis}
+  \def\outerR{3.48}
+  \def\innerR{1.51}
+  \def\obliq{23.44}
+  % 测站经线在正对读者的经线以东 50 度。纬度同第三章。
+  \def\dlon{50}
+  \pgfmathsetmacro{\muObs}{sin(\dlon)}
+  \begin{scope}[xshift=-7.9cm]
+    \astNightGlobe{\outerR}
+    \coordinate (O) at (0,0);
+    \coordinate (EclP) at (90:\outerR);
+    \coordinate (P) at ({90-\obliq}:\outerR);
+    \draw[skyAngle,thin,densely dashed] (0,-\outerR)--(EclP);
+    \draw[skyAngle,semithick] (-\outerR,0)--(O) node[pos=.35,below=1pt] {黄道} --(\outerR,0);
+    \begin{scope}[rotate=-\obliq]
+      \coordinate (Z) at ({\outerR*cos(\skyLatitude)*\muObs},{\outerR*sin(\skyLatitude)});
+      \coordinate (A) at ({\innerR*cos(\skyLatitude)*\muObs},{\innerR*sin(\skyLatitude)});
+      \coordinate (N) at (0,\innerR);
+      \coordinate (SP) at (0,-\outerR);
+      % 地球经线和天球时圈的正投影。纬圈在这个视角下投影成线段。
+      \def\lonArc#1#2#3#4{plot[domain=#3:#4,samples=55,variable=\t]
+        ({#1*sin(#2)*cos(\t)},{#1*sin(\t)})}
+      \def\parallelArc#1#2{({-#1*cos(#2)},{#1*sin(#2)})--({#1*cos(#2)},{#1*sin(#2)})}
+      \fill[globeMeridianFill,fill opacity=.39] (O) ellipse ({\outerR*\muObs} and \outerR);
+      \foreach \lng in {-72,-\dlon,-25,25,72}
+        \draw[globeGuide,line width=.33pt,opacity=.24] \lonArc{\outerR}{\lng}{-90}{90};
+      \foreach \lat in {-60,-20,20,60}
+        \draw[globeGuide,line width=.33pt,opacity=.24] \parallelArc{\outerR}{\lat};
+      \draw[globeMeridian,dashed,semithick] \lonArc{\outerR}{-\dlon}{-90}{90};
+      \draw[globeMeridian,line width=1.02pt] \lonArc{\outerR}{\dlon}{-90}{90};
+      \draw[globeEquator,line width=1.05pt] \parallelArc{\outerR}{0};
+      \draw[globeTrack,thick] \parallelArc{\outerR}{\skyLatitude}
+        node[pos=.22,sloped,transform shape,below=1pt] {赤纬圈};
+      \draw[globeText,line width=.88pt] (SP)--(P);
+      % 同一组经纬线缩到地球表面，实心球只画朝向读者的半面。
+      \begin{scope}[scale=\innerR]
+        \clip (0,0) circle (1);
+        \shade[inner color=skyMotion!55!earthRim,outer color=earthRim!71!skyInk]
+          (-.32,.31) circle (1.48);
+        \foreach \j in {1,...,12}
+          \fill[even odd rule,nightSky,opacity=.066] (0,0) circle (1)
+            (-.24,.25) circle ({1.39-.045*\j});
+        \foreach \lng in {-72,-\dlon,-25,25,72}
+          \draw[globeText,opacity=.43,line width=.30pt] \lonArc{1}{\lng}{-90}{90};
+        \foreach \lat in {-60,-20,20,60}
+          \draw[globeText,opacity=.43,line width=.30pt] \parallelArc{1}{\lat};
+        \draw[globeMeridian,thick] \lonArc{1}{\dlon}{-90}{90};
+        \draw[globeTrack,thick] \parallelArc{1}{\skyLatitude};
+        \draw[globeEquator,thick] (-1,0)--(1,0);
+        \draw[globeText,dashed,semithick] (0,-1)--(0,1);
+        \draw[white,motion] (-.8,-.415)--(.69,-.415);
+      \end{scope}
+      \draw[skyMotion,semithick] (O) circle (\innerR);
+      \path (O)--(SP) node[pos=.71,sloped,transform shape,above=1pt,globeText] {天轴};
+      \path (-.81,-.63)--(.81,-.63) node[pos=.20,sloped,transform shape,below=1pt,globeText,font=\footnotesize] {东转};
+      \path (O)--(\outerR,0) node[pos=.607,sloped,transform shape,above=1pt,globeEquator] {天赤道};
+      \path (O)--(-\innerR,0) node[pos=.57,sloped,transform shape,above=1pt,globeText,font=\footnotesize] {赤道};
+      \path[orbit name={globeMeridian}{子午圈},decoration={raise=3.5pt}]
+        \lonArc{\outerR}{\dlon}{-68}{-10};
+      \path (O)--(SP) node[pos=.297,sloped,transform shape,below=1pt,globeText,font=\footnotesize] {地轴};
+      \path ({-\innerR*cos(\skyLatitude)},{\innerR*sin(\skyLatitude)})--(A)
+        node[pos=.29,sloped,transform shape,below=0pt,globeText,font=\footnotesize] {纬圈};
+      \draw[sunFace,semithick] (O)--(Z);
+      \fill[globeText] (O) circle(1.5pt);
+      \filldraw[globeText,draw=globeCore,thin] (N) circle(1.6pt);
+      \filldraw[fill=sunFace,draw=globeCore,thin] (A) circle(1.9pt);
+      \filldraw[fill=sunFace,draw=globeCore,thin] (Z) circle(1.9pt);
+    \end{scope}
+    \draw[globeAngle,semithick] (90:1.83) arc[start angle=90,delta angle=-\obliq,radius=1.83];
+    \node[globeAngle] at ({90-.5*\obliq}:2.04) {$\varepsilon$};
+    \node[above=1pt] at (EclP) {黄北极};
+    \node[above right=2pt] at (P) {北天极 $P$};
+    \node[below left=1pt] at (SP) {南天极};
+    \node[globeText,right=3.2pt,yshift=3.2pt,inner sep=1pt] at (N) {北极};
+    \node[globeText,left=3pt,yshift=-4pt,inner sep=.7pt] at (O) {$O$};
+    \node[sunFace,right=9pt,yshift=-4pt,inner sep=1pt] at (A) {$A$};
+    \draw[sunFace,thin] (Z)--++(.29,.36);
+    \node[above right=1.6pt,skyInk] at ($(Z)+(.29,.36)$) {天顶 $Z$};
+  \end{scope}
+  % 取第一章北天星轨的中间时刻，星图与 astro-pole、astro-projection 同向。
+  \begin{scope}
+    % 北天极为投影中心，图心每度占 mapScale 厘米，正北的地平点在图心正下方。
+    \def\mapScale{.060}
+    \coordinate (C) at (0,0);
+    % 令 u,v 为以 2*mapScale*180/pi 为单位的纸面坐标。
+    % 高度为零给出 u^2 + (v - cot(phi))^2 = csc(phi)^2，圆内在地平以上。
+    \pgfmathsetmacro{\stereoUnit}{360*\mapScale/pi}
+    \pgfmathsetmacro{\zenithR}{\astNorthRadius{\mapScale}{\skyLatitude}}
+    \pgfmathsetmacro{\horizonR}{\stereoUnit/sin(\skyLatitude)}
+    \coordinate (Horizon) at (0,{\horizonR*cos(\skyLatitude)});
+    \fill[globeHorizonFill!72!globeCore] (C) circle (\outerR);
+    \begin{scope}
+      \clip (C) circle (\outerR);
+      \clip (Horizon) circle (\horizonR);
+      \fill[sky field] (C) circle (\outerR);
+      \astNorthGrid{\mapScale}{\outerR}
+      \coordinate (hourCircle) at ({\astNorthAngle{4}}:\outerR);
+      % 子午圈在地平坐标中固定。天顶在北天极正上方，二者相隔 90 度减当地纬度。
+      \draw[globeMeridian,opacity=.86,line width=.65pt] (0,-\outerR)--(0,\outerR);
+      \draw[globeTrack,opacity=.84,line width=.64pt] (C) circle (\zenithR);
+      \begin{scope}[rotate=30]
+        \def\astStar#1#2#3#4{%
+          \ifdim#4pt<4.25pt
+            \pgfmathsetmacro{\mapDistance}{veclen(#2,#3)*\mapScale}
+            \ifdim\mapDistance cm<\dimexpr\outerR cm-2pt\relax
+              \coordinate (hr#1) at ({#2*\mapScale},{#3*\mapScale});
+              \pgfmathsetmacro{\ptR}{.36+.062*(5.5-#4)^2}
+              \fill[globeText,opacity=.88] (hr#1) circle[radius=\ptR pt];
+            \fi
+          \fi}
+        \input{../generated/north.tex}
+      \end{scope}
+      \astNorthAsterisms
+    \end{scope}
+    \begin{scope}
+      \clip (C) circle (\outerR);
+      \draw[globeHorizon,semithick] (Horizon) circle (\horizonR);
+      \path[orbit name={globeHorizon}{地平圈},decoration={raise=-10pt}]
+        (Horizon) ++(265:\horizonR) arc (265:275:\horizonR);
+    \end{scope}
+    \path (0,-\outerR)--(C)
+      node[pos=.48,sloped,above=1pt,globeMeridian,font=\footnotesize,fill=nightSky,inner sep=.65pt] {子午圈};
+    \filldraw[fill=sunFace,draw=globeCore,thin] (90:\zenithR) circle(1.9pt);
+    \node[above=1pt] at (90:\outerR) {天顶 $Z$};
+    \path[orbit name={globeTrack}{赤纬圈},decoration={raise=-10pt}]
+      (94:\zenithR) arc (94:64:\zenithR);
+    \path (C)--(hourCircle)
+      node[pos=.57,sloped,above=.9pt,globeGuide,font=\footnotesize,fill=nightSky,inner sep=.65pt] {赤经圈};
+    \fill[sunFace] (hr5191) circle (1.6pt);
+    \node[sunFace,below left=2pt,fill=nightSky,inner sep=1pt] at (hr5191) {摇光};
+    % 两侧的箭头都绕 P 逆时针转过六分之一周。
+    \foreach \start in {-33,147}
+      \draw[skyBlue,line width=1.1pt,-{Stealth[length=2.6mm,bend]}]
+        (\start:3.66) arc[start angle=\start,delta angle=60,radius=3.66];
+    \path (4.10,0); % 给箭头外侧的沿弧标注留出字宽。
+    \path[orbit name={skyBlue}{西转},decoration={raise=-11.3pt}]
+      (-21:3.66) arc (-21:15:3.66);
+    \fill[nightSky] (C) circle (2.65pt);
+    \draw[globeText,semithick] (-.10,0)--(.10,0) (0,-.10)--(0,.10);
+    \node[globeText,above left=1pt,fill=nightSky,inner sep=1.3pt] at (C) {北天极 $P$};
+  \end{scope}
+  \astPanelTitle{-7.9,-4.1}{a}{地轴与天轴}
+  \astPanelTitle{0,-4.1}{b}{北纬 $\ang{\skyLatitude}$ 处的北天星图}
+\end{tikzpicture}

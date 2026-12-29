@@ -1,0 +1,200 @@
+% !TeX root = tikz.tex
+\input{../generated/relativity_curves.tex}
+
+% 入射 EF 坐标，横纵都以 r_g 为单位。T = v - r，外向线满足 dT/dr = (r+2)/(r-2)。
+\begin{tikzpicture}
+  \label{sph-cones}
+  \foreach \dx in {0,7.35}{
+    \begin{scope}[xshift=\dx cm]
+      \fill[skyPaper] (0,0) rectangle (2,3.65);
+      \draw[->] (0,0)--(5.8,0) node[below] {$r/r_\gravRadius$};
+      \draw[->] (0,0)--(0,3.83) node[right] {$(v - r)/r_\gravRadius$};
+      \draw[skyGold,thick] (2,0)--(2,3.65) node[above right,xshift=6pt,skyGold!75!black] {视界};
+      \foreach \x in {1,2,3,4,5}
+        \draw (\x,0)--++(0,-.08) node[below] {$\x$};
+      \foreach \y in {1,2,3}
+        \draw (0,\y)--++(-.08,0) node[left] {$\y$};
+      \ifdim\dx pt=0pt
+        \foreach \x/\c/\xx in {1/skyRed/.72,2/skyGold/2,4/skyBlue/4.28}{
+          \fill[\c!16] (\x,0)--++(-.84,.84)--(\xx,.84)--cycle;
+          \draw[->,skyGrey,thick] (\x,0)--++(-.84,.84);
+          \draw[->,\c,thick] (\x,0)--(\xx,.84);
+        }
+        \node[skyRed] at (.92,3.08) {$r < 2r_\gravRadius$};
+        \node[skyBlue] at (3.95,3.08) {$r > 2r_\gravRadius$};
+        \draw[skyGrey,->] (2.85,2.21)--(3.39,1.04);
+        \draw[skyBlue,->] (4.85,2.21)--(4.33,1.04);
+        \node[skyGrey,above] at (2.82,2.23) {向内};
+        \node[skyBlue,above] at (4.89,2.23) {向外};
+      \else
+        \foreach \x in {1,2,4}
+          \draw[skyGrey,->,thick] (\x,0)--++({-min(\x,3.48)},{min(\x,3.48)});
+        \draw[skyRed,motion,domain=1:.015,samples=28,variable=\x]
+          plot(\x,{\x-1+4*ln(2-\x)});
+        \draw[skyBlue,motion,domain=4:5.38,samples=30,variable=\x]
+          plot(\x,{\x-4+4*ln((\x-2)/2)});
+        \draw[motion,skyGold] (2,0)--(2,3.44);
+      \fi
+      \foreach \x in {1,2,4}\fill[skyInk] (\x,0) circle(1.8pt);
+    \end{scope}
+  }
+  \astPanelTitle{2.65,-.94}{a}{初始光锥}
+  \astPanelTitle{10,-.94}{b}{径向光线}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{sph-advance}
+  \begin{scope}
+    \fill[advanceInk!13] (0,0)--(0:1) arc(0:40:1)--cycle;
+    \draw[skyGrey,dashed,domain=0:360,samples=140,variable=\t]
+       plot(\t:{1.76/(1+.36*cos(\t))});
+    \draw[orbitInk,thick,domain=0:400,samples=165,variable=\t]
+       plot(\t:{1.76/(1+.36*cos(.9*\t))});
+    \draw[orbitInk,motion,domain=93:116,samples=14,variable=\t]
+       plot(\t:{1.76/(1+.36*cos(.9*\t))});
+    \foreach \t/\i/\dir in {0/0/below right,40/1/above right}{
+      \draw[skyGrey] (0,0)--(\t:1.294);
+      \fill[orbitInk] (\t:1.294) circle(1.8pt) node[\dir,skyInk] {$P_\i$};
+    }
+    \draw[advanceInk,->] (0:1) arc(0:40:1);
+    \draw[advanceInk,thin] (20:1.01)--(20:1.87) node[right] {$\D\varpi$};
+    \path[sun disk] (0,0) circle(.19);
+  \end{scope}
+  \begin{scope}[shift={(4.25,-1.79)},x=.0148cm,y=3.65cm]
+    \draw[->] (0,0)--(445,0) node[below] {$\varphi$};
+    \draw[->] (0,0)--(0,1.15) node[above] {$r/p$};
+    \foreach \y/\val in {0/0.6,.4/1.0,.8/1.4}
+       \draw (0,\y)--++(-6,0) node[left] {$\val$};
+    \foreach \x in {0,90,180,270,360}
+       \draw (\x,0)--++(0,-.021) node[below] {$\ang{\x}$};
+    \draw[guide] (360,0)--(360,1.07) (400,0)--(400,1.07);
+    \draw[skyGrey,dashed,domain=0:420,samples=100,variable=\t]
+       plot(\t,{1/(1+.36*cos(\t))-.6});
+    \draw[orbitInk,thick,domain=0:420,samples=100,variable=\t]
+       plot(\t,{1/(1+.36*cos(.9*\t))-.6});
+    \draw[advanceInk,<->] (360,.66)--(400,.66) node[midway,above,yshift=1.2pt] {$\D\varpi$};
+    \foreach \x/\i in {0/0,400/1}
+      \fill[orbitInk] (\x,.1353) circle(1.85pt) node[above right] {$P_\i$};
+  \end{scope}
+  \astPanelTitle{-.18,-3.19}{a}{近日点的进动}
+  \astPanelTitle{7.4,-3.19}{b}{日心距离的变化}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{sph-light}
+  \begin{scope}
+    % 两条渐近线交于 K。光线平滑转弯，K 不在光路上。
+    \coordinate (O) at (0,0);
+    \coordinate (K) at (0,1.21);
+    \coordinate (E) at (3.21,.08);
+    \coordinate (I) at ($(K)!-.854!(E)$);
+    \coordinate (X) at (-3.28,1.21);
+    \coordinate (Y) at ($(K)!{1.42/3.21}!(E)$);
+    \draw[guide] (X)--(3.36,1.21) node[pos=.79,sloped,above] {入射渐近线};
+    \draw[sightInk,dashed,thick] (E)--(I) node[pos=.77,above,sloped] {反向延长线};
+    \astAngle[clockwise turn,fill opacity=.16]{I--K--X}{16.4mm}{}
+    \node[angleMain] at ($(K)+(170.3:2.12)$) {$\alpha$};
+    \draw[guide] (O)--(-1.54,0);
+    \draw[skyTeal,<->] (-1.39,0)--(-1.39,1.21) node[midway,left] {$b$};
+    \draw[sunlight] (X)--(-1.34,1.21)
+      .. controls (.03,1.21) and ($(K)!{.39/3.21}!(E)$) .. (Y)--(E);
+    \draw[sunlight,motion] (-3.14,1.21)--(-2.49,1.21);
+    \draw[sunlight,motion] ($(Y)!.18!(E)$)--($(Y)!.63!(E)$);
+    \path[sun disk] (O) circle(.60) node[skyInk] {太阳};
+    \path[earth disk] (E) circle(.14) node[below=4pt,skyInk] {地球};
+  \end{scope}
+  \begin{scope}[shift={(7.31,0)}]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (-2.75,1.23);
+    \coordinate (B) at (3.18,1.23);
+    \coordinate (H) at (O |- A);
+    \path[sun disk] (O) circle(.60);
+    \foreach \p in {A,H,B} \draw[guide] (\p)--(\p |- 0,2.08);
+    \draw[<->] (A |- 0,2.01)--(H |- 0,2.01) node[midway,above] {$l_A$};
+    \draw[<->] (H |- 0,2.01)--(B |- 0,2.01) node[midway,above] {$l_B$};
+    \draw[sightInk,semithick] (A)--(O) node[pos=.42,sloped,below] {$\rho_A$}
+      --(B) node[pos=.60,sloped,below] {$\rho_B$};
+    \draw[skyTeal,thick] (O)--(H) node[pos=.72,right] {$b$};
+    \astRightAngle[2.1mm]{A--H--O}
+    % 去、回程在一阶近似下共用同一条直线，箭头各指向接收端。
+    \draw[sunlight] (A)--(B);
+    \foreach \p in {A,B}
+      \draw[sunlight,motion] ($(H)!.4!(\p)$)--($(H)!.62!(\p)$);
+    \path (A)--(B) node[pos=.225,sloped,above=1pt,angleGold] {回程}
+                   node[pos=.725,sloped,above=1pt,angleGold] {去程};
+    \path[earth disk] (A) circle(.14) node[left=4pt,skyInk] {$A$};
+    \fill (B) circle(2pt) node[right] {$B$};
+    \fill (H) circle(1.5pt) (O) circle(1.4pt);
+    \node[above left,inner sep=2pt] at (H) {$H$};
+    \node[below] at (O) {$O$};
+  \end{scope}
+  \astPanelTitle{0,-1.18}{a}{星像偏移}
+  \astPanelTitle{7.31,-1.18}{b}{信号往返}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{sph-tov}
+  \begin{scope}[x=.37cm,y=5.95cm]
+    \draw[->] (0,0)--(16,0) node[below] {$r/\unit{km}$};
+    \draw[->] (0,0)--(0,.7) node[above] {$p/\varepsilon_0$};
+    \foreach \x in {0,4,8,12}
+      \draw (\x,0)--++(0,-.014) node[below] {$\x$};
+    \foreach \y in {.2,.4,.6}
+      \draw (0,\y)--++(-.2,0) node[left] {$0\y$};
+    \draw[skyTeal,thick] \astGRStiffPressure;
+    \draw[skyBlue,thick] \astGRSoftPressure;
+    \node[skyBlue] at (4.48,.21) {$s = 1/3$};
+    \node[skyTeal] at (11.17,.48) {$s = 1$};
+    \fill[skyTeal] (\astTovStiff,0) circle(1.7pt);
+    \fill[skyBlue] (\astTovRadius,0) circle(1.7pt);
+  \end{scope}
+  \begin{scope}[shift={(7.4,0)},x=.37cm,y=1.1cm]
+    \draw[->] (0,0)--(16,0) node[below] {$R/\unit{km}$};
+    \draw[->] (0,0)--(0,3.78) node[above] {$M/M_\sun$};
+    \foreach \x in {0,4,8,12}
+      \draw (\x,0)--++(0,-.08) node[below] {$\x$};
+    \foreach \y in {1,2,3}
+      \draw (0,\y)--++(-.2,0) node[left] {$\y$};
+    \draw[skyTeal,thick] \astGRStiffMass;
+    \draw[skyTeal,dashed] \astGRStiffTail;
+    \draw[skyBlue,thick] \astGRSoftMass;
+    \draw[skyBlue,dashed] \astGRSoftTail;
+    \draw[guide] (0,\astSoftPeak)--(\astSoftRadius,\astSoftPeak) (0,\astStiffPeak)--(\astStiffRadius,\astStiffPeak);
+    \fill[skyBlue] (\astSoftRadius,\astSoftPeak) circle(1.9pt);
+    \fill[skyTeal] (\astStiffRadius,\astStiffPeak) circle(1.9pt);
+    \node[skyBlue] at (5.12,2.28) {$s = 1/3$};
+    \node[skyTeal] at (5.12,3.59) {$s = 1$};
+  \end{scope}
+  \astPanelTitle{2.66,-.97}{a}{单颗恒星的压强分布}
+  \astPanelTitle{10.06,-.97}{b}{一族恒星的质量与半径}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+    \label{sph-shapiro}
+    \coordinate (C) at (0,0);
+    \coordinate (F) at (0,1.86);
+    \coordinate (P) at (3.22,1.86);
+    \astAngle{P--C--F}{8mm}{i}
+    \draw[skyTeal,thick] (F)--(C) node[midway,left] {$b$};
+    \draw[orbitInk,thick] (C)--(P) node[midway,sloped,below] {$a$};
+    \draw[<->] (0,2.91)--(3.22,2.91) node[midway,above] {$a\sin i$};
+    \draw[guide] (0,1.96)--(0,3.06) (3.22,2)--(3.22,3.06);
+    \draw[sunlight,->] (P)--(-2.55,1.86) node[pos=.78,sloped,above,lightInk] {向地球};
+    \astRightAngle{C--F--P}
+    \fill (F) circle(1.5pt) node[below left] {$l = 0$};
+    \filldraw[fill=skyGold!45,draw=angleGold] (C) circle(.21) node[below=6pt] {伴星 $M_2$};
+    \fill[skyBlue] (P) circle(2.6pt) node[below right,skyInk] {脉冲星};
+    \begin{scope}[shift={(5.52,-.17)},x=6.96cm,y=.68cm]
+        \draw[->] (0,-.88)--(0,6.02) node[above right] {时延差 $/(2GM_2/c^3)$};
+        \draw[->] (0,0)--(1.06,0) node[right] {$\psi$};
+        \foreach \v in {0,2,4} \draw (0,\v)--++(-.014,0) node[left] {$\v$};
+        \foreach \x/\v in {0/0,.25/90,.5/180,.75/270,1/360}
+            \draw (\x,0)--++(0,-.12) node[below=13pt] {$\v^\circ$};
+        \draw[guide] (.25,0)--(.25,5.58);
+        \foreach \name/\inc/\col/\y in {High/85/skyRed/5,Mid/60/skyBlue/3.9,Low/30/skyTeal/2.8}{
+            \draw[\col,very thick] plot coordinates {\csname astShapiro\name\endcsname};
+            \draw[\col,very thick] (.60,\y)--(.71,\y) node[right,skyInk] {$i = \ang{\inc}$};}
+    \end{scope}
+    \astPanelTitle{.54,-1.49}{a}{$\psi = \ang{90}$ 时的光路}
+    \astPanelTitle{8.96,-1.49}{b}{相对于 $\psi = 0$ 的 Shapiro 时延}
+\end{tikzpicture}

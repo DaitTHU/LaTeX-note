@@ -1,0 +1,94 @@
+% !TeX root = ../AST.tex
+\chapter{天文常数与常用换算}\label{app:units}
+
+\section{时间、角度与距离}
+星历里给出一段以日为单位的时间，换算时每一日取 $86400$ 秒。
+由日影定出的真太阳日则随季节而变。
+星图上写在赤经后的“时”表示角度，换算时一周取 $24$ 时。
+
+\begin{table}[htbp]
+    \centering
+    \caption{时间、角度和距离的换算。近似值在最后一位圆整。}
+    \label{tab:ref-units}
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        名称 & 定义或换算关系 & 常用数值 \\
+        \midrule
+        儒略年 & $365.25$ 日 & $\qty{31557600}{s}$ \\
+        儒略世纪 & $100$ 儒略年 & $36525$ 日 \\
+        赤经 $1^\raHour$ & $\ang{15}$ & $1^\raMinute = 15'$，$1^\raSecond = 15''$ \\
+        弧度 & $1\,\unit{\radian} = (180/\pi)^\circ$ & $1\,\unit{\radian} \simeq \astRefArcsec''$ \\
+        天文单位 & $1\,\auUnit = \qty{\astRefAU}{m}$ & 光行时约 $\qty{\astRefLightTime}{s}$ \\
+        光年 & 光在真空中一年走的路程 & $1\,\mathrm{ly} \simeq \qty{\astRefLY}{m}$ \\
+        秒差距 & $\qty{1}{\parsec} = (648000/\pi)\,\auUnit$ & $\qty{1}{\parsec} \simeq \astRefParsec\,\mathrm{ly}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+以儒略年作光年的时间单位。
+一秒差距约为 $\qty{\astRefPC}{m}$。
+地球轨道尺度和恒星距离常分别用天文单位和秒差距，在银河系和河外尺度上又常用千秒差距和百万秒差距。
+例如取 $H_0 = \qty{70}{\kilo\metre\per\second\per\mega\parsec}$，其倒数约为 $\astRefHubble\times 10^9$ 年。
+要从这个时间尺度求宇宙年龄，还须给出膨胀史，见\ssecref{subsec:history}。
+
+\paragraph{从天球上的移动求横向速度}
+在 $\qty{1}{\parsec}$ 处，垂直于视线的 $1\,\auUnit$ 约张 $1''$。
+因而自行 $\mu$ 以每年角秒计，距离 $d$ 以秒差距计时，两数相乘就得到以每年天文单位计的横向速度。
+将分子、分母分别换成千米和秒，
+\begin{equation}
+    \frac{v_\perp}{\unit{km/s}} \simeq \astRefMas
+        \frac{\mu}{\mathrm{arcsec}\,\mathrm{yr}^{-1}}
+        \frac{d}{\unit{\parsec}} .
+    \label{eq:ref-motion}
+\end{equation}
+在视差足够精确、可按式\eqref{eq:astro-parsec}取倒数时，还可把末尾两项合写成 $\mu/\varpi$ 的数值。
+此时只要两者用相同的角度单位，自行仍按每年计，就可以直接代入毫角秒的数据。
+
+星表中常将自行分列为向东和向北的两个分量。
+按式\eqref{eq:astro-fit}的记号，
+\begin{equation}
+    \mu = \sqrt{\mu_{\alpha *}^2 + \mu_\delta^2}, \qquad
+    \mu_{\alpha *} = \dot\alpha\cos\delta .
+    \label{eq:ref-proper-motion}
+\end{equation}
+若星表列的是 $\mu_{\alpha *}$，便已经计入了赤纬圈半径的因子。
+若只测出一个方向的自行，如\exmref{exm:astro-three}，换算后也只得到横向速度在这一方向的分量。
+
+\section{物理常数与太阳单位}
+
+\begin{table}[htbp]
+    \centering
+    \caption{常用物理常数。光速、Planck 常数、Boltzmann 常数和元电荷取 SI 定义值。}
+    \label{tab:ref-constants}
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        物理量 & 符号 & 取值 \\
+        \midrule
+        真空光速 & $c$ & $\qty{\astRefC}{m/s}$ \\
+        Planck 常数 & $h$ & $\qty{\astRefH}{J.s}$ \\
+        Boltzmann 常数 & $\kB$ & $\qty{\astRefK}{J/K}$ \\
+        元电荷 & $e$ & $\qty{\astRefEV}{C}$ \\
+        万有引力常数 & $G$ & $\qty{\astRefG}{\metre\cubed\per\kilogram\per\second\squared}$ \\
+        Stefan--Boltzmann 常数 & $\sigma$ & $\qty{\astRefSigma}{\watt\per\metre\squared\per\kelvin\tothe{4}}$ \\
+        \midrule
+        太阳引力参数 & $GM_\sun$ & $\qty{\astRefGM}{\metre\cubed\per\second\squared}$ \\
+        太阳质量 & $M_\sun$ & $\qty{\astRefMass}{kg}$ \\
+        太阳标称半径 & $R_\sun$ & $\qty{\astRefRadius}{km}$ \\
+        太阳标称光度 & $L_\sun$ & $\qty{\astRefLuminosity}{W}$ \\
+        太阳标称有效温度 & $T_{\eff,\sun}$ & $\qty{\astRefTeff}{K}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+由行星的轨道和周期可以测得 $GM_\sun$。
+用千克表示太阳质量时须再除以 $G$，后者的相对不确定度约为 $2.2\times 10^{-5}$。
+直接计算轨道或光线偏折时，保留引力参数可以免去这一步。
+例如第四章的引力长度 $GM_\sun/c^2$ 约为 $\qty{\astRefSolLength}{km}$，相应的时间 $GM_\sun/c^3$ 约为 $\qty{\astRefSolTime}{\micro\second}$。
+表中太阳的三个标称量供单位换算，实测太阳辐照度会随时间变化。%
+\footnote{常数与单位据 \href{https://physics.nist.gov/cuu/Constants/}{NIST}、\href{https://ssd.jpl.nasa.gov/astro_par.html}{JPL 天文参数表}和\href{https://www.iau.org/static/resolutions/IAU2015_English.pdf}{国际天文学联合会 2015 年决议 B2、B3}。引力参数取 JPL 的星历值。}
+
+\paragraph{星等与通量}
+按式\eqref{eq:photo-diff}，在同一通带和零点下，亮一等表示通量乘以 $10^{0.4} \simeq \astRefSolarMag$，亮五等表示通量乘以 $100$。
+若两颗星绝对星等相同且消光相同，暗五等的那颗距离远十倍。
+比较两个通带的通量还要知道各自的零点。
+对按单位频率给出的通量密度，常用的单位是 Jansky，$1\,\mathrm{Jy} = 10^{-26}\,\unit{\watt\per\metre\squared\per\hertz}$。

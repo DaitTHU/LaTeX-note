@@ -1,0 +1,120 @@
+% !TeX root = tikz.tex
+% The three histories have a(t0) = 1. The abscissa is H0(t-t0).
+\begin{tikzpicture}\label{cos-tangent}
+    \foreach \j/\dx/\dy/\ys in {0/0/0/3.2,1/7.7/-1.008/2.52}{
+      \begin{scope}[xshift=\dx cm,yshift=\dy cm,x=6.5cm,y=\ys cm]
+        \ifnum\j=0
+            \def\base{0}\def\ticks{0.5,1}\def\ylab{a}
+            \draw[guide] (-.61,.64) -- (0,.64) node[right] {$a_\emitted$};
+            \draw[guide] (-.61,1) -- (0,1) -- (0,0);
+            \draw[skyTeal,very thick,domain=-.61:.2,samples=60] plot (\x,{exp(\x)});
+            \draw[skyBlue,very thick,domain=-.61:.2,samples=60] plot (\x,{(1+1.5*\x)^(2/3)});
+            \draw[skyGold,thick,densely dashed] (-.61,.39) -- (.20,1.2);
+            \foreach \t/\col in {-.44629/skyTeal,-.36/skyGold,-.32533/skyBlue}
+                \fill[\col] (\t,.64) circle (1.65pt);
+        \else
+            \def\base{.4}\def\ticks{0.5,1,1.5,2}\def\ylab{\dot a/H_0}
+            \draw[guide] (0,.4) -- (0,1);
+            \draw[skyTeal,very thick,domain=-.61:.2,samples=60] plot (\x,{exp(\x)});
+            \draw[skyBlue,very thick,domain=-.61:.2,samples=60] plot (\x,{(1+1.5*\x)^(-1/3)});
+            \draw[skyGold,thick,densely dashed] (-.61,1) -- (.20,1);
+            \node[skyBlue] at (-.32,1.81) {减速};
+            \node[angleGold] at (-.47,1.12) {匀速};
+            \node[skyTeal] at (.135,1.37) {加速};
+        \fi
+        \draw[->] (-.61,\base) -- ++(.9,0);
+        \draw[->] (-.61,\base) -- ++(0,{1.55+.4*\j}) node[above] {$\ylab$};
+        \foreach \x in {-0.4,-0.2,0,0.2}
+            \draw (\x,\base) -- ++(0,-2.5pt) node[below] {$\x$};
+        \foreach \y in \ticks
+            \draw (-.61,\y) -- ++(-2.5pt,0) node[left] {$\y$};
+        \fill (0,1) circle (1.65pt);
+        \node at (-.17,{\base-.26-.07*\j}) {$H_0(t - t_0)$};
+      \end{scope}
+    }
+    \astPanelTitle{-1.16,-1.4}{a}{尺度因子}
+    \astPanelTitle{6.54,-1.4}{b}{尺度因子的变化率}
+\end{tikzpicture}
+
+\begin{tikzpicture}\label{cos-components}
+    % Illustrative parameters (9e-5,.3,.69991). Both axes in log10.
+    \begin{scope}[x=.99cm,y=.235cm]
+        \draw[->] (-5,0) -- (1.40,0) node[right] {$a$};
+        \draw[->] (-5,0) -- (-5,21.3) node[above] {$\varepsilon_i/\varepsilon_{\critical0}$};
+        \foreach \u in {-4,-2,0} \draw (\u,0) -- ++(0,-2.5pt) node[below] {$10^{\u}$};
+        \foreach \u in {0,5,10,15} \draw (-5,\u+3) -- ++(-2.5pt,0) node[left] {$10^{\u}$};
+        \draw[guide] (-3.523,0) -- (-3.523,13.05);
+        \draw[guide] (-.123,0) -- (-.123,2.845);
+        \draw[skyGold,very thick] (-5,18.954) -- (-.26144,0)
+            node[pos=.16,sloped,above=1pt,angleGold] {辐射};
+        \draw[skyBlue,very thick] (-5,17.4771) -- (.8257,0)
+            node[pos=.58,sloped,above=1pt] {物质};
+        \draw[skyTeal,very thick] (-5,2.845) -- (1.18,2.845)
+            node[pos=.39,sloped,above=1pt] {真空能};
+        \fill (-3.523,13.05) circle (1.7pt);
+        \fill (-.123,2.845) circle (1.7pt);
+    \end{scope}
+    \begin{scope}[xshift=3.08cm,x=3.62cm,y=3.03cm]
+        \draw[->] (0,0) -- (1.53,0) node[right] {$H_0t$};
+        \draw[->] (0,0) -- (0,1.65) node[above] {$a$};
+        \foreach \x in {0.5,1} \draw (\x,0) -- ++(0,-2pt) node[below] {$\x$};
+        \foreach \y in {0.5,1,1.5} \draw (0,\y) -- ++(-2pt,0) node[left] {$\y$};
+        \draw[guide] (0,1) -- (.9641,1) -- (.9641,0);
+        \draw[skyGrey,dashed] (.19,.3082) -- (1.4,1.3575);
+        \draw[skyTeal,very thick] plot coordinates \cosmoHistory;
+        \fill[skyGold] (.5247,.5984) circle (2pt);
+        \fill[skyInk] (.9641,1) circle (1.8pt) node[above left] {今天};
+        \draw[angleGold] (.5247,.5984) -- (.7,.31) node[right] {$\ddot a = 0$};
+    \end{scope}
+    \astPanelTitle{-1.89,-1.01}{a}{能量密度}
+    \astPanelTitle{5.83,-1.01}{b}{晚期的膨胀}
+\end{tikzpicture}
+
+\begin{tikzpicture}\label{cos-supernova}
+    \begin{scope}[x=.117cm,y=1.86cm]
+        \draw[->] (0,0) -- (49.5,0);
+        \draw[->] (0,0) -- (0,2.78) node[above] {$m_X$};
+        \foreach \x in {130,140,150,160,170}
+            \draw (\x-125,0) -- ++(0,-2.5pt) node[below] {$\x$};
+        \foreach \y in {22,23,24}
+            \draw (0,24.55-\y) -- ++(-2.5pt,0) node[left] {$\y$};
+        \node at (24,-.46) {$\julianDay - 2450000$};
+        \foreach \x/\v/\s in \cosmoBlue{
+            \draw[bandB] (\x-125,24.55-\v-\s) -- ++(0,2*\s);
+            \fill[bandB] (\x-125,24.55-\v) circle (1.7pt);
+        }
+        \foreach \x/\v/\s in \cosmoGreen{
+            \draw[bandV] (\x-125,24.55-\v-\s) -- ++(0,2*\s);
+            \draw[bandV,fill=white,thick] (\x-125,24.55-\v) ++(-1.5pt,-1.5pt)
+               rectangle ++(3pt,3pt);
+        }
+        \fill[bandB] (33,2.47) circle (1.7pt) node[right] {$B$};
+        \draw[bandV,fill=white,thick] (41,2.47) ++(-1.5pt,-1.5pt) rectangle ++(3pt,3pt);
+        \node[bandV,right] at (41,2.47) {$V$};
+    \end{scope}
+    \begin{scope}[xshift=7.51cm,x=5.45cm,y=3.4cm]
+        \begin{scope}[yshift=1.87cm]
+            \draw[->] (0,-.55) -- (1.1,-.55) node[right] {$z$};
+            \draw[->] (0,-.55) -- (0,1) node[above] {$\D\mu$};
+            \foreach \x in {0.2,0.4,0.6,0.8,1}
+                \draw (\x,-.55) -- ++(0,-2.5pt) node[below] {$\x$};
+            \foreach \y in {-0.5,0,0.5}
+                \draw (0,\y) -- ++(-2.5pt,0) node[left] {$\y$};
+            \draw[guide] (0,0) -- (1.045,0);
+            \draw[skyBlue,thick] plot coordinates \cosmoOpen;
+            \draw[skyTeal,thick] plot coordinates \cosmoFlat;
+            \node[skyTeal,above] at (.78,.154) {$\Omega_{\Lambda0} = 0.7$};
+            \node[skyBlue,below] at (.76,-.175) {$\Omega_{\Lambda0} = 0$};
+            \foreach \x/\v/\s/\kind in \cosmoSNe{
+                \draw[skyGrey] (\x,\v-\s) -- ++(0,2*\s);
+                \if U\kind
+                    \draw[angleGold,fill=white,thick] (\x,\v) circle (2.2pt);
+                \else
+                    \fill[skyInk] (\x,\v) circle (1.95pt);
+                \fi
+            }
+        \end{scope}
+    \end{scope}
+    \astPanelTitle{2.8,-1.4}{a}{SN 1996J 的两条光变曲线}
+    \astPanelTitle{10.4,-1.4}{b}{相对空宇宙的距离模数}
+\end{tikzpicture}

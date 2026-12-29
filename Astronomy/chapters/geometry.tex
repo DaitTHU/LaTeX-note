@@ -1,0 +1,343 @@
+% !TeX root = ../AST.tex
+\section{等效原理与时空几何}\label{sec:geometry}
+
+\subsection{自由落体、局域惯性系与度规}\label{subsec:gr-equivalence}
+
+\paragraph{用摆比较物体的惯性和重量}
+从同一高度同时释放两个小球，只能在很短的一段时间内比较它们的落点。若用等长的线把它们悬起来，两个摆的周期即使只差很少，摆动许多次以后也会逐渐错开。Newton 在《自然哲学的数学原理》第三编命题六记述了一项这样的实验。他用外形相同的木盒，比较木材与金等不同材料，调节装载使两摆等重，以减小空气阻力造成的差别。%
+\footnote{见 \href{https://sites.pitt.edu/~jdnorton/teaching/2682_confirmation/2010/Principia_fragments/Principia_Bk3_to_Prop_15.pdf\#page=12}{Newton，\textit{Principia}，第三编命题六}。下文将装置简化为等长单摆。}
+
+设物体的惯性质量（inertial mass）为 $m_\inertial$，决定它在外场中所受引力的被动引力质量（passive gravitational mass）为 $m_\gravMass$。记单位引力质量所受的力为 $g_*$，摆长为 $\ell$，摆线偏离铅垂方向的角度为 $\theta$。绕悬点取力矩，在小振幅近似下，
+\[
+    m_\inertial\ell^2\ddot\theta
+    = -m_\gravMass g_*\ell\sin\theta
+    \simeq -m_\gravMass g_*\ell\theta .
+\]
+因此自由落体的加速度和单摆周期分别为
+\[
+    a = \frac{m_\gravMass}{m_\inertial}g_*,
+    \qquad T = 2\pi\sqrt{\frac{\ell}{a}}.
+\]
+两摆从同一相位开始，经过约 $N$ 个周期后，相位差的绝对值约为 $2\pi N\abs{\D T}/T$。由 $\D a/a \simeq -2\D T/T$，便能从相位差限制两种材料的自由落体加速度之差。
+
+现代检验也需要尽量消去两物体共同受到的加速度。MICROSCOPE 卫星用静电力使两种合金的试验质量相对于卫星保持在指定位置，比较维持这一状态所需的单位质量静电力。沿引力方向取加速度，定义 Eötvös 参数
+\[
+    \eta_{12} = \frac{2(a_1 - a_2)}{a_1 + a_2}.
+\]
+钛合金与铂合金的测量结果为 $(-1.5 \pm 2.3 \pm 1.5)\times 10^{-15}$，后两项依次为统计和系统不确定度。%
+\footnote{见 \href{https://doi.org/10.1103/PhysRevLett.129.121102}{MICROSCOPE 合作组 2022 年的最终结果}。}
+在实验精度内没有发现成分引起的差别。若比值 $m_\gravMass/m_\inertial$ 对所有试验物体相同，就可以选择单位使它等于 1。这个实验检验的是不同物体对给定引力场的响应。至于物体本身产生怎样的引力场，还须另作研究。
+
+\paragraph{自由下落的实验室}
+取一个随地面静止的实验室，桌面上小球的重量由支持力平衡。若放开整个实验室，使它连同桌子和小球一起下落，桌面就不再需要托住小球。放在桌上的弹簧秤读数降为零，地面观测者却仍看见它们加速下落。
+
+反过来，在远离天体的空间中，设实验舱起初静止，放开小球的同时让舱向上加速。如\figref{fig:geo-fall}\,(a)，两个小球在舱外惯性系中留在原处，在舱内看来却以相同的加速度落向舱底。仅量一颗小球相对于舱底的加速度，无法区分这一情形与地面实验。若再测两球之间的距离，情况就有所不同。
+
+令实验室原点在外部惯性系中的位置为 $\bm R(t)$，小球相对于原点的位置为 $\bm X$，坐标轴不转动。暂用 Newton 力学，记引力加速度场为 $\bm g$。若原点和小球都只受引力，则
+\begin{align*}
+    \ddot{\bm R} &= \bm g(\bm R),\\
+    \ddot{\bm X} &= \bm g(\bm R + \bm X) - \bm g(\bm R)
+      \simeq (\bm X\cdot\grad)\bm g(\bm R).
+\end{align*}
+位置无关的共同加速度消失了。地球引力指向地心，横向并排释放的两球会略微靠近，上下排列的两球则会逐渐分离。这两种相对运动都能在舱内测到。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.93\linewidth]{geo-fall}
+    \caption[加速舱内和地球附近两球的间距变化]{比较同时释放的两球的间距。(a) 舱由虚线位置向上加速到实线位置，两球在舱外惯性系中保持静止，间距仍为 $L$。(b) 在地球附近，两球的下落轨迹向地心会聚，间距由 $L$ 减至 $L'$。图中放大了轨迹的夹角。}
+    \label{fig:geo-fall}
+\end{figure}
+
+自由落体运动与试验物体成分无关，称为\textbf{弱等效原理}（weak equivalence principle）。由力学实验推广到光的传播、原子钟的频率等一切局域非引力实验，还需作进一步的物理假设。%
+\footnote{自由落体实验室与光信号的讨论参见 Max Planck 引力物理研究所的\href{https://www.einstein-online.info/en/spotlight/equivalence_light/}{等效原理与光线偏折}。}
+
+\begin{law}{Einstein 等效原理}{gr-equivalence}
+在任一事件附近，可以选取随自由落体运动、无自转的局域惯性系（local inertial frame）。当实验的空间范围和持续时间足够小时，非引力实验服从狭义相对论的规律，所得局域规律与实验室在何处、何时以及以何种速度自由运动无关。
+\end{law}
+
+\lawref{law:gr-equivalence}中的范围由实验精度决定。若两球相距 $L$，潮汐加速度量级为 $GML/r^3$，经过时间 $T$ 引起的相对位移量级为 $GMLT^2/r^3$。把这个量与仪器能分辨的长度比较，就能判断可否把实验室近似看作惯性系。
+
+\paragraph{用钟和光信号规定时空间隔}
+一次发光、一次收光都叫作一个事件（event）。钟在相继各次读数时所在的事件组成它的世界线（worldline）。在一个足够小的惯性实验室中，原点的钟在 $T_1$ 发出光脉冲，在 $T_2$ 收到静止小镜的反射光。按真空光速各向同性的约定，反射事件的时间为 $(T_1 + T_2)/2$，小镜到原点的距离为 $c(T_2 - T_1)/2$。配合测得的方向，就可以给这一事件赋予局域坐标。
+
+以 $X^a$ 表示这套局域惯性坐标，取 $X^0 = cT$。沿用《电动力学》的号差 $(-,+,+,+)$，相邻事件的时空间隔为
+\[
+    \d s^2 = \eta_{ab}\d X^a\d X^b,\qquad
+    (\eta_{ab}) = \diag(-1,1,1,1).
+\]
+本章对重复出现的一上一下指标求和。希腊指标取 $0,1,2,3$，$i,j,k$ 只取空间分量 $1,2,3$，这里用 $a,b$ 标记局域正交标架的四个分量。改用覆盖较大范围的坐标 $x^\mu$，通常取 $x^0 = ct$，记 $\p_\mu = \p/\p x^\mu$。在所考察的事件处有 $\d X^a = (\p X^a/\p x^\mu)\d x^\mu$。代入得
+\begin{equation}
+    \d s^2 = g_{\mu\nu}(x)\d x^\mu\d x^\nu,\qquad
+    g_{\mu\nu} = \eta_{ab}\pv{X^a}{x^\mu}\pv{X^b}{x^\nu}.
+    \label{eq:gr-metric}
+\end{equation}
+对称张量 $g_{\mu\nu}$ 称为\textbf{度规}（metric）。每一点都能这样选取局域坐标，但在不同点选取的局域坐标一般不能拼成一套处处满足 $g_{\mu\nu} = \eta_{\mu\nu}$ 的坐标。记逆矩阵为 $g^{\mu\nu}$，满足 $g^{\mu\lambda}g_{\lambda\nu} = \delta^\mu{}_\nu$，用它和度规升降指标。
+
+若相邻事件间 $\d s^2 < 0$，就能找到一个局域惯性系使两事件发生在同一空间位置，这种间隔称为类时（timelike）。连接两事件的钟在其瞬时静止系中只有时间坐标发生改变，故 $\d s^2 = -c^2\d\tau^2$，其中 $\d\tau$ 是钟读出的\textbf{固有时}（proper time）增量。沿钟的类时世界线有
+\begin{equation}
+    \d\tau = \frac{1}{c}\sqrt{-g_{\mu\nu}\d x^\mu\d x^\nu},\qquad
+    U^\mu = \dv{x^\mu}{\tau},\qquad U^\mu U_\mu = -c^2 .
+    \label{eq:gr-proper}
+\end{equation}
+$U^\mu$ 是四维速度。光在真空中的传播满足 $\d s^2 = 0$，这样的方向称为类光或零方向（null direction），在每一点构成光锥（light cone）。$\d s^2 > 0$ 的方向为类空方向。两只钟在同一事件分开又在同一事件重逢时，各自积累的固有时须沿各自的路径积分。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{geo-clocks}
+    \caption[平直时空中的两种计时]{平直时空中的两种计时。(a) 在局域惯性系中，两束光信号限定了未来光锥的边界，钟沿锥内的类时方向运动。(b) 加速舱的下端 $A$ 和上端 $B$ 具有不同的双曲线世界线。两条虚线是舱内的等时线，金线表示从下端到上端的光信号。}
+    \label{fig:geo-clocks}
+\end{figure}
+
+\paragraph{加速舱内两只钟的比较}
+先在平直时空中考察\figref{fig:geo-clocks}\,(b)。取惯性坐标 $cT,Z$，舱在 $T = 0$ 时瞬时静止，随后向 $Z$ 增大的方向加速。下端的加速度计读数保持为 $a$。引入快度 $\chi$，使速度 $v = c\tanh\chi$，则
+\[
+    \dv{(cT)}{\tau} = c\cosh\chi,\qquad
+    \dv{Z}{\tau} = c\sinh\chi .
+\]
+再对固有时求导，所得四维加速度的模为 $c\abs{\d\chi/\nd\tau}$。取下端钟的固有时为 $t$，得 $\chi = at/c$。以上式积分并取 $T = Z = 0$ 为起点，得到半径参数为 $b = c^2/a$ 的双曲线。在同一快度处，沿瞬时静止系的空间单位矢量 $(\sinh\chi,\cosh\chi)$ 向上量固有长度 $z$，于是
+\begin{align*}
+    cT &= (b + z)\sinh(at/c),\\
+    Z + b &= (b + z)\cosh(at/c).
+\end{align*}
+将两式微分。$\d t\d z$ 的交叉项在 $\d Z^2 - c^2\d T^2$ 中相消，利用 $\cosh^2\chi - \sinh^2\chi = 1$ 得
+\begin{equation}
+    \d s^2 = -\left(1 + \frac{az}{c^2}\right)^2 c^2\d t^2
+        + \d x^2 + \d y^2 + \d z^2 .
+    \label{eq:gr-rindler}
+\end{equation}
+这组 Rindler 坐标取 $z > -b$。舱的各点保持固定的固有间距，所需的固有加速度为 $c^2/(b + z)$，随高度而变。
+
+设下端按相同的固有时间间隔发出两束光。由 $\d s^2 = 0$，向上走时 $\d t = \d z/[c(1 + az/c^2)]$，每一束的传播时间相同。因此相邻脉冲在两端的坐标时差相等，而在高度 $h$ 处的接收钟上，相应固有时差增大为 $1 + ah/c^2$ 倍。接收频率与发射频率之比为
+\[
+    \frac{\nu_B}{\nu_A} = \frac{1}{1 + ah/c^2}
+    \simeq 1 - \frac{ah}{c^2}.
+\]
+由等效原理，地面附近向上传光也应有这一阶的频率降低。取 $h = \qty{1}{mm}$、$a = \qty{9.8}{m/s^2}$，相对变化约为 $1.1\times10^{-19}$。现代光钟已能在同一团锶原子的不同高度分辨这一量级的频率差。%
+\footnote{见 \href{https://www.nist.gov/news-events/news/2022/02/jila-atomic-clocks-measure-einsteins-general-relativity-millimeter-scale}{JILA 的毫米尺度原子钟实验}。}
+整个计算从平直时空出发。仅凭钟速随高度变化，还不能判定时空是否弯曲。
+
+\subsection{平行移动与测地线方程}\label{subsec:gr-geodesic}
+
+\paragraph{不同位置的矢量怎样比较}
+在平面上取一个箭头，使它保持原方向从 $A$ 移到 $B$。若以极坐标记录箭头的径向和切向分量，尽管箭头方向不变，这两个分量仍会改变。换到球面上，若要求箭头始终与球面相切，还须规定每一步怎样移动。
+
+沿球面上的一段大圆，把一个切向箭头分成沿大圆切线和垂直大圆平面的两部分。前者随切线转动，后者保持不变。这样移动时，箭头在三维空间中的变化只有沿球面法线的分量，在切平面内没有转动，称为\textbf{平行移动}（parallel transport）。沿\figref{fig:geo-transport}的球面三角形移动一周，箭头回到出发点时已转过一个直角。比较异地矢量时，所取的路径成了问题的一部分。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.88\linewidth]{geo-transport}
+    \caption[沿闭合路线平行移动]{沿闭合路线平行移动。(a) 平面上箭头回到原方向。(b) 从赤道上的 $A$ 点沿赤道向东到 $B$，再沿经线经北极 $N$ 返回 $A$。三段大圆弧各为四分之一圆。蓝箭头为初始方向，红箭头为回到 $A$ 的方向。}
+    \label{fig:geo-transport}
+\end{figure}
+
+在时空中，以坐标线的切矢量 $\bm e_\mu = \p_\mu$ 作基底，写 $V = V^\mu\bm e_\mu$。在坐标变换下，基底按链式法则变换，为保持同一矢量，其分量须反向变换。将矢量映到标量的线性函数称为协矢量（covector），记为 $W$，作用结果为 $W(V) = W_\mu V^\mu$。相应地，
+\[
+    V^{\prime\mu} = \pv{x^{\prime\mu}}{x^\nu} V^\nu,\qquad
+    W'_\mu = \pv{x^\nu}{x^{\prime\mu}} W_\nu .
+\]
+多指标张量的每一个上、下指标分别遵循相应的变换律。将一个上指标与一个下指标配对求和称为缩并（contraction）。上式中两个变换矩阵互逆，故缩并后的标量 $W_\mu V^\mu$ 与坐标选择无关。
+
+规定将 $V$ 沿微小位移 $\d x^\mu$ 平行移动后，在邻点的分量为
+\[
+    V^\rho_\parallel(x + \d x)
+    = V^\rho(x) - \Gamma^\rho{}_{\mu\nu}(x)V^\nu(x)\d x^\mu .
+\]
+系数 $\Gamma^\rho{}_{\mu\nu}$ 称为联络系数（connection coefficients）。邻点矢量场的实际值与移来的值相减，得
+\[
+    V^\rho(x + \d x) - V^\rho_\parallel(x + \d x)
+    = (\p_\mu V^\rho + \Gamma^\rho{}_{\mu\nu}V^\nu)\d x^\mu .
+\]
+这样定义的导数比较的是同一点的两个矢量，称为\textbf{协变导数}（covariant derivative）。要求缩并 $W_\rho V^\rho$ 按普通标量求导，利用乘积法则可定出下指标的符号，
+\begin{subequations}\label{eq:gr-covariant}
+\begin{align}
+    \nabla_\mu V^\rho &= \p_\mu V^\rho + \Gamma^\rho{}_{\mu\nu}V^\nu,\\
+    \nabla_\mu W_\rho &= \p_\mu W_\rho - \Gamma^\nu{}_{\mu\rho}W_\nu .
+\end{align}
+\end{subequations}
+多指标张量的每一个指标各给出一项。沿曲线 $x^\mu(\lambda)$ 取协变导数时，记 $\covariantD/\nd\lambda = (\d x^\mu/\nd\lambda)\nabla_\mu$。
+
+\paragraph{由度规确定联络}
+要求任意两个平行移动的矢量的内积不变，即度规相容 $\nabla_\mu g_{\nu\sigma} = 0$。另外取无挠联络，在坐标基下满足 $\Gamma^\rho{}_{\mu\nu} = \Gamma^\rho{}_{\nu\mu}$。记 $\Gamma_{\sigma\mu\nu} = g_{\sigma\rho}\Gamma^\rho{}_{\mu\nu}$。将相容条件轮换三次，
+\begin{align*}
+    \p_\mu g_{\nu\sigma} &= \Gamma_{\sigma\mu\nu} + \Gamma_{\nu\mu\sigma},\\
+    \p_\nu g_{\sigma\mu} &= \Gamma_{\mu\nu\sigma} + \Gamma_{\sigma\nu\mu},\\
+    \p_\sigma g_{\mu\nu} &= \Gamma_{\nu\sigma\mu} + \Gamma_{\mu\sigma\nu}.
+\end{align*}
+前两式之和减去第三式，右端只剩 $2\Gamma_{\sigma\mu\nu}$。升起首指标，就得唯一的 Levi-Civita 联络
+\begin{equation}
+    \Gamma^\rho{}_{\mu\nu}
+    = \frac12 g^{\rho\sigma}
+       (\p_\mu g_{\nu\sigma} + \p_\nu g_{\mu\sigma} - \p_\sigma g_{\mu\nu}).
+    \label{eq:gr-connection}
+\end{equation}
+这组系数又称 Christoffel 符号。它们含有坐标基的变化，本身并非张量。例如在平面极坐标中 $g_{rr} = 1$，$g_{\phi\phi} = r^2$，故
+\[
+    \Gamma^r{}_{\phi\phi} = -r,\qquad
+    \Gamma^\phi{}_{r\phi} = \Gamma^\phi{}_{\phi r} = 1/r.
+\]
+即使平面上一条直线的切矢量在平行移动，两个坐标分量也不必是常量。
+
+\paragraph{自由质点的固有时变分}
+在局域惯性系中，自由质点保持四维速度不变。沿世界线逐点作这一要求，就是令切矢量沿自身平行移动。它也可从固定两端事件的固有时变分得到。先取随固有时单调递增的参数 $\lambda$，以点表示对它的导数，记
+\[
+    F = \sqrt{-g_{\mu\nu}\dot x^\mu\dot x^\nu}
+      = c\,\dv{\tau}{\lambda},\qquad
+    S = -mc^2\int\d\tau = -mc\int F\d\lambda.
+\]
+变分时须保留 $F$ 对路径的依赖。若一开始就把 $F$ 换成常量 $c$ 并固定参数区间，便会丢掉所求的固有时差。先计算
+\[
+    \frac{\p F}{\p\dot x^\rho} = -\frac{g_{\rho\nu}\dot x^\nu}{F},\qquad
+    \pv{F}{x^\rho} = -\frac{\p_\rho g_{\mu\nu}\dot x^\mu\dot x^\nu}{2F}.
+\]
+代入 Euler–Lagrange 方程，消去负号，得
+\[
+    \dd{\lambda}\left(\frac{g_{\rho\nu}\dot x^\nu}{F}\right)
+       - \frac{\p_\rho g_{\mu\nu}}{2F}\dot x^\mu\dot x^\nu = 0.
+\]
+现在沿所求的世界线取 $\lambda = \tau$。乘以 $c$，对第一项用乘积法则，并将与 $U^\mu U^\nu$ 相乘的系数对称化，得到
+\[
+    g_{\rho\nu}\dv{U^\nu}{\tau}
+    + \frac12(\p_\mu g_{\rho\nu} + \p_\nu g_{\rho\mu}
+       - \p_\rho g_{\mu\nu})U^\mu U^\nu = 0.
+\]
+由式\eqref{eq:gr-connection}，这正是\textbf{测地线方程}（geodesic equation）
+\begin{equation}
+    \frac{\covariantD U^\rho}{\nd\tau}
+    = \dv[2]{x^\rho}{\tau}
+      + \Gamma^\rho{}_{\mu\nu}\dv{x^\mu}{\tau}\dv{x^\nu}{\tau} = 0 .
+    \label{eq:gr-geodesic}
+\end{equation}
+例如代入平面极坐标的联络，两式为 $\ddot r - r\dot\phi^2 = 0$ 和 $r\ddot\phi + 2\dot r\dot\phi = 0$，即第二章中加速度的两个分量都为零。
+
+\paragraph{光线与仿射参数}
+光线上 $\d\tau = 0$，不能用固有时作参数。在几何光学近似下，令波的相位为 $\Psi$，波矢为 $k_\mu = \p_\mu\Psi$。局域真空色散关系给出 $k^\mu k_\mu = 0$。因联络无挠，标量的二阶协变导数可交换，故
+\[
+    k^\mu\nabla_\mu k_\nu
+    = k^\mu\nabla_\nu k_\mu
+    = \frac12\nabla_\nu(k^\mu k_\mu) = 0.
+\]
+选取参数 $\lambda$ 使 $\d x^\mu/\nd\lambda = k^\mu$，就得到与式\eqref{eq:gr-geodesic}同形的零测地线方程。能使切矢量沿自身平行移动的参数称为仿射参数（affine parameter），换成 $a\lambda + b$ 仍满足这一条件，其中 $a,b$ 为常量且 $a\ne 0$。
+
+\paragraph{由时空对称性得守恒量}
+对任意仿射参数，二次型 $L = g_{\mu\nu}\dot x^\mu\dot x^\nu/2$ 的 Euler–Lagrange 方程也给出测地线方程。于是
+\[
+    \dd{\lambda}(g_{\rho\nu}\dot x^\nu)
+    = \frac12\p_\rho g_{\mu\nu}\dot x^\mu\dot x^\nu .
+\]
+若度规与某坐标 $x^\rho$ 无关，对应的协变动量分量就是常量。更一般地，把每一点沿矢量场 $K^\mu$ 移动 $\epsilon K^\mu$，两邻点之差便增加 $\epsilon\p_\nu K^\mu\d x^\nu$。要求间隔的一阶改变量对任意 $\d x^\mu$ 都为零，得
+\[
+    K^\rho\p_\rho g_{\mu\nu}
+    + g_{\rho\nu}\p_\mu K^\rho + g_{\mu\rho}\p_\nu K^\rho
+    = \nabla_\mu K_\nu + \nabla_\nu K_\mu = 0.
+\]
+满足此式的矢量场叫作 Killing 矢量场。沿测地线令 $u^\mu = \dot x^\mu$，利用 $\covariantD u^\mu/\nd\lambda = 0$ 得
+\begin{equation}
+    \dd{\lambda}(K_\nu u^\nu)
+       = \frac12 u^\mu u^\nu(\nabla_\mu K_\nu + \nabla_\nu K_\mu) = 0.
+    \label{eq:gr-killing}
+\end{equation}
+静态球对称时空的时间平移和绕轴转动分别给出能量与角动量守恒，这两个常量对行星轨道和光路都适用。
+
+\subsection{曲率张量与潮汐场}\label{subsec:gr-curvature}
+
+\paragraph{交换两次平行移动的次序}
+把\figref{fig:geo-transport}的路线缩小，在一点附近先沿 $x^\mu$ 再沿 $x^\nu$ 移动，与反过来走作比较。一阶改变量与路径次序无关，首个可能有差别的项正比于小坐标面的面积。可由协变导数的交换子算出它的系数。注意 $\nabla_\nu V^\rho$ 还有一个下指标，
+\begin{align*}
+    \nabla_\mu\nabla_\nu V^\rho
+    &= \p_\mu(\p_\nu V^\rho + \Gamma^\rho{}_{\nu\sigma} V^\sigma)
+      + \Gamma^\rho{}_{\mu\lambda}
+        (\p_\nu V^\lambda + \Gamma^\lambda{}_{\nu\sigma} V^\sigma)\\
+    &\quad - \Gamma^\lambda{}_{\mu\nu}\nabla_\lambda V^\rho .
+\end{align*}
+减去 $\mu,\nu$ 对换的式子，末项因无挠性相消，含 $V$ 的一阶和二阶偏导的项也分别相消。余下的系数定义\textbf{Riemann 曲率张量}，
+\begin{equation}
+    \begin{aligned}
+        \relax[\nabla_\mu,\nabla_\nu]V^\rho
+        &= R^\rho{}_{\sigma\mu\nu}V^\sigma,\\
+        R^\rho{}_{\sigma\mu\nu}
+        &= \p_\mu\Gamma^\rho{}_{\nu\sigma}
+          - \p_\nu\Gamma^\rho{}_{\mu\sigma}
+          + \Gamma^\rho{}_{\mu\lambda}\Gamma^\lambda{}_{\nu\sigma}
+          - \Gamma^\rho{}_{\nu\lambda}\Gamma^\lambda{}_{\mu\sigma}.
+    \end{aligned}
+    \label{eq:gr-riemann}
+\end{equation}
+采用这一约定时，交换子中先写的 $\nabla_\mu$ 作用在整个 $\nabla_\nu V$ 上。不同文献的曲率符号可能相反，比较潮汐加速度时须同时核对交换子的次序和缩并的位置。%
+\footnote{本章曲率约定及相关推导可与 \href{https://arxiv.org/abs/gr-qc/9712019}{S. Carroll，\textit{Lecture Notes on General Relativity}，第 3、4 章}对照。}
+
+在一点 $P$ 先用线性变换把度规化为 $\eta_{\mu\nu}$，令该点坐标为零。再选新坐标 $X^\rho = x^\rho + \Gamma^\rho{}_{\mu\nu}(P)x^\mu x^\nu/2$。沿测地线对 $X^\rho$ 求两次导数，恰好在 $P$ 得到 $\ddot x^\rho + \Gamma^\rho{}_{\mu\nu}(P)\dot x^\mu\dot x^\nu = 0$。因初始切矢量任意，新坐标中 $P$ 处的联络为零，度规相容性又给出 $\p_\lambda g_{\mu\nu}(P) = 0$。联络的导数一般仍有贡献。
+
+将首指标降下，在这样的坐标中写出式\eqref{eq:gr-riemann}，用逗号表示偏导数，
+\[
+    R_{\rho\sigma\mu\nu}(P)
+    = \frac12(g_{\rho\nu,\sigma\mu} + g_{\sigma\mu,\rho\nu}
+       - g_{\rho\mu,\sigma\nu} - g_{\sigma\nu,\rho\mu})_P .
+\]
+由此读出首对和末对指标各自反对称，两对互换则不变。这些都是张量等式，在任意坐标中成立。将第一、三指标缩并，再取迹，分别得到 Ricci 张量和标量曲率，
+\begin{equation}
+    R_{\sigma\nu} = R^\rho{}_{\sigma\rho\nu},\qquad
+    R = g^{\sigma\nu}R_{\sigma\nu}.
+    \label{eq:gr-ricci}
+\end{equation}
+两对指标的交换对称性保证 $R_{\sigma\nu} = R_{\nu\sigma}$。
+
+\begin{example}{加速舱中的曲率}{gr-rindler}
+将式\eqref{eq:gr-rindler}中的 $1 + az/c^2$ 一般化为正函数 $N(z)$。求静止钟速率的梯度和 $R^z{}_{0z0}$ 的关系。
+\begin{solution}
+静止钟有 $\d\tau = N\d t$。用撇号记对 $z$ 的导数，由式\eqref{eq:gr-connection}得
+\[
+    \Gamma^z{}_{00} = NN',\qquad
+    \Gamma^0{}_{z0} = \Gamma^0{}_{0z} = N'/N .
+\]
+代入式\eqref{eq:gr-riemann}，
+\[
+    R^z{}_{0z0} = (NN')' - (NN')N'/N = NN'' .
+\]
+加速舱中 $N'$ 为非零常量而 $N'' = 0$。这个例子中只取联络的导数、漏掉两个联络的乘积，会错误地得到 $(N')^2$。
+\end{solution}
+\end{example}
+
+\paragraph{两条测地线的相对加速度}
+把许多次相邻的自由落体实验排成一族 $x^\mu(\tau,s)$，$\tau$ 为每条世界线的固有时，$s$ 标记不同的小球。固定 $s$ 求导得到四维速度 $U$，固定 $\tau$ 求导得到连接矢量 $\xi$。取相邻两球的标记之差为一个无穷小量时，实际分离矢量为 $\xi\d s$。由偏导可交换及联络无挠，
+\[
+    \nabla_U\xi = \nabla_\xi U,\qquad
+    \nabla_U = U^\mu\nabla_\mu,\quad
+    \nabla_\xi = \xi^\mu\nabla_\mu .
+\]
+再沿 $U$ 求导，交换两次导数的次序。这里 $U,\xi$ 是分别沿 $\tau,s$ 的坐标切矢量，其交换子 $[U,\xi] = \nabla_U\xi - \nabla_\xi U = 0$。因此
+\begin{align*}
+    \nabla_U\nabla_U\xi
+    &= \nabla_U\nabla_\xi U\\
+    &= \nabla_\xi\nabla_U U + (\nabla_U\nabla_\xi - \nabla_\xi\nabla_U)U .
+\end{align*}
+第一项为零。对第二项用式\eqref{eq:gr-riemann}并交换曲率的末两个指标，得\textbf{测地线偏离方程}（geodesic deviation equation）
+\begin{equation}
+    \frac{\covariantD^2\xi^\rho}{\nd\tau^2}
+    = -R^\rho{}_{\sigma\mu\nu}U^\sigma\xi^\mu U^\nu.
+    \label{eq:gr-deviation}
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.89\linewidth]{geo-tide}
+    \caption[由邻近世界线测量潮汐场]{由邻近世界线测量潮汐场。(a) 同一条世界线上相邻的事件给出 $U\d\tau$，两条世界线上相同参数处的事件给出 $\xi\d s$。(b) 随中心自由下落的标架中，初始相对静止的一圈小球沿径向伸长、横向压缩。箭头为相对于中心的加速度，位移已放大。}
+    \label{fig:geo-tide}
+\end{figure}
+
+为让分离矢量表示同时测得的空间距离，在初始时刻选 $U_\mu\xi^\mu = 0$。沿测地线有
+\[
+    \dd{\tau}(U_\mu\xi^\mu) = U_\mu\nabla_\xi U^\mu
+       = \frac12\nabla_\xi(U_\mu U^\mu) = 0 ,
+\]
+故这一条件始终保持。在中心小球上携带平行移动的正交标架，取时间基矢为 $U/c$，用帽号标出该标架中的分量。此时 $U^{\hat 0} = c$，空间分量为零，故
+\begin{equation}
+    \dv[2]{\xi^{\hat i}}{\tau}
+       = -c^2 R^{\hat i}{}_{\hat 0\hat j\hat 0}\xi^{\hat j}.
+    \label{eq:gr-tidal}
+\end{equation}
+在 Newton 理论中，$\bm g = -\grad\Phi$。取局域直角坐标，邻近两点的加速度差为 $-\p_i\p_j\Phi\,\xi^j$。所以弱场慢速极限下，$c^2R^{\hat i}{}_{\hat 0\hat j\hat 0}$ 对应势的二阶空间导数。取 $\Phi = -GM/r$、$n_i = x_i/r$，由 $\p_j(x_i/r^3) = (\delta_{ij} - 3n_i n_j)/r^3$ 得
+\[
+    \ddot{\bm\xi}
+    = \frac{GM}{r^3}\bigl[3(\bm n\cdot\bm\xi)\bm n - \bm\xi\bigr].
+\]
+这就恢复了式\eqref{eq:grav-tide}。三个主方向的系数之比为 $2:-1:-1$，和为零。这样的一团小球起初会改变形状，体积在时间的二阶却没有变化。Ricci 张量所取的迹只保留这三个方向的总效应，外部真空即使 $R_{\mu\nu}=0$，仍能产生潮汐形变。

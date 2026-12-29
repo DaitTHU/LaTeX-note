@@ -1,0 +1,385 @@
+% !TeX root = tikz.tex
+% 星点由 star_fields.py 投影。用 HR 号引用星位，连线和文字均独立于投影。
+\newcommand{\astStar}[4]{%
+  \coordinate (hr#1) at (#2,#3);
+  \pgfmathsetmacro{\pointsize}{.40 + .21*(6-#4) + .034*(6-#4)^2}
+  \colorlet{starFace}{white!94!nightSky}
+  % 只提示正文需要辨认的三颗亮星的色调。星点大小仍仅由 V 决定。
+  \ifnum#1=2061 \colorlet{starFace}{skyRed!58!sunFace!80!white}\fi
+  \ifnum#1=1457 \colorlet{starFace}{sunFace!61!white}\fi
+  \ifnum#1=1713 \colorlet{starFace}{skyBlue!33!white}\fi
+  \ifdim#4pt<2.5pt
+    \fill[starFace,opacity=.105] (hr#1) circle[radius={1.95*\pointsize pt}];
+    \fill[starFace,opacity=.18] (hr#1) circle[radius={1.38*\pointsize pt}];
+  \fi
+  \fill[starFace] (hr#1) circle[radius=\pointsize pt];}
+\tikzset{star name/.style={text=white,font=\small,inner sep=2pt},
+  star line/.style={skyBlue!28!white,opacity=.72,line width=.7pt},
+  star guide/.style={sunFace,opacity=.9,densely dashed,line width=.75pt},
+  chart label/.style={text=skyBlue!17!white,font=\small}}
+\begin{tikzpicture}[x=.215cm,y=.215cm]
+  \label{astro-orion}
+  \begin{scope}
+    \clip (-34,-21.5) rectangle (34,21.5);
+    \input{../generated/orion.tex}
+    \begin{scope}[on background layer]
+      \fill[sky field] (-34,-21.5) rectangle (34,21.5);
+      \draw[star line] (hr2061)--(hr1790)--(hr1852)--(hr1713)--(hr2004)--(hr1948)--cycle;
+      \draw[star line,line width=1pt] (hr1852)--(hr1903)--(hr1948);
+      \draw[star guide] (hr2491)--(hr1948) (hr1852)--(hr1457);
+    \end{scope}
+  \end{scope}
+  \node[star name,left=3pt] at (hr2061) {参宿四};
+  \node[star name,right=3pt] at (hr1713) {参宿七};
+  \node[star name,above left=3pt] at (hr1457) {毕宿五};
+  \node[star name,right=5pt] at (hr2491) {天狼星};
+  \node[star name,right=3pt] at (hr2943) {南河三};
+  \draw[skyBlue!17!white,thin] (hr1903) ++(-.8,.25)--(-5,1.4)
+    node[chart label,left] {参宿三星};
+  \draw[white,->] (-28,13)--++(0,4.5) node[above] {北};
+  \draw[white,->] (-28,13)--++(-3.6,0) node[below] {东};
+  \begin{scope}[shift={(18.5,-15.9)}]
+    \draw[draw=white!38!nightSky,fill=nightSky,fill opacity=.96,rounded corners=2pt]
+      (-5.8,-3.25) rectangle (13.8,1.63);
+    \node[star name] at (-3.8,-.65) {$V$};
+    \foreach \m/\r in {0/2.88,2/1.78,4/.956,5/.644}{
+      \fill[white] ({3.5*\m/1.5},0) circle[radius=\r pt];
+      \node[star name,below=2pt] at ({3.5*\m/1.5},0) {$\m$};}
+  \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}[x=.15cm,y=.15cm]
+  \label{astro-pole}
+  \def\halfW{49}
+  \def\halfH{24.5}
+  \def\chartFrame{(-\halfW,-\halfH) rectangle (\halfW,\halfH)}
+  \begin{scope}
+    \clip \chartFrame;
+    \input{../generated/pole.tex}
+    \begin{scope}[on background layer]
+      \clip \chartFrame;
+      \fill[sky field] \chartFrame;
+      \astNorthGrid{1}{veclen(\halfW,\halfH)}
+      \draw[star line] (hr21)--(hr168)--(hr264)--(hr403)--(hr542);
+      \draw[star line] (hr4301)--(hr4295)--(hr4554)--(hr4660)--cycle
+        (hr4660)--(hr4905)--(hr5054)--(hr5191);
+      \draw[star line,opacity=.46] (hr424)--(hr6789)--(hr6322)--(hr5903)--(hr5563)--(hr5735)--(hr6116)--(hr5903);
+      \draw[star guide] (hr4301)--(hr424);
+    \end{scope}
+  \end{scope}
+  \draw[sunFace,line width=.65pt] (-1,0)--(1,0) (0,-1)--(0,1);
+  \draw[sunFace,thin] (.57,-.45)--(6.35,-5.1);
+  \node[sunFace,fill=nightSky,inner sep=1pt] at (8.85,-6.45) {北天极};
+  \draw[white,thin] (hr424) ++(-.84,.65)--(-4.6,4.95)
+    node[star name,left,fill=nightSky,inner sep=1pt] {北极星};
+  \node[star name,above=3pt] at (hr4295) {天璇};
+  \node[star name,above left=1pt] at (hr4301) {天枢};
+  \node[chart label,fill=nightSky,inner sep=1pt] at (30.4,-19.1) {北斗七星};
+  \node[chart label,fill=nightSky,inner sep=1pt] at (-39.9,5.6) {仙后座};
+  \node[chart label,fill=nightSky,inner sep=1pt] at (8.1,-16.1) {小熊座};
+  \foreach \dec in {80,70,60,50}
+    \node[text=globeTrack,font=\footnotesize,fill=nightSky,inner xsep=0pt,inner ysep=.55pt]
+      at (207:{\astNorthRadius{1}{\dec}}) {$+\ang{\dec}$};
+  % 由赤经射线与图框的交点确定刻度。每隔 1 时刻一格，每隔 2 时标数。
+  \foreach \ra in {0,...,23}{
+    \pgfmathsetmacro{\ray}{\astNorthAngle{\ra}}
+    \pgfmathsetmacro{\edgeX}{\halfH*cos(\ray)}
+    \pgfmathsetmacro{\edgeY}{\halfW*sin(\ray)}
+    \pgfmathsetmacro{\dist}{\halfW*\halfH/max(abs(\edgeX),abs(\edgeY))}
+    % 把图框缩放成正方形后，射线最接近的坐标轴就是所在边的外法线。
+    \pgfmathtruncatemacro{\outward}{90*round(atan2(\edgeY,\edgeX)/90)}
+    \ifodd\ra
+      \draw[skyGrey,thin] (\ray:\dist)--++(\outward:2pt);
+    \else
+      \draw[skyInk,semithick] (\ray:\dist)--++(\outward:3.3pt)
+        node[anchor={\outward+180},font=\small,inner sep=1.8pt] {$\ra^{\mathrm h}$};
+    \fi}
+\end{tikzpicture}
+
+% T、L 是同一条周日圈与当地子午圈的两处交点。两图中南在左，北在右。
+\begin{tikzpicture}
+  \label{astro-meridian}
+  \def\skyR{3.08}
+  \begin{scope}
+    \astTransitView{\skyR}
+    \path \skyPosition{180}{\starDecl} coordinate (L);
+    \coordinate (K) at ($(T)!.5!(L)$);
+    % 升落由高度为零确定，前后分界由视深为零确定。q = -H 随时间减小。
+    \pgfmathsetmacro{\settingHA}{acos(-tan(\skyLatitude)*tan(\starDecl))}
+    \astDeclLimits{\starDecl}
+    \pgfmathsetmacro{\westLimb}{\nearQ-\halfArc}
+    \pgfmathsetmacro{\eastLimb}{\nearQ+\halfArc}
+    \astTransitPlanes
+    % 本视角下，落点在背面，升点在近侧。
+    \draw[above horizon,far track] \declArc{\starDecl}{-\settingHA}{\westLimb};
+    \draw[below horizon,far track] \declArc{\starDecl}{\eastLimb}{360-\settingHA};
+    \draw[globeGuide,densely dashed] (O)--(Z);
+    % 星轨半径 KS 绕天轴扫到 KT，直径 TL 在子午面内。
+    \fill[globeTrack,fill opacity=.18] \declArc{\starDecl}{\starEast}{0} -- (K) -- cycle;
+    \draw[globeTrack,semithick] (S)--(K)--(T);
+    \draw[globeTrack,thin,opacity=.82] (K)--(L);
+    \draw[globeText,line width=.85pt] (PoleS)--(P) node[pos=.16,sloped,above=1pt] {天轴};
+    % 转动箭头和星轨共用赤道面内的方向，q 随时间减小。
+    \begin{scope}[shift={($(O)!.56!(P)$)},scale=.16]
+      \draw[globeTrack,opacity=.72,semithick] \declArc{0}{\nearQ+160}{\nearQ+90};
+      \draw[globeTrack,motion,preaction={draw=globeCore,line width=1.45pt,-}] \declArc{0}{\nearQ+90}{\nearQ-90};
+    \end{scope}
+    \filldraw[fill=globeTrack,draw=globeCore,thin] (K) circle(1.95pt) node[above=3pt,globeTrack] {$K$};
+    \draw[below horizon] \declArc{\starDecl}{\eastLimb}{\settingHA};
+    \draw[above horizon] \declArc{\starDecl}{\settingHA}{\westLimb};
+    \foreach \q in {29,-6}
+      \draw[motion,above horizon] \declArc{\starDecl}{\q}{\q-15};
+    % 升、落处与地平圈相交。虚线圈投影中的其余交叉点不在同一深度。
+    \foreach \q in {-\settingHA,\settingHA}
+      \fill[globeTrack] \skyPosition{\q}{\starDecl} circle (1.65pt);
+    \path[orbit name={globeTrack}{星轨},decoration={raise=-10pt}] \declArc{\starDecl}{72}{94};
+    \path[orbit name={globeMeridian}{子午圈},decoration={raise=-10pt}] \meridianArc{241}{281};
+    \path[orbit name={globeHorizon}{地平圈},decoration={raise=-10pt}] \horizonArc{68}{28};
+    \astCompass
+    \astSkyStar{S}
+    \node[sunFace,left=1pt] at (S) {$S$};
+    \fill[globeText] (O) circle(1.6pt) node[below right=1pt] {$O$};
+    \filldraw[fill=globeText,draw=globeCore,thin] (P) circle(2.1pt) node[above right=10pt,skyInk] {北天极 $P$};
+    \fill[globeText] (Z) circle(1.6pt) node[above left=1.5pt,inner sep=1pt,globeText] {$Z$};
+    \filldraw[draw=sunFace,fill=nightSky,thick] (T) circle(2pt) node[above left=9pt,lightInk] {$T$};
+    \filldraw[draw=globeTrack,fill=nightSky,thick] (L) circle(1.8pt) node[below right,orbitInk] {$L$};
+  \end{scope}
+  % 自正东看，子午面平行于纸面。天赤道沿 OM 方向，OP 垂直于 OM。
+  \begin{scope}[xshift=7.78cm]
+    \astNightGlobe{\skyR}
+    \coordinate (O) at (0,0);
+    \coordinate (North) at (\skyR,0);
+    \coordinate (South) at (-\skyR,0);
+    \coordinate (Z) at (0,\skyR);
+    \coordinate (P) at (\skyLatitude:\skyR);
+    \coordinate (M) at ({90+\skyLatitude}:\skyR);
+    \coordinate (T) at ({90+\skyLatitude-\starDecl}:\skyR);
+    \coordinate (L) at ({\skyLatitude+\starDecl-90}:\skyR);
+    \coordinate (K) at ($(T)!.5!(L)$);
+    \coordinate (PoleS) at ($(P)!2!(O)$);
+    \coordinate (Mopp) at ($(M)!2!(O)$);
+    \fill[globeCore,fill opacity=.58] (South) arc (180:360:\skyR)--cycle;
+    \draw[globeMeridian,thick] (O) circle (\skyR);
+    \draw[globeHorizon,line width=.95pt] (South) node[left,skyInk] {南} -- (North) node[right,skyInk] {北};
+    \astAngle[angle color=globeAngle]{Z--O--T}{8.8mm}{z_\signedZenith}
+    \astAngle[angle color=globeText]{North--O--P}{15.5mm}{\varphi}
+    \astAngle[angle color=globeEquator]{T--O--M}{19mm}{\delta}
+    \astAngle[angle color=globeHorizon]{T--O--South}{7.3mm}{h}
+    \draw[globeGuide,dashed] (O)--(Z) node[above,skyInk] {天顶 $Z$};
+    \draw[globeText,semithick] (PoleS)--(O) node[pos=.38,sloped,above=1pt] {天轴} -- (P) node[above right,skyInk] {北天极 $P$};
+    \draw[globeEquator,thick] (M)--(Mopp) node[pos=.84,sloped,below=1pt] {天赤道};
+    \draw[globeTrack,thick] (T)--(L) node[pos=.82,sloped,above=1pt] {星轨投影};
+    \filldraw[fill=globeTrack,draw=globeCore,thin] (K) circle(1.95pt) node[above=3pt,globeTrack] {$K$};
+    \draw[sunFace,line width=.9pt] (O)--(T);
+    \pic[draw=globeGuide,thin,angle radius=2.3mm] {right angle=P--O--M};
+    \fill[globeText] (O) circle (1.6pt) node[below=2pt] {$O$};
+    \fill[globeEquator] (M) circle (1.6pt) node[above left,equatorInk] {$M$};
+    \astSkyStar{T}
+    \node[above left=1pt] at (T) {上中天 $T$};
+    \fill[globeTrack] (L) circle (1.8pt) node[below right,orbitInk] {下中天 $L$};
+  \end{scope}
+  \astPanelTitle{0,-3.76}{a}{恒星绕天轴的周日运动}
+  \astPanelTitle{7.78,-3.76}{b}{从正东看子午面}
+\end{tikzpicture}
+
+\input{polar-chart.tex}
+
+% 分割物镜沿切口相对移动，各半片所成的一对星像一起平移。
+\begin{tikzpicture}
+  \label{astro-heliometer}
+  \begin{scope}
+    \filldraw[fill=skyBlue!10,draw=skyBlue,thick] (-.45,.05) ++(0:1.56) arc(0:180:1.56)--cycle;
+    \filldraw[fill=sunFace!28,draw=lightInk,thick] (.45,-.05) ++(180:1.56) arc(180:360:1.56)--cycle;
+    \draw[guide] (-.45,.09)--(-.45,2.01) (.45,-.09)--(.45,2.01);
+    \draw[<->] (-.45,1.93)--(.45,1.93) node[above,midway] {$s$};
+    \draw[motion,skyBlue] (.22,.69)--(-1.23,.69) node[midway,above right] {$1$};
+    \draw[motion,lightInk] (-.22,-.69)--(1.23,-.69) node[midway,below] {$2$};
+    \astPanelTitle{0,-2.39}{a}{物镜正面}
+  \end{scope}
+  \begin{scope}[shift={(5.2,0)},font=\footnotesize]
+    \fill[sky field] (-2.09,-1.67) rectangle (2.09,1.88);
+    \foreach \x/\s in {-.82/A,.82/B}{
+      \fill[white] (\x,.88) circle (2.5pt) node[below=2pt] {$\s$};
+    }
+    \draw[white!56!nightSky,thin] (-1.9,.12)--(1.9,.12);
+    \draw[white!68!nightSky,densely dashed] (-.82,.28)--(-1.64,-.84) (.82,.28)--(1.64,-.84)
+      (-.82,.28)--(0,-.84)--(.82,.28);
+    \fill[skyBlue!36!white] (-1.64,-.84) circle (2.4pt) node[below=2pt] {$A_1$};
+    \fill[sunFace] (1.64,-.84) circle (2.4pt) node[below=2pt] {$B_2$};
+    \fill[white] (0,-.84) circle (2.8pt) node[below=2pt] {$B_1,A_2$};
+    \draw[<->,white] (-.82,1.28)--(.82,1.28) node[above,midway] {$f\theta$};
+    \astPanelTitle{0,-2.39}{b}{调节前后的星像}
+  \end{scope}
+  \begin{scope}[shift={(10.54,0)},font=\footnotesize]
+    \fill[sky field] (-2.22,-1.67) rectangle (2.22,1.88);
+    \draw[->,white] (1.83,.43)--(1.83,1.15) node[above] {北};
+    \draw[->,white] (1.83,.43)--(1.18,.43) node[below] {东};
+    \coordinate (M) at (.49,.56);
+    \coordinate (a) at ($(M)+(291:1.61)$);
+    \coordinate (b) at ($(M)+(199:2.46)$);
+    \draw[star guide] (a)--(M)--(b);
+    \fill[white] (M) ++(-.12,.01) circle (1.7pt);
+    \fill[white] (M) ++(.12,-.01) circle (1.7pt);
+    \node[above=2pt,white] at (M) {61 Cyg};
+    \fill[white] (a) circle (1.3pt) node[below] {$a$};
+    \fill[white] (b) circle (1.3pt) node[below] {$b$};
+    \astPanelTitle{0,-2.39}{c}{两颗参考星}
+  \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{astro-ellipse}
+  % 轨道黄经差 q 从 +x 向 +y 增加，东向切矢量为 +y。
+  \begin{scope}
+    \draw[earthOrbit,line width=.85pt] (0,0) circle (1.9);
+    \draw[->,skyGrey] (-2.27,0)--(2.42,0) node[right] {$x$};
+    \draw[->,skyGrey] (0,-2.26)--(0,2.32) node[above] {$y$};
+    \coordinate (O) at (0,0);
+    \coordinate (X) at (2.42,0);
+    \coordinate (E) at (50:1.9);
+    \astDirectedAngle{X--O--E}{8.5mm}{q}
+    \draw[earthOrbit] (O)--(E);
+    \filldraw[sun disk] (0,0) circle (.16);
+    \filldraw[earth disk] (50:1.9) circle (.14);
+    \draw[motion,earthOrbit] (100:1.9) arc(100:135:1.9);
+    \foreach \t/\l/\a in {0/0/above right,90/1/above left,180/2/below left,270/3/below right}{
+      \fill[skyTeal] (\t:1.9) circle (2pt) node[\a] {$\l$};}
+    \astPanelTitle{0,-2.9}{a}{地球的日心轨道}
+  \end{scope}
+  \begin{scope}[shift={(7.06,0)}]
+    \draw[->,skyGrey] (-2.81,0)--(2.94,0) node[right] {$\xi$};
+    \draw[->,skyGrey] (0,-2.26)--(0,2.32) node[above] {$\eta$};
+    \draw[orbitInk,line width=.9pt] (0,0) ellipse (2.25 and 1.125);
+    \draw[motion,orbitInk] (108:{2.25} and {1.125}) arc(108:146:2.25 and 1.125);
+    \draw[guide] (-2.25,0)--(-2.25,-1.88);
+    \draw[<->] (-2.25,-1.7)--(0,-1.7) node[below,midway] {$\varpi$};
+    \draw[guide] (0,1.125)--(2.61,1.125);
+    \draw[<->] (2.51,0)--(2.51,1.125);
+    \node at (1.59,1.48) {$\varpi\sin\beta$};
+    \fill[earth mark] ({-2.25*sin(50)},{1.125*cos(50)}) circle(2.6pt);
+    \foreach \x/\y/\l/\a in {0/1.125/0/above left,-2.25/0/1/above left,0/-1.125/2/below right,2.25/0/3/below right}{
+      \fill[skyTeal] (\x,\y) circle (2pt) node[\a] {$\l$};}
+    \astPanelTitle{0,-2.9}{b}{黄纬 $\ang{30}$ 处的视差椭圆}
+  \end{scope}
+\end{tikzpicture}
+
+% 取 mu_x=0.45, mu_y=0, varpi=0.2, beta=30 deg。t 从 0 到 3 年。
+\begin{tikzpicture}
+  \label{astro-motion}
+  \begin{scope}[x=4.05cm,y=9.7cm]
+    \draw[->] (-.22,-.15)--(1.62,-.15) node[right] {$X/\unit{\arcsecond}$};
+    \draw[->] (-.22,-.15)--(-.22,.197) node[above] {$Y/\unit{\arcsecond}$};
+    \foreach \x in {0,0.5,1,1.5}{
+      \draw (\x,-.15)--++(0,-.006) node[below] {$\x$};}
+    \foreach \y in {-0.1,0,0.1}{
+      \draw (-.22,\y)--++(-.014,0) node[left] {$\y$};}
+    \draw[guide] (0,0)--(1.35,0);
+    \draw[orbitInk,line width=.9pt] plot[domain=0:3,samples=165,variable=\t] ({.45*\t-.2*sin(360*\t)},{.1*cos(360*\t)});
+    \foreach \n in {0,1,2,3}{
+      \fill[skyRed] ({.45*\n},.1) circle[radius=2.2pt] node[above] {$\n$};}
+    \draw[motion,velocityInk] (.47,-.126)--(.88,-.126);
+    \astPanelTitle{.67,-.258}{a}{自行与视差共同造成的位移}
+  \end{scope}
+  \begin{scope}[shift={(11.69,0)},x=9.7cm,y=9.7cm]
+    \draw[->] (-.24,-.15)--(.258,-.15) node[right] {$\xi/\unit{\arcsecond}$};
+    \draw[->] (-.24,-.15)--(-.24,.197) node[above] {$\eta/\unit{\arcsecond}$};
+    \foreach \x in {-0.2,0,0.2}{
+      \draw (\x,-.15)--++(0,-.006) node[below] {$\x$};}
+    \foreach \y in {-0.1,0,0.1}{
+      \draw (-.24,\y)--++(-.006,0) node[left] {$\y$};}
+    \draw[orbitInk,line width=.9pt] (0,0) ellipse[x radius=.2,y radius=.1];
+    \foreach \n in {1,...,11}{
+      \fill[skyTeal] ({-.2*sin(30*\n)},{.1*cos(30*\n)}) circle[radius=1.45pt];}
+    \fill[skyRed] (0,.1) circle[radius=2.2pt] node[above] {$0,1,2,3$};
+    \astPanelTitle{0,-.258}{b}{扣除匀速位移后}
+  \end{scope}
+\end{tikzpicture}
+
+% 回到图 astro-meridian 中上中天以前的星位 S。两图只改变量角所依的基准。
+\begin{tikzpicture}
+  \label{astro-triangle}
+  \foreach \k in {0,1}{
+    \begin{scope}[xshift=\k*7.67cm]
+      \astTransitView{3.12}
+      \pgfmathsetmacro{\eastS}{starE(\starEast,\starDecl)}
+      \pgfmathsetmacro{\northS}{starN(\starEast,\starDecl)}
+      \pgfmathsetmacro{\azim}{atan2(\eastS,\northS)}
+      \pgfmathsetmacro{\altit}{asin(starU(\starEast,\starDecl))}
+      \coordinate (B) at ({sin(\azim)},{cos(\azim)},0);
+      \coordinate (F) at (\eastS,\northS,0);
+      \path \skyPosition{\starEast}{0} coordinate (Q);
+      % 两图保留同一条视线和天文三角形，各自只铺一个基准面。
+      \ifnum\k=0
+        \fill[globeHorizonFill,fill opacity=.55] \horizonArc{0}{360} -- cycle;
+        \astHorizonRim
+        \draw[globeGuide,dashed] (O)--(P);
+        \draw[globeHorizon,thick] (O)--(Z);
+        \draw[globeHorizon,thin] (O)--(B);
+        \fill[globeHorizon,fill opacity=.14] (O)--(F)--(S)--cycle;
+        \draw[globeHorizon,thick] (O)--(F);
+        \draw[globeGuide,thin,densely dashed] (F)--(S);
+        % 在垂直圈所在的平面内画直角，再随全图作正投影。
+        \draw[globeGuide,thin] (F) ++({-.06*sin(\azim)},{-.06*cos(\azim)},0)
+          -- ++(0,0,.06) -- ($(F)+(0,0,.06)$);
+      \else
+        \fill[globeEquator,fill opacity=.24] \declArc{0}{0}{360} -- cycle;
+        \astDeclCircle{0}{globeEquator}
+        \draw[globeGuide,dashed] (O)--(Z);
+        \draw[globeEquator,thick] (O)--(P);
+        \draw[globeEquator,thin] (O)--(Q);
+        \fill[globeEquator,fill opacity=.14] (O)--(Q)--(S)--cycle;
+      \fi
+      \begin{scope}[opacity=.6]
+        \astMeridianRim
+      \end{scope}
+      \draw[globeGuide,densely dashed] (O)--(East);
+      \draw[sunFace,thick] (O)--(S);
+      % 天文三角形的三条边在两图中原位保留。
+      \fill[globeText,fill opacity=.08]
+        \meridianArc{\skyLatitude}{90}
+        -- plot[domain=90:\altit,samples=30] ({cos(\x)*sin(\azim)},{cos(\x)*cos(\azim)},{sin(\x)})
+        -- plot[domain=\starDecl:90,samples=36]
+          ({starE(\starEast,\x)},{starN(\starEast,\x)},{starU(\starEast,\x)}) -- cycle;
+      \draw[globeMeridian,line width=1.04pt] \meridianArc{\skyLatitude}{90};
+      \draw[globeHorizon,line width=.94pt] plot[domain=\altit:90,samples=35]
+          ({cos(\x)*sin(\azim)},{cos(\x)*cos(\azim)},{sin(\x)});
+      \draw[globeEquator,line width=.94pt] plot[domain=\starDecl:90,samples=36]
+          ({starE(\starEast,\x)},{starN(\starEast,\x)},{starU(\starEast,\x)});
+      \ifnum\k=0
+        \draw[globeHorizon,motion,line width=1.35pt] \horizonArc{0}{\azim};
+        \draw[globeHorizon,motion,shorten >=3.7pt,line width=1.35pt] plot[domain=0:\altit,samples=32]
+          ({cos(\x)*sin(\azim)},{cos(\x)*cos(\azim)},{sin(\x)});
+        \node[globeHorizon,above=1pt] at ({sin(46)},{cos(46)},0) {$A$};
+        \node[globeHorizon,right] at ({sin(\azim)*cos(26)},{cos(\azim)*cos(26)},{sin(26)}) {$h$};
+        \path[orbit name={globeHorizon}{地平圈},decoration={raise=-10pt}] \horizonArc{66}{29};
+        \fill[globeHorizon] (B) circle(1.6pt) node[above left=1pt,inner sep=1pt,yshift=4.5pt] {$B$};
+        \fill[globeText] (F) circle(1.45pt) node[left=1pt] {$S'$};
+      \else
+        \draw[globeEquator,motion,line width=1.35pt] \declArc{0}{0}{\starEast};
+        \draw[globeEquator,motion,shorten >=3.7pt,line width=1.35pt] plot[domain=0:\starDecl,samples=24]
+          ({starE(\starEast,\x)},{starN(\starEast,\x)},{starU(\starEast,\x)});
+        \path \skyPosition{.5*\starEast}{0} node[globeEquator,right=2pt,inner sep=1pt,yshift=5pt] {$-H$};
+        \path \skyPosition{\starEast}{.5*\starDecl} node[globeEquator,above left=-.3pt,xshift=1.4pt] {$\delta$};
+        \fill[globeEquator] (Q) circle(1.6pt) node[left=1pt] {$Q$};
+        \path[orbit name={globeEquator}{天赤道},decoration={raise=3pt}] \declArc{0}{51}{80};
+        \fill[globeEquator] (M) circle(1.6pt) node[above left=8pt,equatorInk] {$M$};
+      \fi
+      \path[orbit name={globeMeridian}{子午圈},decoration={raise=-10pt}] \meridianArc{241}{281};
+      \fill[globeText] (O) circle(1.45pt) node[below right=1pt] {$O$};
+      \ifnum\k=0
+        \astCompass[above right]
+        \fill[globeText] (P) circle (1.6pt);
+        \filldraw[fill=globeHorizon,draw=globeCore,thin] (Z) circle (2.25pt);
+      \else
+        \fill[globeText] (East) circle (1.4pt) node[below left=1.3pt,inner sep=1pt] {东};
+        \fill[globeText] (Z) circle (1.6pt);
+        \filldraw[fill=globeEquator,draw=globeCore,thin] (P) circle (2.25pt);
+      \fi
+      \node[above right=10pt,skyInk] at (P) {北天极 $P$};
+      \node[above right=1.5pt,inner sep=1pt,globeText] at (Z) {$Z$};
+      \astSkyStar{S}
+      \node[sunFace,right=1pt,yshift=-2pt] at (S) {$S$};
+    \end{scope}}
+  \astPanelTitle{0,-3.59}{a}{地平坐标 $(A,h)$}
+  \astPanelTitle{7.67,-3.59}{b}{赤道坐标 $(H,\delta)$}
+\end{tikzpicture}

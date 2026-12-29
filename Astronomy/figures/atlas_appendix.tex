@@ -1,0 +1,114 @@
+% !TeX root = tikz.tex
+% 星座界和中心据 Delporte / Pierre Barbier。传统连线、星名据 Stellarium
+% Chinese 与 HYG v4.1。这些改绘图层采用 CC BY-SA 4.0，详见 data/atlas_notes.md。
+% 所有位置均由同一份星表、历表计算。画框外只放坐标及方位。
+\tikzset{
+  at grid/.style={draw=globeGuide!39!nightSky,line width=.30pt,dash pattern=on 2pt off 2pt},
+  at border/.style={draw=skyLunar!62!nightSky,line width=.43pt},
+  at guide/.style={draw=skyMotion!75!nightSky,line width=.55pt},
+  at native/.style={draw=sunFace!82!white,line width=.55pt},
+  at galactic/.style={draw=globeTrack,line width=.83pt,dash pattern=on 4pt off 2pt},
+  at equator/.style={draw=globeEquator,line width=.65pt},
+  at ecliptic/.style={draw=sunFace,line width=.68pt},
+  at zenith/.style={draw=white,line width=.62pt},
+  at track/.style={draw=skyMars,line width=.66pt},
+  at silver/.style={fill=white!92!nightSky},
+  at gold/.style={fill=sunFace},
+  at leader/.style={draw=globeText,line width=.35pt},
+  at label mark/.style={circle},
+  at object mark/.style={diamond},
+  at gold frame/.style={draw=sunFace,line width=.82pt,densely dashed},
+  at blue frame/.style={draw=skyMotion,line width=.68pt},
+  at pink frame/.style={draw=globeAngle,line width=.65pt},
+  at tick/.style={text=skyInk,font=\footnotesize,inner sep=0pt},
+  at compass/.style={at tick,font=\small\bfseries},
+  at label/.style={text=white,font=\footnotesize,inner sep=.45pt,fill=nightSky,fill opacity=.86,text opacity=1},
+  at object/.style={at label,text=sunFace},
+  at degree/.style={at label,text=globeGuide},
+  at region/.style={at label,text=skyLunar,font=\footnotesize\sffamily\bfseries},
+  at sector/.style={at label,text=sunFace,font=\small\sffamily\bfseries},
+}
+\newcommand{\atlasTarget}[2]{%
+  \draw[sunFace,line width=.52pt] (#1,#2) ++(0,1.25)--++(1.25,-1.25)
+     --++(-1.25,-1.25)--++(-1.25,1.25)--cycle;}
+\newcommand{\atlasCallout}[5]{%
+  \node[at #1 mark,inner sep=0pt,minimum size=2*#5mm,outer sep=.13mm] (atlasMark) at #4 {};
+  \node[at #1,outer sep=.27mm] (atlasText) at #2 {#3};
+  \draw[at leader] (atlasMark)--(atlasText);}
+\newcommand{\atlasPanel}[1]{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \label{atlas-#1}
+    \input{../generated/atlas-#1.tex}
+  \end{tikzpicture}}
+
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \label{atlas-hemispheres}
+  \begin{scope}[xshift=-38mm]
+    \input{../generated/atlas-north.tex}
+    \node[panel] at (0,-41) {北天};
+  \end{scope}
+  \begin{scope}[xshift=38mm]
+    \input{../generated/atlas-south.tex}
+    \node[panel] at (0,-41) {南天};
+  \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \label{atlas-key}
+  \fill[sky field] (-72,-9) rectangle (72,9);
+  \node[at label] at (-66,0) {$V$};
+  \foreach \mag in {0,1,2,3,4,5,6}{
+    \pgfmathsetmacro{\rad}{.152+.065*(6-\mag)+.008*(6-\mag)^2}
+    \fill[at silver] ({-58+6*\mag},3) circle (\rad mm);
+    \node[at label] at ({-58+6*\mag},-3) {$\mag$};
+  }
+  \foreach \style/\txt/\x/\y in {equator/天赤道/-14/3.8,ecliptic/黄道/-14/-3.8,
+    galactic/银道/13/3.8,guide/寻星连线/13/-3.8,border/星座界/43/3.8}{
+    \draw[at \style] (\x,\y)--++(9,0) node[at label,right=2mm] {\txt};
+  }
+  \atlasTarget{47.5}{-3.8}
+  \node[at label,right=2mm] at (52,-3.8) {深空天体};
+\end{tikzpicture}
+
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \label{atlas-fields}
+  \input{../generated/atlas-fields.tex}
+  \draw[at leader] (atlasA)--(31,48)--(34,48)
+    node[at object,right=1mm] {$A$\enspace 诸王六};
+  \node[at label,text=skyMars] at (-12,42) {火星};
+\end{tikzpicture}
+\atlasPanel{dipper}
+\atlasPanel{N}
+\atlasPanel{1}
+\atlasPanel{2}
+\atlasPanel{3}
+\atlasPanel{4}
+\atlasPanel{5}
+\atlasPanel{6}
+\atlasPanel{S}
+\atlasPanel{spring}
+\atlasPanel{summer}
+\atlasPanel{fall}
+\atlasPanel{winter}
+
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \label{atlas-ecliptic}
+  \foreach \lon/\offset in {45/0,135/-38,225/-76,315/-114}{
+    \begin{scope}[yshift=\offset mm]
+      \input{../generated/atlas-lon\lon.tex}
+    \end{scope}
+  }
+\end{tikzpicture}
+
+\newcommand{\atlasCompare}[1]{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \label{atlas-#1}
+    \input{../generated/atlas-#1-east.tex}
+    \node[panel] at (0,-50) {(a) 星官与传统星名};
+    \begin{scope}[yshift=-103mm]
+      \input{../generated/atlas-#1-west.tex}
+      \node[panel] at (0,-50) {(b) 星座与西式星名};
+    \end{scope}
+  \end{tikzpicture}}
+\atlasCompare{belt}
+\atlasCompare{river}

@@ -1,0 +1,630 @@
+% !TeX root = tikz.tex
+% 北纬 40 度，太阳赤纬 -17 度。剖面取当地正午的太阳高度。
+\begin{tikzpicture}
+    \label{per-shadow}
+    \begin{scope}[yshift=-.47cm]
+        \coordinate (O) at (0,0);
+        \coordinate (P) at (0,2.11);
+        \coordinate (S) at ({2.11/tan(33)},0);
+        \shade[dial ground] (-1.24,0) rectangle (3.87,-.17);
+        \astAngle{P--S--O}{8.9mm}{h}
+        \draw[dialOchre,semithick] (-1.24,0)--(3.87,0);
+        \draw[dial shadow] (O)--(S);
+        \draw[dial pole] (O)--(P);
+        \draw[sunlight] ($(P)!-.37!(S)$) -- (P) node[midway,sloped,above=1pt,lightInk!88!black] {日光} -- (S);
+        \draw[sunlight,->] ($(P)!.24!(S)$)--($(P)!.52!(S)$);
+        \astRightAngle{S--O--P}
+        \node[left=1pt] at (0,1.055) {$H$};
+        \node[below] at (1.625,-.17) {$\ell$};
+        \node[below] at (0,-.17) {$O$};
+        \node[below,yshift=-.17cm] at (S) {影端};
+    \end{scope}
+    % 与日景同向，面南俯视，东、北坐标投到图上的左方、下方。
+    \begin{scope}[shift={(8.30,1.30)}]
+        \astGnomonSetup{.75}
+        \shade[dial ground] (-3.91,-3.03) rectangle (3.91,1.73);
+        \coordinate (base) at (0,0);
+        \foreach \k in {-8,...,8} {
+            \coordinate (tip\k) at ({-shadowX(\shadowStep*\k)},{-shadowY(\shadowStep*\k)});
+            \pgfmathsetmacro{\alphaShadow}{.54 - .42*abs(\k)/8}
+            \draw[dial shadow,opacity=\alphaShadow] (base)--(tip\k);
+        }
+        \coordinate (A) at (tip-\shadowIndex);
+        \coordinate (B) at (tip\shadowIndex);
+        \coordinate (M) at (A -| base);
+        \draw[dial ring] (base) circle (\dialRadius);
+        \draw[horizonInk,thin] (0,1.60)--(0,-2.84) node[right=1pt,pos=.90] {子午线};
+        \draw[skyTeal!80!skyGrey,line width=.5pt,postaction={decorate},
+            decoration={markings,
+                mark=at position .135 with {\arrow{Stealth[length=2.3mm,width=1.2mm]}},
+                mark=at position .895 with {\arrow{Stealth[length=2.3mm,width=1.2mm]}}}]
+            plot[domain=-60:60,samples=129,variable=\ha] ({-shadowX(\ha)},{-shadowY(\ha)});
+        \draw[skyTeal!65!skyInk,densely dashed,semithick] (A)--(B);
+        \coordinate (north) at (0,-2.84);
+        \astRightAngle[1.45mm]{B--M--north}
+        \path[dial point] (A) circle (1.7pt) node[below right=1pt,yshift=-2pt,skyInk] {$A$};
+        \path[dial point] (B) circle (1.7pt) node[below left=1pt,yshift=-2pt,skyInk] {$B$};
+        \path[dial point] (M) circle (1.4pt) node[below right,yshift=-5pt,skyInk] {$M$};
+        \fill[gnomonWood] (base) circle (2.45pt) node[above right=1pt,skyInk] {$O$};
+        \node[below left] at (tip-8) {上午};
+        \node[below right] at (tip8) {下午};
+        \begin{scope}[shift={(-3.07,.85)},font=\footnotesize,horizonInk!77!skyInk]
+            \draw[-{Stealth[length=1.6mm]},semithick] (0,.37) node[above] {南}--(0,-.41) node[below] {北};
+            \draw[thin] (-.37,0) node[left] {东}--(.37,0) node[right] {西};
+        \end{scope}
+    \end{scope}
+    \astPanelTitle{1.31,-2.10}{a}{正午的表与影}
+    \astPanelTitle{8.30,-2.10}{b}{一天的日影（俯视）}
+\end{tikzpicture}
+
+% 以最大影长所在的水平线为纵坐标绘图原点，向上为正，每格 1 mm。
+\begin{tikzpicture}[x=.56cm,y=.12cm]
+    \label{per-solstice}
+    \def\curvL{.32}
+    \def\errL{1}
+    \tikzset{declare function={relL(\t) = -\curvL*\t*\t;}}
+    \pgfmathsetmacro{\levelL}{relL(10)}
+    \pgfmathsetmacro{\limitDay}{sqrt(\errL/\curvL)}
+    \pgfmathsetmacro{\innerDay}{sqrt((-\levelL-\errL)/\curvL)}
+    \pgfmathsetmacro{\outerDay}{sqrt((-\levelL+\errL)/\curvL)}
+    \foreach \level in {0,\levelL}{
+        \fill[skyGold!25] (-12,{\level-\errL}) rectangle (12,{\level+\errL});
+        \foreach \s in {-1,1}
+            \draw[skyGold!85,thin] (-12,{\level+\s*\errL}) -- (12,{\level+\s*\errL});
+    }
+    \draw[->] (-12,-41) -- (12.6,-41);
+    \draw[->] (-12,-41) -- (-12,5) node[left] {$L$};
+    \foreach \x in {-10,-5,0,5,10}
+        \draw (\x,-41) -- (\x,-41.9) node[below] {$\x$};
+    \node at (0,-48) {$(t - t_\solstice)/\unit{\day}$};
+    \draw[semithick] (12,0) -- (-12.14,0) node[left] {$L_{\max}$};
+    \draw[skyTeal,semithick] (12,\levelL) -- (-12.14,\levelL) node[left] {$L_*$};
+    \foreach \s in {-1,1}{
+        \draw[skyGold!85!black,densely dashed,thin]
+            (\s*\limitDay,-\errL) -- (\s*\limitDay,-6)
+            (\s*\innerDay,{\levelL+\errL}) -- (\s*\innerDay,-6)
+            (\s*\outerDay,{\levelL-\errL}) -- (\s*\outerDay,-6);
+        \draw[angleGold,thick,|-|] (\s*\innerDay,-6) -- (\s*\outerDay,-6)
+            node[midway,above] {约 $0.31$ 日};
+    }
+    \draw[angleGold,thick,|-|] (-\limitDay,-6) -- (\limitDay,-6)
+        node[midway,below] {约 $3.5$ 日};
+    \draw[curve] plot[domain=-11:11,samples=111] (\x,{relL(\x)});
+    \foreach \x in {-11,...,11}
+        \fill[dataInk] (\x,{relL(\x)}) circle[radius=1.35pt];
+    \foreach \x in {-10,10} \fill[skyTeal] (\x,\levelL) circle[radius=1.9pt];
+    \node[skyTeal] at (-9,-35.5) {$t_-$};
+    \node[skyTeal] at (9,-35.5) {$t_+$};
+\end{tikzpicture}
+
+% 在观测点 O 取 x 轴指向太阳，y 轴指向升交点，z 轴指向黄北极。
+% 从 -y 向 -x 转 \az 后，在黄道面上方 \alt 处作正投影。
+% 月球坐标为 R (cos i cos u, sin u, -sin i cos u)，倾角放大。
+\begin{tikzpicture}
+    \label{per-phases}
+    \def\moonR{3.5}
+    \def\az{18}
+    \def\alt{32}
+    \def\inc{24}
+    \pgfmathsetmacro{\sunAngle}{atan(sin(\alt)*tan(\az))}
+    \pgfmathsetmacro{\terminator}{sin(\az)*cos(\alt)}
+    \tikzset{declare function={
+        ex(\xx,\yy) = cos(\az)*\xx - sin(\az)*\yy;
+        ey(\xx,\yy) = sin(\alt)*(sin(\az)*\xx + cos(\az)*\yy);
+        mx(\u) = ex(\moonR*cos(\inc)*cos(\u),\moonR*sin(\u));
+        my(\u) = ey(\moonR*cos(\inc)*cos(\u),\moonR*sin(\u))
+                 - \moonR*cos(\alt)*sin(\inc)*cos(\u);
+        ix(\r,\t) = ex(-\r*cos(\t),0);
+        iy(\r,\t) = ey(-\r*cos(\t),0) + \r*cos(\alt)*sin(\t);
+    }}
+    \coordinate (O) at (0,0);
+    \foreach \n in {1,...,8}
+        \coordinate (M\n) at ({mx(45*(\n-1))},{my(45*(\n-1))});
+    % 月球的明暗分界随投影后的日光方向转动，黄道面在月面上的截线另算。
+    \def\diskR{.266}
+    \tikzset{
+        ecliptic sheet/.style={fill=eclipticSheet,fill opacity=.18},
+        ecliptic axes/.style={x={({ex(1,0)*1cm},{ey(1,0)*1cm})},
+            y={({ex(0,1)*1cm},{ey(0,1)*1cm})},z={(0cm,{cos(\alt)*1cm})}},
+        lunar plane/.style={moon path,fill=lunarOrbit,fill opacity=.19},
+        % 横轴取倾角弧半径的反向，纵轴沿交线。字形和位置共用面内的正投影。
+        plane label/.style={cm={{-ix(1,#1)},{-iy(1,#1)},{ex(0,1)},{ey(0,1)},(O)},
+            transform shape},
+        pics/phase moon/.style={code={
+            \begin{scope}[rotate=\sunAngle]
+                \shade[left color=moonNight!93!black,right color=moonNight!78!white]
+                    (0,0) circle (\diskR);
+                \shade[left color=moonFace!75!moonRim,right color=moonFace]
+                    (90:\diskR) arc (90:-90:\diskR)
+                    -- plot[domain=-90:90,samples=33,variable=\t]
+                    ({\diskR*\terminator*cos(\t)},{\diskR*sin(\t)}) -- cycle;
+                \draw[moonRim,thin] (0,0) circle (\diskR);
+            \end{scope}
+        }},
+    }
+    % 两个半圆盘沿 M3 M7 相接。先画黄道面以南的一半，弧线两端由填色自动闭合。
+    \path[lunar plane,dashed] plot[variable=\u,domain=-90:90,samples=91]
+        ({mx(\u)},{my(\u)});
+    \foreach \a in {10,285}
+        \draw[lunarOrbit,motion] plot[variable=\u,domain=\a:\a+10,samples=11]
+            ({mx(\u)},{my(\u)});
+    \draw[lunarOrbit,dashed,semithick] (O) -- (M1);
+    \coordinate (F1) at ({ex(\moonR*cos(\inc),0)},{ey(\moonR*cos(\inc),0)});
+    \coordinate (F5) at ($(F1)!2!(O)$);
+    \draw[sightInk,densely dotted,semithick] (F1) -- (M1);
+    \foreach \n in {8,1,2} \pic at (M\n) {phase moon};
+    % 折痕两侧沿用同一组黄道面内的基矢。日面下缘和纸面共用网格。
+    \def\phaseGrid{%
+        \foreach \x in {-3,-1.5,...,7.5}
+            \draw (\x,-5.36) -- (\x,5.36);
+        \foreach \y in {-3.75,-2.25,...,3.75}
+            \draw (-4.2,\y) -- (7.75,\y);
+    }
+    \begin{scope}[ecliptic axes]
+        \coordinate (sun) at (6.56,0);
+        \foreach \a/\b in {-4.2/4.82,5.37/7.75}{
+            \fill[ecliptic sheet]
+                (\a,-5.36) -- (\b,-5.36) -- (\b,5.36) -- (\a,5.36) -- cycle;
+            \draw[eclipticGrid,thin] (\a,-5.36) -- (\b,-5.36) -- (\b,5.36) -- (\a,5.36) -- cycle;
+            % 月盘上只保留淡金色罩染，以免网格线干扰月面的明暗分界。
+            \begin{scope}[even odd rule,eclipticGrid,opacity=.26,very thin]
+                \clip (\a,-5.36) -- (\b,-5.36) -- (\b,5.36) -- (\a,5.36) -- cycle;
+                \clip (-4.2,-5.36) -- (7.75,-5.36) -- (7.75,5.36) -- (-4.2,5.36) -- cycle
+                    foreach \n in {8,1,2} { (M\n) circle[radius=\diskR cm] };
+                \phaseGrid
+            \end{scope}
+        }
+        % 以窄纸褶表示省去的一段距离，光线在褶外保持共线。
+        \foreach \edge/\y in {N/5.36,S/-5.36}{
+            \coordinate (L\edge) at (4.82,\y);
+            \coordinate (R\edge) at (5.37,\y);
+            \coordinate (A\edge) at (5.04,\y,.42);
+            \coordinate (B\edge) at (5.15,\y,-.42);
+        }
+        \draw[sunlight] (sun) -- (5.37,0) (4.82,0) -- (F5);
+        \foreach \y in {-1.5,0,1.5}
+            \draw[sunlight,motion] (4.73,\y) -- (3.64,\y);
+        \path (4.73,1.5) -- (3.64,1.5) node[midway,sloped,above=2pt,lightInk!88!black] {日光};
+    \end{scope}
+    \path[fill=sunFace!55,draw=eclipticGrid!70,thin] (BN)--(RN)--(RS)--(BS)--cycle;
+    \path[fill=eclipticInk!48,draw=eclipticGrid,thin] (AN)--(BN)--(BS)--(AS)--cycle;
+    \shade[left color=sunFace!10,right color=sunFace!38,shading angle=31,
+        draw=eclipticGrid!70,thin] (LN)--(AN)--(AS)--(LS)--cycle;
+    \draw[eclipticGrid!85,line width=.6pt] (AN)--(AS);
+    \draw[white,line width=.55pt] ($(AN)!.04!(LN)$)--($(AS)!.04!(LS)$);
+    % 再画黄道面以北的半圆盘。
+    % 近侧以浅紫底盖住部分金色，避免叠色发灰，同时透出黄道面的网格。
+    \path[lunar plane,near plane=lunarOrbit] plot[variable=\u,domain=90:270,samples=91]
+        ({mx(\u)},{my(\u)});
+    \foreach \a in {103,190}
+        \draw[lunarOrbit,motion] plot[variable=\u,domain=\a:\a+10,samples=11]
+            ({mx(\u)},{my(\u)});
+    \path[orbit name={lunarOrbit}{月球轨道},decoration={raise=7.5pt}]
+        plot[domain=137:93,samples=45,variable=\u] ({mx(\u)},{my(\u)});
+    \draw[skyGrey,densely dashed,semithick] (M3) -- (M7);
+    \draw[lunarOrbit,semithick] (O) -- (M5);
+    \draw[sightInk,densely dotted,semithick] (F5) -- (M5);
+    \foreach \n in {1,5} \fill[sightInk] (F\n) circle (1.2pt);
+    % 夹角 i 在垂直于交线的截面内量取。
+    \fill[angleMain,fill opacity=.17] (O) -- plot[variable=\t,domain=0:\inc,samples=25]
+        ({ix(1.61,\t)},{iy(1.61,\t)}) -- cycle;
+    \draw[angleMain,semithick] plot[variable=\t,domain=0:\inc,samples=25]
+        ({ix(1.61,\t)},{iy(1.61,\t)});
+    \node[angleMain!75!black,font=\normalsize] at ({ix(2.02,\inc/2)},{iy(2.02,\inc/2)}) {$i$};
+    \foreach \n in {3,...,7} \pic at (M\n) {phase moon};
+    \pgfmathsetmacro{\sunR}{3.5*\diskR}
+    \shade[inner color=white!60!sunFace,outer color=sunFace!90!sunRim,draw=sunRim]
+        (sun) circle (\sunR);
+    % 黄道面同时通过太阳中心和两个交点的月心，近侧截线在图上都是下半椭圆。
+    \def\phaseCap#1#2{%
+        ($(#1)+(-#2,0)$) arc (180:360:#2)
+        arc[start angle=360,end angle=180,x radius=#2,y radius={#2*sin(\alt)}] -- cycle}
+    \foreach \body/\rad in {M3/\diskR,M7/\diskR,sun/\sunR}
+        \fill[ecliptic sheet] \phaseCap{\body}{\rad};
+    % 日面和黄道面色调接近，沿用纸面的网格，使交界可辨。
+    \begin{scope}
+        \draw[eclipticInk,opacity=.44,thin] \phaseCap{sun}{\sunR};
+        \clip \phaseCap{sun}{\sunR};
+        \begin{scope}[ecliptic axes,eclipticInk,opacity=.42,very thin]
+            \phaseGrid
+        \end{scope}
+    \end{scope}
+    \fill[skyInk] (O) circle (1.75pt) node[above=3.5pt,xshift=2pt] {$O$};
+    \foreach \n/\bearing in {1/13,2/38,3/214,4/177,5/190,6/216,7/206,8/334}
+        \node[lunarOrbit!88!black,inner sep=0pt] at ($(M\n)+(\bearing:.48)$) {$\n$};
+    \node[nodeInk,above right=7pt] at (M3) {升交点};
+    \node[nodeInk,below=9pt] at (M7) {降交点};
+    \begin{scope}[plane label=0]
+        \node[eclipticInk,font=\Large] at (6.75,-3) {黄道面};
+    \end{scope}
+    \begin{scope}[plane label=\inc]
+        \node[lunarOrbit!84!black,font=\LARGE] at (-1.68,1.34) {白道面};
+    \end{scope}
+    \node[above=1pt,angleGold] at ($(sun)+(105:\sunR)$) {太阳};
+    \astPanelTitle{1.68,-3.72}{a}{月球的位置与受照面}
+    % 从 O 看，黄北在上。lunar.png 首格为北极俯视图，留给 flight-lock。
+    % 每格宽 1.82 cm，月面占格宽的 3/4。朔时不画月面纹理。
+    \begin{scope}[shift={(1.68,-4.89)}]
+        \fill[sky field] (-7.32,-1.25) rectangle (7.32,.93);
+        \begin{scope}
+            \clip (-5.36,-.85) rectangle (7.18,.85);
+            \node[inner sep=0pt] {\includegraphics[width=14.56cm]{../generated/lunar.png}};
+        \end{scope}
+        \draw[moonRim!56!white,densely dashed] (-6.37,0) circle (.6825);
+        \foreach \num/\phase in {1/朔,2/蛾眉月,3/上弦,4/盈凸月,5/望,6/亏凸月,7/下弦,8/残月}
+            \node[font=\footnotesize,text=white] at ({1.82*(\num-4.5)},-.96)
+                {\textcolor{skyLunar}{$\num$}\,\phase};
+    \end{scope}
+    \astPanelTitle{1.68,-6.61}{b}{从 $O$ 看到的月相}
+\end{tikzpicture}
+
+% 沿黄道的一小段天区，东在左。相隔约一日，交点取在上弦附近。
+% 横向依次差约 13 度；放大黄纬和月面。星点只表示同一组参照方向。
+\begin{tikzpicture}
+    \label{per-skytrack}
+    \fill[sky field] (-6.84,-2.14) rectangle (6.84,2.14);
+    \foreach \x/\y/\r in {
+        -6.08/1.72/1.1,-5.35/1.6/.55,-5.73/.4/.7,-6.47/-.68/.5,-4.76/-.37/.5,
+        -4.55/-1.42/1.2,-3.95/-1.65/.6,-3.47/-1.18/.82,-2.84/-.44/.65,
+        -3.52/1.68/.5,-2.51/1.42/1.1,-1.1/1.81/.64,-.5/1.01/.6,-.79/-1.53/.62,
+        .58/1.21/.85,.92/1.75/.52,1.91/.54/1.08,2.64/1.03/.6,2.81/-1.51/.82,
+        3.32/-.24/.55,3.78/1.32/1.25,4.4/.91/.55,4.71/1.57/.83,
+        5.77/1.65/.5,6.46/.88/.8,5.45/-.78/.6,5.99/-1.81/.51}
+        \fill[white!74!nightSky] (\x,\y) circle[radius=\r pt];
+    \draw[sky ecliptic] (-6.42,0)--(6.42,0)
+        node[pos=.947,sloped,above=1pt] {黄道};
+    \draw[skyLunar,densely dashed,->,line width=.85pt] (5.98,-1.734)--(-5.98,1.734)
+        node[pos=.75,sloped,above=2pt] {白道};
+    \foreach \x/\phase in {4.44/72,1.48/84,-1.48/96,-4.44/108}{
+        \begin{scope}[shift={(\x,{-.29*\x})}]
+            \fill[moonNight] (0,0) circle(.324);
+            \fill[moonFace] (90:.324) arc (90:-90:.324)
+                -- plot[domain=-90:90,samples=36,variable=\t]
+                  ({.324*cos(\phase)*cos(\t)},{.324*sin(\t)}) -- cycle;
+            \draw[moon outline] (0,0) circle (.324);
+        \end{scope}
+    }
+    \draw[white!68!nodeInk] (0,0) circle (.111) (0,-.115)--(0,-.76);
+    \node[below,white] at (0,-.76) {升交点};
+    \node[white] at (-6.24,-1.14) {东};
+    \node[white] at (6.24,-1.14) {西};
+\end{tikzpicture}
+
+% 交点附近的食限。天球图放大白道倾角，曲线图用实际倾角。
+\begin{tikzpicture}
+    \label{per-nodes}
+    % x 指向升交点。黄经从春分点起算，下面的 t 则从 x 轴起算。
+    % 将黄道面绕 x 轴转 i 得白道面。\longDiff 和 \sunArg 分别是月球和太阳相对升交点的黄经差。
+    \def\inc{29}
+    \def\nodeLon{46}
+    \def\longDiff{48}
+    \def\sunArg{28}
+    \pgfmathsetmacro{\moonLat}{atan(tan(\inc)*sin(\longDiff))}
+    \begin{scope}
+        \def\rSky{3.55}
+        \def\diskR{.177}
+        \def\az{261}
+        \def\alt{44}
+        % nx、ny 是单位天球的正投影。ncx、ncy 描出从升交点向东的大圆，
+        % u 为大圆弧长，a 为大圆面相对于黄道面的倾角。
+        \tikzset{declare function={
+            nx(\t,\b) = \rSky*cos(\b)*cos(\az+\t);
+            ny(\t,\b) = \rSky*(sin(\alt)*cos(\b)*sin(\az+\t) + cos(\alt)*sin(\b));
+            ncx(\u,\a) = \rSky*(cos(\az)*cos(\u) - sin(\az)*sin(\u)*cos(\a));
+            ncy(\u,\a) = \rSky*(sin(\alt)*(sin(\az)*cos(\u) + cos(\az)*sin(\u)*cos(\a))
+                        + cos(\alt)*sin(\u)*sin(\a));
+        }}
+        % 白道在视深为零处与天球轮廓相切。
+        \pgfmathsetmacro{\limb}{90 + atan2(
+            sin(\alt)*sin(\inc) - cos(\alt)*cos(\az)*cos(\inc),-cos(\alt)*sin(\az))}
+        \coordinate (O) at (0,0);
+        \coordinate (V) at ({nx(-\nodeLon,0)},{ny(-\nodeLon,0)});
+        \coordinate (N) at ({nx(0,0)},{ny(0,0)});
+        \coordinate (D) at ({nx(180,0)},{ny(180,0)});
+        \coordinate (Y) at ({nx(90,0)},{ny(90,0)});
+        \coordinate (Z) at (0,{\rSky*cos(\alt)});
+        \coordinate (Foot) at ({nx(\longDiff,0)},{ny(\longDiff,0)});
+        \coordinate (Sun) at ({nx(\sunArg,0)},{ny(\sunArg,0)});
+        \coordinate (Moon) at ({nx(\longDiff,\moonLat)},{ny(\longDiff,\moonLat)});
+        \astNightGlobe{\rSky}
+        % 从黄道面上方看。白道两半连同各自的边线分层画，中间夹黄道面及面内的线。
+        \tikzset{
+            lunar sheet/.style={fill=globeTrack,fill opacity=.14},
+            near orbit/.style={globeTrack,line width=1.05pt},
+            far orbit/.style={globeTrack,densely dashed,thick},
+            coord axis/.style={globeText,line width=.65pt,-{Stealth[length=1.85mm]}}}
+        \fill[lunar sheet] plot[domain=-180:0,samples=91,variable=\u]
+            ({ncx(\u,\inc)},{ncy(\u,\inc)}) -- cycle;
+        \draw[far orbit] plot[domain=-180:\limb-180,samples=59,variable=\u]
+            ({ncx(\u,\inc)},{ncy(\u,\inc)});
+        \draw[near orbit] plot[domain=\limb-180:0,samples=51,variable=\u]
+            ({ncx(\u,\inc)},{ncy(\u,\inc)});
+        \fill[sunFace,fill opacity=.15] (O) ellipse[x radius=\rSky,y radius={\rSky*sin(\alt)}];
+        \draw[sunFace,thick,densely dashed] (\rSky,0) arc (0:180:{\rSky} and {\rSky*sin(\alt)});
+        \draw[sunFace,line width=1.05pt] (-\rSky,0) arc (180:360:{\rSky} and {\rSky*sin(\alt)});
+        \draw[globeGuide,thin] (V) -- (O);
+        \draw[globeGuide,densely dashed,semithick] (O) -- (D);
+        % y 轴在球缘穿出，白纸上的箭头另用深色。
+        \draw[globeText,line width=.65pt] (O) -- (Y);
+        \draw[coord axis,skyInk] (Y) -- ($(O)!1.07!(Y)$) node[right] {$y$};
+        \draw[sunFace,semithick] (O) -- (Sun);
+        \draw[globeGuide,densely dashed,thin] (O) -- (Foot);
+        % 让出读数用的角弧和文字，投影线仍从白道面下方透出。
+        \fill[lunar sheet] plot[domain=0:180,samples=91,variable=\u]
+            ({ncx(\u,\inc)},{ncy(\u,\inc)}) -- cycle;
+        \draw[sunFace,ast turn,semithick] plot[domain=-\nodeLon:\sunArg,variable=\t,samples=55]
+            ({.395*nx(\t,0)},{.395*ny(\t,0)});
+        \node[sunFace] at (-.52,-.60) {$\lambda_\sun$};
+        \draw[globeTrack,ast turn,semithick] plot[domain=-\nodeLon:\longDiff,variable=\t,samples=65]
+            ({.595*nx(\t,0)},{.595*ny(\t,0)});
+        \node[globeTrack] at (-.79,-1.07) {$\lambda_\moon$};
+        \draw[globeTrack,semithick] (O) -- (Moon);
+        \draw[coord axis,shorten >=2pt] (O) -- (N) node[pos=.837,left] {$x$};
+        \draw[coord axis] (O) -- ($(O)!1.16!(Z)$) node[left] {$z$};
+        % 太阳方向和月球方向张成的平面内，以球面线性插值画圆心角。
+        \pgfmathsetmacro{\elong}{acos(cos(\moonLat)*cos(\longDiff - \sunArg))}
+        \tikzset{declare function={
+            dxm(\a) = (sin(\elong - \a)*nx(\sunArg,0) + sin(\a)*nx(\longDiff,\moonLat))/sin(\elong);
+            dym(\a) = (sin(\elong - \a)*ny(\sunArg,0) + sin(\a)*ny(\longDiff,\moonLat))/sin(\elong);
+        }}
+        \draw[globeHorizon,thick] plot[domain=0:\elong,samples=26,variable=\a]
+            ({.31*dxm(\a)},{.31*dym(\a)});
+        \node[globeHorizon] at ({.55*dxm(.80*\elong)},{.55*dym(.80*\elong)}) {$d$};
+        % 在垂直于交点连线的 yz 面内，白道面的截线与 y 轴夹角为 i。
+        \coordinate (Q) at ({nx(90,\inc)},{ny(90,\inc)});
+        \draw[globeTrack,semithick] (O)--(Q);
+        \fill[globeAngle,fill opacity=.15] (O) -- plot[domain=0:\inc,samples=20,variable=\a]
+            ({.48*nx(90,\a)},{.48*ny(90,\a)}) -- cycle;
+        \draw[globeAngle,semithick] plot[domain=0:\inc,samples=20,variable=\a]
+            ({.48*nx(90,\a)},{.48*ny(90,\a)});
+        \node[globeAngle] at ({.56*nx(90,\inc/2)},{.56*ny(90,\inc/2)}) {$i$};
+        % 从春分点沿黄道向东量到 F，升交点将这段弧分为升交点黄经和 q。
+        \foreach \start/\finish/\labelLon/\name/\rad in {
+            -\nodeLon/0/{-\nodeLon/2}/\Omega/.86,0/\longDiff/41/q/1.15}{
+            \draw[sunFace,-{Stealth[length=2.35mm,width=1.65mm,bend]},
+                shorten >=2pt,line width=1.15pt]
+                plot[domain=\start:\finish,variable=\t,samples=40]
+                    ({nx(\t,0)},{ny(\t,0)});
+            \node[sunFace] at ({\rad*nx(\labelLon,0)},{\rad*ny(\labelLon,0)}) {$\name$};
+        }
+        \draw[far orbit] plot[domain=\limb:180,samples=51,variable=\u]
+            ({ncx(\u,\inc)},{ncy(\u,\inc)});
+        \draw[near orbit] plot[domain=0:\limb,samples=59,variable=\u]
+            ({ncx(\u,\inc)},{ncy(\u,\inc)});
+        \fill[globeTrack] (Q) circle(1.75pt) node[above left=1pt,xshift=-2pt] {$q = \ang{90}$};
+        \path[orbit name={sunFace}{黄道},decoration={raise=3.5pt}]
+            plot[domain=225:201,samples=25,variable=\t] ({nx(\t,0)},{ny(\t,0)});
+        \path[orbit name={globeTrack}{白道},decoration={raise=3.5pt}]
+            plot[domain=227:203,samples=25,variable=\u] ({ncx(\u,\inc)},{ncy(\u,\inc)});
+        \draw[globeHorizon,line width=1.06pt] plot[domain=0:\moonLat,samples=26,variable=\b]
+            ({nx(\longDiff,\b)},{ny(\longDiff,\b)});
+        \node[globeHorizon,right=1pt] at ({nx(\longDiff,.55*\moonLat)},{ny(\longDiff,.55*\moonLat)}) {$\beta$};
+        % F 处黄道和垂弧正交，方角的两边按同一视角投影。
+        \def\markArc{4.1}
+        \draw[globeText,thin]
+            ({nx(\longDiff,\markArc)},{ny(\longDiff,\markArc)})
+            -- ({nx(\longDiff+\markArc,\markArc)},{ny(\longDiff+\markArc,\markArc)})
+            -- ({nx(\longDiff+\markArc,0)},{ny(\longDiff+\markArc,0)});
+        \fill[globeHorizon] (Foot) circle (1.7pt) node[below right] {$F$};
+        \fill[globeText] (O) circle (1.6pt) node[above left=1pt] {$O$};
+        \fill[globeEquator] (N) circle (1.8pt) node[below=4pt,xshift=-1pt] {升交点};
+        \fill[globeEquator] (D) circle (1.6pt) node[above right=2pt,yshift=2pt] {降交点};
+        \draw[globeEquator,fill=white,thick] (V) circle (2.3pt) node[above=15pt,xshift=19pt] {春分点};
+        \shade[inner color=white!58!sunFace,outer color=sunFace!88!sunRim,draw=sunRim]
+            (Sun) circle (\diskR);
+        \shade[inner color=moonFace,outer color=moonRim!40!moonFace,
+            draw=globeTrack!83!black,semithick] (Moon) circle (\diskR);
+        \node[sunFace,below=6pt,xshift=1pt] at (Sun) {太阳};
+        \node[globeTrack,right=5pt,yshift=-1pt] at (Moon) {月球};
+    \end{scope}
+    \astPanelTitle{0,-4.08}{a}{日、月在天球上的位置}
+
+    \begin{scope}[shift={(5.19cm,-.12cm)},x=.01635cm,y=.418cm]
+        \foreach \x in {0,180,360}
+            \fill[nodeInk!11] (\x-17,-6.3) rectangle (\x+17,6.3);
+        \draw[->] (-17,-6.3) -- (398,-6.3) node[right] {$q/\unit{\degree}$};
+        \draw[->] (-17,-6.3) -- (-17,7.15) node[above] {$\beta$};
+        \draw[eclipticInk,thick] (-17,0) -- (379,0);
+        \foreach \x in {0,90,180,270,360}
+            \draw (\x,-6.3) -- (\x,-6.43) node[below] {$\x$};
+        \def\trueInc{5.15}
+        \draw[guide] (-17,\trueInc) -- (90,\trueInc)
+            (-17,-\trueInc) -- (270,-\trueInc);
+        \foreach \y/\val in {\trueInc/+i,0/0,-\trueInc/-i}
+            \draw (-17,\y) -- (-21,\y) node[left] {$\val$};
+        \draw[moon path,line width=1.12pt,domain=-17:377,samples=141]
+            plot (\x,{atan(tan(\trueInc)*sin(\x))});
+        \foreach \x in {0,180,360}
+            \fill[nodeInk] (\x,0) circle[radius=1.85pt];
+        \node[nodeInk,anchor=west] at (1,-1.17) {升交点};
+        \node[nodeInk,anchor=west] at (181,1.17) {降交点};
+        \node[nodeInk,anchor=east] at (357,1.17) {升交点};
+    \end{scope}
+    \astPanelTitle{8.14,-4.08}{b}{月球黄纬随黄经差的变化}
+\end{tikzpicture}
+
+% 湖畔全食时，远处的天边仍亮，湖面映出余光。
+\newcommand{\astEclipseLake}{%
+    \shade[top color=nightSky!78!black,bottom color=sunFace!62!skyRed,
+           middle color=earthNight] (-2.36,.42) rectangle (2.36,2.73);
+    \fill[moonNight!72!skyViolet] (-2.36,.88)--(-1.91,.79)--(-1.64,.83)
+        --(-1.23,.67)--(-.85,.71)--(-.34,.55)--(.25,.61)--(.68,.57)
+        --(1.1,.73)--(1.36,.67)--(1.94,.92)--(2.36,.77)--(2.36,.42)--(-2.36,.42)--cycle;
+    \fill[nightSky] (-2.36,.86)--(-1.89,.69)--(-1.13,.63)--(-.8,.53)--(-.22,.46)
+        --(.52,.48)--(1.18,.61)--(1.41,.58)--(2.36,.82)--(2.36,.42)--(-2.36,.42)--cycle;
+    \shade[top color=sunFace!50!skyGrey,bottom color=nightSky,middle color=earthNight]
+        (-2.36,-.01) rectangle (2.36,.43);
+    \foreach \u/\v/\w in {-.48/.39/.61,.36/.38/.26,-.14/.34/.53,-.36/.30/.42,
+                           .15/.26/.18,-.06/.21/.39,-.25/.13/.38,.24/.09/.24}
+        \draw[valleyHaze,opacity=.48,thin] (\u,\v)--++(\w,0);
+    \fill[nightSky!56!black] (-2.36,.68)--(-1.87,.48)--(-1.6,.42)--(-.79,.35)
+        --(-1.64,.31)--(-2.36,.25)--cycle
+        (2.36,.51)--(1.75,.31)--(1.02,.27)--(1.47,.19)--(2.36,.16)--cycle;
+}
+
+% 每列的上下两图共用食甚时的视半径和圆心距，以太阳视半径为单位。
+% 固定日心，把月心在食甚前后的一小段轨迹近似为水平直线。
+\begin{tikzpicture}
+    \label{per-disks}
+    \foreach \x/\moonR/\dist/\id/\phase in {
+        0/1.14/.64/a/山谷中的日偏食,4.9/1.14/0/b/湖畔的日全食,9.8/.84/0/c/山谷中的日环食}{
+        \begin{scope}[xshift=\x cm]
+            \begin{scope}[yshift=2.02cm]
+                \clip (-2.35,0) rectangle (2.35,2.72);
+                \if b\id
+                    \astEclipseLake
+                    % 日冕的亮度随离开月缘的距离迅速下降。
+                    \begin{scope}[shift={(0,1.75)},scale=.35]
+                        \foreach \a/\len in {9/3.4,38/2.1,72/2.2,125/2.05,162/3.5,
+                                              187/2.6,215/3.1,253/2,301/2.25,339/2.9}{
+                            \begin{scope}[rotate=\a,xscale=\len]
+                                \foreach \s in {.54,.68,.79,.87,.94,1}
+                                    \fill[white,opacity=.038] (.2,\s)
+                                        .. controls (.48,.33) and (.53,.08) .. (\s,0)
+                                        .. controls (.53,-.06) and (.44,-.32) .. (.2,-\s)--cycle;
+                            \end{scope}
+                        }
+                        \foreach \k in {1,...,36}
+                            \fill[white,opacity={.36*exp(-\k/9)}] (0,0) circle ({\moonR+.02*\k+.0006*\k^2});
+                        \fill[nightSky!40!black] (0,0) circle (\moonR);
+                    \end{scope}
+                \else
+                    \shade[top color=skyBlue!68!earthFace,bottom color=valleyHaze]
+                        (-2.36,-.01) rectangle (2.36,2.73);
+                    \begin{scope}[scale=.658,shift={(0,.29)}]
+                        \astSouthValley
+                    \end{scope}
+                    \if c\id
+                        \fill[nightSky,opacity=.35] (-2.36,0) rectangle (2.36,2.72);
+                    \fi
+                    \begin{scope}[shift={(0,1.75)},scale=.35,even odd rule]
+                        % 只画未被遮住的光球，月面在日缘以外的部分隐入天光。
+                        \clip (-3,-3) rectangle (3,3) (0,\dist) circle (\moonR);
+                        \fill[white!70!sunFace] (0,0) circle (1);
+                    \end{scope}
+                \fi
+            \end{scope}
+            \coordinate (Sun) at (0,0);
+            \coordinate (Moon) at (0,\dist);
+            \path[sun disk] (Sun) circle (1);
+            \fill[moonNight] (Moon) circle (\moonR);
+            \begin{scope}
+                \clip (Moon) circle (\moonR);
+                \draw[white!78!skyGrey,densely dashed,thin] (Sun) circle (1);
+            \end{scope}
+            % 月心轨迹在日、月圆面内用细线，穿过暗月面的部分换成浅紫色。
+            \pgfmathsetmacro{\diskEdge}{max(\moonR,sqrt(1 - \dist^2))}
+            \draw[lunarOrbit,line width=.9pt] (2,\dist) -- (\diskEdge,\dist);
+            \draw[lunarOrbit,motion] (-\diskEdge,\dist) -- (-2,\dist);
+            \draw[lunarOrbit!85!black,line width=.40pt] (\diskEdge,\dist) -- (-\diskEdge,\dist);
+            \draw[skyLunar,line width=.40pt] (\moonR,\dist) -- (-\moonR,\dist);
+            \ifdim\dist pt>0pt
+                \draw[skyTeal!85!black,thick,preaction={draw=white,line width=1.7pt}]
+                    (Sun) -- ++(218:1) node[below left] {$\alpha_\sun$};
+                \draw[white,thick] (Moon) -- ++(36:\moonR) node[above right,skyInk] {$\alpha_\moon$};
+                \draw[white,thin] (Moon) ++(.17,0) -- ++(0,-.17) -- ++(-.17,0);
+                \draw[white,thick] (Sun) -- (Moon) node[midway,left] {$d$};
+                \fill[white] (Sun) circle (1.65pt);
+            \fi
+            \fill[lunarOrbit,draw=white] (Moon) circle (1.9pt);
+            \astPanelTitle{0,-1.64}{\id}{\phase}
+        \end{scope}
+    }
+\end{tikzpicture}
+
+\begin{tikzpicture}
+    \label{per-lunar-disks}
+    \pgfmathsetmacro{\penumbraR}{\astPenumbraSize/\astMoonSize}
+    \def\moonScale{.52}
+    \pgfmathsetmacro{\shadowY}{-.22 - \moonScale*\penumbraR}
+    \foreach \dx/\id/\phase/\dist in {0/a/月全食/1.28,7.32/b/月偏食/\astPartialOffset}{
+        \begin{scope}[xshift=\dx cm]
+            \begin{scope}
+                \clip (-3.56,0) rectangle (3.56,3.58);
+                \shade[top color=nightSky,bottom color=earthRim!61!white]
+                    (-3.6,0) rectangle (3.6,3.6);
+                \begin{scope}[yshift=.27cm]
+                    \astSouthValley
+                \end{scope}
+                \if a\id
+                    \fill[black!44!nightSky,opacity=.72] (-3.6,0) rectangle (3.6,3.6);
+                \else
+                    \fill[black!38!nightSky,opacity=.62] (-3.6,0) rectangle (3.6,3.6);
+                \fi
+                \begin{scope}[shift={(0,2.36)}]
+                    \if a\id
+                        \foreach \x/\y/\r in {-3.28/.55/.55,-2.89/-.54/.85,-2.72/.22/.47,
+                            -2.5/.83/.97,-2.32/-.37/.52,-1.78/.52/.46,-1.69/-.79/.55,
+                            -1.47/.18/.81,-1.29/-.38/.49,-1.04/.84/.54,-.59/1.04/.45,
+                            .92/.87/.59,1.21/-.41/.44,1.45/.21/.61,1.69/.88/.42,
+                            1.95/-.14/.96,2.39/.16/.49,2.57/-.69/.47,2.86/.75/.91,
+                            3.18/.12/.56,3.33/-.42/.48}
+                            \fill[white!80!earthFace,opacity=.77] (\x,\y) circle[radius=\r pt];
+                    \else
+                        \foreach \x/\y/\r in {-3.18/.15/.64,-2.94/.86/.51,-2.83/-.52/.45,
+                            -2.51/.39/.46,-2.04/.17/.92,-1.82/-.38/.49,-1.65/.97/.55,
+                            -1.36/.61/.48,1.44/.88/.68,1.55/-.34/.45,1.79/-.75/.61,
+                            2.22/.49/.46,2.61/-.02/.73,2.81/.94/.98,3.04/.53/.45,3.29/-.26/.56}
+                            \fill[white!80!earthFace,opacity=.63] (\x,\y) circle[radius=\r pt];
+                        \foreach \k in {1,...,18}
+                            \fill[moonFace,opacity=.012] (0,0) circle ({.85+.012*\k+.0018*\k^2});
+                    \fi
+                    \begin{scope}[scale=.86]
+                        \astEclipsedFace{{90 + \astEclipseTilt}:\dist}
+                    \end{scope}
+                \end{scope}
+            \end{scope}
+            % 下排固定地影。食甚时，月心轨迹垂直于两心连线。
+            \begin{scope}[shift={(0,\shadowY)},scale=\moonScale]
+                \filldraw[penumbra fill,draw=skyGrey!78]
+                    (0,0) circle (\penumbraR);
+                \filldraw[umbra fill,draw=castShadow,thick]
+                    (0,0) circle (\astUmbraR);
+                \node at (0,3.68) {半影};
+                \node at (0,1.48) {本影};
+                \begin{scope}[rotate=\astEclipseTilt]
+                    \coordinate (Moon) at (0,-\dist);
+                    \astShadowMoon{Moon}
+                    \draw[white,thin] (0,0) -- (Moon) ++(.25,0) -- ++(0,.25) -- ++(-.25,0);
+                    \fill[white] (0,0) circle (3pt);
+                    \pgfmathsetmacro{\edge}{sqrt(\penumbraR^2 - \dist^2)}
+                    \draw[lunarOrbit,line width=.9pt] ({\edge+.6},-\dist) -- (\edge,-\dist);
+                    \draw[lunarOrbit,motion] (-\edge,-\dist) -- ({-\edge-.8},-\dist);
+                    \draw[lunarOrbit!75!black,line width=.45pt] (\edge,-\dist) -- (-\edge,-\dist);
+                    \draw[skyLunar,line width=.4pt] (1,-\dist) -- (-1,-\dist);
+                    \fill[lunarOrbit,draw=white] (Moon) circle (3.6pt);
+                \end{scope}
+            \end{scope}
+            \astPanelTitle{0,{\shadowY - \moonScale*\penumbraR - .48}}{\id}{\phase}
+        \end{scope}
+    }
+\end{tikzpicture}
+
+% 横轴与 calendar() 的平均周期相同，t=0 为太阳过交点的时刻。
+\begin{tikzpicture}[x=.052cm]
+  \label{per-seasons}
+  \foreach \t in {0,\astSeasonCentre}{
+    \fill[sunFace!32] (\t-\astSeasonWindow,-.32) rectangle (\t+\astSeasonWindow,1.85);
+    \draw[skyGold,dashed] (\t,-.32)--(\t,2.36);
+  }
+  \draw[guide] (\astFixedNodeHalf,1.8)--(\astFixedNodeHalf,3.15);
+  \draw[skyTeal,<-] (\astSeasonCentre,2.07)--(\astFixedNodeHalf,2.07);
+  \draw[skyGrey,<->] (0,2.93)--(\astFixedNodeHalf,2.93)
+    node[midway,above] {交点固定时的半年};
+  \draw[skyGrey] (0,2.34)--(0,3.15);
+  \draw[angleGold,<->] (0,2.07)--(\astSeasonCentre,2.07)
+    node[midway,tag] {两食季中心相隔 $\astSeasonDays$ 日};
+  \node[skyTeal,right] at (\astFixedNodeHalf,2.07) {提前};
+  \foreach \y/\txt in {0/朔,1/望}{
+    \draw[skyGrey!48] (-43,\y)--(220,\y);
+    \node[left] at (-43,\y){\txt};}
+  \foreach \x/\new in \astSeasonPhases{
+    \ifnum\new=1
+      \fill[moonNight] (\x,0) circle(3.2pt);
+    \else
+      \filldraw[moon disk] (\x,1) circle(3.2pt);
+    \fi}
+  \draw[->] (-43,-.48)--(224,-.48) node[right] {$t/\unit{\day}$};
+  \foreach \x in {-30,0,...,210}
+    \draw (\x,-.48)--++(0,-.08) node[below] {$\x$};
+\end{tikzpicture}

@@ -1,0 +1,128 @@
+% !TeX root = tikz.tex
+% 左图斜看黄道面，两次过升交点时的白道取同一倾角。右图从黄北极俯视。
+\begin{tikzpicture}[
+    old direction/.style={priorInk,densely dashed,semithick},
+    new direction/.style={lunarOrbit,semithick},
+    old point/.style={fill=white,draw=priorInk,line width=.86pt},
+    new point/.style={fill=lunarOrbit,draw=white,line width=.45pt}]
+    \label{earth-lunar-refs}
+    \begin{scope}
+        \def\diskR{3.69}
+        \def\lunarR{3.06}
+        \def\alt{34}
+        \def\inc{29}
+        \def\halfShift{29}
+        \coordinate (E) at (0,0);
+        % 升交点黄经取 90° ± δ。投影基矢依次指向升交点和从该点向北的轨道切线。
+        \pgfmathsetmacro{\sa}{sin(\alt)}
+        \pgfmathsetmacro{\nx}{-sin(\halfShift)}
+        \pgfmathsetmacro{\ny}{\sa*cos(\halfShift)}
+        \pgfmathsetmacro{\tx}{-cos(\halfShift)*cos(\inc)}
+        \pgfmathsetmacro{\ty}{cos(\alt)*sin(\inc)}
+        \pgfmathsetmacro{\dy}{\sa*sin(\halfShift)*cos(\inc)}
+        \pgfmathsetmacro{\slope}{-cos(\alt)*cos(\halfShift)*tan(\inc)}
+        \pgfmathsetmacro{\nodeB}{\lunarR*\sa}
+        \coordinate (N0) at (90+\halfShift:\lunarR\space and \nodeB);
+        \coordinate (N1) at (90-\halfShift:\lunarR\space and \nodeB);
+        \def\eclipticRim{(E) ellipse[x radius=\diskR,y radius={\diskR*\sa}]}
+        \def\lunarBasis#1{#1*\nx,\ny,\tx,\ty-(#1)*\dy,(0,0)}
+        \def\halfOrbit#1{(#1:\lunarR) arc(#1:#1+180:\lunarR)}
+        % 先画白道在黄道面以下的半圆，再画黄道盘和上半圆。
+        \foreach \start in {180,0}{
+            \ifnum\start=0
+                \fill[ecliptic plane] \eclipticRim;
+                \draw[eclipticInk,semithick,densely dashed] \eclipticRim;
+                \begin{scope}[even odd rule]
+                    \clip[overlay] (-5,-4) rectangle (5,4) {[cm/.expanded={\lunarBasis{1}}] \halfOrbit{0} -- cycle};
+                    \clip[overlay] (-5,-4) rectangle (5,4) {[cm/.expanded={\lunarBasis{-1}}] \halfOrbit{0} -- cycle};
+                    \draw[eclipticInk,thick] \eclipticRim;
+                \end{scope}
+                \foreach \sg/\tone in {1/priorInk,-1/lunarOrbit}
+                    \draw[\tone,thick] ({\sg*\nx*\lunarR},{\ny*\lunarR}) --
+                        ({-\sg*\nx*\lunarR},{-\ny*\lunarR});
+            \fi
+            % 两白道面交线投影为 Y = slope X。交线两侧互换前后，后方盘缘只在重叠处用虚线。
+            \foreach \side in {1,-1}{
+                \begin{scope}
+                    \clip[overlay] (-4,{-4*\slope}) -- (4,{4*\slope}) -- (4,{4*\side}) -- (-4,{4*\side}) -- cycle;
+                    \foreach \order in {1,-1}{
+                        \pgfmathtruncatemacro{\sg}{\side*\order}
+                        \ifnum\sg=1 \colorlet{orbColor}{priorInk}\else \colorlet{orbColor}{lunarOrbit}\fi
+                        \begin{scope}[even odd rule]
+                            \ifnum\start=0
+                                \fill[near plane=orbColor,cm/.expanded={\lunarBasis{\sg}}] \halfOrbit{0} -- cycle;
+                            \else
+                                \fill[orbColor,fill opacity=.16,cm/.expanded={\lunarBasis{\sg}}] \halfOrbit{180} -- cycle;
+                            \fi
+                            \draw[orbColor,semithick,densely dashed,cm/.expanded={\lunarBasis{\sg}}] \halfOrbit{\start};
+                            \ifnum\start=180
+                                \clip[overlay] (-5,-4) rectangle (5,4) \eclipticRim;
+                            \fi
+                            \ifnum\order=1
+                                \clip[overlay] (-5,-4) rectangle (5,4)
+                                    {[cm/.expanded={\lunarBasis{-\sg}}] (0,0) circle(\lunarR)};
+                            \fi
+                            \draw[orbColor,line width=1.08pt,cm/.expanded={\lunarBasis{\sg}}] \halfOrbit{\start};
+                        \end{scope}
+                    }
+                \end{scope}
+            }
+        }
+        \draw[advanceInk,motion,shorten <=3pt,shorten >=3pt] (N0)
+            arc (90+\halfShift:90-\halfShift:\lunarR\space and \nodeB);
+        \path[orbit name={advanceInk}{西移},decoration={raise=-10.5pt}]
+            (102:\lunarR\space and \nodeB) arc (102:74:\lunarR\space and \nodeB);
+        \draw[priorInk,thin] (N0)--++(-.61,1.02) node[above=1pt] {原升交点};
+        \draw[lunarOrbit,thin] (N1)--++(.61,1.02) node[above=1pt] {再过升交点};
+        \path[old point] (N0) circle (2.7pt);
+        \path[new point] (N1) circle (3pt);
+        \path[cm/.expanded={\lunarBasis{1}},orbit name={priorInk}{白道面},decoration={raise=-10pt}]
+            (94:\lunarR) arc (94:126:\lunarR);
+        \begin{scope}[cm/.expanded={\lunarBasis{-1}}]
+            \draw[lunarOrbit,motion] (110:\lunarR) arc (110:134:\lunarR);
+            \draw[lunarOrbit,motion] (234:\lunarR) arc (234:257:\lunarR);
+            \path[orbit name={lunarOrbit}{白道面},decoration={raise=3.5pt}]
+                (58:\lunarR) arc (58:24:\lunarR);
+            \path[orbit name={lunarOrbit}{月球东行}]
+                (224:{\lunarR+.53}) arc (224:266:{\lunarR+.53});
+        \end{scope}
+        \path[orbit name={eclipticInk}{黄道面},decoration={raise=-11pt}]
+            (206:\diskR\space and {\diskR*\sa}) arc(206:239:\diskR\space and {\diskR*\sa});
+        \shade[inner color=earthFace,outer color=earthRim!57!earthFace,draw=earthRim] (E) circle (.25);
+        \node[right=8pt] at (E) {地球};
+    \end{scope}
+    \draw[skyGrey!35] (4.12,-2.62) -- (4.12,2.59);
+    % 以偏近点角为参数，正半长轴方向在两次近地点分别为 66 和 114 度。
+    \begin{scope}[xshift=7.82cm,yshift=.71cm]
+        \def\lunarA{2.43}
+        \def\lunarE{.26}
+        \pgfmathsetmacro{\lunarB}{\lunarA*sqrt(1 - \lunarE^2)}
+        \pgfmathsetmacro{\lunarQ}{\lunarA*(1 - \lunarE)}
+        % 新椭圆上重返原近地点方向时，真近点角为 -48 度。
+        \pgfmathsetmacro{\lunarArc}{atan(sqrt((1 - \lunarE)/(1 + \lunarE))*tan(24))*2}
+        \pgfmathsetmacro{\lunarReturn}{\lunarA*(1 - \lunarE^2)/(1 + \lunarE*cos(48))}
+        \coordinate (P0) at (66:\lunarQ);
+        \coordinate (P1) at (114:\lunarQ);
+        \fill[advanceInk!9] (0,0) -- (P1) arc (114:66:\lunarQ) -- cycle;
+        \draw[old direction] (0,0) -- (66:\lunarReturn);
+        \draw[new direction] (0,0) -- (P1);
+        \draw[advanceInk,motion] (69:.90) arc (69:111:.90);
+        \path[orbit name={advanceInk}{东移}] (112:1.06) arc (112:68:1.06);
+        \draw[priorInk,thick,rotate=66] ({-\lunarA*\lunarE},0)
+            ellipse [x radius=\lunarA,y radius=\lunarB];
+        \begin{scope}[rotate=114,shift={({-\lunarA*\lunarE},0)}]
+            \draw[lunarOrbit,line width=1pt] (0,0) ellipse [x radius=\lunarA,y radius=\lunarB];
+            \draw[lunarOrbit,motion] (206:\lunarA\space and \lunarB) arc (206:245:\lunarA\space and \lunarB);
+            \path[orbit name={lunarOrbit}{月球东行}]
+                (188:{\lunarA+.43} and {\lunarB+.43}) arc (188:228:{\lunarA+.43} and {\lunarB+.43});
+            \draw[advanceInk,line width=1.5pt] (\lunarA,0) arc (0:-\lunarArc:\lunarA\space and \lunarB);
+            \draw[advanceInk,motion] (-27:\lunarA\space and \lunarB) arc (-27:-6:\lunarA\space and \lunarB);
+        \end{scope}
+        \shade[inner color=earthFace,outer color=earthRim!57!earthFace,draw=earthRim] (0,0) circle (.194);
+        \node[left=6pt] at (0,0) {地球};
+        \path[old point] (P0) circle (2.6pt) node[above right=5pt,priorInk] {原近地点};
+        \path[new point] (P1) circle (2.9pt) node[above left=5pt,lunarOrbit] {再过近地点};
+    \end{scope}
+    \astPanelTitle{0,-3.61}{a}{交点月内，月球未走满一周}
+    \astPanelTitle{7.82,-3.61}{b}{近点月内，月球走过一周有余}
+\end{tikzpicture}

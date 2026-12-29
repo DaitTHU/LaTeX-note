@@ -1,0 +1,39 @@
+% !TeX root = tikz.tex
+\begin{tikzpicture}
+  \label{grav-halley}
+  % 全轨道两坐标共用比例尺。由近日点向上运动，放大图保持这个方位。
+  \begin{scope}[x=2.78mm,y=2.78mm]
+    \coordinate (O) at (0,0);
+    \coordinate (C) at (\astHalleyCentre,0);
+    \coordinate (Q) at ($(C)-(\astHalleyAxis,0)$);
+    \coordinate (P) at ($(C)+(\astHalleyAxis,0)$);
+    \path[fill=skyTeal!30,draw=skyTeal,thin] (O) -- plot coordinates {\astHalleyFar} -- cycle;
+    \path[fill=skyGold!39,draw=angleGold,thin] (O) -- plot coordinates {\astHalleyNear} -- cycle;
+    \draw[orbitInk,line width=.82pt] (C) ellipse [x radius=\astHalleyAxis,y radius=\astHalleyB];
+    \path[skyBlue] plot[only marks,mark=*,mark size=1.42pt,mark options={draw=none}]
+      coordinates {\astHalleyPoints};
+    \foreach \a in {51,284}
+      \draw[orbitInk,motion] (C) ++(\a:\astHalleyAxis\space and \astHalleyB)
+        arc(\a:\a+4:\astHalleyAxis\space and \astHalleyB);
+    \path[sun mark] (O) circle[radius=2.28pt];
+    \draw[angleGold] (O)++(-.25,-.17)--(-2.85,-1.61)--(-3.62,-1.61) node[left] {太阳};
+    \draw[skyBlue] (Q)--++(-.84,1.62)--++(0,2.88) node[right] {远日点};
+    \draw[skyBlue] (P)--++(.2,4.86) node[left] {近日点 $P$};
+    \draw[skyInk,semithick] (-20,-5.82)--(-15,-5.82)
+      (-20,-5.54)--(-20,-6.1) (-15,-5.54)--(-15,-6.1) node[right,yshift=.8mm] {$5\,\mathrm{au}$};
+  \end{scope}
+  % 右图单独放大，彗核位于左起 28%、上起 40% 处。
+  \begin{scope}[shift={(2.31,.38)}]
+    \node[inner sep=0pt] at (1.254,-.38)
+      {\includegraphics[width=5.70cm]{../generated/halley-tail.png}};
+    \draw[motion,white] (0,.15)--(0,1.3)
+      node[midway,right=1pt,inner sep=2pt] {$\bm v_P$};
+    \draw[motion,sunFace] (-.16,0)--(-1.39,0)
+      node[midway,above,inner sep=2pt] {向日};
+    \draw[skyMotion] (2.63,.13)--(2.97,.84)--(2.63,.84) node[left]{离子尾};
+    \draw[white] (-.23,-.18)--(-.72,-1.15) node[below] {彗发};
+    \draw[sunFace] (2.01,-1.11)--(1.4,-1.83) node[left] {尘埃尾};
+  \end{scope}
+  \astPanelTitle{-4.82,-2.39}{a}{等时扫过的面积}
+  \astPanelTitle{3.564,-2.39}{b}{近日点附近}
+\end{tikzpicture}

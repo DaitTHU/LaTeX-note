@@ -1,0 +1,652 @@
+% !TeX root = ../AST.tex
+\section{星系动力学与暗物质}\label{sec:dynamics}
+
+把望远镜依次指向一个旋涡星系中心两侧的亮斑，会看到一组熟悉的谱线。在一侧，各条谱线相对于星系中心的谱线一同向短波方向移动，在另一侧则向长波方向移动。若这些发光物质绕星系中心转动，谱线位移便可用来测定转速。把不同半径 $R$ 上的圆周速率 $V(R)$ 画成图，所得的曲线称为\textbf{转动曲线}（rotation curve）。又若天体大致沿圆轨道运动，维持这个转速所需的向心加速度应当能由星系内物质的引力提供。这样，星系的光谱和照片就给出了两条可以相互检验的途径。
+
+\subsection{银河系与旋涡星系的转动曲线}\label{subsec:rotation}
+
+\paragraph{同一方向上的多种速度}
+地球位于银盘之内，从太阳附近望去，沿银道面的一条视线往往穿过许多团气体。尘埃严重削弱了可见光，却很少影响波长约为 $\qty{21}{cm}$ 的射电波。中性氢原子基态中，电子与质子的自旋耦合使能量分成相近的两级。从总自旋量子数 $F = 1$ 的能级跃迁到 $F = 0$ 的能级，就发出这条称为 H\,\textsc{i} 线的射电谱线。1951 年，Ewen 和 Purcell 探测到来自星际氢的这种辐射。%
+\footnote{见 \href{https://doi.org/10.1038/168356a0}{H. I. Ewen 和 E. M. Purcell 的观测报告}。H\,\textsc{i} 表示中性原子氢，H\,\textsc{ii} 表示电离氢。}
+
+以 $\nu_0 \simeq \qty{1420.406}{MHz}$ 表示静止频率，$\nu$ 表示接收频率。为与绕银心运动的径向分量区别，将沿观测者视线的速度记作 $v_\los$，仍以远离为正。由 $\lambda = c/\nu$ 及式\eqref{eq:photo-redshift}、\eqref{eq:photo-doppler}，在低速近似下有
+\[
+    1 + z = \frac{\nu_0}{\nu},\qquad
+    v_\los \simeq cz
+       = c\frac{\nu_0 - \nu}{\nu}
+       \simeq c\frac{\nu_0 - \nu}{\nu_0}.
+\]
+因此频率比静止频率低 $\qty{0.1}{MHz}$，就对应约 $\qty{21.1}{km/s}$ 的退行速度。把接收强度按频率分开，便能在同一指向上辨认多种视向速度。分析银河系的转动时，还要扣除地球自转、公转和太阳相对于邻近圆轨道的特殊运动，把读数改到随太阳所在半径的圆轨道一起运动的参考系，称为\textbf{本地静止标准}（local standard of rest，LSR）。
+
+在射电波段，常按 Rayleigh--Jeans 公式把比强度换算成亮温 $T_\mathrm{B} = c^2 I_\nu/(2\kB\nu^2)$。
+\figref{fig:dyn-lab}\,(a) 中最亮的谱峰在 $\qty{\astLABPeak}{km/s}$ 处，向更大的正速度还有很强的辐射。
+将各银经的谱线按同一速度标尺并排放置，用颜色表示亮温，便得到图 (b)。
+沿图中亮区的上边缘看去，正速度一端的谱翼随银经增大逐渐向低速移动。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.97\linewidth]{dyn-lab}
+    \caption[LAB 巡天的中性氢银经--速度图]{LAB 巡天在银道面上的中性氢 $\qty{21}{cm}$ 辐射。
+    (a) 单条视线上的谱线。
+    (b) 银经--速度图，白色虚框中的一列就是左图的读数。
+    速度均相对于 LSR，取自 \href{https://portia.astrophysik.uni-kiel.de/~koeppen/JS/FITSviewerALL.html}{Köppen 整理的 $\ang{1}$ 分辨率数据}，每隔 $\ang{5}$ 取一条视线。}
+    \label{fig:dyn-lab}
+\end{figure}
+
+\paragraph{视线上的切点}
+沿用\ssecref{subsec:gal-count}的坐标，先限于银纬 $b = 0$。如\figref{fig:dyn-tangent}，太阳 $S$ 到银心 $C$ 的距离为 $R_0$，该处的圆周速率为 $V_0 = V(R_0)$。视线与 $SC$ 的夹角为银经 $l$，沿视线量出距离 $d$ 到达气体云 $P$。在式\eqref{eq:gal-radius}中令 $b = 0$，再对 $d$ 配方，
+\begin{equation}
+    R^2 = R_0^2 + d^2 - 2R_0d\cos l
+        = (d - R_0\cos l)^2 + R_0^2\sin^2 l .
+    \label{eq:dyn-radius}
+\end{equation}
+在 $0 < l < \ang{90}$ 的方向上，沿视线前进，银心距 $R$ 先减小再增大。在 $d_\tangentPoint = R_0\cos l$ 处，视线与半径为 $R_\tangentPoint = R_0\sin l$ 的圆相切。此时气体作圆周运动的速度恰好沿视线方向。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.96\linewidth]{dyn-tangent}
+    \caption[银盘气体的视向速度与视线上的切点]{由太阳看银盘中的气体。
+    (a) 银经 $l = \ang{30}$ 的视线在 $P_1$ 和 $P_2$ 处穿过同一条圆轨道，在 $T$ 处与内侧的圆轨道相切。
+    (b) 取 $V(R) = V_0$，画出太阳轨道以内气体相对于 LSR 的视向速度。
+    近、远两点 $P_1,P_2$ 对应同一速度，切点 $T$ 对应速度极大值。}
+    \label{fig:dyn-tangent}
+\end{figure}
+
+以 $S$ 为原点，$x$ 轴指向银心，$y$ 轴指向 $l = \ang{90}$。从银心到气体云的位矢与气体速度分别为
+\[
+    \bm R = (d\cos l - R_0,d\sin l),\qquad
+    \bm V = \frac{V(R)}{R}(d\sin l,R_0 - d\cos l).
+\]
+后一个矢量与 $\bm R$ 垂直，在太阳处沿 $y$ 轴正向。减去 LSR 的速度 $(0,V_0)$，向视线方向投影，两个含 $d\sin l\cos l$ 的项相消，
+\begin{equation}
+\begin{aligned}
+    v_\LSR
+      &= \bigl[\bm V - (0,V_0)\bigr]\cdot(\cos l,\sin l)\\
+      &= \left[\frac{R_0}{R}V(R) - V_0\right]\sin l
+       = R_0[\Omega(R) - \Omega_0]\sin l .
+\end{aligned}
+    \label{eq:dyn-los}
+\end{equation}
+这里 $\Omega = V/R$ 为角速度，$\Omega_0 = V_0/R_0$。只要角速度随半径增大而减小，沿第一象限的视线，最大正速度便出现在切点。第四象限取 $-\ang{90} < l < 0$，速度符号反转，切点给出最负的速度。视线穿出太阳轨道以后，$R > R_0$，速度符号又会改变。因此要在第一象限取正速度一端，在第四象限取负速度一端。将相应一端由圆周运动造成的极值称为\textbf{终端速度}（terminal velocity） $v_\terminal$，得到切点法
+\begin{equation}
+    R_\tangentPoint = R_0\abs{\sin l},\qquad
+    V(R_\tangentPoint) = \abs{v_\terminal} + V_0\abs{\sin l}.
+    \label{eq:dyn-terminal}
+\end{equation}
+逐个银经测量终端速度，便可得到太阳轨道以内的转动曲线。所需的距离来自切点的几何关系，气体云到太阳的距离无须另测。
+
+若整个系统像刚体一样转动，$\Omega(R) = \Omega_0$，则式\eqref{eq:dyn-los}恒为零。即使每团气体都在快速运动，谱线也不再标记深度。在背向银心的半个天区，$R_0\cos l < 0$，垂足在观测者的背后，也不能用同一方法。即使在适用的天区，气体也须分布到切点附近。气体的热运动和湍动会把少量辐射展宽到终端速度以外，仪器的灵敏度又影响能看到多远的谱翼。实际测量常拟合谱翼的形状，再估计转动速度的边界。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.96\linewidth]{dyn-hi}
+    \caption[中性氢的终端速度与银河系转动曲线]{银河系第一象限中性氢的观测。(a) 沿银道面扫过不同银经得到的终端速度。(b) 由同一组 $748$ 个读数逐点按切点法换算的转动曲线。两图的红点对应同一银经。虚线为原作者利用第一、第四象限资料在 $3$ 至 $8\,\kpc$ 范围内的联合线性拟合。}
+    \label{fig:dyn-hi}
+\end{figure}
+
+\paragraph{从读数复原一段转动曲线}
+\figref{fig:dyn-hi}采用 McClure-Griffiths 和 Dickey 对银河系第一象限的测量。%
+\footnote{见 \href{https://doi.org/10.3847/0004-637X/831/2/124}{N. M. McClure-Griffiths 和 J. M. Dickey（2016），表 1 及图 5}。为复算其结果，这里沿用该文采用的银河系常量。}
+为与原表逐点对照，这里暂时放下由 S2 轨道测得的银心距离，按原文取 $R_0 = \astSolarR\,\kpc$，$V_0 = \qty{\astSolarV}{km/s}$。
+在与\figref{fig:dyn-lab}\,(a) 相近的方向 $l = \ang{\astHILonA}$ 上，两位作者从高速谱翼测得终端速度 $v_\terminal = \qty{\astHIObsA}{km/s}$，因而
+\begin{align*}
+    R_\tangentPoint &= \astSolarR\sin\ang{\astHILonA}\,\kpc
+        \simeq \astHIRA\,\kpc,\\
+    V(R_\tangentPoint) &= (\astHIObsA + \astSolarV\sin\ang{\astHILonA})\,\unit{km/s}
+        \simeq \qty{\astHIVA}{km/s}.
+\end{align*}
+在 $l = \ang{\astHILonB}$ 处，终端速度已降至 $\qty{\astHIObsB}{km/s}$，但对应的 $R_\tangentPoint \simeq \astHIRB\,\kpc$，$V(R_\tangentPoint) \simeq \qty{\astHIVB}{km/s}$。这两处的圆周速率很接近。左图大部分下降趋势来自太阳运动在视线上的投影随银经增大而增大。右图仍有局部起伏，旋臂和银河系中心棒状结构引起的非圆运动都会影响这些读数。
+
+\paragraph{从外部观察倾斜的盘}
+将望远镜对准波江座的 NGC 1232，可以从明亮的核球附近沿着几条蓝色旋臂向外追踪。在后发座的 NGC 4565 中，最显眼的却是一条横贯核球前方的暗带。尘埃集中在薄盘附近，沿盘面看去，视线穿过的尘埃多，核球后半部的光被遮去一部分。两张照片分别给出了接近正面和接近侧面的视角（\figref{fig:dyn-spirals}）。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{dyn-spirals}
+    \caption[两个旋涡星系的盘面取向]{两个旋涡星系的盘面取向。(a) 可沿不同方位分辨旋臂。(b) 盘的投影很窄，核球向盘的两侧突出。两图比例尺不同。摄影为 ESO，见 \href{https://www.eso.org/public/images/eso9845d/}{NGC 1232} 和 \href{https://www.eso.org/public/images/eso0525a/}{NGC 4565}。}
+    \label{fig:dyn-spirals}
+\end{figure}
+
+若从正面观察，绕中心转动的气体都在垂直于视线的平面内运动，谱线不能给出转速。稍将盘面倾斜，便有一侧在接近，另一侧在远离。为从两侧的谱线差恢复圆周速率，以星系中心为原点，取盘面与天球切平面的交线为 $X$ 轴，正向取退行一侧。令 $i$ 为盘面法线与视线的夹角，$i = 0$ 对应正面观测。在盘面内，从 $X$ 轴起量方位角 $\phi$。如\figref{fig:dyn-disk}，倾斜使垂直于交线的长度缩短为原来的 $\cos i$ 倍。设 $X,Y$ 是由天空中的角位移和距离换算的投影坐标，
+\begin{equation}
+    X = R\cos\phi,\qquad Y = R\sin\phi\cos i,\qquad
+    R^2 = X^2 + \frac{Y^2}{\cos^2 i}.
+    \label{eq:dyn-deproject}
+\end{equation}
+最后一式要求 $i < \ang{90}$。若盘很薄且本来是圆形，像的短、长轴比即为 $\cos i$。在盘内选定角度增加的方向，使气体沿此方向运动。把径向单位矢量 $(\cos\phi,\sin\phi)$ 对 $\phi$ 求导，就得到切向单位矢量。因此盘面内的速度为 $V(R)(-\sin\phi,\cos\phi)$，只有第二个分量在倾斜后有视向投影。设整体退行速度为 $v_\systemic$，则
+\begin{equation}
+    v_\los = v_\systemic + V(R)\sin i\cos\phi .
+    \label{eq:dyn-disk}
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.99\linewidth]{dyn-disk}
+    \caption[倾斜星系盘的速度投影]{倾斜盘的速度投影。
+    (a) 盘上点 $P$ 沿视线投影到 $P'$。盘内垂直于交线的速度分量为 $V\cos\phi$。
+    (b) 用\figref{fig:dyn-sparc}\,(a) 中 NGC 3198 的转动曲线，取 $i = \ang{\astFieldTilt}$，按式\eqref{eq:dyn-disk}模拟视向速度场。
+    红、蓝分别表示相对星系中心退行和接近，等速线间隔为 $\qty{\astFieldStep}{km/s}$。
+    (c) 沿交线看，$V\cos\phi$ 的视向分量为 $v_\los - v_\systemic$。}
+    \label{fig:dyn-disk}
+\end{figure}
+
+在\figref{fig:dyn-disk}\,(b) 中，从 $P'$ 沿椭圆走向长轴右端，红色逐渐加深。
+同一圆环上 $V$ 相同，长轴两端 $\cos\phi = \pm 1$，视向速度偏离 $v_\systemic$ 最多。
+两端读数之和的一半给出 $v_\systemic$，其差的一半除以 $\sin i$ 给出 $V$。
+短轴上红蓝两色相接，纯转动的贡献为零，因而可以检查是否存在径向流动。
+接近正面时，保持测得的速度差不变，角度误差使 $\D V/V \simeq -\cot i\,\D i$，倾角很难定准。
+接近侧面时，又有许多半径的气体投影到同一位置。
+翘曲盘可分作许多同心圆环，各有自己的倾角和交线方向。
+
+\paragraph{发光物质能提供多大的向心加速度}
+在轴对称引力势 $\Phi(R,z)$ 中，赤道面上的圆轨道满足
+\begin{equation}
+    V_\circular^2(R) = R\Bigeval{\pv{\Phi}{R}}_{z=0}.
+    \label{eq:dyn-circular}
+\end{equation}
+观测到的气体还受到压强梯度的作用。设气体密度为 $\rho$、压强为 $p$，以向外为正。定常圆周运动的径向方程及其解为
+\[
+    -\rho\frac{V^2}{R} = -\rho\pv{\Phi}{R} - \pv{p}{R},\qquad
+    V^2 = V_\circular^2 + \frac{R}{\rho}\pv{p}{R}.
+\]
+冷气体的压强项通常很小，因而能近似用 $V$ 测定 $V_\circular$。若压强随半径显著降低，向外的压力会使实测转速低于 $V_\circular$。
+
+对球对称系统，由球壳定理\eqref{eq:grav-shell}，半径以外的质量对该处的合力为零，从而
+\begin{equation}
+    M(<R) = \frac{R V_\circular^2(R)}{G}.
+    \label{eq:dyn-sphere}
+\end{equation}
+对极薄的盘，取面密度 $\Sigma(R')$。在盘面内用极坐标标记各质量元的位置，面积元为 $R'\d R'\d\phi'$。由余弦定理算出它到场点 $(R,0,0)$ 的距离，再将所有质量元的引力势相加，得到
+\[
+    \Phi(R,0) = -G\int_0^\infty \Sigma(R')R'\d R'
+       \int_0^{2\pi}\frac{\d\phi'}{\sqrt{R^2 + R'^2 - 2RR'\cos\phi'}} .
+\]
+外环在靠近场点的一侧吸引较强，能将场点向外拉。以总质量 $m$、半径 $a$ 的细圆环为例，在 $R \ll a$ 处令 $x = R/a$，展开被积式，
+\[
+    (1 - 2x\cos\phi' + x^2)^{-1/2}
+       \simeq 1 + x\cos\phi' + \frac{x^2}{2}(3\cos^2\phi' - 1).
+\]
+沿整环平均，$\cos\phi'$ 的平均值为零，$\cos^2\phi'$ 的平均值为 $1/2$。于是
+\[
+    \Phi \simeq -\frac{Gm}{a}\left(1 + \frac{R^2}{4a^2}\right),\qquad
+    -\pv{\Phi}{R} \simeq +\frac{GmR}{2a^3}.
+\]
+在环内，只有这个圆环时根本不能维持绕中心的圆轨道。若另有一个居中的引力源，则外环会减小所需的转速。把总转速代入式\eqref{eq:dyn-sphere}会低估中央质量。
+
+\paragraph{由近红外照片预言转动曲线}
+将星系的面亮度按倾角改正，乘以恒星质光比，可估计恒星盘的面密度。以近似光学薄的中性氢谱线积分强度估计原子氢柱密度，再对氦等成分作改正，可得到气体盘的面密度。分别计算各组分的引力势，再用式\eqref{eq:dyn-circular}求它们对圆周速率平方的贡献。由于引力势可以相加，相加的是速度的平方所代表的径向力项。
+
+\figref{fig:dyn-sparc}取自 SPARC 星系样本。%
+\footnote{见 \href{https://astroweb.case.edu/SPARC/}{SPARC 数据库，Newtonian Mass Models} 及 \href{https://arxiv.org/abs/1606.09251}{F. Lelli、S. S. McGaugh 和 J. M. Schombert（2016）}。NGC 3198 和 DDO 154 分别采用 $13.8$ 与 $4.04\,\Mpc$，气体模型按中性氢质量的 $1.33$ 倍计入氦。参见原文表 2 关于速度误差及质量模型的说明。}
+这两个星系在该表中都不另列核球贡献。表中 $V_\disk$ 为以太阳为单位的恒星质光比取 $1$ 时，恒星盘所对应的速度，$V_\gas$ 为气体的贡献。当某个组分提供向外的力时，表中用负值表示。令 $\Upsilon$ 表示在 $\qty{3.6}{\micro\metre}$ 波段以太阳质光比为单位的数值。恒星和气体是这里计入的重子物质（baryonic matter），它们对转动曲线的贡献为
+\begin{equation}
+    V_\baryonic^2 = V_\gas\abs{V_\gas}
+            + \Upsilon V_\disk\abs{V_\disk}.
+    \label{eq:dyn-sparc}
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.96\linewidth]{dyn-sparc}
+    \caption[NGC 3198 与 DDO 154 的转动曲线]{两种盘星系的转动曲线。圆点和竖线为 SPARC 表中的速度及误差，曲线只计恒星和气体。实线取 $\Upsilon = 0.5$，虚线取 $\Upsilon = 1$。(a) 旋涡星系 NGC 3198，最内侧点的误差棒低于零的部分未画出。(b) 富含气体的矮星系 DDO 154。两图的速度和半径比例尺不同。}
+    \label{fig:dyn-sparc}
+\end{figure}
+
+\begin{example}{用同一个恒星质光比解释内、外盘}{dyn-sparc}
+在 NGC 3198 的两个半径处，从表中读出
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$R/\kpc$ & $V_\observed/(\unit{km/s})$ & $V_\gas/(\unit{km/s})$ & $V_\disk/(\unit{km/s})$\\
+\midrule
+\astDiskRows
+\bottomrule
+\end{tabular}
+\end{center}
+若要求全由这两种物质提供所需的引力，分别求所需的 $\Upsilon$。
+\begin{solution}
+两行中的气体项均为正，由式\eqref{eq:dyn-sparc}，
+\[
+    \Upsilon = \frac{V_\observed^2 - V_\gas^2}{V_\disk^2}.
+\]
+第一行给出 $\Upsilon \simeq \astInnerRatio$，第二行给出 $\Upsilon \simeq \astOuterRatio$。若以第一行标定全盘，第二行只能得到约 $\qty{\astDiskPrediction}{km/s}$，约为观测速率的一半，所提供的向心加速度约为所需值的四分之一。
+\end{solution}
+\end{example}
+
+DDO 154 的外盘主要由气体贡献已知的引力，改变恒星质光比对计算结果影响较小。以 $R = \astDwarfR\,\kpc$ 为例，$\Upsilon = 0.5$ 时 $V_\baryonic \simeq \qty{\astDwarfBar}{km/s}$，而实测为 $\qty{\astDwarfSpeed}{km/s}$。这两个例子排除了仅通过整体调高一个恒星质光比来解释全部数据的办法。距离、倾角、分子气体和非圆运动仍需另行检验。
+
+若采用 Newton 引力律，将剩余的径向力归给近似球对称的\textbf{暗物质晕}（dark matter halo），便可在扣除盘的引力之后使用球对称公式，
+\begin{equation}
+    V_\halo^2 = V_\circular^2 - V_\baryonic^2,\qquad
+    M_\halo(<R) = \frac{RV_\halo^2}{G}.
+    \label{eq:dyn-halo}
+\end{equation}
+例如 NGC 3198 在 $\astDiskR\,\kpc$ 处取 $\Upsilon = 0.5$，$V_\baryonic \simeq \qty{\astDiskBar}{km/s}$。将引力常量换算为这里采用的单位，取 $G \simeq 4.301\times10^{-6}\,\kpc\,(\unit{km/s})^2/M_\sun$ 得 $M_\halo(<R) \simeq \astHaloMass\times10^{11}M_\sun$。若在某段半径内 $V_\halo$ 近似不变，球晕密度就应近似为
+\[
+    \rho_\halo(R) = \frac{1}{4\pi R^2}\dv{M_\halo}{R}
+      \simeq \frac{V_\halo^2}{4\pi GR^2}.
+\]
+这个结论限于有观测支持的范围。若将平坦的转动曲线一直外推至无穷远，所得总质量会发散。
+
+\subsection{无碰撞系统与动力学质量}\label{subsec:jeans}
+
+\paragraph{有速度弥散的系统}
+在一个近乎球形的星团中，朝向和背向观测者运动的恒星可以接近一样多。将它们的光合在一起，整条谱线的中心可能几乎不动，线宽却因 Doppler 效应增大。若能分辨成员星，就可以逐一测量视向速度 $v_i$，计算
+\[
+    \bar v = \frac{1}{N}\sum_{i=1}^N v_i,\qquad
+    s_\los^2 = \frac{1}{N - 1}\sum_{i=1}^N(v_i - \bar v)^2 .
+\]
+在扣除测量误差、未分辨双星运动等贡献以后，$s_\los$ 估计的是成员星的视向速度弥散（velocity dispersion）。平均转动和无规则运动都能反映引力场的强弱，但后一种情形不再有一个可直接代入式\eqref{eq:dyn-circular}的轨道半径和速度。
+
+\paragraph{一次近遇与许多次小偏转}
+先估计一颗星从星系的一侧飞向另一侧时，会受到附近恒星多大的扰动。设另一颗星质量为 $m$，相对速度为 $v$，将未受扰动的直线轨道到它的垂直距离称为碰撞参数（impact parameter） $b$。取最近时刻为 $t = 0$，当偏转很小时，沿原直线积分。平行于初速度的加速度关于时间为奇函数，垂直方向速度的改变量大小为
+\[
+    \abs{\D v_\perp}
+       \simeq Gm\int_{-\infty}^\infty\frac{b\d t}{(b^2 + v^2t^2)^{3/2}}
+       = \frac{Gm}{bv}\int_{-\infty}^{\infty}\frac{\d u}{(1 + u^2)^{3/2}}
+       = \frac{2Gm}{bv},
+\]
+其中 $u = vt/b$，原函数为 $u/\sqrt{1 + u^2}$。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.93\linewidth]{dyn-relax}
+    \caption[恒星引力近遇的累积效应]{引力近遇的累积。(a) 沿虚线估计横向引力的冲量，蓝线为偏转后的路径示意。(b) 垂直于初速度的截面。碰撞参数落在 $b$ 到 $b + \d b$ 之间的恒星位于一条窄环内，不同方位造成的横向偏转方向不同。}
+    \label{fig:dyn-relax}
+\end{figure}
+
+如\figref{fig:dyn-relax}\,(b)，在时间 $\d t$ 内，窄环扫过的体积为 $2\pi b\d b\cdot v\d t$。乘以恒星数密度 $n$，再除以 $\d t$，就得到这一范围的近遇率。独立近遇的横向偏转方向近似随机，平均改变量可相消，方差却相加，
+\[
+    \dv{\ave{(\D v_\perp)^2}}{t}
+       \simeq \int_{b_{\min}}^{b_{\max}}
+          \left(\frac{2Gm}{bv}\right)^2 2\pi bnv\d b
+       = \frac{8\pi G^2m^2n}{v}\ln\frac{b_{\max}}{b_{\min}} .
+\]
+下限取强偏转开始显著的尺度 $Gm/v^2$，上限取局部密度有明显变化的尺度。这两个距离的比值只通过对数进入弛豫时间。定义 Coulomb 对数 $\ln\Lambda_\coulombLog = \ln(b_{\max}/b_{\min})$。令累积均方速度改变量达到 $v^2$ 所需的时间为两体弛豫时间（two-body relaxation time），则
+\begin{equation}
+    t_\relaxation \sim \frac{v^3}{8\pi G^2m^2 n\ln\Lambda_\coulombLog}.
+    \label{eq:dyn-relax}
+\end{equation}
+对于半径为 $R$、由 $N$ 颗等质量恒星组成的自引力系统，取 $n \sim 3N/(4\pi R^3)$、$v^2 \sim GNm/R$、$b_{\max}\sim R$，穿越时间为 $t_\crossing = R/v$。代入得
+\[
+    \frac{t_\relaxation}{t_\crossing} \sim \frac{N}{6\ln N}.
+\]
+这一系数随速度分布和尺度的取法而异。若 $N = 10^{11}$、$t_\crossing = 5\times10^7$ 年，得到约 $3\times10^{16}$ 年，远超过恒星系统的年龄。若 $N = 10^5$、$t_\crossing = 10^6$ 年，结果约为 $1.4\times10^9$ 年。前者允许在星系演化中略去个别恒星近遇引起的弛豫，后者提示致密星团可能已发生显著的能量交换。这里的碰撞包括相互引力造成的偏转，恒星表面无须真正相接。
+
+\paragraph{相空间中恒星数目的守恒}
+在 $t \ll t_\relaxation$ 的尺度上，用平滑引力势 $\Phi(\bm x,t)$ 描述星群运动。这一无碰撞近似仍保留所有物质产生的集体引力。令
+\[
+    \d N = f(\bm x,\bm v,t)\d^3x\d^3v
+\]
+表示某种可辨认的示踪天体在小相空间体积中的数目。略去其诞生和消亡，恒星既会沿位置坐标以速度 $\bm v$ 移动，也会沿速度坐标以加速度 $-\grad\Phi$ 移动。把六个方向的流出率相加，
+\[
+    \pv{f}{t} + \sum_{i=1}^3
+       \left[\pp{x_i}(v_i f) - \pp{v_i}\left(f\pv{\Phi}{x_i}\right)\right] = 0.
+\]
+在相空间内，$\bm x,\bm v$ 是互相独立的坐标，且引力加速度不含速度。于是得到\textbf{无碰撞 Boltzmann 方程}（collisionless Boltzmann equation）
+\begin{equation}
+    \pv{f}{t} + \bm v\cdot\grad_{\bm x} f
+      - \grad\Phi\cdot\grad_{\bm v} f = 0.
+    \label{eq:dyn-cbe}
+\end{equation}
+左端恰为沿单颗恒星轨道的全导数。这一方程也容许变化的引力势，例如星系并合时，集体引力可在几个穿越时间内改变轨道能量。
+
+\paragraph{由速度矩求引力}
+光谱往往只能提供速度的低阶矩。定义示踪天体的数密度 $\nu$，以横线表示固定位置、时刻的速度平均，
+\[
+    \nu = \int f\d^3v,\qquad
+    \overline{A} = \frac{1}{\nu}\int A(\bm v) f\d^3v,\qquad
+    \sigma_{ij}^2 = \overline{v_i v_j} - \bar v_i\bar v_j .
+\]
+这里 $\sigma_{ij}^2$ 是协方差张量的记号，非对角元可以为负。假定 $f$ 随速度增大衰减得足够快，以下分部积分的边界项均为零。对式\eqref{eq:dyn-cbe}在速度空间积分，最后一项消失，得到连续性方程
+\begin{equation}
+    \p_t\nu + \p_j(\nu\bar v_j) = 0.
+    \label{eq:dyn-continuity}
+\end{equation}
+这里 $\p_j = \p/\p x_j$，重复的空间指标求和。再乘以 $v_i$ 积分，由
+\[
+    \int v_i\pv{f}{v_j}\d^3v = -\int f\pv{v_i}{v_j}\d^3v
+         = -\delta_{ij}\nu
+\]
+得到一阶矩方程。将 $\overline{v_i v_j}$ 分解为平均运动和弥散两项，减去 $\bar v_i$ 乘以式\eqref{eq:dyn-continuity}，
+\begin{subequations}\label{eq:dyn-moments}
+\begin{align}
+    \p_t(\nu\bar v_i) + \p_j(\nu\overline{v_i v_j}) &= -\nu\p_i\Phi,\\
+    \nu(\p_t\bar v_i + \bar v_j\p_j\bar v_i)
+       &= -\nu\p_i\Phi - \p_j(\nu\sigma_{ij}^2).
+\end{align}
+\end{subequations}
+这组方程称为 Jeans 方程。第二式中最后一项起着类似压强梯度的作用。由于碰撞很少，径向和切向的速度弥散未必相等。仅由低阶矩方程还不能确定全部的二阶矩。%
+\footnote{相空间方程、速度矩和弛豫的讨论见 \href{https://www.astro.yale.edu/vdbosch/galdyn.html}{F. C. van den Bosch 的 Galactic Dynamics 课程讲义}。}
+
+\paragraph{球对称系统的质量}
+取稳定、球对称且无平均流动的系统，两个切向弥散相等，$\sigma_\theta^2 = \sigma_\varphi^2 = \sigma_\tangential^2$。令 $\bm n = \bm r/r$，张量可以写成
+\[
+    \nu\sigma_{ij}^2 = \nu\sigma_\tangential^2\delta_{ij}
+             + \nu(\sigma_r^2 - \sigma_\tangential^2)n_i n_j.
+\]
+由 $\p_j n_i = (\delta_{ij} - n_i n_j)/r$，有 $n_j\p_j n_i = 0$ 及 $\p_j n_j = 2/r$。因此对任意径向函数 $A(r)$，
+\[
+    \p_j(A n_i n_j) = (A' + 2A/r)n_i .
+\]
+将两项分别求散度，利用 $\d\Phi/\nd r = GM(<r)/r^2$，定义速度各向异性参数 $\beta = 1 - \sigma_\tangential^2/\sigma_r^2$，得到
+\begin{equation}
+    \dv{(\nu\sigma_r^2)}{r} + \frac{2\beta}{r}\nu\sigma_r^2
+       = -\nu\frac{GM(<r)}{r^2}.
+    \label{eq:dyn-jeans}
+\end{equation}
+取 $\beta = 0$ 时速度弥散各向同性，$\beta > 0$ 表示径向运动较强，$\beta < 0$ 表示切向运动较强。解出质量，
+\begin{equation}
+    M(<r) = -\frac{r\sigma_r^2}{G}
+       \left(\dv{\ln\nu}{\ln r} + \dv{\ln\sigma_r^2}{\ln r} + 2\beta\right).
+    \label{eq:dyn-jeansmass}
+\end{equation}
+式中的 $\nu$ 只计所选的示踪天体，$M$ 则包含所有引力源。要把这个结果用于照片和光谱，还有一层几何困难。照片给出每单位投影面积内的星数，分光观测给出沿视线的速度，两者都不能直接代入上式。
+
+\paragraph{从空间分布投影到天空}
+在距像中心 $R$ 的视线上取深度坐标 $z$，$r^2 = R^2 + z^2$。以 $z$ 轴正向为极轴，令 $\vartheta$ 为当地径向与极轴的夹角，则 $\sin\vartheta = R/r$。如\figref{fig:dyn-jeans}(a)，沿极角增大的方向取切向分量 $v_\theta$，于是 $v_z = v_r\cos\vartheta - v_\theta\sin\vartheta$。球对称性使这两个分量的协方差为零，故视向速度的方差为
+\[
+    \sigma_r^2\cos^2\vartheta + \sigma_\tangential^2\sin^2\vartheta
+       = \sigma_r^2\left(1 - \beta\frac{R^2}{r^2}\right).
+\]
+前后两半的贡献相同，在 $z > 0$ 一侧有 $\d z = r\d r/\sqrt{r^2 - R^2}$。以 $I(R)$ 表示单位投影面积上的示踪天体数目，依次投影数密度和二阶矩，
+\begin{subequations}\label{eq:dyn-proj}
+\begin{align}
+    I(R) &= 2\int_R^\infty \frac{\nu(r) r\d r}{\sqrt{r^2 - R^2}},\\
+    I(R)\sigma_\los^2(R) &= 2\int_R^\infty
+    \left(1 - \beta\frac{R^2}{r^2}\right)
+       \frac{\nu(r)\sigma_r^2(r) r\d r}{\sqrt{r^2 - R^2}}.
+\end{align}
+\end{subequations}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{dyn-jeans}
+    \caption[球状星群的速度投影与质量估计]{球状星群中的速度投影。(a) 在固定投影半径 $R$ 处，沿视线经过的恒星有不同的 $r$ 和 $\vartheta$。(b) 对同一示踪分布和同一视向速度弥散，三种轨道各向异性给出不同的包围质量。取下文的幂律模型，$M_0 = r_\reference\sigma_\los^2/G$，$r_\reference$ 为任取的参考半径。}
+    \label{fig:dyn-jeans}
+\end{figure}
+
+\paragraph{从星数反推空间密度}
+第一条投影公式可以反解。设星数资料完整，分布球对称且向外衰减得足够快。令 $x = r^2$、$y = R^2$，记 $F(x) = \nu(\sqrt x)$、$J(y) = I(\sqrt y)$。因 $\d x = 2r\d r$，
+\[
+    J(y) = \int_y^\infty \frac{F(x)}{\sqrt{x - y}}\d x .
+\]
+要消去分母中的根号，可再作一次同样的积分。在 $u \le y \le x$ 的区域内交换积分次序，
+\[
+    \int_u^\infty \frac{J(y)\d y}{\sqrt{y - u}}
+       = \int_u^\infty F(x)\d x
+           \int_u^x\frac{\d y}{\sqrt{(x - y)(y - u)}} .
+\]
+令 $y = u + (x - u)\sin^2 t$，内层积分就化为从 $0$ 到 $\pi/2$ 对 $2\d t$ 的积分，与 $x,u$ 均无关。右边只剩 $\textstyle\pi\int_u^\infty F(x)\d x$。对 $u$ 求导，得到 Abel 反演公式
+\begin{equation}
+    \nu(r) = -\frac{1}{\pi}
+        \left.\dd{u}\int_u^\infty\frac{I(\sqrt y)}{\sqrt{y - u}}\d y\right|_{u=r^2}.
+    \label{eq:dyn-abel}
+\end{equation}
+实际照片的视场有限，微分又会放大计数的涨落，因此也常先假设光滑的 $\nu(r)$，正向投影后与观测比较。
+
+\paragraph{速度投影留下的歧义}
+即使已经知道 $\nu$，式\eqref{eq:dyn-proj}的第二式中仍同时含有 $\sigma_r$ 和 $\beta$ 两个未知函数。以 $\nu \propto r^{-2}$、$\sigma_r$ 与 $\beta$ 均为常量的理想化模型为例。为看清投影的作用，暂将幂律延伸至全空间，只在 $R > 0$ 处计算。令 $z = R\tan u$，则 $\nu\d z$ 正比于 $\d u/R$，而 $R^2/r^2 = \cos^2 u$。在 $-\pi/2 < u < \pi/2$ 内，$\cos^2u$ 的平均值为 $1/2$，故
+\[
+    \sigma_\los^2 = (1 - \beta/2)\sigma_r^2,\qquad
+    M(<r) = \frac{r\sigma_\los^2}{G}
+           \frac{2 - 2\beta}{1 - \beta/2}.
+\]
+当 $\beta$ 分别为 $-1,0,1/2$ 时，最后一个因子分别为 $8/3,2,4/3$。同样的投影数密度和谱线宽度允许质量相差一倍，这称为质量与各向异性简并（mass–anisotropy degeneracy）。若能测得恒星在天空中沿径向和切向的自行，就多了两个独立的投影。对太远而难以测量自行的星系，还可观测背景光源经过这个星系的引力场后，像的位置和形状有怎样的变化。
+
+\paragraph{星系团的位力估计}
+\phantomsection\label{obj:coma}1933 年，Zwicky 列出后发座星系团（Coma cluster）方向八个星系的谱线位移。按当时的习惯用速度表示，读数为%
+\footnote{见 \href{https://ned.ipac.caltech.edu/level5/March17/Zwicky/paper.pdf\#page=10}{Zwicky（1933）第 119 页}及\href{https://arxiv.org/pdf/1711.01693\#page=7}{英译本}第 3、5 节。下文的样本标准差由所列八个速度重算。}
+\[
+    \frac{v_i}{\unit{km/s}} = \astComaSample .
+\]
+平均值为 $\qty{\astComaMean}{km/s}$，样本标准差约为 $\qty{\astComaStd}{km/s}$。最后一个星系可能只在投影上落入团内。即使把它剔除，其余七个的标准差仍有 $\qty{\astComaReduced}{km/s}$。少数几条光谱还不能描出弥散随半径的变化，但已足以提出一个问题。若这些星系长久聚在一起，团内物质的引力能否束缚这样快速的运动？
+
+为求整体的质量尺度，将运动方程对整个系统求和。设在质心系中各质点的位置为 $\bm r_i$，令 $\textstyle \mathcal I = \sum_i m_i r_i^2$。对时间求两次导数，
+\[
+    \frac12\ddot{\mathcal I} = \sum_i m_i v_i^2 + \sum_i\bm r_i\cdot\bm F_i
+       = 2K + \sum_{i<j}(\bm r_i - \bm r_j)\cdot\bm F_{i\leftarrow j}.
+\]
+这里 $K$ 为总动能。对 Newton 引力，每一对的点积等于 $-Gm_i m_j/r_{ij}$。若系统孤立且长期束缚，$\dot{\mathcal I}$ 有界，则在足够长的时间内 $\ddot{\mathcal I}$ 的平均值趋于零，得到\textbf{位力定理}（virial theorem）
+\begin{equation}
+    2\ave K + \ave W = 0,\qquad
+    W = -\sum_{i<j}\frac{Gm_i m_j}{r_{ij}} .
+    \label{eq:dyn-virial}
+\end{equation}
+在统计稳定的星系团中，用一次观测中许多成员的统计量估计时间平均量。若成员速度代表全部物质的速度分布，且整体上三个方向的弥散相同，则 $2K \simeq 3M\sigma_\los^2$。定义引力半径 $r_\clusterGrav = GM^2/\abs W$，得
+\[
+    M \simeq \frac{3r_\clusterGrav\sigma_\los^2}{G}.
+\]
+这里的 $r_\clusterGrav$ 衡量团内质量分布的集中程度，须由质量模型估计。它一般不同于观测区域的外半径。例如均匀球有 $\d W = -Gm(r)\d m/r$，代入 $m(r) = M(r/R)^3$ 积分得 $W = -3GM^2/(5R)$，故 $r_\clusterGrav = 5R/3$。
+
+Zwicky 取团的半径约为一百万光年，即 $R \simeq 307\,\kpc$。他估计全团约有 $800$ 个星系，每个的质量为 $10^9M_\sun$。若质量均匀分布，代入 $r_\clusterGrav = 5R/3$，便可预言单个方向上的速度弥散，
+\[
+    \sigma_\los \simeq \sqrt{\frac{GM}{5R}}
+        \simeq \sqrt{\frac{4.301\times10^{-6}\times 8\times10^{11}}{5\times307}}
+           \,\unit{km/s}
+        \simeq \qty{47}{km/s}.
+\]
+即使采用较小的实测弥散，两者仍相差十余倍。在同一半径下，所需质量随弥散的平方增加。这个差额取决于当时的距离尺度、星系质量估计和团的平衡假设，不能直接当作今天的暗物质比例。
+
+再用近代的成员测量估计质量。Colless 和 Dunn 将后发座星系团的主团与 NGC 4839 附近的子团分开，主团的视向速度弥散约为 $\qty{1082}{km/s}$。%
+\footnote{见 \href{https://arxiv.org/abs/astro-ph/9508070}{M. Colless 和 A. M. Dunn，Structure and Dynamics of the Coma Cluster}。这里仍以低红移下的 $cz$ 差值近似速度差，红移的定义见式\eqref{eq:photo-redshift}。}
+取一个示例性的 $r_\clusterGrav = 1.5\,\Mpc$，则
+\[
+    M \sim \frac{3\times1500\times1082^2}{4.301\times10^{-6}}M_\sun
+       \simeq 1.2\times10^{15}M_\sun .
+\]
+即使速度测量很准，$r_\clusterGrav$ 取值的不确定性也会等比例传入质量。若在有限半径处截取样本，越过边界的物质会带来额外的表面项，尚在相互接近的两个子团也可能使合并样本的弥散偏大。
+
+为在同一范围内比较各项质量，另取 Evrard 汇列的后发座星系团资料。在半径约 $2.1\,\Mpc$ 以内，星系中的可见物质以恒星为主，约有 $1.4\times10^{13}M_\sun$，而发出 X 射线的团内热气体约有 $1.3\times10^{14}M_\sun$。由气体动力学模型估计的总质量约为 $1.3\times10^{15}M_\sun$，同前面的位力估计量级相符。%
+\footnote{见 \href{https://assets.cambridge.org/97805217/55771/excerpt/9780521755771_excerpt.pdf\#page=2}{A. E. Evrard，表 1.1} 及其中引用的 White 等的分析。表中半径取 $1.5h^{-1}\,\Mpc$，其中 $H_0$ 为近邻星系平均退行速度与距离的比例系数，见式\eqref{eq:cos-local}。定义 $h = H_0/(\qty{100}{\kilo\metre\per\second\per\mega\parsec})$，此处取 $h = 0.7$。这些数据来自不同波段的近代观测。}
+在这组估计中，即使计入比恒星重得多的气体，已识别的普通物质也只占总质量的约 $11\%$。若要用非平衡运动解释差额，还需有一种不依赖星系团处于动力学平衡的测量作检验。
+
+\subsection{引力透镜与投影质量}\label{subsec:lensing}
+
+\paragraph{星系团照片中的细弧}
+在\figref{fig:lens-abell}\,(a) 中，许多偏黄的星系聚集在中央。在它们之间可以辨认出一些纤细的弧，长边大致沿着绕团心的圆周方向。比较颜色、内部亮斑的位置和光谱，有时还能确认几条相距很远的弧来自同一个背景星系。一个光源的光沿不同的路径绕过星系团，最后都到达地球。沿各束光到达的方向反向延长，便把同一星系看成几个像。前景物质起到的这种作用称为\textbf{引力透镜}（gravitational lensing）。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{lens-abell}
+    \caption[星系团 Abell 1689 照片中的细弧]{Hubble 空间望远镜拍摄的 Abell 1689。(a) 原图视场约为 $3.21'\times3.33'$，细框标出放大区域。(b)、(c) 分别放大左上方和右下方的弧。两处只用于辨认弧形结构，未假定它们来自同一背景源。}
+    \label{fig:lens-abell}
+\end{figure}
+
+照片中的弧有的很亮，但在几何光学近似下，透明的引力透镜不改变给定红移处光源的面亮度。%
+\footnote{照片取自 \href{https://esahubble.org/images/heic0805d/}{ESA/Hubble，Abell 1689}。图像署名为 NASA、ESA、L. Bradley、R. Bouwens、H. Ford 与 G. Illingworth，采用 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} 许可。图中加框并放大了局部。}
+这是因为沿无吸收和发射的光线，光子的相空间占有数守恒，$I_\nu/\nu^3$ 不变。同一光源在同一观测频率下形成的各像，表面单位立体角所给的通量相同。若某个像的总通量增大，就意味着它在天空中占据的立体角增大。
+
+\paragraph{从光线偏折到像的位置}
+以观测者 $O$ 和透镜中心 $L$ 的连线为光轴，在垂直于光轴的平面内表示角位置，单位为弧度。
+记无透镜时光源的角位置为 $\bm\beta$，像的角位置为 $\bm\theta$。
+一小段垂直于视线的实际长度 $\d l_\perp$ 在接收处所张的角为 $\d\vartheta$，定义角直径距离（angular diameter distance）
+\begin{equation}
+    D_\angularDiameter = \frac{\d l_\perp}{\d\vartheta}.
+    \label{eq:lens-distance}
+\end{equation}
+分别以 $D_\lens,D_\lensSource,D_\lensToSource$ 表示观测者到透镜、观测者到源、透镜到源的角直径距离。在邻近的欧几里得空间里 $D_\lensToSource = D_\lensSource - D_\lens$。在膨胀的宇宙中三者须分别计算，详见\chapref{chap:cosmology}。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.90\linewidth]{lens-thin}
+    \caption[薄透镜近似下的成像几何]{薄透镜几何。光从源 $S$ 经 $P$ 到达 $O$，将 $OP$ 延长至源平面交于 $I$。
+    $\beta$ 和 $\theta$ 均从光轴量起。红色圆弧标出 $SI$ 在 $O$ 和 $P$ 处所张的角。各角均已放大。}
+    \label{fig:lens-thin}
+\end{figure}
+
+当透镜的厚度远小于光线在透镜前后传播的距离时，可以把沿途的偏折集中在透镜平面内，称为薄透镜近似（thin-lens approximation）。
+如\figref{fig:lens-thin}，以 $\hat{\bm\alpha}$ 表示从光轴指向光线一侧的偏折角矢量，实际引力使光向光轴弯折。
+光线穿过透镜平面时的横向位置为 $\bm\xi = D_\lens\bm\theta$。
+由于 $O,P,I$ 共线，$SI$ 在 $O$ 处所张的角为 $\theta - \beta$，在 $P$ 处所张的角恰为偏折角 $\hat\alpha$。
+在小角近似下，从 $S$ 到 $I$ 的横向位移可分别写成 $D_\lensSource(\bm\theta - \bm\beta)$ 和 $D_\lensToSource\hat{\bm\alpha}$，故
+\begin{equation}
+    \bm\beta = \bm\theta - \bm\alpha(\bm\theta),\qquad
+    \bm\alpha(\bm\theta) =
+       \frac{D_\lensToSource}{D_\lensSource}\hat{\bm\alpha}(D_\lens\bm\theta).
+    \label{eq:lens-thin}
+\end{equation}
+这里 $\bm\alpha$ 为约化偏折角（reduced deflection angle）。给定像的位置就能算出源的位置，反过来一个源却可能有几个像。%
+\footnote{薄透镜近似和放大率的推导参见 \href{https://arxiv.org/abs/astro-ph/9606001}{R. Narayan 和 M. Bartelmann，Lectures on Gravitational Lensing}。}
+
+\paragraph{点质量的两个像}
+对质量 $M$ 的点透镜，由式\eqref{eq:sph-bend}，$\hat{\bm\alpha} = (4GM/c^2)\bm\xi/\xi^2$。由轴对称性，两个像都在光源与透镜中心的连线上。取指向光源一侧为正方向，以有符号的 $\theta$ 标记像。令
+\begin{equation}
+    \theta_\einstein^2 = \frac{4GM}{c^2}
+              \frac{D_\lensToSource}{D_\lens D_\lensSource}.
+    \label{eq:lens-einstein}
+\end{equation}
+透镜方程便成为 $\beta = \theta - \theta_\einstein^2/\theta$。若 $\beta > 0$，两根为
+\begin{equation}
+    \theta_\pm = \frac{\beta \pm \sqrt{\beta^2 + 4\theta_\einstein^2}}{2}.
+    \label{eq:lens-images}
+\end{equation}
+如\figref{fig:lens-images}\,(a)，两束光分别从透镜中心的两侧到达观测者。
+由 $\theta_+\theta_- = -\theta_\einstein^2$ 和 $\theta_+ > \theta_\einstein$，可知外像和光源同侧，内像在另一侧。
+当 $\beta = 0$，连线的方位不再唯一，所有方位角上都有解，像构成角半径为 $\theta_\einstein$ 的 Einstein 环（Einstein ring）。
+对背景星系的各个面元分别求像，便得到\figref{fig:lens-images}\,(c) 至 (e) 的图像。
+随着源中心靠近光轴，两个像沿切向伸长，最后连成一圈。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.99\linewidth]{lens-images}
+    \caption[点质量透镜的成像]{点质量透镜的成像。
+    (a) 从源中心 $S$ 发出的光经透镜中心 $L$ 的两侧到达 $O$，蓝、橙两条光路分别对应图 (c) 中的外像和内像。
+    (b) 将图 (c) 中的两像与无透镜时的源按相同倍率放大。
+    (c) 至 (e) 按同一角尺度模拟一个星系的像，$\beta$ 为源中心的角偏移。
+    十字标出透镜中心，灰虚圆的半径为 $\theta_\einstein$，青色细圈标出角半径为 $\astLensRadius\theta_\einstein$ 的源。}
+    \label{fig:lens-images}
+\end{figure}
+
+\paragraph{放大率和像的取向}
+在\figref{fig:lens-images}\,(b) 的源和外像中，红斑都在星系核的左下方，蓝斑都在右上方。
+内像中两斑的左右次序不变，上下次序却颠倒了。
+考虑位于 $\beta$ 处的小面元。源在天空中占的立体角为 $\beta\d\beta\d\phi$，相应像的有向面积为 $\theta\d\theta\d\phi$。二者之比给出有符号的放大率（magnification）
+\[
+    \mu = \frac{\theta}{\beta}\dv{\theta}{\beta}
+      = \frac{1}{(1 - \theta_\einstein^2/\theta^2)(1 + \theta_\einstein^2/\theta^2)}
+      = \frac{1}{1 - \theta_\einstein^4/\theta^4}.
+\]
+外像的 $\mu$ 为正，内像的 $\mu$ 为负，表示内像的取向反转。通量由绝对值决定。令 $u = \beta/\theta_\einstein$，将式\eqref{eq:lens-images}代入，或先求 $\theta_\pm^2$ 再对 $\beta$ 求导，
+\begin{align*}
+    \frac{\theta_\pm^2}{\theta_\einstein^2}
+       &= \frac12(u^2 + 2 \pm u\sqrt{u^2 + 4}),\\
+    \mu_\pm &= \frac{1}{2\beta}\dv{\theta_\pm^2}{\beta}
+       = \frac12 \pm \frac{u^2 + 2}{2u\sqrt{u^2 + 4}} .
+\end{align*}
+若仪器不能分开两个像，收到的总通量与未受透镜作用的通量之比为
+\begin{equation}
+    \abs{\mu_+} + \abs{\mu_-} = \frac{u^2 + 2}{u\sqrt{u^2 + 4}} .
+    \label{eq:lens-mag}
+\end{equation}
+当 $u \gg 1$ 时此比值趋于一。点源在 $u \to 0$ 时放大率发散。真实的源有有限的角面积，如\figref{fig:lens-images}，须对源的面亮度加权平均。靠近轴线时放大率正比于 $1/u$，而面积元含 $u\d u$，故均匀圆盘的总通量仍有限。
+
+\paragraph{由大弧限制投影质量}
+把星系团沿视线投影，令 $\textstyle\Sigma(\bm\xi) = \int\rho(\bm\xi,z)\d z$。在弱引力场、单一透镜平面近似下，各质量元的偏折可线性相加。将点透镜的质量换成 $\d M = \Sigma(\bm\xi')\d^2\xi'$，光线到该质量元的横向位移为 $\bm\xi - \bm\xi'$，故
+\[
+    \hat{\bm\alpha}(\bm\xi) =
+       \frac{4G}{c^2}\int\Sigma(\bm\xi')
+           \frac{\bm\xi - \bm\xi'}{\abs{\bm\xi - \bm\xi'}^2}\d^2\xi' .
+\]
+点质量的核 $\bm\xi/\xi^2$ 在原点外散度为零，环绕原点任一圆周的向外通量为 $2\pi$。故对轴对称分布，取以透镜为中心、半径 $\xi$ 的任意圆周，
+\[
+    2\pi\xi\hat\alpha(\xi) = \frac{8\pi G}{c^2}M_\projected(<\xi),\qquad
+    M_\projected(<\xi) = 2\pi\int_0^\xi \Sigma(s)s\d s .
+\]
+于是把点质量公式中的 $M$ 换成投影圆内的质量即可。定义临界面密度（critical surface density）及会聚度（convergence）
+\begin{equation}
+    \Sigma_\criticalSurface = \frac{c^2}{4\pi G}
+               \frac{D_\lensSource}{D_\lens D_\lensToSource},\qquad
+    \kappa(\theta) = \frac{\Sigma(D_\lens\theta)}{\Sigma_\criticalSurface} .
+    \label{eq:lens-critical}
+\end{equation}
+由式\eqref{eq:lens-thin}，取 $\xi = D_\lens\theta$，约化偏折角与像角距之比为
+\[
+    \frac{\alpha(\theta)}{\theta}
+      = \frac{4G}{c^2}\frac{D_\lens D_\lensToSource}{D_\lensSource}
+             \frac{M_\projected(<\xi)}{\xi^2}
+      = \frac{M_\projected(<\xi)}{\pi\xi^2\Sigma_\criticalSurface}
+      = \bar\kappa(<\theta) .
+\]
+横线表示圆内面积平均。对于轴上光源，$\alpha(\theta_\einstein) = \theta_\einstein$，即在 Einstein 环内平均面密度达到 $\Sigma_\criticalSurface$。多重像和长弧等\textbf{强引力透镜}（strong lensing）现象因此提供了中心区域的投影质量尺度。
+
+\begin{example}{Abell 1689 的中心投影质量}{lens-abell}
+根据多重像的重建，对红移 $z_\lensSource = \astSourceZ$ 的背景源，取 Abell 1689 的等效 Einstein 环角半径为 $\astLensAngle''$。设 $D_\lens = \astLensD\,\Mpc$、$D_\lensSource = \astSourceD\,\Mpc$、$D_\lensToSource = \astLensDS\,\Mpc$。求对应的投影半径和质量。
+\begin{solution}
+计算时保留\exmref{exm:cos-abell}中距离积分的中间精度。
+先将角度换为弧度，$\theta_\einstein = \astLensAngle/206265 \simeq \astLensRad\times10^{-4}$。因而
+\[
+    R_\einstein = D_\lens\theta_\einstein \simeq \astLensR\,\kpc.
+\]
+把三个距离都化为千秒差距，用式\eqref{eq:lens-critical}求得 $\Sigma_\criticalSurface \simeq \astLensSigma\times10^9M_\sun/\kpc^2$。由圆内平均会聚度等于一，
+\[
+    M_\projected(<R_\einstein) = \pi R_\einstein^2\Sigma_\criticalSurface
+         \simeq \astLensMass\times10^{14}M_\sun .
+\]
+\end{solution}
+\end{example}
+
+这里采用 Coe 等给出的等效角半径。%
+\footnote{见 \href{https://arxiv.org/pdf/1005.0398\#page=14}{D. Coe 等关于 Abell 1689 的 LensPerfect 分析}。本例用 $z_\lens = \astLensZ$，先把三个距离当作已知量。距离所依赖的宇宙学参数及计算过程见\exmref{exm:cos-abell}。}
+不同弧对应的源红移可能不同，实际星系团也不完全轴对称。因此 $\astLensAngle''$ 来自多重像模型中 $\bar\kappa = 1$ 的条件，不能仅凭\figref{fig:lens-abell}中最显眼的一条弧来确定。质量对应沿视线贯穿透镜的圆柱，比较式\eqref{eq:dyn-jeansmass}的球内质量前须先统一投影范围。
+
+\paragraph{从看不出弧的区域测量剪切}
+在离团心较远的区域，背景星系的像往往只略有形变。
+比较\figref{fig:lens-shear}\,(c) 的两幅模拟图，团心下方靠近底边的金色星系横向拉长，团心左侧靠近左边缘的白色星系纵向拉长。
+两处的伸长方向都是当地的切向。
+实际观测只能看到形变后的像，单个星系本来就可能是椭圆。
+若长轴原先没有优先取向，便可从许多星系沿当地切向的平均伸长测出这种\textbf{弱引力透镜}（weak lensing）效应。
+
+对轴对称透镜，在一个像附近沿径向和切向取两个微小位移。透镜方程在径向的导数为 $\lambda_r = \d\beta/\nd\theta$，在切向上方位角不变，两段弧长之比为 $\lambda_\tangential = \beta/\theta$。又因
+\[
+    \theta^2\bar\kappa(<\theta) = 2\int_0^\theta \kappa(t)t\d t,\qquad
+    \dv{\alpha}{\theta} = \dv{(\theta\bar\kappa)}{\theta} = 2\kappa - \bar\kappa ,
+\]
+引入切向剪切（tangential shear） $\gamma_\tangential = \bar\kappa - \kappa$，得到
+\begin{equation}
+    \lambda_r = 1 - \kappa + \gamma_\tangential,\qquad
+    \lambda_\tangential = 1 - \kappa - \gamma_\tangential .
+    \label{eq:lens-shear}
+\end{equation}
+在 $\lambda_r$、$\lambda_\tangential$ 均为正的区域，圆源的像沿径向和切向分别放大到原来的 $1/\lambda_r$ 和 $1/\lambda_\tangential$ 倍。
+比较\figref{fig:lens-shear}\,(a)、(b)，当 $\gamma_\tangential > 0$ 时，$\lambda_\tangential < \lambda_r$，圆源的像沿切向伸长。
+用切向尺寸减去径向尺寸，再除以两者之和，得到约化剪切
+\[
+    g_\tangential = \frac{\lambda_r - \lambda_\tangential}{\lambda_r + \lambda_\tangential}
+        = \frac{\gamma_\tangential}{1 - \kappa}.
+\]
+在 $\abs\kappa \ll 1$ 且 $\abs{\gamma_\tangential}\ll 1$ 时，测得的 $g_\tangential$ 近似等于 $\gamma_\tangential$，直接限制面密度差
+\begin{equation}
+    \bar\Sigma(<R) - \Sigma(R) = \Sigma_\criticalSurface\gamma_\tangential(R),\qquad
+    R = D_\lens\theta .
+    \label{eq:lens-excess}
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.99\linewidth]{lens-shear}
+    \caption[会聚和剪切引起的局部形变]{会聚和剪切引起的局部形变。
+    (a)、(b) 会聚度相同，灰虚圆保留圆源原有的角尺寸，$r$、$t$ 分别标出径向和切向。
+    (c) 十字标出团心，图下的分数表示切向宽度大于径向宽度的星系所占的比例。
+    两图用同一批星系，保持各中心位置不变，略去共同的各向同性放大，夸大切向剪切。}
+    \label{fig:lens-shear}
+\end{figure}
+
+若背景源都在同一距离，将 $\kappa$ 变换为 $a\kappa + 1 - a$，其中 $a > 0$ 是常量，则 $\gamma_\tangential$ 和 $1 - \kappa$ 同时乘以 $a$，$g_\tangential$ 不变。这种不确定性称为质量片简并（mass-sheet degeneracy）。利用放大率引起的背景源计数变化、不同红移处的源或大半径处的边界条件，可以进一步约束面密度。对 Abell 1689，Subaru 望远镜的广视场观测就同时使用了背景星系的形变和计数。%
+\footnote{见 \href{https://arxiv.org/abs/0712.3441}{K. Umetsu 和 T. Broadhurst 对 Abell 1689 的剪切与放大联合分析}。}
+
+还可以直接对观测所得的剪切作径向积分。以物理半径 $R$ 为自变量，对圆内平均面密度求导，
+\[
+    \dv{\bar\Sigma(<R)}{R} =
+       \frac{2}{R}[\Sigma(R) - \bar\Sigma(<R)]
+       = -\frac{2\Sigma_\criticalSurface}{R}\gamma_\tangential(R).
+\]
+选定同一背景源红移，在内外两圈 $R_1,R_2$ 之间积分，得到
+\begin{equation}
+    \bar\Sigma(<R_1) - \bar\Sigma(<R_2)
+       = 2\Sigma_\criticalSurface\int_{R_1}^{R_2}\gamma_\tangential(R)\frac{\d R}{R}.
+    \label{eq:lens-aperture}
+\end{equation}
+因此即使看不到长弧，仍能用相邻环带中的微弱形变比较两个尺度以内的平均面密度。若把有限观测视场最外一圈以内的平均面密度当作零，就会少算相应的一项质量。为判断这项误差有多大，必须向更大半径延伸观测，或另给质量分布的边界条件。
+
+转动曲线测量盘面内维持圆运动所需的加速度，速度弥散通过动力学模型限制三维质量分布，透镜形变约束沿视线投影的质量。透镜法允许星系团尚未达到平衡，但对距离比、视线上其他物质及光线偏折所遵循的引力理论敏感。在给定引力理论下，比较同一范围内由这些观测推得的引力源与已识别的恒星和气体，才能判断需要多少额外物质。这些测量本身尚不能确定暗物质的微观组成。

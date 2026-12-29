@@ -1,0 +1,337 @@
+% !TeX root = tikz.tex
+% 等值宽度图沿用气层示意图的吸收线颜色，阴影与等面积矩形同色。
+\colorlet{absorptionInk}{skyRed}
+\begin{tikzpicture}
+  \label{photo-colour}
+  \fill[sky field,rounded corners=2pt] (0,0) rectangle (5.75,3.5);
+  \begin{scope}[shift={(2.04,1.79)}]
+    \foreach \x/\y/\r in {-1.7/1.2/.028,-1.59/-.59/.036,1.43/-1.42/.033,
+       2.55/.02/.04,3.32/1.22/.055,2.8/-.67/.028,-.76/-1.53/.044,
+       -.45/1.38/.023,2.53/-1.46/.023,1.18/1.56/.031,-1.7/-.03/.022}{
+      \fill[white!75!nightSky] (\x,\y) circle(\r);}
+    \foreach \r/\pct in {.42/6,.31/10,.22/19,.155/40,.1/79,.066/100}{
+      \fill[white!\pct!nightSky] (0,0) circle(\r);}
+    \path[fill=skyBlue!50!white,fill opacity=.33,even odd rule]
+      (0,0) circle(1.22) (0,0) circle(.94);
+    \draw[skyBlue!20!white,very thin] (0,0) circle(1.22) (0,0) circle(.94);
+    \draw[sunFace,thick] (0,0) circle(.58);
+    \draw[sunFace] (24:.58)--(1.61,.76)--(1.97,.76) node[right]{孔径};
+    \draw[skyBlue!20!white] (-29:1.08)--(1.61,-.89)--(1.97,-.89) node[right]{背景};
+  \end{scope}
+  \begin{scope}[shift={(8.51,.46)}]
+    % 每个通带都除以同一通带参宿七的信号。
+    \foreach \y/\c/\q/\band in {0/bandB/\astBarB/$B$,1.71/bandV/\astBarV/$V$}{
+      \begin{scope}[shift={(0,\y)}]
+        \node[\c,font=\small\bfseries] at (-1.96,.43) {\band};
+        \draw[\c!45] (-1.55,-.09)--(-1.55,.96);
+        \node[left] at (0,.7) {参宿七};
+        \node[left] at (0,.13) {参宿四};
+        \fill[\c!65] (0,.55) rectangle (4.08,.85);
+        \node[right] at (4.08,.7){$1$};
+        \fill[\c] (0,-.02) rectangle (4.08*\q,.28);
+        \node[right,\c] at (4.08*\q,.13){$\pgfmathprintnumber[fixed,precision=2]{\q}$};
+      \end{scope}}
+  \end{scope}
+  \astPanelTitle{2.875,-.55}{a}{孔径测光}
+  \astPanelTitle{9.87,-.55}{b}{两通带内的相对信号}
+\end{tikzpicture}
+
+% 同一束光在三个同心球上的截面。经度 l 和纬度的正弦 u 各等分为 n 份，
+% 球面面积元为 r^2 dl du，故三张网格中的每一小格都等面积。
+\begin{tikzpicture}[declare function={
+    patchX(\l,\u)=sqrt(1-\u*\u)*cos(\l);
+    patchY(\l,\u)=sqrt(1-\u*\u)*sin(\l)*sin(14)+\u*cos(14);}]
+  \label{photo-spreading}
+  \def\stepR{4.6}
+  \def\halfU{.143}
+  \def\patchOutline#1#2{%
+    plot[domain=30:#1] ({patchX(\x,#2)},{patchY(\x,#2)})
+    -- plot[domain=#2:-\halfU] ({patchX(#1,\x)},{patchY(#1,\x)})
+    -- plot[domain=#1:30] ({patchX(\x,-\halfU)},{patchY(\x,-\halfU)})
+    -- plot[domain=-\halfU:#2] ({patchX(30,\x)},{patchY(30,\x)}) -- cycle}
+  \foreach \l/\u in {30/\halfU,50/\halfU,50/-\halfU,30/-\halfU}{
+    \coordinate (edge) at ({3*\stepR*patchX(\l,\u)},{3*\stepR*patchY(\l,\u)});
+    \draw[lightInk!78,line width=.62pt] (0,0)--(edge);
+    \draw[lightInk,-{Stealth[length=2mm]}] ($(0,0)!.14!(edge)$)--($(0,0)!.21!(edge)$);}
+  \foreach \n in {3,2,1}{
+    \begin{scope}[scale=\n*\stepR,samples=9]
+      \path[fill=skyBlue!9,draw=skyBlue,line width=.9pt] \patchOutline{50}{\halfU};
+      \pgfmathsetmacro{\leftL}{30+20/\n}
+      \pgfmathsetmacro{\upperU}{-\halfU+2*\halfU/\n}
+      \ifnum\n>1
+        \pgfmathtruncatemacro{\last}{\n-1}
+        \foreach \i in {1,...,\last}{
+          \pgfmathsetmacro{\lon}{30+20*\i/\n}
+          \pgfmathsetmacro{\latSin}{-\halfU+2*\halfU*\i/\n}
+          \draw[skyBlue!80]
+            plot[domain=-\halfU:\halfU] ({patchX(\lon,\x)},{patchY(\lon,\x)})
+            plot[domain=30:50] ({patchX(\x,\latSin)},{patchY(\x,\latSin)});}
+      \fi
+      \path[fill=skyTeal!30,draw=skyTeal,line width=.9pt] \patchOutline{\leftL}{\upperU};
+    \end{scope}}
+  \shade[inner color=white,outer color=sunFace,draw=sunRim] (0,0) circle(.15);
+  \node[above=4pt] at (0,0) {恒星};
+  \node at (0,-.68) {距离};
+  \node[skyBlue] at (0,-1.16) {面积};
+  \node at (0,-1.64) {通量密度};
+  \foreach \n/\dist/\area/\flux in {1/d/S/F,2/2d/4S/{F/4},3/3d/9S/{F/9}}{
+    \pgfmathsetmacro{\cx}{\n*\stepR*cos(40)}
+    \node at (\cx,-.68) {$\dist$};
+    \node[skyBlue] at (\cx,-1.16) {$\area$};
+    \node at (\cx,-1.64) {$\flux$};}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{photo-same-flux}
+  \foreach \y/\k/\lum/\dist in {2.25/1/L/d,0/3/9L/3d}{
+    \begin{scope}[shift={(0,\y)}]
+      \coordinate (source) at (2.46*\k,0);
+      \draw[sunlight,-{Stealth[length=2.3mm]},shorten >=2pt] (source)--(0,0);
+      \fill[skyInk] (0,0) circle(1.45pt) node[left] {$O$};
+      \shade[inner color=white,outer color=sunFace,draw=sunRim]
+        (source) circle(.103*\k);
+      \node[above=1pt,lightInk] at ($(source)+(0,.103*\k)$) {$\lum$};
+      \draw[skyGrey!75] (0,-.25)--(0,-.71) ($(source)+(0,-.41)$)--++(0,-.3);
+      \draw[skyGrey,<->] (0,-.58)--node[tag,text=skyInk] {$\dist$} (2.46*\k,-.58);
+      \begin{scope}[shift={(10.43,0)}]
+        \fill[sky field,rounded corners=2pt] (-1.98,-.98) rectangle (1.98,.98);
+        \foreach \x/\v/\r in {-1.75/.43/.024,-1.41/-.22/.045,-1.12/.68/.032,
+            -.84/.21/.022,-.55/-.59/.029,-.19/.52/.032,.64/.69/.021,.89/.4/.044,
+            .51/-.36/.025,1.24/-.71/.038,1.46/.17/.022,1.74/-.14/.03,-1.72/-.78/.02}{
+          \fill[globeText] (\x,\v) circle(\r);}
+        \astSkyStar{0,0}
+      \end{scope}
+    \end{scope}}
+  \astPanelTitle{3.62,-1.48}{a}{两种可能的空间位置}
+  \astPanelTitle{10.43,-1.48}{b}{从 $O$ 看到的星场}
+\end{tikzpicture}
+
+% Pierce & Slaughter 的 579.88 nm 连续谱，系数见 Hestroffer & Magnan (1998) 表 1。
+\begin{tikzpicture}[declare function={
+    photolimb(\x)=\astLimbA+\x*(\astLimbB+\x*(\astLimbC+\x*(\astLimbD+\x*(\astLimbE+\x*\astLimbF))));}]
+  \label{photo-limb}
+  \begin{scope}[shift={(1.9,1.8)}]
+    \fill[sky field,rounded corners=2pt] (-1.9,-1.8) rectangle (1.9,1.8);
+    \foreach \n in {0,1,...,85}{
+      \pgfmathsetmacro{\rr}{1.62*sqrt(1-(\n/86)^2)}
+      \pgfmathsetmacro{\pct}{min(100,100*photolimb(\n/86))}
+      \fill[sunFace!\pct!black] (0,0) circle(\rr);}
+    \draw[skyInk] (0,0)--(1.403,0) node[midway,above] {$r$};
+    \fill[skyInk] (0,0) circle(.035) (1.403,0) circle(.035);
+  \end{scope}
+  \begin{scope}[shift={(4.28,.15)}]
+    \foreach \y/\c in {0/64,.5/46,1/32,1.5/18,2/9}{
+        \fill[sunFace!\c] (0,\y) rectangle (3.55,\y+.5);}
+    \draw[sunRim!80] (0,2.5)--(3.55,2.5);
+    \draw[guide] (0,.5)--(3.55,.5) (0,1.5)--(3.55,1.5);
+    \draw[lightInk,motion] (.56,.5)--(.56,2.5);
+    \draw[lightInk,thin] (.56,2.5)--(.56,2.92);
+    \node[lightInk] at (.56,3.18) {$\mu = 1$};
+    \coordinate (P) at (1.35,1.5);
+    \coordinate (Normal) at (1.35,2.85);
+    \coordinate (Ray) at ($(P)+(30:2)$);
+    \astAngle{Ray--P--Normal}{5.3mm}{\theta}
+    \draw[guide] (P)--(Normal);
+    \draw[dataInk,motion] (P)--(Ray);
+    \draw[dataInk,thin] (3.082,2.5)--++(30:.5);
+    \node[dataInk] at (2.86,3.18) {$\mu = 0.5$};
+    \fill[dataInk] (1.35,1.5) circle(.048);
+    \fill[lightInk] (.56,.5) circle(.048);
+    \node[anchor=south] at (1.77,.01) {深层};
+  \end{scope}
+  \begin{scope}[shift={(9.43,.47)},x=3.5cm,y=2.45cm]
+    \node[below left,skyGrey] at (0,0) {$0$};
+    \foreach \x in {0.5,1}{
+      \draw[skyGrey] (\x,.02)--(\x,-.02) node[below] {$\x$};
+      \draw[skyGrey] (.012,\x)--(-.012,\x) node[left] {$\x$};}
+    \draw[skyGrey,->] (0,0)--(1.14,0) node[right] {$\mu$};
+    \draw[skyGrey,->] (0,0)--(0,1.19);
+    \node[anchor=west] at (.04,1.15) {$I_\nu(0,\mu)/I_\nu(0,1)$};
+    \draw[guide] (0,1)--(1,1);
+    \draw[dataInk!55,densely dotted] (0,\astLimbHalf)--(.5,\astLimbHalf)--(.5,0);
+    \draw[curve] plot[domain=0:1,samples=41] (\x,{photolimb(\x)});
+    \fill[dataInk] (.5,\astLimbHalf) circle(1.55pt);
+    \node[dataInk,anchor=west] at (.54,.61){$\astLimbHalf$};
+  \end{scope}
+  \astPanelTitle{1.9,-.52}{a}{日面亮度}
+  \astPanelTitle{6.07,-.52}{b}{两条等长的光路}
+  \astPanelTitle{11.2,-.52}{c}{归一化强度}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{photo-sodium}
+  \definecolor{shortD}{wave}{\astSodiumBlue}
+  \definecolor{longD}{wave}{\astSodiumRed}
+  \draw[guide] (0,1.62)--(7.9,1.62);
+  \foreach \x in {1.88,5.48}{
+    \path[fill=skyBlue!10,draw=skyBlue] (\x,.34)
+      .. controls (\x-.21,1.1) and (\x-.21,2.14) .. (\x,2.90)
+      .. controls (\x+.21,2.14) and (\x+.21,1.1) .. (\x,.34);}
+  \draw[skyInk,line width=2.2pt] (.12,1.02)--(.12,1.56) (.12,1.68)--(.12,2.22);
+  \foreach \h in {-.54,0,.54}{
+    \draw[sunlight] (.12,1.62)--(1.88,1.62+\h)--(3.56,1.62+\h);
+    \foreach \q/\c in {.065/shortD!72!black,.282/longD!80!sunRim}{
+      \draw[\c,line width=.83pt] (3.56,1.62+\h)--(5.48,{1.62+\h+1.92*\q})
+        --(7.62,{1.62+2.14*\q});}}
+  \foreach \y in {.69,.79,...,2.59}{
+    \draw[skyInk,line width=1.1pt] (3.56,\y)--++(0,.044);}
+  \draw[skyInk,line width=1.15pt] (7.62,.78)--(7.62,2.86);
+  \foreach \q/\c in {.065/shortD!72!black,.282/longD!80!sunRim}{
+    \fill[\c] (7.62,{1.62+2.14*\q}) circle(.058);}
+  \foreach \x/\name in {.12/狭缝,1.88/准直镜,3.56/光栅,5.48/成像镜,7.62/焦面}{
+    \node at (\x,0) {\name};}
+  \draw[skyGrey!40] (8.41,-.12)--(8.41,3.1);
+  \begin{scope}[shift={(8.97,0)}]
+    \shade[left color=shortD,right color=longD] (0,2.08) rectangle (4.89,2.72);
+    \fill[spectralDark] (0,.62) rectangle (4.89,1.26);
+    \foreach \x/\lam/\nm in {1.08/\astSodiumBlue/\astSodiumBlueLabel,
+                             3.79/\astSodiumRed/\astSodiumRedLabel}{
+      \astAbsorptionLine{\x}{2.40}{spectralDark}{.32}
+      \draw[guide] (\x,1.3)--(\x,2.04);
+      \astEmissionLine{\x}{.94}{\lam}{.32}
+      \node at (\x,.22){$\nm$};}
+    \node at (2.44,3.01){太阳光谱};
+    \node at (2.44,1.67){钠焰};
+    \node at (2.44,-.19){$\lambda/\unit{nm}$};
+  \end{scope}
+  \astPanelTitle{3.88,-.74}{a}{光栅光谱仪}
+  \astPanelTitle{11.41,-.74}{b}{钠双线}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{photo-hydrogen}
+  \begin{scope}[x=.397cm,y=.406cm,shift={(-6,0)}]
+    \foreach \x in {6,8,...,20}{
+       \draw[skyGrey] (\x,.1)--(\x,-.1) node[below] {$\x$};}
+    \foreach \y in {0,2,4,6}{
+       \draw[skyGrey!22] (6,\y)--(20,\y);
+       \draw[skyGrey] (6.1,\y)--(5.9,\y) node[left] {$\y$};}
+    \draw[skyGrey,->] (6,0)--(21,0);
+    \draw[skyGrey,->] (6,0)--(6,8.25);
+    \node[anchor=west] at (6.16,7.87) {$10^6 n_2/n_\hydrogen$};
+    \node at (13,-1.88) {$T/(10^3\,\unit{K})$};
+    % n_e = 10^20 m^-3，U_HI=2。计算 4 exp(-10.2 eV/kT)/(1+exp(-13.6 eV/kT)/(n_e lambda_e^3))。
+    \draw[modelInk,line width=.9pt] plot[smooth] coordinates {\astHydrogenCurve};
+    \foreach \x/\y in \astHydrogenMarks{
+      \fill[modelInk] (\x,\y) circle(1.6pt);}
+  \end{scope}
+  \begin{scope}[shift={(7.67,0)}]
+    \draw[skyGrey,->] (0,0)--(6.0,0) node[right] {$\lambda$};
+    \draw[skyGrey,->] (0,0)--(0,3.38);
+    \node[anchor=west] at (.05,3.13){$F_\lambda/F_{\lambda,\continuum}$};
+    \foreach \y/\v in {0/0,2.58/1}{
+       \draw[skyGrey] (.04,\y)--(-.04,\y) node[left] {$\v$};}
+    \draw[guide] (0,2.58)--(5.92,2.58);
+    \fill[absorptionInk!20] (0,2.58)--
+      plot[domain=0:4,samples=85] (\x,{2.58*(1-.68*exp(-.5*((\x-1.92)/.39)^2))})--cycle;
+    \draw[absorptionInk,line width=1pt]
+      plot[domain=0:4,samples=85] (\x,{2.58*(1-.68*exp(-.5*((\x-1.92)/.39)^2))});
+    \draw[absorptionInk,fill=absorptionInk!20,thick] (4.53,2.58) rectangle (5.195,0);
+    \draw[guide] (1.92,.824)--(1.92,0) node[below] {$\lambda_0$};
+    \draw[absorptionInk] (4.53,-.06)--(4.53,-.48) (5.195,-.06)--(5.195,-.48);
+    \draw[absorptionInk,<->,>=Stealth] (4.53,-.31)--(5.195,-.31) node[midway,below] {$W_\lambda$};
+    \draw[->,skyGrey,thick] (3.02,1.35)--(4.18,1.35);
+  \end{scope}
+  \astPanelTitle{2.8,-1.40}{a}{第二能级的布居}
+  \astPanelTitle{10.7,-1.40}{b}{等值宽度}
+\end{tikzpicture}
+
+% 谱带和曲线共用 (波长减去 390 nm, 局部归一化通量) 坐标。
+% 以 0.5 nm 为一列，平方拉开暗线反差，亮端在 1 处截断。
+\def\astSpecBin(#1,#2){%
+  \pgfmathsetmacro{\wavelength}{390+#1}
+  \definecolor{binHue}{wave}{\wavelength}
+  \pgfmathsetmacro{\intensity}{100*min(1,#2)^2}
+  \fill[binHue!85!white!\intensity!spectralDark]
+    (#1-.25,.02) rectangle (#1+.25,.27);}
+\ExplSyntaxOn
+\seq_new:N \l_ast_spectrum_seq
+\cs_new_protected:Npn \astSpecStrip #1
+  {
+    \seq_set_split:NnV \l_ast_spectrum_seq { ~ } #1
+    \seq_map_inline:Nn \l_ast_spectrum_seq { \astSpecBin ##1 }
+  }
+\ExplSyntaxOff
+\begin{tikzpicture}[x=.099cm]
+  \label{photo-sequence}
+  \foreach \i/\key/\type in {0/O/O5,1/B/B3,2/A/A0,3/F/F5,4/G/G2,5/K/K5,6/M/M2}{
+    \begin{scope}[yshift=-\i*11.3mm,y=.94cm]
+      \fill[skyPaper] (0,.33) rectangle (130,1.05);
+      \node[left=3pt] at (0,.57) {\type\,V};
+      \edef\curve{\csname astSpec\key\endcsname}
+      \foreach \w/\name in \astBalmer{
+        \ifdim\w pt<520pt
+          \draw[densely dashed,skyGrey!80] (\w-390,.27)--(\w-390,1.20);
+        \fi}
+      \draw[skyInk,line width=.68pt] plot coordinates {\curve};
+      \begin{scope}
+        \clip (0,.02) rectangle (130,.27);
+        \astSpecStrip{\curve}
+      \end{scope}
+    \end{scope}}
+  \foreach \w/\name in \astBalmer{
+    \ifdim\w pt<520pt
+      \node[above] at (\w-390,1.16) {$\hydrogen\name$};
+    \fi}
+  \draw[->] (0,-6.90)--(133,-6.90);
+  \foreach \w in {390,410,...,510}
+    \draw (\w-390,-6.90)--++(0,-.08) node[below] {$\w$};
+  \node[below] at (65,-7.46) {$\lambda/\unit{nm}$};
+\end{tikzpicture}
+
+% 与恒星谱带同向，横坐标为波长减去 390 nm。单独取钠 D2 线，放大线宽。
+% 曲线与谱带共用均匀气层的解。入射强度为 0 或 1，源函数为 0.4。
+\begin{tikzpicture}
+    \label{photo-slab-rays}
+    \pgfmathsetmacro{\centre}{\astSodiumBlue-390}
+    \tikzset{declare function={
+        slabI(\w,\b)=.4+(\b-.4)*exp(-2*exp(-min(16,((\w-\centre)/7)^2)));}}
+    \node at (0,1.15) {背景};
+    \node at (2.45,1.15) {气层};
+    \node at (5.04,1.15) {出射光};
+    \node at (9.38,1.15) {$I_{\nu,\outgoing}$};
+    \foreach \y/\bg/\desc/\col in {0/1/连续谱/lightInk,-1.95/0/发射谱/skyTeal,-3.90/1/吸收谱/absorptionInk}{
+        \begin{scope}[shift={(0,\y)}]
+            \ifnum\bg=1
+                \filldraw[sun disk,rounded corners] (-.55,-.57) rectangle (.55,.57);
+                \node at (0,0) {亮};
+                \foreach \h in {-.34,0,.34} \draw[sunlight,->] (.55,\h)--(2.14,\h);
+            \else
+                \fill[nightSky,rounded corners] (-.55,-.57) rectangle (.55,.57);
+                \node[white] at (0,0) {暗};
+            \fi
+            \ifdim\y pt<0pt
+                \filldraw[fill=skyTeal!11,draw=skyTeal] (2.15,-.65) rectangle (2.75,.65);
+                \foreach \x/\h in {.3/.39,.43/.13,.25/-.09,.4/-.35,.22/-.48,.16/.21}
+                    \fill[skyTeal] (2.1+\x,\h) circle (1.3pt);
+            \else
+                \foreach \h in {-.34,0,.34} \draw[sunlight] (2.14,\h)--(2.75,\h);
+            \fi
+            \foreach \h in {-.34,0,.34} \draw[\col,->] (2.75,\h)--(4.24,\h);
+            \node[\col] at (5.04,0) {\desc};
+            \begin{scope}[shift={(6.58,-.30)},x=.0175cm,y=.90cm]
+                \draw[->] (0,0)--(347,0) node[right] {$\lambda$};
+                \draw[->] (0,0)--(0,1.30);
+                \draw[guide] (\centre,0)--(\centre,1.16);
+                \ifdim\y pt=0pt
+                    \draw[\col,very thick] (0,1)--(320,1);
+                \else
+                    \draw[\col,very thick] (0,\bg)--(\centre-28,\bg)
+                        plot[domain=\centre-28:\centre+28,samples=81] (\x,{slabI(\x,\bg)})
+                        --(320,\bg);
+                \fi
+            \end{scope}
+            \begin{scope}[shift={(6.58,-.79)},x=.0175cm,y=1.4cm]
+                \clip (0,.02) rectangle (320,.27);
+                % 暗背景单独提亮。强度的定量比较只用上方共用标尺的曲线。
+                \pgfmathsetmacro{\peak}{\bg==0 ? slabI(\centre,0) : 1}
+                \foreach \w in {0,.5,...,320}{
+                    \ifdim\y pt=0pt
+                        \astSpecBin(\w,1)
+                    \else
+                        \pgfmathsetmacro{\flux}{slabI(\w,\bg)/\peak}
+                        \astSpecBin(\w,\flux)
+                    \fi}
+            \end{scope}
+        \end{scope}}
+\end{tikzpicture}

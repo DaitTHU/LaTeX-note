@@ -1,0 +1,294 @@
+% !TeX root = tikz.tex
+\begin{tikzpicture}
+  \label{flight-galilean}
+  \foreach \k/\time in {0/0,1/{P_1/2},2/P_1}{
+    \begin{scope}[yshift={-1.32*\k cm}]
+      \node[anchor=east] at (-4.36,0) {$t = \time$};
+      \path[sky field,rounded corners=2pt] (-4.28,-.61) rectangle (6.84,.61);
+      \begin{scope}[xscale=1.07]
+        \clip (0,0) circle(.29);
+        \fill[jupiterFace] (-.3,-.3) rectangle (.3,.3);
+        \foreach \y/\w/\tone in {-.26/.074/80,-.15/.018/52,-.11/.058/85,
+                                      -.022/.013/33,.049/.055/95,.128/.023/56,.184/.1/75}
+          \fill[jovianBelt!\tone!jupiterFace]
+            (-.31,\y) .. controls +(.21,-.02) and +(-.21,-.02) .. (.31,\y)
+            -- ++(0,\w) .. controls +(-.21,-.02) and +(.21,-.02) .. ++(-.62,0) -- cycle;
+        \shade[left color=black!25,right color=white,opacity=.12] (-.3,-.3) rectangle (.3,.3);
+      \end{scope}
+      \foreach \id/\first/\half/\last in \astGalileanPositions{
+        \pgfmathsetmacro{\offsetX}{3.3*(\k==0 ? \first : (\k==1 ? \half : \last))}
+        \fill[moonFace] (\offsetX,0) circle (1.65pt)
+          node[above=2pt,text=white,font=\footnotesize] {\ifcase\id\or I\or II\or III\or IV\fi};
+      }
+    \end{scope}
+  }
+\end{tikzpicture}
+
+% 从轨道北侧看月球，图中红点是同一处月面标记。右图以地月连线为基准。
+\begin{tikzpicture}
+  \label{flight-lock}
+  \coordinate (E) at (0,0);
+  \draw[orbit,lunarOrbit!72] (E) circle (1.83);
+  \path[earth disk] (E) circle (.71) node[skyInk] {地球};
+  \foreach \a in {0,90,180,270}{
+    \coordinate (M) at (\a:1.83);
+    \draw[lunarOrbit,motion] (\a+21:1.83) arc[start angle=\a+21,delta angle=40,radius=1.83];
+    \draw[guide] (\a:.71) -- (M);
+    % 首格从月球北极上方俯视，原图下方朝向地球。
+    \begin{scope}[shift={(M)},rotate=\a-90]
+      \begin{scope}
+        \clip (0,0) circle (.60);
+        \node[transform shape,inner sep=0pt] at (5.60,0)
+            {\includegraphics[width=12.8cm]{../generated/lunar.png}};
+      \end{scope}
+      \draw[moon outline] (0,0) circle (.60);
+      \draw[skyRed,semithick,preaction={draw=white,line width=1.6pt}] (0,0)--(0,-.60);
+      \fill[skyInk] (0,0) circle (1.1pt);
+      \filldraw[fill=skyRed,draw=white,line width=.5pt] (0,-.60) circle (2.25pt);
+      \draw[spinInk,ast turn,thick] (38:.75) arc (38:142:.75);
+    \end{scope}
+  }
+  \path[orbit name={lunarOrbit}{公转}] (151:2) arc(151:119:2);
+  \path[orbit name={spinInk}{自转}] (1.83,0) ++(-55:1.20) arc(-55:-3:1.20);
+  \draw[skyGrey!35] (3.68,-2.41)--(3.68,2.41);
+  \begin{scope}[shift={(6.79,0)}]
+    \coordinate (M) at (0,0);
+    \coordinate (E) at (3.75,0);
+    \def\lag{26}
+    \draw[guide] (M) circle (1.14);
+    \path[fill=moonFace,fill opacity=.86,draw=moonRim,thick,rotate=\lag]
+        (M) ellipse [x radius=1.64,y radius=1.06];
+    \draw[guide] (-2,0)--(E);
+    \draw[spinInk,semithick] (\lag+180:1.78)--(\lag:1.78)
+        node[pos=.82,above=1.5pt,sloped] {长轴};
+    \draw[angleMain,thick,ast turn] (.76,0) arc (0:\lag:.76);
+    \fill[skyInk] (M) circle (1.6pt) node[below=2pt] {月心};
+    \draw[spinInk,motion] (55:1.69) arc (55:138:1.69);
+    \draw[forceInk,motion] (305:1.69) arc (305:222:1.69);
+    \path[orbit name={spinInk}{相对转动}] (133:1.85) arc (133:60:1.85);
+    \path[orbit name={forceInk}{潮汐力矩}] (230:2.14) arc (230:297:2.14);
+    % 画近、远两端相对于月心的潮汐加速度，一阶分量之比为 (2 cos α, -sin α)。
+    \foreach \sign in {-1,1}{
+      \coordinate (T) at ({\sign*1.64*cos(\lag)},{\sign*1.64*sin(\lag)});
+      \draw[forceInk,motion] (T)--++({\sign*1.09*cos(\lag)},{-\sign*.545*sin(\lag)});
+      \fill[skyInk] (T) circle (1.5pt);
+    }
+    \path[earth disk] (E) circle (.52) node[skyInk] {地球};
+  \end{scope}
+  \astPanelTitle{.20,-3.06}{a}{同步自转}
+  \astPanelTitle{7.37,-3.06}{b}{自转快于公转时的潮汐形变}
+\end{tikzpicture}
+
+% 赤道面上方 7 度正投影。经度从正对读者的子午线向东量。
+\begin{tikzpicture}
+  \label{flight-stationary}
+  \def\view{7}
+  \def\orbitR{6.96}
+  \pgfmathsetmacro{\globeR}{\orbitR/\astSyncRatio}
+  \pgfmathsetmacro{\orbitB}{\orbitR*sin(\view)}
+  \tikzset{declare function={
+    gx(\lon,\lat) = \globeR*cos(\lat)*sin(\lon);
+    gy(\lon,\lat) = \globeR*(sin(\lat)*cos(\view)-cos(\lat)*cos(\lon)*sin(\view));
+  },geo grid/.style={earthRim!58!white,line width=.33pt},
+    geosync/.style={orbitInk,line width=1.05pt}}
+  \coordinate (O) at (0,0);
+  % 先画远弧和南半轴。近弧稍后从地球前方通过。
+  \draw[geosync] (\orbitR,0) arc(0:180:\orbitR\space and \orbitB);
+  \draw[geosync,motion] (114:\orbitR\space and \orbitB)
+      arc(114:124:\orbitR\space and \orbitB);
+  \path[orbit name={orbitInk}{地球静止轨道},decoration={raise=4.5pt}]
+      (134:\orbitR\space and \orbitB) arc(134:106:\orbitR\space and \orbitB);
+  \draw[skyGrey] (0,-1.36)--(O);
+  \shade[inner color=white,outer color=earthFace!92!earthRim] (O) circle (\globeR);
+  % 各经线和纬线只取朝向读者的那一段，终点由视深为零确定。
+  \foreach \lat in {-60,-30,30,60}{
+    \pgfmathsetmacro{\horizon}{acos(-tan(\lat)*tan(\view))}
+    \draw[geo grid,domain=-\horizon:\horizon,samples=53,variable=\t]
+       plot ({gx(\t,\lat)},{gy(\t,\lat)});
+  }
+  \foreach \lon in {-165,-135,...,165}{
+    \pgfmathsetmacro{\limitLat}{atan2(-cos(\view)*cos(\lon),sin(\view))}
+    \draw[geo grid,domain=\limitLat:90,samples=44,variable=\t]
+       plot ({gx(\lon,\t)},{gy(\lon,\t)});
+  }
+  \draw[surface] (O) circle (\globeR);
+  \draw[equatorInk,thick,domain=-90:90,samples=55,variable=\t] plot ({gx(\t,0)},{gy(\t,0)});
+  \draw[equatorInk,-{Stealth[length=1.6mm]},thick,domain=-27:27,samples=19,variable=\t]
+      plot ({gx(\t,0)},{gy(\t,0)});
+  \draw[skyInk,->] (0,{gy(0,90)})--(0,1.64) node[right] {地轴};
+  \draw[geosync] (-\orbitR,0) arc(180:360:\orbitR\space and \orbitB);
+  \draw[geosync,motion] (264:\orbitR\space and \orbitB) arc(264:276:\orbitR\space and \orbitB);
+  \foreach \i/\lon/\side in {0/-45/left,1/45/right}{
+    \coordinate (P) at ({gx(\lon,0)},{gy(\lon,0)});
+    \coordinate (S) at ({\orbitR*sin(\lon)},{-\orbitB*cos(\lon)});
+    \draw[sightInk,densely dashed,semithick] (P)--(S);
+    \fill[sightInk,draw=white,line width=.35pt] (P) circle(1.9pt);
+    \node[\side=7pt,yshift=6pt,sightInk] at (P) {$P_\i$};
+    \begin{scope}[shift={(S)},rotate={atan(sin(\view)*tan(\lon))}]
+      \draw[skyInk,line width=.85pt] (0,-.36)--(0,.36);
+      \foreach \sign in {-1,1}{
+        \filldraw[fill=skyBlue!80!skyInk,draw=skyInk,line width=.35pt]
+            (-.098,{\sign*.145}) rectangle (.098,{\sign*.475});
+        \foreach \q in {.255,.365}
+          \draw[white!80,line width=.29pt] (-.098,{\sign*\q})--(.098,{\sign*\q});
+      }
+      \filldraw[fill=sunFace,draw=skyInk,semithick] (-.124,-.102) rectangle (.124,.102);
+    \end{scope}
+    \node[\side=5pt,yshift=-8pt] at (S) {$S_\i$};
+    \ifnum\i=1
+      \path[sightInk] (P)--(S) node[midway,sloped,above=1pt] {$H$};
+    \fi
+  }
+\end{tikzpicture}
+
+\input{wells.tex}
+\input{well-profiles.tex}
+
+\begin{tikzpicture}
+  \label{flight-transfer}
+  % 两图的外圆半径相同。左图夸大高度差，右图采用地火轨道半径比。
+  \foreach \k/\ratio/\innerColor/\outerColor in {0/1.8/orbitInk/orbitInk,1/\astTransferRatio/earthOrbit/marsOrbit}{
+    \begin{scope}[xshift={7.35*\k cm}]
+      \def\outerR{2.85}
+      \pgfmathsetmacro{\innerR}{\outerR/\ratio}
+      \pgfmathsetmacro{\majorR}{(\outerR+\innerR)/2}
+      \pgfmathsetmacro{\minorR}{sqrt(\innerR*\outerR)}
+      \coordinate (O) at (0,0);
+      \coordinate (A) at (\innerR,0);
+      \coordinate (B) at (-\outerR,0);
+      \draw[orbit,\outerColor!68] (-18:\outerR) arc(-18:198:\outerR);
+      \draw[orbit,\innerColor!68] (-28:\innerR) arc(-28:208:\innerR);
+      \draw[skyGrey,semithick] (B) -- (A);
+      \ifnum\k=1
+        \coordinate (M) at (\astTransferAngle:\outerR);
+        \astDirectedAngle{A--O--M}{7mm}{\phi}
+        \draw[guide] (O)--(M);
+        \draw[marsOrbit,line width=.94pt] (M) arc(\astTransferAngle:180:\outerR);
+        \draw[marsOrbit,motion] (65:\outerR) arc(65:78:\outerR);
+      \fi
+      \draw[velocityInk,line width=1.14pt] (A) arc[start angle=0,end angle=180,
+        x radius=\majorR,y radius=\minorR];
+      \coordinate (C) at ($(A)!.5!(B)$);
+      \draw[velocityInk,motion] (C) ++(96:\majorR\space and \minorR)
+        arc[start angle=96,end angle=113,x radius=\majorR,y radius=\minorR];
+      \ifnum\k=0
+        \path[orbit name={velocityInk}{转移轨道},decoration={raise=3pt}]
+          (C) ++(103:\majorR\space and \minorR)
+          arc[start angle=103,end angle=47,x radius=\majorR,y radius=\minorR];
+        \path[earth disk] (O) circle(.49) node[skyInk] {地球};
+        \path[orbitInk] (O)--(A) node[pos=.62,below] {$r_1$};
+        \path[orbitInk] (B)--(O) node[pos=.24,below] {$r_2$};
+        \foreach \pt/\dir in {A/1,B/-1}{
+          \draw[motion,skyRed,preaction={draw=white,line width=2pt}] (\pt)--++(0,{.98*\dir});
+          \filldraw[fill=velocityInk,draw=white] (\pt) circle(2.45pt);
+        }
+        \node[right] at (A) {$A$};
+        \node[left] at (B) {$B$};
+        \path[orbit name={orbitInk}{空间站轨道}] (118:{\outerR+.12}) arc (118:42:{\outerR+.12});
+        \path[orbit name={orbitInk}{等待轨道}] (148:{\innerR-.37}) arc (148:42:{\innerR-.37});
+        \astPanelTitle{0,-1.52}{a}{飞船变轨}
+      \else
+        \path[sun disk] (O) circle(.21) node[below=6pt,skyInk] {太阳};
+        \path[earth disk] (A) circle(.114);
+        \node[below left=5pt,xshift=-2pt] at (A) {地球};
+        \path[orbit name={earthOrbit}{地球轨道}] (145:{\innerR-.37}) arc (145:55:{\innerR-.37});
+        \path[orbit name={marsOrbit}{火星轨道}] (142:{\outerR+.12}) arc (142:70:{\outerR+.12});
+        \draw[marsOrbit,thick,fill=white] (M) circle(.108);
+        \path[mars disk] (B) circle(.108);
+        \node[above right=2pt,marsOrbit] at (M) {出发时};
+        \node[left=3pt] at (B) {$B$};
+        \node[marsOrbit,above left=4pt] at (B) {到达时};
+        \node[below right=1pt] at (A) {$A$};
+        \astPanelTitle{0,-1.52}{b}{飞往火星}
+      \fi
+    \end{scope}
+  }
+\end{tikzpicture}
+
+% 例题插图。地心在焦点，近地点向径转到 -χ，使出射渐近线竖直向上。
+% 取近地点距离为单位，r + sqrt(e²-1) x - y = 1 + e。
+\begin{tikzpicture}
+  \label{flight-departure}
+  \def\ecc{\astDepartureEcc}
+  \pgfmathsetmacro{\bend}{acos(-1/\ecc)-90}
+  \pgfmathsetmacro{\asym}{sqrt((\ecc+1)/(\ecc-1))}
+  \tikzset{declare function={
+    periD(\x) = 1 + \ecc - sqrt(\ecc^2-1)*\x;
+    depY(\x) = .5*(\x^2/periD(\x)-periD(\x));
+  }}
+  \coordinate (E) at (0,0);
+  \coordinate (P) at (-\bend:1);
+  \coordinate (T) at ($(P)+(90-\bend:1.69)$);
+  \draw[orbit] (E) circle (1);
+  \draw[orbitInk,motion] (199:1) arc (199:259:1);
+  \path[orbit name={orbitInk}{近地圆轨道}] (156:1.12) arc (156:24:1.12);
+  \draw[guide] (\asym,-.46) -- (\asym,2.98);
+  \draw[velocityInk,line width=1.15pt,domain={cos(\bend)}:2.4,variable=\x,samples=76]
+      plot (\x,{depY(\x)});
+  \draw[motion,velocityInk,domain=1.74:2.05,variable=\x,samples=14]
+      plot (\x,{depY(\x)});
+  \path[orbit name={velocityInk}{双曲线},decoration={raise=4pt}]
+      plot[domain=1.92:2.4,samples=32,variable=\x] (\x,{depY(\x)});
+  \draw[velocityInk,motion] (\asym,.81) -- (\asym,2.6) node[right,midway] {$\bm v_\infty$};
+  \draw[skyGrey] (E)--(P);
+  \astRightAngle[2mm]{T--P--E}
+  \path[earth disk] (E) circle(.60) node[skyInk] {地球};
+  \draw[skyRed,motion] (P)--(T) node[pos=.72,below=1pt,sloped] {$\D\bm v$};
+  \fill[skyInk] (P) circle(1.5pt) node[below=1pt] {$P$};
+\end{tikzpicture}
+
+% 飞越行星的后方。以行星为焦点，双曲线 x = a(cosh s - e), y = b sinh s。
+% 这里使用等价的 x(y) 形式，渐近线斜率为 ±b/a。两幅图的速度方向相同。
+\begin{tikzpicture}
+  \label{flight-assist}
+  \def\ecc{1.72}
+  \def\semi{1.03}
+  \pgfmathsetmacro{\slope}{sqrt(\ecc*\ecc-1)}
+  \pgfmathsetmacro{\asym}{\semi*\ecc}
+  \pgfmathsetmacro{\ux}{2.48/\ecc}
+  \pgfmathsetmacro{\uy}{\ux*\slope}
+  \tikzset{declare function={
+    hypX(\y) = sqrt(\semi^2 + (\y/\slope)^2) - \asym;
+  }}
+  \begin{scope}
+    \coordinate (P) at (0,0);
+    \coordinate (C) at (-\asym,0);
+    \draw[guide] ({2.42/\slope-\asym},-2.42)--(C)--({2.42/\slope-\asym},2.42);
+    \draw[orbitInk,line width=1.08pt,domain=-2.42:2.42,samples=85,variable=\y]
+        plot ({hypX(\y)},\y);
+    \foreach \height/\tone/\lab in {-1.87/skyBlue/飞入,1.87/velocityInk/飞出}{
+      \draw[orbitInk,motion,domain={\height-.24}:{\height+.12},samples=12,variable=\y]
+          plot ({hypX(\y)},\y);
+      \node[\tone,right=3pt] at ({hypX(\height)},\height) {\lab};}
+    \foreach \sign/\tone/\lab/\side in {-1/skyBlue/\incoming/below,1/velocityInk/\outgoing/above}{
+        \draw[\tone,motion] ({.43*(1-\sign)*\ux-\asym},{.43*(\sign-1)*\uy})
+          -- ++({\sign*.86*\ux},{.86*\uy})
+          node[midway,sloped,\side=2pt] {$\bm u_\lab$};
+    }
+    \draw[skyGold,motion] (P)--(2.23,0) node[pos=.70,above] {$\bm V$};
+    \filldraw[fill=jupiterFace,draw=jupiterOrbit,semithick] (P) circle (.285);
+    \node[below=9pt] at (P) {行星};
+  \end{scope}
+  \draw[skyGrey!35] (3.36,-2.29)--(3.36,2.29);
+  \begin{scope}[shift={(4.14,-1.08)}]
+    \coordinate (O) at (0,0);
+    \coordinate (V) at (2.88,0);
+    \coordinate (I) at ($(V)+(-\ux,\uy)$);
+    \coordinate (F) at ($(V)+(\ux,\uy)$);
+    \fill[orbitInk!5] (I)--(V)--(F)--cycle;
+    \draw[guide] (I)--(F) (I)--++(0,.28) (F)--++(0,.28);
+    \draw[skyGold,motion] (O)--(V) node[midway,below] {$\bm V$};
+    % 短刻线标明两条相对速度矢量等长。
+    \foreach \endpt/\tone/\lab in {I/skyBlue/\incoming,F/velocityInk/\outgoing}{
+      \draw[\tone,motion] (V)--(\endpt) node[pos=.74,right=3pt] {$\bm u_\lab$};
+      \coordinate (T) at ($(V)!.67!(\endpt)$);
+      \draw[\tone,thick] ($(T)!.065cm!90:(V)$)--($(T)!.065cm!-90:(V)$);}
+    \draw[skyBlue,motion] (O)--(I) node[midway,sloped,above=2pt] {$\bm v_\incoming$};
+    \draw[velocityInk,motion] (O)--(F) node[pos=.34,sloped,below=2pt] {$\bm v_\outgoing$};
+    \draw[orbitInk,motion] ($(I)+(0,.25)$)--($(F)+(0,.25)$)
+        node[midway,above] {$\D\bm v$};
+    \fill[skyInk] (O) circle(1.6pt);
+  \end{scope}
+  \astPanelTitle{0,-2.95}{a}{相对于行星的轨道}
+  \astPanelTitle{6.50,-2.95}{b}{日心系中的速度合成}
+\end{tikzpicture}

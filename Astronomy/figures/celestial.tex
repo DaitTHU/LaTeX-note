@@ -1,0 +1,132 @@
+% !TeX root = tikz.tex
+% 第一章的天球与第三章的过中天、坐标变换共用测站和正投影公式。
+% 方位从正东向南量，仰角从地平面向上量。三轴依次指向东、北、天顶。
+\def\skyLatitude{40}
+\def\skyBearing{-16}
+\def\skyTilt{24}
+% 例星上中天以前的一个位置。q = -H，向东为正。
+\def\starDecl{16}
+\def\starEast{36}
+\newcommand{\astGlobeView}[1]{%
+  \astNightGlobe{#1}
+  \tikzset{
+    x={({#1*sin(\skyBearing)*1cm},{-#1*cos(\skyBearing)*sin(\skyTilt)*1cm})},
+    y={({#1*cos(\skyBearing)*1cm},{#1*sin(\skyBearing)*sin(\skyTilt)*1cm})},
+    z={(0cm,{#1*cos(\skyTilt)*1cm})},
+    declare function={
+      starE(\q,\delt)=cos(\delt)*sin(\q);
+      starN(\q,\delt)=cos(\skyLatitude)*sin(\delt)-sin(\skyLatitude)*cos(\delt)*cos(\q);
+      starU(\q,\delt)=sin(\skyLatitude)*sin(\delt)+cos(\skyLatitude)*cos(\delt)*cos(\q);}}
+  \coordinate (O) at (0,0,0);
+  \coordinate (Z) at (0,0,1);
+  \coordinate (North) at (0,1,0);
+  \coordinate (South) at (0,-1,0);
+  \coordinate (East) at (1,0,0);
+  \coordinate (West) at (-1,0,0);
+  \coordinate (P) at (0,{cos(\skyLatitude)},{sin(\skyLatitude)});
+  \coordinate (PoleS) at (0,{-cos(\skyLatitude)},{-sin(\skyLatitude)});
+  \coordinate (M) at (0,{-sin(\skyLatitude)},{cos(\skyLatitude)});
+  % 视点方向在以 M、东、北天极为轴的坐标系中的分量。
+  \pgfmathsetmacro{\depthM}{%
+    sin(\skyBearing)*cos(\skyTilt)*sin(\skyLatitude)+sin(\skyTilt)*cos(\skyLatitude)}
+  \pgfmathsetmacro{\depthE}{cos(\skyBearing)*cos(\skyTilt)}
+  \pgfmathsetmacro{\depthP}{-sin(\skyBearing)*cos(\skyTilt)*cos(\skyLatitude)+sin(\skyTilt)*sin(\skyLatitude)}
+  \pgfmathsetmacro{\nearQ}{atan2(\depthE,\depthM)}
+}
+\newcommand{\skyPosition}[2]{({starE(#1,#2)},{starN(#1,#2)},{starU(#1,#2)})}
+\newcommand{\declArc}[3]{plot[domain=#2:#3,samples=73,variable=\q] ({starE(\q,#1)},{starN(\q,#1)},{starU(\q,#1)})}
+\newcommand{\horizonArc}[2]{plot[domain=#1:#2,samples=61,variable=\q] ({sin(\q)},{cos(\q)},0)}
+\newcommand{\meridianArc}[2]{plot[domain=#1:#2,samples=61,variable=\q] (0,{cos(\q)},{sin(\q)})}
+% 面用浅色，轮廓按视深为零处断开。纬圈与轮廓有两个交点。
+\newcommand{\astDeclLimits}[1]{%
+  \pgfmathsetmacro{\halfArc}{acos(-\depthP*tan(#1)/sqrt(1-\depthP^2))}}
+\newcommand{\astDeclCircle}[2]{%
+  \astDeclLimits{#1}
+  \draw[#2,densely dashed,opacity=.65] \declArc{#1}{\nearQ+\halfArc}{\nearQ-\halfArc+360};
+  \draw[#2,line width=.92pt] \declArc{#1}{\nearQ-\halfArc}{\nearQ+\halfArc};}
+\newcommand{\astHorizon}{%
+  \fill[globeHorizon,opacity=.16] \horizonArc{0}{360} -- cycle;
+  \astHorizonRim}
+\newcommand{\astHorizonRim}{%
+  \draw[globeHorizon,densely dashed,opacity=.65] \horizonArc{\skyBearing-180}{\skyBearing};
+  \draw[globeHorizon,thick] \horizonArc{\skyBearing}{\skyBearing+180};}
+% 抬高视点，使星轨的背面弧在投影中避开天顶。
+\newcommand{\astTransitView}[1]{%
+  \def\skyBearing{-9}
+  \def\skyTilt{35}
+  \astGlobeView{#1}
+  \path \skyPosition{\starEast}{\starDecl} coordinate (S);
+  \path \skyPosition{0}{\starDecl} coordinate (T);}
+% 从上方看，两面沿南北线相交。地平圆盘夹在子午面的上下两半之间。
+\newcommand{\astTransitPlanes}{%
+  \fill[globeMeridianFill,fill opacity=.68] \meridianArc{180}{360} -- cycle;
+  \fill[globeHorizonFill,fill opacity=.56] \horizonArc{0}{360} -- cycle;
+  \fill[globeMeridianFill,fill opacity=.68] \meridianArc{0}{180} -- cycle;
+  \astHorizonRim
+  \draw[globeHorizon,semithick] (South)--(North);
+  \astMeridianRim}
+\newcommand{\astMeridianRim}{%
+  \pgfmathsetmacro{\merEdge}{atan2(sin(\skyBearing)*cos(\skyTilt),sin(\skyTilt))}
+  \draw[globeMeridian,densely dashed,opacity=.83] \meridianArc{\merEdge-180}{\merEdge};
+  \draw[globeMeridian,thick] \meridianArc{\merEdge}{\merEdge+180};}
+\newcommand{\astCompass}[1][above left]{%
+  \fill[globeText] (North) circle (1.4pt) node[right=5pt,skyInk] {北};
+  \fill[globeText] (South) circle (1.4pt) node[left=5pt,skyInk] {南};
+  \fill[globeText] (East) circle (1.4pt) node[below left=1.3pt,inner sep=1pt] {东};
+  \fill[globeText] (West) circle (1.4pt) node[#1=1.3pt,inner sep=1pt] {西};}
+
+\tikzset{
+  % 地平面分上下，球面轮廓分前后。两者分别只改变线宽和虚实。
+  above horizon/.style={globeTrack,line width=1.32pt},
+  below horizon/.style={globeTrack,line width=.52pt},
+  far track/.style={dash pattern=on 3.2pt off 3pt},
+}
+
+% 以北天极为图心的球极投影。正右方为赤经 12 时 36 分，赤经顺时针增大。
+% 北天星轨取曝光中点的方位。角度以度计，赤经以时计。
+\newcommand{\astNorthAngle}[1]{15*(12+36/60-(#1))}
+\newcommand{\astNorthRadius}[2]{360*(#1)/pi*tan((90-(#2))/2)}
+% #1 是图心每度所占的坐标单位，#2 是射线长度。图框由调用处裁剪。
+\newcommand{\astNorthGrid}[2]{%
+  \foreach \ra in {0,2,...,22}
+    \draw[globeGuide,opacity=.38,line width=.36pt] (0,0)--({\astNorthAngle{\ra}}:{#2});
+  \foreach \dec in {50,60,70,80}
+    \draw[globeTrack,opacity=.35,line width=.4pt] (0,0) circle ({\astNorthRadius{#1}{\dec}});}
+
+% 以 HR 编号连接北斗和仙后座。两张圆形北天星图共用。
+\newcommand{\astNorthAsterisms}{%
+  \draw[globeGuide,line width=.65pt] (hr4301)--(hr4295)--(hr4554)--(hr4660)--cycle
+    (hr4660)--(hr4905)--(hr5054)--(hr5191)
+    (hr21)--(hr168)--(hr264)--(hr403)--(hr542);
+  \foreach \id in {4301,4295,4554,4660,4905,5054,5191,21,168,264,403,542}
+    \fill[white] (hr\id) circle (1.45pt);}
+
+% 从北偏西 13 度、仰角 14 度处正投影。三轴依次指向西、北、天顶。
+\newcommand{\astDailyDome}[2]{%
+  \astDailyDomeView{#1}{#2}{13}{14}
+  \draw[guide] (-1,0,0)--(1,0,0) (0,0,0)--(0,0,1);
+  \fill (0,0,0) circle(1.4pt) node[below] {$O$};
+  \node[below] at (0,1,0) {北};
+  \node[above right] at (0,-1,0) {南};
+  \node[left=8pt] at (-1,0,0) {东};
+  \node[below right] at (1,0,0) {西};}
+\newcommand{\astDailyDomeView}[4]{%
+  % #1 为投影半径（厘米），#2 为观测纬度，#3、#4 为视点自北向西的方位和仰角（度）。
+  \tikzset{
+    x={({#1*cos(#3)*1cm},{-#1*sin(#4)*sin(#3)*1cm})},
+    y={({-#1*sin(#3)*1cm},{-#1*sin(#4)*cos(#3)*1cm})},
+    z={(0cm,{#1*cos(#4)*1cm})},
+    declare function={
+      westd(\t,\delt)=cos(\delt)*sin(\t);
+      northd(\t,\delt)=cos(#2)*sin(\delt)-sin(#2)*cos(\delt)*cos(\t);
+      upd(\t,\delt)=sin(#2)*sin(\delt)+cos(#2)*cos(\delt)*cos(\t);}}
+  \begin{scope}[x=1cm,y=1cm]
+    \fill[skyPaper] (#1,0) arc(0:180:#1)--cycle;
+    \draw[reference line] (#1,0) arc(0:180:#1);
+    \filldraw[fill=horizonFill,draw=horizonInk!80] (0,0) ellipse(#1 and {#1*sin(#4)});
+  \end{scope}
+  \fill[skyGrey,opacity=.092] plot[domain=0:180,samples=81] (0,{cos(\x)},{sin(\x)})--cycle;
+  \draw[guide] plot[domain=0:180,samples=81] (0,{cos(\x)},{sin(\x)})--cycle;}
+\newcommand{\astDailyPoint}[2]{({westd(#1,#2)},{northd(#1,#2)},{upd(#1,#2)})}
+\newcommand{\astDailyTrack}[4]{plot[domain=#2:#3,samples=#4]
+  ({westd(\x,#1)},{northd(\x,#1)},{upd(\x,#1)})}

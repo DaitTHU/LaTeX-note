@@ -1,0 +1,240 @@
+% !TeX root = tikz.tex
+% 各点属于不同的傍晚，西侧地平附近的暮光只示意方向。
+\begin{tikzpicture}[x=.123cm,y=.095cm,font=\small]
+  \label{history-fire}
+  \definecolor{duskBlue}{HTML}{2D5481}
+  \definecolor{duskHaze}{HTML}{646E9C}
+  \definecolor{duskRose}{HTML}{E98882}
+  \definecolor{duskLight}{HTML}{FFD180}
+  \pgfdeclareverticalshading{dusk sky}{100bp}{
+    color(0bp)=(duskLight); color(25bp)=(duskLight);
+    color(29bp)=(duskRose); color(37bp)=(duskHaze);
+    color(47bp)=(duskBlue); color(75bp)=(nightSky); color(100bp)=(nightSky)}
+  \pgfdeclareradialshading{dusk west}{\pgfpointorigin}{
+    color(0bp)=(duskLight); color(4bp)=(duskLight);
+    color(8bp)=(duskRose); color(12bp)=(duskHaze);
+    color(17bp)=(duskBlue); color(23bp)=(nightSky); color(50bp)=(nightSky)}
+  \begin{scope}
+    \clip (170,0) rectangle (277,50);
+    \shade[shading=dusk sky] (170,0) rectangle (277,50);
+    \shade[shading=dusk west,opacity=.32] (155,-66) rectangle (415,54);
+  \end{scope}
+  \fill[nightSky] (170,-4.5) rectangle (277,0);
+  \foreach \y in {5,15,...,45}
+    \draw[skyInk] (170,\y)--++(-.65,0);
+  \foreach \y in {0,10,...,50}{
+    \draw[white,opacity=.24] (170,\y)--(277,\y);
+    \draw[skyInk] (170,\y)--++(-.65,0) node[left] {$\y$};}
+  \foreach \x in {170,175,...,275}
+    \draw[skyInk] (\x,-4.5)--++(0,-.45);
+  \foreach \x in {180,195,...,270}{
+    \draw[white,opacity=.20] (\x,0)--(\x,50);
+    \draw[skyInk] (\x,-4.5)--++(0,-.8) node[below] {$\x$};}
+  \draw[skyInk] (170,50)--(170,0)--(277,0);
+  \node[skyInk,rotate=90] at (161,25) {高度 $h/\unit{\degree}$};
+  \node[skyInk] at (223.5,-12.5) {方位角 $A/\unit{\degree}$};
+  \foreach \x/\direction in {180/正南,225/西南,270/正西}
+    \node[white] at (\x,-2.25) {\direction};
+  \node[globeCore] at (202.5,2.65) {地平线};
+  \draw[sunFace!60!white,line width=.85pt,preaction={draw=nightSky,opacity=.55,line width=1.85pt},
+        postaction={decorate},decoration={markings,
+        mark=at position .64 with {\arrow{Stealth[length=2.4mm]}}}]
+        plot coordinates {\astFirePath};
+  \foreach \x/\y/\l in \astFirePoints{
+    \fill[skyMars,opacity=.25] (\x,\y) circle[radius=5.5pt];
+    \filldraw[fill=skyMars,draw=nightSky,line width=.53pt] (\x,\y) circle[radius=2.8pt];
+    \fill[white!76!sunFace] (\x,\y) circle[radius=1.6pt];
+    \ifnum\l=180
+      \node[right=2pt,globeCore] at (\x,\y) {$\ang{\l}$};
+    \else
+      \ifnum\l=90
+        \node[above right=1.5pt,white] at (\x,\y) {$\lambda_\sun = \ang{\l}$};
+      \else
+        \node[above=6pt,xshift=3pt,white] at (\x,\y) {$\ang{\l}$};
+      \fi
+    \fi}
+\end{tikzpicture}
+
+% 心宿二升起时 H = -H_0。以 O 为顶点，四个角先在各自的平面内作出再投影。
+\newcommand{\astPairDome}{%
+  \colorlet{skyPaper}{white}
+  \colorlet{horizonFill}{skyGrey!9}
+  \astDailyDomeView{4.42}{\astPairLat}{-23}{8}
+  \coordinate (pairO) at (0,0,0);
+  \coordinate (pairN) at (0,1,0);
+  \coordinate (pairP) at (0,{cos(\astPairLat)},{sin(\astPairLat)});
+  \path \astDailyPoint{\astShangHA}{\astShangDec} coordinate (pairS);
+  \path \astDailyPoint{\astShenHA}{\astShenDec} coordinate (pairT);
+  \coordinate (pairF) at ({-sin(\astPairAz)},{cos(\astPairAz)},0);
+  % 以东西线为直径的赤道半圆。M 在子午圈上，Q 在心宿二的时圈上。
+  \path \astDailyPoint{0}{0} coordinate (pairM);
+  \path \astDailyPoint{\astShangHA}{0} coordinate (pairQ);
+  \fill[equatorInk,opacity=.075] \astDailyTrack{0}{-90}{90}{141}--cycle;
+  \draw[equatorInk!32,thin,dashed] (-1,0,0)--(1,0,0);
+  \draw[equatorInk,line width=.65pt,densely dashed] \astDailyTrack{0}{-90}{90}{141};
+  \draw[equatorInk!90,line width=.52pt] (pairM)--(pairO)--(pairQ);
+  \draw[angleAlt!72,densely dashed,thin] plot[domain=0:\astShangDec,samples=25]
+      ({westd(\astShangHA,\x)},{northd(\astShangHA,\x)},{upd(\astShangHA,\x)});
+  \fill[skyRed,opacity=.11] (pairO)--(pairF)--(pairS)--cycle;
+  \fill[angleAlt,opacity=.11] (pairO)--(pairS)--(pairQ)--cycle;
+  \fill[angleAlt,opacity=.10] (pairO)--(pairP)--(pairN)--cycle;
+  \draw[skyGrey] (pairO)--(pairN);
+  \draw[skyRed,dashed,line width=.75pt] (pairO)--(pairF);
+  \draw[skyRed,line width=.9pt] (pairO)--(pairS);
+  \draw[skyInk,-{Stealth[length=2.4mm]},line width=.95pt] (pairO)--(pairP)
+    node[pos=.69,sloped,above,inner sep=3.2pt] {天轴};
+  % 天轴和赤道子午线半径张成的直角，折角也随子午面投影。
+  \coordinate (pairA) at ($(pairO)!.108!(pairP)$);
+  \coordinate (pairB) at ($(pairO)!.108!(pairM)$);
+  \draw[skyInk,line width=.6pt] (pairA)--($(pairA)+(pairB)-(pairO)$)--(pairB);
+  \foreach \decl/\ink/\starname/\startH/\endH in
+    {\astShenDec/skyBlue/参宿二/32/65,\astShangDec/skyRed/心宿二/-43/-4}{
+    \pgfmathsetmacro{\limitH}{acos(-tan(\astPairLat)*tan(\decl))}
+    \draw[\ink,line width=1.02pt] \astDailyTrack{\decl}{-\limitH}{\limitH}{91};
+    \draw[motion,\ink] \astDailyTrack{\decl}{10}{22}{11};
+    \path[orbit name={\ink}{|\small|\starname},decoration={raise=-10pt}]
+      \astDailyTrack{\decl}{\startH}{\endH}{43};}
+  \begin{scope}[scale=.69]
+    \path[orbit name={equatorInk}{|\small|赤 道 面},decoration={raise=2pt}]
+      \astDailyTrack{0}{-68}{-29}{41};
+  \end{scope}
+  \begin{scope}[scale=.235]
+    \draw[equatorInk,line width=1pt] \astDailyTrack{0}{\astShangHA}{0}{61};
+    \path \astDailyPoint{-39}{0} node[above left,equatorInk,inner sep=2.2pt] {$H_0$};
+  \end{scope}
+  \begin{scope}[scale=.70]
+    \draw[angleAlt,line width=.95pt]
+      plot[domain=0:\astShangDec,samples=25]
+        ({westd(\astShangHA,\x)},{northd(\astShangHA,\x)},{upd(\astShangHA,\x)});
+  \end{scope}
+  \begin{scope}[scale=.85]
+    \path \astDailyPoint{\astShangHA}{\astShangDec/2} node[angleAlt,yshift=.8pt] {$\delta$};
+  \end{scope}
+  \begin{scope}[scale=.51]
+    \draw[skyRed,line width=1pt] plot[domain=0:\astPairAlt,samples=13]
+        ({-cos(\x)*sin(\astPairAz)},{cos(\x)*cos(\astPairAz)},{sin(\x)});
+    \node[below,skyRed,inner sep=5pt] at ({-sin(\astPairAz)},{cos(\astPairAz)},0) {$h_0$};
+  \end{scope}
+  \begin{scope}[scale=.45]
+    \draw[angleAlt,line width=.95pt] plot[domain=0:\astPairLat,samples=21]
+      (0,{cos(\x)},{sin(\x)});
+    \node[right,angleAlt,inner sep=4pt] at (0,{cos(14.5)},{sin(14.5)}) {$\varphi$};
+  \end{scope}
+  \node[below] at (pairN) {北};
+  \node[above left,inner sep=2pt] at (0,-1,0) {南};
+  \node[below left=1pt] at (-1,0,0) {东};
+  \node[right=11pt] at (1,0,0) {西};
+  \fill[skyInk] (pairO) circle(1.35pt) node[below] {$O$};
+  \node[right,xshift=1pt,yshift=-4pt,inner sep=1pt] at (pairP) {北天极};
+  \foreach \point in {pairM,pairQ}
+    \fill[equatorInk] (\point) circle(1.35pt);
+  \filldraw[fill=skyRed,draw=white,line width=.7pt] (pairS) circle(3pt);
+  \filldraw[fill=skyBlue,draw=white,line width=.7pt] (pairT) circle(3pt);}
+
+% 以 -2 至 22 恒星时连续作图，刻度按 24 时取模。两组色带各自半透明。
+% 图和色标都从低到高逐层叠画，底层不透明度为 0.20，之后每档增加 0.035。
+\newcommand{\astPairOpacity}[1]{%
+  \def\bandAlpha{.20}%
+  \ifnum#1>0
+    \pgfmathsetmacro{\bandAlpha}{.035/(1-\bandAlpha-.035*(#1/5-1))}
+  \fi}
+% 包含南极的色带沿图框底边闭合，其他等高度线本身闭合。
+\newcommand{\astPairBase}{--(22,-90)--(-2,-90)}
+\newcommand{\astPairBand}[3]{%
+  \astPairOpacity{#1}
+  \fill[pairHue,opacity=\bandAlpha] plot coordinates {#2}#3--cycle;}
+\newcommand{\astPairField}[3]{%
+  \colorlet{pairHue}{#1}
+  \astPairBand{0}{#2}{\astPairBase}
+  #3}
+\begin{tikzpicture}[font=\small]
+  \label{history-pair}
+  \begin{scope}[shift={(4.92,4.175)}]
+    \astPairDome
+  \end{scope}
+  \begin{scope}[x=.492cm,y=.0315cm,text=skyInk]
+    \astPairField{skyBlue}{\astShenHorizon}{\astShenBands}
+    \astPairField{skyRed}{\astShangHorizon}{\astShangBands}
+    \foreach \y in {-90,-60,-30,30,60,90}
+      \draw[skyGrey!55,line width=.28pt,opacity=.38] (-2,\y)--(22,\y);
+    \draw[skyInk,opacity=.42,line width=.43pt] (-2,0)--(22,0);
+    \foreach \y in {-90,-75,...,90}
+      \draw[skyInk,thin] (-2,\y)--++(-.13,0) node[left,font=\footnotesize] {$\y$};
+    \foreach \x in {-2,-1,...,22}{
+      \ifodd\x\else
+        \draw[skyGrey!55,line width=.28pt,opacity=.32] (\x,-90)--(\x,90);
+      \fi
+      \pgfmathtruncatemacro{\hourTick}{mod(24+\x,24)}
+      \draw[skyInk,thin] (\x,-90)--++(0,-.072cm) node[below,font=\footnotesize] {$\hourTick$};}
+    \draw[skyInk,line width=.46pt] (-2,90)--(-2,-90)--(22,-90);
+    \node[rotate=90] at (-4.5,0) {纬度 $\varphi/\unit{\degree}$};
+    \node[yshift=-.705cm] at (10,-90) {当地恒星时 $\Theta/\unit{\hour}$};
+    \draw[skyBlue,line width=.85pt,line join=round] plot coordinates {\astShenHorizon};
+    \draw[skyRed,line width=.85pt,line join=round] plot coordinates {\astShangHorizon};
+    \node[skyBlue!37!black,font=\normalsize] at (4.56,12) {参宿二};
+    \node[skyRed!37!black,font=\normalsize] at (15.25,12) {心宿二};
+    \node at (3.25,-78.5) {同在地平上};
+    \node at (15.25,78.5) {同在地平下};
+    \filldraw[fill=skyInk,draw=white,line width=.45pt] \astPairNorthXY circle(1.65pt)
+      node[left=2.8pt,yshift=1.15pt,inner sep=2pt] {$(\astPairNorthTime,+\ang{\astTipHorizon})$};
+    \filldraw[fill=skyInk,draw=white,line width=.45pt] \astPairSouthXY circle(1.65pt)
+      node[right=2.8pt,yshift=1.15pt,inner sep=2pt] {$(\astPairSouthTime,-\ang{\astTipHorizon})$};
+  \end{scope}
+  \begin{scope}[shift={(11.404,0)},y=.063cm]
+    \foreach \v in {0,5,...,85}{
+      \astPairOpacity{\v}
+      \fill[skyBlue,opacity=\bandAlpha] (-.27,\v-45) rectangle (-.03,45);
+      \fill[skyRed,opacity=\bandAlpha] (.03,\v-45) rectangle (.27,45);}
+    \foreach \v in {0,15,...,90}
+      \draw[skyInk,thin] (.27,\v-45)--++(.07,0) node[right,font=\footnotesize] {$\v$};
+    \node[rotate=90] at (1.1,0) {高度 $h/\unit{\degree}$};
+  \end{scope}
+\end{tikzpicture}
+
+\newcommand{\astRecordField}[1]{%
+  \foreach \id/\x/\y/\mag in #1{
+    \coordinate (cat\id) at (\x,\y);
+    \pgfmathsetmacro{\rad}{.52+.23*(6-\mag)+.043*(6-\mag)^2}
+    \ifnum\id=6134
+      \fill[marsFace] (\x,\y) circle[radius=\rad pt];
+    \else
+      \fill[white] (\x,\y) circle[radius=\rad pt];
+    \fi}}
+\newcommand{\astChartNorth}[2]{%
+  \draw[white,->] (#1,#2)--++(0,1) node[above] {北};
+  \draw[white,->] (#1,#2)--++(-1,0) node[left] {东};}
+\begin{tikzpicture}[x=.88cm,y=.88cm,font=\small,text=white]
+  \label{history-tang}
+  \fill[sky field] (-8,-6.5) rectangle (8,6.5);
+  \astRecordField{\astTangField}
+  \astChartNorth{-6}{4.3}
+  \draw[skyMotion!70!white,thin] (cat6084)--(cat6134)--(cat6165);
+  \draw[skyMotion!70!white,thin] (cat5928)--(cat5944)--(cat5953)--(cat5984);
+  \node[below right] at (cat6084) {心宿一};
+  \node[below right] at (cat6134) {心宿二};
+  \node[left] at (cat6165) {心宿三};
+  \node[right] at (cat5953) {房宿};
+  \draw[sunFace,line width=.72pt,postaction={decorate},decoration={markings,
+    mark=at position .68 with {\arrow{Stealth[length=2.2mm]}}}]
+    plot coordinates {\astTangTrack};
+  \draw[sunFace] plot[only marks,mark=*,mark size=1.15pt] coordinates {\astTangDots};
+  \foreach \p in {\astTangA,\astTangB}\draw[sunFace] \p circle[radius=3.3pt];
+  \draw[sunFace] \astTangStart--(-1.4,4.65) node[above] {3 月 8 日};
+  \draw[sunFace,shorten <=3.3pt] \astTangA--(-3.1,1.8) node[left] {4 月 1 日};
+  \draw[sunFace,shorten <=3.3pt] \astTangB--(1.55,4.7) node[above] {4 月 17 日};
+  \draw[sunFace] \astTangStop--(6.15,3.2) node[above] {5 月 3 日};
+  \draw[white] (cat5993)--(.3,1.1) node[below] {钩钤};
+  \draw[white] (cat5997)--(.3,1.1);
+  \draw[white,|-|] (4.6,-5.3)--(6.6,-5.3) node[midway,above] {$\ang{2}$};
+\end{tikzpicture}
+
+\begin{tikzpicture}[x=.94cm,y=.94cm,font=\small,text=white]
+  \label{history-crab}
+  \fill[sky field] (-7.5,-4) rectangle (7.5,4);
+  \astRecordField{\astCrabField}
+  \astChartNorth{-5.6}{2}
+  \draw[white] (cat1910)--(-2.3,-.8) node[left] {天关};
+  \draw[sunFace,thick] \astCrabXY circle[radius=3pt];
+  \draw[sunFace,shorten <=3pt] \astCrabXY--(.6,2.1) node[right] {蟹状星云（M1）};
+  \draw[white,|-|] (4,-2.9)--(6,-2.9) node[midway,above] {$\ang{2}$};
+\end{tikzpicture}

@@ -1,0 +1,411 @@
+% !TeX root = ../AST.tex
+\section{卫星与航天}\label{sec:flight}
+
+\subsectionstar{天然卫星的公转与自转}\label{subsec:flight-moons}
+
+\paragraph{由卫星的公转测定行星质量}
+月球绕地球的运动曾用来检验引力的平方反比律。
+反过来，已知引力定律，就能从卫星的轨道测出它所环绕的行星的质量。
+以木星为例，四颗 Galileo 卫星按轨道由内向外依次称为木卫一、木卫二、木卫三和木卫四。
+在望远镜中，离木星最近的亮点却未必是木卫一。
+如\figref{fig:flight-galilean}，经过木卫一的一个公转周期 $P_1$，木卫一回到原处，木卫二大约绕了半周，此时看上去木卫三比木卫一更靠近木星。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.92\linewidth]{flight-galilean}
+    \caption[木星与四颗 Galileo 卫星的视位置]{以木星为中心的三次模拟观测。I 至 IV 分别表示木卫一至木卫四。
+    设视线在四颗卫星共同的轨道面内，卫星按\tabref{tab:flight-moons}中的距离和周期作匀速圆周运动。图中初相位为假设值。
+    三幅图的角距比例尺相同，天体大小已夸大。}
+    \label{fig:flight-galilean}
+\end{figure}
+
+按\ssecref{subsec:orbit-venus}的投影关系，连续测量一颗卫星在木星两侧的角位移，可以从往复运动中读出周期 $P$ 和最大角距 $\theta_{\max}$。
+已知观测者到木星的距离 $d$，便可由 $b \simeq d\theta_{\max}$ 求轨道半径，角度用弧度表示。
+卫星的质量远小于木星的质量，忽略其他天体的摄动，由式\eqref{eq:grav-totalmass}得
+\begin{equation}
+    Gm_\jupiter \simeq \frac{4\pi^2 b^3}{P^2}
+    \simeq \frac{4\pi^2 d^3\theta_{\max}^3}{P^2}.
+    \label{eq:flight-jupiter}
+\end{equation}
+即使还不知道 $d$，只要观测期间 $d$ 的变化可忽略，各颗卫星的 $\theta_{\max}^3/P^2$ 也应当近似相等。
+
+\begin{table}[htbp]
+    \centering
+    \caption{由四颗卫星分别估计木星的引力参数。以 \href{https://www.nasa.gov/wp-content/uploads/2009/12/moons_of_jupiter_lithograph.pdf\#page=2}{NASA 资料表}中的平均距离近似轨道半径，最后一列由式\eqref{eq:flight-jupiter}算出。}
+    \label{tab:flight-moons}
+    \begin{tabular}{lrrr}
+        \toprule
+        卫星 & $b/\unit{km}$ & $P/\unit{\day}$ & $Gm_\jupiter/(10^8\,\unit{km^3/s^2})$ \\
+        \midrule
+        \astGalileanRows
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\tabref{tab:flight-moons}中，四颗卫星给出的引力参数很接近。
+
+\paragraph{月球的同步自转}
+比较\figref{fig:per-phases}\,(b) 中的上弦月和满月，亮区扩大了，月面右上方几片较暗的月海却几乎留在原处。
+一个月内我们总是看到月球大致相同的一面。
+在\figref{fig:flight-lock}\,(a) 中，给月面上正对地球的一点作个标记。
+月球绕地球公转四分之一周，月心指向地球的方向也转过了 $\ang{90}$。
+要让这个点仍然正对地球，月球本身就须同向转过 $\ang{90}$。
+月球每公转一周也相对于恒星自转一周，自转周期等于一个恒星月。
+这种运动称为\textbf{同步自转}（synchronous rotation）。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.95\linewidth]{flight-lock}
+    \caption[月球的同步自转与潮汐力矩]{从轨道北侧看月球，地、月大小不按比例。(a) 圆轨道上的同步自转。红点标出同一地点，红线是从月球北极到该点的经线，青箭头表示自转方向。
+    (b) 早期月球自转较快时的情形。以地月连线为准，青箭头表示月球相对于这条线的转动。
+    红直箭头为长轴两端相对于月心的潮汐加速度，红弧箭头表示潮汐力矩的作用方向。形变和偏角均已夸大。}
+    \label{fig:flight-lock}
+\end{figure}
+
+\paragraph{潮汐锁定}
+将式\eqref{eq:grav-tide}中的引力源换成地球，$\bm r$ 改为从月心指向月球内某处的矢量。
+地球的潮汐场沿地月连线拉伸月球，沿垂直于这条连线的方向压缩月球。
+如果形变能随引力的变化立即调整，隆起的两端就始终在地月连线上，地球引力的作用线穿过月心，不产生使月球自转加快或减慢的力矩。
+
+设月球沿圆轨道公转，自转轴垂直于轨道面。
+月球内部有耗散，形变要经过一段时间才能充分发展。
+当自转快于公转时，月球表面的物质经过正对地球的位置以后，隆起才达到最大，形变的长轴便沿自转方向超前于地月连线。
+如\figref{fig:flight-lock}\,(b)，近端受到向右下方的潮汐力，远端受到向左上方的潮汐力，两者都使月球产生顺时针的角加速度，因而自转减慢。
+若自转慢于公转，偏角反号，潮汐力矩便使自转加快。
+在此过程中，自转和公转交换角动量，部分机械能转化为热。
+两种角速度逐渐趋于相等，地球在月球天空中的方向随之稳定下来，这就是月球的\textbf{潮汐锁定}（tidal locking）。%
+\footnote{参见 NASA 的\href{https://science.nasa.gov/moon/tidal-locking/}{月球潮汐锁定示意}。}
+
+实际月球的轨道是椭圆。
+月球经过近地点时公转较快，经过远地点时公转较慢，自转却近乎均匀。
+因此月面上的标记相对于月面中心略有东西摆动，地面观测者有时能多看到东缘的一小片，有时能多看到西缘的一小片。
+这种视运动称为\href{https://science.nasa.gov/svs/moon-essentials-libration-in-longitude/}{经度天平动}。
+
+\paragraph{木卫一的潮汐加热}
+木卫一也已同步自转，木星对它的潮汐作用却仍在周期性地改变。
+回到\tabref{tab:flight-moons}，木卫一、二、三的公转周期之比接近 $1:2:4$。
+木卫三绕行一周，木卫二约绕两周，木卫一约绕四周。
+这种轨道共振使卫星间的引力摄动能够长期维持木卫一轨道的微小偏心率。
+木卫一到木星的距离因而周期性变化，木星引起的潮汐形变也随之变化。
+形变过程中耗散的机械能转化成热，是木卫一上火山活动的主要热源。%
+\footnote{见 NASA 对\href{https://science.nasa.gov/jupiter/jupiter-moons/io/facts/}{木卫一的潮汐加热与火山活动}的介绍。}
+
+\subsectionstar{人造地球卫星}\label{subsec:flight-artificial}
+
+火箭把卫星送到预定高度时，还须使它获得足够大的横向速度。
+设地球为球对称天体，忽略大气阻力，记 $\mu_\earth = Gm_\earth$。
+在地心距为 $r$ 的圆轨道上，引力恰好提供所需的向心加速度，即 $v_\circular^2/r = \mu_\earth/r^2$。
+圆轨道的速率和周期分别为
+\begin{subequations}\label{eq:flight-circle}
+\begin{align}
+    v_\circular &= \sqrt{\frac{\mu_\earth}{r}},\label{eq:flight-speed}\\
+    T &= \frac{2\pi r}{v_\circular} = 2\pi\sqrt{\frac{r^3}{\mu_\earth}}.\label{eq:flight-period}
+\end{align}
+\end{subequations}
+沿用月球检验中的近似 $\mu_\earth \simeq gR_\earth^2$。
+以高度为 $\qty{\astLowHeight}{km}$ 的卫星为例，取 $r = R_\earth + \qty{\astLowHeight}{km}$，得 $v_\circular \simeq \qty{\astLowSpeed}{km/s}$，约每 $\qty{\astLowMinutes}{\minute}$ 绕地球一周。
+在这段时间里，地球也在自转。
+若轨道面相对于赤道面倾斜，卫星下一次由南向北越过赤道时，正下方的地点已移到上一次的西边。
+
+\paragraph{地球静止卫星}
+有些接收卫星电视信号的抛物面天线，装好以后就不必再转动。
+天线所对准的卫星相对于地面静止，称为地球静止卫星。
+这样的卫星随地球自转绕地轴画圆。
+由于引力指向地心，圆心必须在地心，故轨道只能在赤道面内。
+卫星须与地球同向、同角速度转动，故自西向东运行，周期为一个恒星日 $T_\sidereal$（见\ssecref{subsec:earth-periods}）。
+由式\eqref{eq:flight-period}得静止轨道离地面的高度
+\begin{equation}
+    H = \left(\frac{\mu_\earth T_\sidereal^2}{4\pi^2}\right)^{1/3}
+        - R_\earth \simeq \qty{\astSyncHeight}{km}.
+    \label{eq:flight-stationary}
+\end{equation}
+地心与卫星的连线在地面上穿过的点称为\textbf{星下点}。
+如\figref{fig:flight-stationary}，经过四分之一个恒星日，卫星向东绕行了四分之一周，赤道上的星下点也随地球转过同样的角度。
+因此，星下点的经度始终不变。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{flight-stationary}
+    \caption[地球静止轨道与地球自转]{从赤道面北侧斜看地球静止轨道。地球和轨道按同一比例绘制，卫星已放大。
+    $S_0$、$S_1$ 是同一颗卫星先后所在的位置，$P_0$、$P_1$ 是赤道上同一地点随地球自转先后到达的位置。}
+    \label{fig:flight-stationary}
+\end{figure}
+
+公转周期等于一个恒星日的卫星称为地球同步卫星。
+这里比较的是卫星的公转和地球的自转，月球的同步自转则是月球自身的两种周期相等。
+同步卫星的轨道若有倾角，星下点会南北移动。
+即使轨道在赤道面内，若有偏心率，卫星在近地点走得快，在远地点走得慢，星下点仍会东西移动。
+
+\paragraph{环绕与逃逸}
+卫星与火箭分离后，在式\eqref{eq:grav-energy}中取 $GM \simeq \mu_\earth$，便可由地心距和速率判定轨道的形状。
+从圆轨道沿运动方向加速，卫星先进入椭圆轨道。
+当 $\varepsilon = v^2/2 - \mu_\earth/r = 0$ 时，卫星沿抛物线飞出，恰能运动到无穷远。
+因此，在同一地点的逃逸速率为
+\begin{equation}
+    v_\mathrm{esc} = \sqrt{\frac{2\mu_\earth}{r}} = \sqrt{2}\,v_\circular .
+    \label{eq:flight-escape}
+\end{equation}
+在地面附近取 $r = R_\earth$，圆轨道速率和逃逸速率分别约为 $\qty{\astFirstSpeed}{km/s}$ 和 $\qty{\astEscapeSpeed}{km/s}$，称为第一宇宙速度和第二宇宙速度。
+这里的速度相对于不随地球自转的地心系，只计地球引力。
+
+\paragraph{行星和卫星的引力阱}
+把单位质量的物体从质量为 $M$、半径为 $R$ 的球形天体表面缓慢移到无穷远处，克服引力所做的功为 $GM/R$。
+在处处等于地面重力加速度 $g = \qty{\astSurfaceGravity}{m/s^2}$ 的匀强重力场中，做同样的功可以将物体提升的高度为
+\begin{equation}
+    H = \frac{GM}{gR} = \frac{v_\mathrm{esc}^2}{2g}.
+    \label{eq:flight-well}
+\end{equation}
+用这个高度表示\textbf{引力阱}的深度，便可用同一标尺比较井深和天体半径，如\figref{fig:flight-wells}所示。
+由球壳定理\eqref{eq:grav-shell}，球外的引力势为 $\Phi(r) = -GM/r$。
+物体从表面升高一个半径，引力势便由 $-gH$ 增至 $-gH/2$。
+这段路程中克服引力所做的功，恰好等于从 $2R$ 处继续移到无穷远处所需的功。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.99\linewidth]{flight-wells}
+    \caption[太阳系天体的大小和引力阱]{太阳系天体的大小和引力阱。各天体只计自身引力，取平均半径。虚线到天体下缘的距离为井深 $H$，下方数字以千米为单位。井壁形状仅作示意。下排将类地行星放大 $8$ 倍，与四颗卫星按同一标尺比较。数据取自 JPL 的\href{https://ssd.jpl.nasa.gov/planets/phys_par.html}{行星}和\href{https://ssd.jpl.nasa.gov/sats/phys_par/}{卫星}参数表，画法受 \href{https://xkcd.com/681/}{xkcd 第 681 幅}启发。}
+    \label{fig:flight-wells}
+\end{figure}
+
+井深与半径之比 $H/R$ 恰为天体表面的引力加速度 $GM/R^2$ 与 $g$ 之比，因而地球的井深约等于地球半径。
+木星的半径只比土星大两成，井深却约为土星的 $\astWellJupiterSaturn$ 倍。
+下排的木卫三比水星略大，井深却不到水星的一半。
+由 $M = gRH/G$ 可知，木卫三的质量也比水星小得多。
+
+\subsectionstar{化学火箭与入轨}\label{subsec:flight-rocket}
+
+\paragraph{喷气与推力}
+化学火箭自带燃料和氧化剂。
+燃烧产生的高温气体在喷管中膨胀并向后高速喷出，火箭获得向前的动量，因而在真空中也能加速。
+以下取推力方向为正，先考察沿直线飞行的一小段时间。
+在惯性系中，时刻 $t$ 火箭的速度为 $v$，包括载荷和剩余推进剂在内的总质量为 $m$。
+在 $\d t$ 内，火箭排出质量 $-\d m > 0$ 的气体。
+若气体相对于火箭向后喷出的速率为 $u$，它在惯性系中的速度就是 $v - u$。
+
+先设喷口处气体压强与环境压强相等。
+以原来的火箭所含的全部物质为研究对象，记重力和阻力等外力沿正方向的合力为 $F$。
+把末态动量分成火箭和刚喷出的气体两项，有
+\[
+    mv + F\d t = (m + \d m)(v + \d v) + (-\d m)(v - u).
+\]
+略去二阶小量，得
+\begin{equation}
+    m\dv{v}{t} = F - u\dv{m}{t}.
+    \label{eq:flight-thrust}
+\end{equation}
+由于 $\dot m < 0$，推力 $-u\dot m$ 为正。
+若喷口内外有压强差，可将总推力除以单位时间排出的气体质量，用所得的有效排气速率代替 $u$。
+
+\paragraph{齐奥尔科夫斯基火箭方程}
+忽略外力，设推力方向和有效排气速率不变。
+从点火到关机，火箭的总质量由 $m_\initial$ 减至 $m_\final$。
+将式\eqref{eq:flight-thrust}除以 $m$ 再积分，得到这次点火所能提供的理想速度增量
+\begin{equation}
+    \D v = -\int_{m_\initial}^{m_\final}\frac{u}{m}\d m
+          = u\ln\frac{m_\initial}{m_\final}.
+    \label{eq:flight-rocket}
+\end{equation}
+这就是\textbf{齐奥尔科夫斯基方程}（Tsiolkovsky rocket equation）。%
+\footnote{喷口压强与有效排气速率的关系见 NASA Glenn 的\href{https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/}{理想火箭方程推导}。}
+为使同一份末质量再多获得一个 $u$ 的速度增量，点火前的质量就须再乘以 $\e$。
+其中一部分推进剂要用来加速尚未燃烧的推进剂。
+多级火箭在一级燃尽后抛掉空贮箱和发动机，下一级就可以少加速这部分质量。
+各级分别用本级点火前和关机后、分离前的总质量计算，沿同一方向的理想速度增量可以相加。
+
+\paragraph{从发射台到圆轨道}
+竖直起飞时，发动机的推力须超过火箭的重量。
+若在一小段竖直上升过程中忽略阻力，将 $g$ 视为常量，式\eqref{eq:flight-thrust}中 $F = -mg$。
+经过时间 $\D t$，火箭实际增加的向上速度为 $u\ln(m_\initial/m_\final) - g\D t$。
+即使消耗同样多的推进剂，点火时间不同，得到的速度也可能不同。
+
+火箭升空后逐渐转弯，使推力更多地用于增加横向速度。
+入圆轨道时，径向速度应接近零，切向速率应达到式\eqref{eq:flight-speed}给出的值。
+发射场随地球自转已有向东的速度，向东发射可以利用这部分速度。
+计算从地面入轨所需的推进剂，还须计入上升途中重力和空气阻力的作用。
+
+\subsectionstar{载人航天}\label{subsec:flight-crew}
+
+\paragraph{空间站内的失重}
+在离地面 $\qty{\astLowHeight}{km}$ 的空间站内，地球引起的引力加速度仍是地面的 $\astLowGravity$ 倍。
+航天员松手放开一支笔，笔却可以悬在身旁。
+这是因为笔、航天员和空间站具有近乎相同的初速度，又都在地球引力下自由下落。
+地面上，人站在秤上，秤的示数来自秤面对人的支持力。
+在随空间站自由下落的舱内，维持人与舱底的相对位置几乎无需支持力，因而人处于\textbf{失重}状态。
+舱内各处的引力略有差异，稀薄大气又使空间站受到阻力，经过一段时间，笔仍会相对于舱壁缓慢漂移。
+
+\paragraph{交会与对接}
+2021 年，\href{https://www.cmse.gov.cn/fxrw/sz12/mtjj/202106/t20210620_48203.html}{神舟十二号载人飞船与天和核心舱}在轨道上完成了交会对接。
+飞船到达空间站附近后，还要减小相对速度，调整姿态，使两个对接口对准。
+
+设飞船在空间站后方，与空间站同向沿同一条圆轨道飞行。
+两者的角速度相同，绕行多少周，角距离也不变。
+若先把飞船送入较低的圆形等待轨道，由式\eqref{eq:flight-period}可知，飞船的周期较短，便能逐圈缩小与空间站的角距离。
+
+设两条圆轨道共面，半径分别为 $r_1,r_2$，且 $r_1 < r_2$。
+如\figref{fig:flight-transfer}\,(a)，飞船在 $A$ 点短暂点火，沿运动方向加速，使新轨道的远地点 $B$ 恰好落在外圆上。
+在点火时间远小于轨道周期的近似下，可把变速看作在一点完成。
+转移椭圆的近地点和远地点分别为 $A,B$，故半长轴 $a = (r_1 + r_2)/2$。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.96\linewidth]{flight-transfer}
+    \caption[飞船变轨与地火转移轨道]{两条圆轨道之间的转移。绿色弧线为转移椭圆的一半，中心天体位于焦点。
+    (a) 红箭头表示两次速度增量的方向，轨道高度差已夸大。
+    (b) 探测器从 $A$ 飞至 $B$，火星沿红弧从空心圆移至实心圆。
+    $\phi$ 是出发时火星领先地球的日心角。}
+    \label{fig:flight-transfer}
+\end{figure}
+
+从 $A$ 到 $B$，单位质量的角动量 $h$ 守恒。
+由 $h^2 = \mu_\earth a(1 - e^2)$ 及 $r_1 = a(1 - e)$、$r_2 = a(1 + e)$，得 $h^2 = 2\mu_\earth r_1r_2/(r_1 + r_2)$。
+在两端，速度都沿圆的切线方向，故有
+\begin{subequations}\label{eq:flight-transfer}
+\begin{align}
+    v_A &= \frac{h}{r_1} = v_\circular(r_1)\sqrt{\frac{2r_2}{r_1 + r_2}} > v_\circular(r_1),\\
+    v_B &= \frac{h}{r_2} = v_\circular(r_2)\sqrt{\frac{2r_1}{r_1 + r_2}} < v_\circular(r_2).
+\end{align}
+\end{subequations}
+如果飞船在 $B$ 点不再点火，它就会沿椭圆返回低处。
+飞船还须在 $B$ 点顺向加速，才能进入空间站所在的圆轨道。
+沿一条与内外两圆相切的半椭圆飞行，只在两端改变速度，这种变轨方式称为 Hohmann 转移。
+实际交会时，飞船先到达空间站附近的预定位置，再根据测得的相对位置和速度逐步接近。
+
+\paragraph{返回地面}
+飞船从圆轨道返回时，先反向制动，使点火处成为新轨道的远地点，近地点降入稠密大气。
+从远地点向地球靠近时，返回舱在地球引力作用下还会加速。
+随着大气越来越稠密，阻力使返回舱迅速减速。
+航天员要跟着返回舱一起减速，座椅就得对人体施力。
+当座椅的作用力超过航天员在地面上的体重时，航天员就感到超重。
+返回舱前方的空气受到强烈压缩，温度升高。
+防热层保护舱内人员和设备，待速度降到适当范围后再开伞。
+
+\subsectionstar{深空飞行}\label{subsec:flight-deep}
+
+\paragraph{飞往火星的发射时机}
+把地球和火星的轨道近似为共面、同向的圆，半径分别为 $a_\earth$ 和 $a_\mars$。
+如\figref{fig:flight-transfer}\,(b)，探测器从地球出发，到达火星轨道时正好从 $A$ 到 $B$ 走过半个椭圆。
+转移轨道的半长轴为 $a = (a_\earth + a_\mars)/2$。
+由 Kepler 第三定律，飞行时间为
+\begin{equation}
+    t_\flight = \frac{T_\earth}{2}
+    \left(\frac{a_\earth + a_\mars}{2a_\earth}\right)^{3/2}.
+    \label{eq:flight-duration}
+\end{equation}
+在这段时间里，火星还要沿自己的轨道转过 $2\pi t_\flight/T_\mars$。
+为了使它恰在探测器到达时经过 $B$，出发时火星应领先地球
+\begin{equation}
+    \phi = \pi - \frac{2\pi t_\flight}{T_\mars}.
+    \label{eq:flight-lead}
+\end{equation}
+代入\tabref{tab:orbit-third}的轨道半长轴比和周期比，得飞行时间约为 $\astTransferDays$ 日，出发时火星应领先约 $\ang{\astTransferLead}$。
+若等到火星冲日，地球和火星的日心方向已经重合，按这条轨道飞行就会错过火星。
+由式\eqref{eq:mod-synodic}，同样的出发方位约每 $\astMarsSynodic$ 日重现一次。
+
+\paragraph{从地球出发}
+在发射台上，探测器已经随地球一起绕太阳公转。
+为求飞往火星所需的速度，把飞行分成地球附近和行星际两段。
+在地球附近只计地球引力。
+若探测器以超过逃逸速率的速度从圆轨道沿切线飞出，地心轨道就是双曲线。
+沿这条地心双曲线向外延伸，探测器相对于地球的速度趋于 $\bm v_\infty$，其大小称为\textbf{双曲余速}。
+在日心轨道的尺度上，忽略探测器飞离地球所用的时间和相对于地球走过的距离，把这段飞行缩成\figref{fig:flight-transfer}\,(b) 中的一点 $A$。
+在这一近似下，探测器进入日心转移轨道时的速度为
+\[
+    \bm v_A \simeq \bm v_\earth + \bm v_\infty .
+\]
+转移椭圆在 $A$ 点与地球轨道相切，且 $A$ 是近日点，故 $v_A > v_\earth$，$\bm v_\infty$ 沿地球公转方向。
+由式\eqref{eq:flight-transfer}，双曲余速为
+\begin{equation}
+    v_\infty = v_A - v_\earth
+    = v_\earth\left(\sqrt{\frac{2a_\mars}{a_\earth + a_\mars}} - 1\right).
+    \label{eq:flight-excess}
+\end{equation}
+在圆轨道近似下，地球的公转速率为 $v_\earth = (2\pi\mu_\sun/T_\earth)^{1/3} \simeq \qty{\astEarthOrbitalSpeed}{km/s}$。
+代入\tabref{tab:orbit-third}中的轨道半长轴比，得 $v_A \simeq \qty{\astTransferSpeed}{km/s}$，故 $v_\infty \simeq \qty{\astExcessSpeed}{km/s}$。
+
+\begin{example}{从近地圆轨道出发的推进剂用量}{flight-burn}
+探测器和末级火箭已在高度 $\qty{\astLowHeight}{km}$ 的圆轨道上。
+在 $P$ 点沿运动方向短暂点火，使探测器获得上述双曲余速。
+设有效排气速率为 $\qty{\astExhaustSpeed}{km/s}$，求消耗的推进剂占点火前总质量的比例。
+\begin{solution}
+点火处 $P$ 是地心双曲线的近地点。
+探测器向外飞行时，地心速率逐渐减小。
+
+\smallskip
+\noindent
+\begin{minipage}[c]{.58\linewidth}
+    记近地点的地心距为 $r$，刚关机时的地心速率为 $v_\periapsis$。
+    由机械能守恒，
+    \[
+        \frac{v_\periapsis^2}{2} - \frac{\mu_\earth}{r} = \frac{v_\infty^2}{2}.
+    \]
+    解得 $v_\periapsis \simeq \qty{\astPerigeeSpeed}{km/s}$。
+    扣除原有的圆轨道速率，得到点火所需的速度增量
+    \[
+        \D v = v_\periapsis - v_\circular \simeq \qty{\astDepartureBurn}{km/s}.
+    \]
+\end{minipage}\hfill
+\begin{minipage}[c]{.39\linewidth}
+    \tikzfigure[width=\linewidth]{flight-departure}
+\end{minipage}
+\par\smallskip
+由式\eqref{eq:flight-rocket}求出质量比，再求推进剂占初质量的比例，
+\[
+    \frac{m_\initial}{m_\final} = \exp(\D v/u) \simeq \astDepartureMassRatio,\qquad
+    \frac{m_\initial - m_\final}{m_\initial} \simeq \astDeparturePropellant\%.
+\]
+初质量仅指已经送入近地圆轨道的总质量。图中夸大了圆轨道的高度。
+\end{solution}
+\end{example}
+
+点火时的速度增量 $\D\bm v$ 沿近地圆轨道的切线，地球引力又使飞行方向逐渐偏转。
+在近地点，$h = rv_\periapsis$，由式\eqref{eq:grav-energy}得 $e = 1 + rv_\infty^2/\mu_\earth$。
+当探测器远离地球时，轨道方程中的 $1 + e\cos f$ 趋于零，真近点角趋于 $f_\infty$，速度方向趋于出射渐近线的方向。
+近地点处的速度与近地点向径垂直，故从点火处到无穷远，速度方向转过的角为
+\[
+    f_\infty - \frac{\pi}{2}
+    = \arccos(-1/e) - \frac{\pi}{2}
+    \simeq \ang{\astDepartureBend}.
+\]
+因此要选好点火位置 $P$，使地心双曲线的出射渐近线指向地球在 $A$ 处的公转方向。
+
+\paragraph{火星捕获}
+将式\eqref{eq:flight-transfer}中的中心天体换成太阳，可知探测器到达火星轨道时，日心速率小于火星的公转速率。
+从火星看，探测器带着一定的相对速度从远处飞来。
+若只计火星引力，探测器接近火星时增加的动能，在远离时又全部失去，仍会飞离火星。
+要成为火星的卫星，须使相对于火星的单位质量机械能降到零以下。
+\href{https://www.cnsa.gov.cn/n6758823/n6758838/c6811243/content.html}{天问一号}在接近火星时点火减速，进入了绕火星运行的椭圆轨道。
+
+\paragraph{引力弹弓}
+探测器飞越行星时，可以借行星引力改变日心轨道。
+这种方法称为\textbf{引力助推}（gravity assist），也叫引力弹弓。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.73\linewidth]{flight-assist}
+    \caption[引力助推前后的速度变化]{一次使探测器加速的引力助推。
+    (a) 紫线为相对于行星的双曲线，蓝、青箭头沿两条渐近线，金箭头标明行星的公转方向。
+    (b) 从行星日心速度 $\bm V$ 的终点画出两个等长的相对速度矢量，便可作出飞入和飞出的日心速度。
+    紫箭头表示速度变化 $\D\bm v$，本例中它与 $\bm V$ 同向。}
+    \label{fig:flight-assist}
+\end{figure}
+
+在\figref{fig:flight-assist}\,(a) 中，行星向右运动，探测器从它的后方绕过。
+设飞越时间很短，行星的日心速度 $\bm V$ 可视为常量。
+飞越期间只计行星的引力，探测器不点火。
+由机械能守恒，探测器相对于行星的入射和出射渐近速度 $\bm u_\incoming,\bm u_\outgoing$ 大小相等，方向却因引力偏折而改变。
+如\figref{fig:flight-assist}\,(b)，将这两个速度分别与行星的日心速度相加，得
+\[
+    \bm v_\incoming = \bm V + \bm u_\incoming,\qquad
+    \bm v_\outgoing = \bm V + \bm u_\outgoing .
+\]
+图中飞入时相对速度有向左的分量，飞出时这一分量向右，因而 $\bm v_\outgoing$ 比 $\bm v_\incoming$ 长。
+略去这段时间内太阳引力势的变化，展开两个速率的平方并利用 $u_\outgoing = u_\incoming$，得到单位质量的日心机械能变化
+\begin{equation}
+    \D\varepsilon_\sun
+    = \frac{v_\outgoing^2 - v_\incoming^2}{2}
+    = \bm V \cdot (\bm u_\outgoing - \bm u_\incoming).
+    \label{eq:flight-assist}
+\end{equation}
+飞越后，若相对速度沿行星公转方向的分量增大，探测器就从行星的公转中获得能量，反之则把能量传给行星。
+行星也受到探测器的引力，因质量远大于探测器，公转速度的变化极小。
+例如，\href{https://science.nasa.gov/learn/basics-of-space-flight/primer/}{Galileo 探测器}在飞越木卫一时借助它的引力降低了相对于木星的速率，节省了进入环木星轨道所需的推进剂。

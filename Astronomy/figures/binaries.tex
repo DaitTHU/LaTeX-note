@@ -1,0 +1,156 @@
+% !TeX root = tikz.tex
+% 天狼星。Bond et al. (2017), Tables 2, 4, arXiv:1703.10625
+% 北向上，东向左。单位角秒。两个常量向量分别对应偏近点角的 cos、sin 项。
+\begin{tikzpicture}
+  \label{binary-sirius}
+  \begin{scope}[x=-.368cm,y=.368cm]
+    \fill[sky field,rounded corners=2pt] (13,-5.5) rectangle (-4.76,8.49);
+    \coordinate (SiriusA) at (0,0);
+    \coordinate (North) at (0,7.63);
+    \coordinate (SiriusB) at ({\astSepLast*sin(\astAngleLast)},{\astSepLast*cos(\astAngleLast)});
+    \astDirectedAngle[angle color=skyAngle]{North--SiriusA--SiriusB}{8mm}{\psi}
+    \draw[skyAngle,thin] (SiriusA)--(SiriusB) node[pos=.59,above,sloped] {$\rho$};
+    \draw[skyPaper!60!nightSky,very thin] (0,-4.56)--(0,7.63);
+    \draw[skyPaper!60!nightSky,very thin] (-3.7,0)--(11.7,0);
+    \draw[skyMotion,line width=.9pt] plot[domain=0:360,samples=121,smooth]
+      ({\astSiriusEast},{\astSiriusNorth});
+    % 时间顺序，1997–2008 使用 spike fit，2010–2016 使用 average。
+    \foreach \sep/\pa in \astSiriusPoints{
+      \filldraw[draw=nightSky,very thin,fill=white] ({\sep*sin(\pa)},{\sep*cos(\pa)}) circle(1.53pt);}
+    \fill[sunFace] (0,0) circle(2.65pt) node[above right]{A};
+    \node[white,anchor=west] at (-1.07,-3.61){1997};
+    \node[white,anchor=east] at (6.64,-3.11){2005};
+    \node[white,anchor=east] at (10.44,2.84){2016};
+    \draw[skyMotion,motion] (5.07,-3.92)--(6.63,-3.04);
+    \draw[white,->] (-3.72,5.3)--(-3.72,7.24) node[above] {北};
+    \draw[white,->] (-3.72,5.3)--(-1.96,5.3) node[left] {东};
+    \draw[white] (12.27,7.58)--(7.27,7.58) node[pos=.28,below] {$5''$};
+    \draw[white] (12.27,7.33)--(12.27,7.83) (7.27,7.33)--(7.27,7.83);
+  \end{scope}
+  \begin{scope}[shift={(5.87,.54)},x=.368cm,y=.368cm]
+    \draw[guide] (0,-6.04)--(0,6.04) (-\astSiriusMajor,0)--(\astSiriusMajor,0);
+    \draw[orbitInk,line width=.9pt] (0,0) ellipse[x radius=\astSiriusMajor,y radius=\astSiriusMinor];
+    \draw[sunRim,line width=1.5pt] (0,0)--(-\astSiriusMajor,0) node[midway,above] {$a$};
+    \fill[skyInk] (0,0) circle(1.65pt) node[below right] {$C$};
+    \path[sun mark] (\astSiriusFocus,0) circle(2.65pt) node[above,skyInk,yshift=1pt]{A};
+    \fill[orbitInk] (\astSiriusMajor,0) circle(1.5pt) node[right]{近星点};
+    \draw[orbitInk,motion] (0,0) ++(\astSiriusMajor,0) arc[start angle=0,end angle=35,x radius=\astSiriusMajor,y radius=\astSiriusMinor];
+    \node[orbitInk] at (3.7,2.78){B 的运动};
+  \end{scope}
+  \astPanelTitle{-1.51,-2.6}{a}{实测星位与轨道投影}
+  \astPanelTitle{5.87,-2.6}{b}{轨道平面内的椭圆}
+\end{tikzpicture}
+
+% 相位零点为星 1 最近，视向速度由负变正。轨道图向下为观测者方向。
+\begin{tikzpicture}
+  \label{binary-rv}
+  % 俯视时两星的轨道半径之比为 1:2。沿视线投影时只保留横坐标。
+  \pgfmathsetmacro{\bigR}{1.32/\astEclipseSep}
+  \pgfmathsetmacro{\smallR}{\bigR*\astEclipseK}
+  \node[left] at (-1.2,6.45) {轨道};
+  \draw[->,sightInk] (-1.74,6.1)--(-1.74,5.38) node[below] {朝向地球};
+  \node[left] at (-1.2,4.49) {谱线};
+  \node[left] at (-1.2,-.425) {视圆面};
+  \path[sky field] (-1.14,-.98) rectangle (12.34,.13);
+  \foreach \x in {1.4,4.2,7,9.8}
+    \draw[globeGuide!46!nightSky,thin] (\x,-.86)--(\x,.01);
+  \foreach \j/\phase in {0/0,1/{1/4},2/{1/2},3/{3/4},4/1}{
+    \begin{scope}[xshift=\j*2.8cm]
+      \draw[guide] (0,-3.15)--(0,-.98) (0,.13)--(0,4.2);
+      \node at (0,3.86) [tag] {$\phase$};
+      \draw[skyTeal!68,line width=.65pt] (0,6.35) circle(.44);
+      \draw[skyViolet!68,line width=.65pt] (0,6.35) circle(.88);
+      \draw[skyViolet,-Stealth] (0,6.35) ++(28:.88) arc(28:66:.88);
+      \fill (0,6.35) circle(1.2pt);
+      \shade[inner color=globeEquator,outer color=skyTeal,draw=skyTeal]
+        (0,6.35) ++({90*\j-90}:.44) circle(\bigR);
+      \shade[inner color=globeTrack,outer color=skyViolet,draw=skyViolet]
+        (0,6.35) ++({90*\j+90}:.88) circle(\smallR);
+      % 测光模型的圆面均匀发光。次食时，星 2 整个落在星 1 背后。
+      \fill[globeEquator] ({.44*sin(90*\j)},-.425) circle(\bigR);
+      \ifnum\j>0 \ifnum\j<4
+        \fill[skyViolet!67!globeTrack] ({-.88*sin(90*\j)},-.425) circle(\smallR);
+      \fi\fi
+    \end{scope}}
+  % 同一条氢线附近的窄波段。青、紫标出两星，放大的位移只改变线心位置。
+  \definecolor{betaBand}{wave}{\astBetaLab}
+  \foreach \j in {0,...,8}{
+    \begin{scope}[xshift=\j*1.4cm]
+      \fill[betaBand!50!skyPaper] (-.67,4.26) rectangle (.67,4.72);
+      \ifnum\j=4
+        \astAbsorptionLine{0}{4.49}{spectralDark}{.23}
+      \else
+        \astAbsorptionLine{{.29*sin(45*\j)}}{4.49}{skyTeal!85!black}{.23}
+        \ifnum\j>0 \ifnum\j<8
+          \astAbsorptionLine{{-.58*sin(45*\j)}}{4.49}{skyViolet!85!black}{.23}
+        \fi\fi
+      \fi
+    \end{scope}}
+  \node[left] at (-1.2,3.86) {$t/P$};
+  \begin{scope}[x=11.2cm,y=.7cm,yshift=1.95cm]
+    \draw[skyGrey,->] (-.018,-2.2)--(-.018,2.5);
+    \node[left] at (-.075,0) {$\dfrac{v_r-\gamma}{K_1}$};
+    \foreach \v in {-2,-1,0,1,2}
+      \draw (-.018,\v)--(-.024,\v) node[left] {$\v$};
+    \draw[skyGrey!55] (0,0)--(1,0);
+    \foreach \v/\col in {1/skyTeal,-2/skyViolet}{
+      \draw[\col,very thick] plot[domain=0:1,samples=81,smooth] (\x,{\v*sin(360*\x)});
+      \foreach \x in {0,.25,.5,.75,1}
+        \fill[\col] (\x,{\v*sin(360*\x)}) circle(1.5pt);}
+    \node[skyTeal] at (.25,1.54) [tag] {星 1};
+    \node[skyViolet] at (.63,2.18) {星 2};
+  \end{scope}
+  \begin{scope}[x=11.2cm,y=7.4cm,yshift=-1.43cm]
+    \draw[->] (-.018,-.26)--(-.018,.045);
+    \foreach \v/\l in {0/1,-.1/0.9,-.2/0.8}{
+      \draw[skyGrey!26] (0,\v)--(1,\v);
+      \draw (-.018,\v)--(-.024,\v) node[left] {$\l$};}
+    \node[left] at (-.096,-.1) {$\dfrac{F}{F_1+F_2}$};
+    \draw[modelInk,very thick,yshift=-7.4cm] plot coordinates {\astEclipseCycle};
+    \node[modelInk,right] at (.031,-.135) {次食 $\astEclipseSecondary$};
+    \node[modelInk,right,tag] at (.553,-.218) {主食 $\astEclipseMain$};
+    \node[modelInk,left] at (.969,-.135) {次食};
+  \end{scope}
+\end{tikzpicture}
+
+
+\begin{tikzpicture}
+  \label{binary-transit}
+  \begin{scope}[shift={(2.81,1.68)},scale=2.03]
+    \path[sun disk] (0,0) circle(1);
+    \draw[guide] (-1.38,0)--(1.38,0);
+    \draw[motion,orbitInk] (-1.42,.45)--(1.47,.45);
+    \draw[skyInk,<->] (.27,0)--(.27,.45) node[midway,right] {$bR_1$};
+    \draw[skyInk,->] (0,0)--(233:1) node[midway,below right] {$R_1$};
+    \fill[skyInk] (0,0) circle(.018);
+    \foreach \x/\j in {-\astContactOuter/1,-\astContactInner/2,\astContactInner/3,\astContactOuter/4}{
+      \draw[skyTeal,thick] (\x,.45) circle(.2);
+      \fill[skyTeal] (\x,.45) circle(.015);
+      \node[skyInk] at (\x,1.003) {$\j$};}
+    \fill[skyInk] (0,.45) circle(.2);
+  \end{scope}
+  \begin{scope}[shift={(10.51,.05)},x=2.03cm]
+    \draw[->,skyGrey] (-1.49,0)--(1.6,0) node[right] {$t$};
+    \draw[->,skyGrey] (-1.49,0)--(-1.49,3.62);
+    \node[anchor=west] at (-1.46,3.57){$F/F_0$};
+    \draw[skyGrey] (-1.49,3)--(-1.52,3) node[left] {$1$};
+    \draw[skyGrey] (-1.49,.8)--(-1.52,.8) node[left] {$0.96$};
+    \draw[skyGrey!31] (-1.49,.8)--(-\astContactInner,.8);
+    \draw[skyGrey!31] (-1.49,3)--(1.45,3);
+    \foreach \x/\y/\j in {-\astContactOuter/3/1,-\astContactInner/.8/2,\astContactInner/.8/3,\astContactOuter/3/4}{
+      \draw[guide] (\x,0)--(\x,\y);
+      \node[below] at (\x,0){$\j$};}
+    % 直线匀速近似，纵坐标为 3 - 55 A_overlap/(pi R_1^2)。
+    \foreach \s in {-1,1}{
+      \begin{scope}[xscale=\s]
+        \draw[modelInk,line width=1pt] (1.46,3)--(\astContactOuter,3)
+          plot[smooth] coordinates {\astTransit}
+          --(0,.8);
+        \fill[skyTeal] (\astContactOuter,3) circle(1.7pt) (\astContactInner,.8) circle(1.7pt);
+      \end{scope}}
+    \draw[skyInk,<->] (0,.8)--(0,3) node[midway,right] {$k^2$};
+    \draw[guide] (0,0)--(0,.8) node[pos=0,below] {$t_\midEclipse$};
+  \end{scope}
+  \astPanelTitle{2.81,-.97}{a}{四次接触}
+  \astPanelTitle{10.51,-.97}{b}{相对于食外的通量}
+\end{tikzpicture}

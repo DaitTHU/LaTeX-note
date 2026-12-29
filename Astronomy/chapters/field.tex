@@ -1,0 +1,354 @@
+% !TeX root = ../AST.tex
+\section{Einstein 引力场方程}\label{sec:field}
+
+在恒星的 Newton 模型中，给定密度和边界条件，就能由 $\laplacian\Phi = 4\pi G\rho$ 求引力势，势的梯度又决定维持平衡所需的压强梯度。第三章用量热器测得的辐射通量估计了太阳光度。辐射还会传递动量，对吸收它的物质施加压强。如果换一个相对于日面运动的观测者，测得的能量和动量都会改变。为了写出在不同参考系中都成立的场方程，须先弄清这些量如何联系。
+
+\subsection{能动张量与局域守恒律}\label{subsec:gr-matter}
+
+\paragraph{穿过小面的能量和动量}
+在局域惯性系中放置一个微小的长方体。记能量密度为 $u$，动量密度的第 $j$ 个分量为 $\mathcal P^j$。在垂直于第 $i$ 个轴的面上，单位时间、单位面积向正方向净通过的能量为 $S^i$，净通过的第 $j$ 分量动量为 $\Pi^{ij}$。以 $x$ 方向为例，正反两面外流的净能量之和，除以体积和时间，趋于 $\p_x S^x$。将三对面相加，若内部没有其他能量和动量来源，就有
+\[
+    \p_t u + \p_i S^i = 0,\qquad
+    \p_t\mathcal P^j + \p_i\Pi^{ij} = 0 .
+\]
+希望把四个收支方程合写为 $\p_\mu T^{\mu\nu} = 0$，首指标标记通量的方向，次指标标记所传递的四动量分量。四动量的时间分量为能量除以 $c$，又因 $\p_0 = c^{-1}\p_t$，相应的排列为
+\begin{equation}
+    T^{00} = u,\qquad T^{0j} = c\mathcal P^j,\qquad
+    T^{i0} = S^i/c,\qquad T^{ij} = \Pi^{ij}.
+    \label{eq:gr-flux}
+\end{equation}
+它们都有能量密度的量纲，构成\textbf{能动张量}（stress–energy tensor）。本节用对称的总能动张量，因而 $S^i = c^2\mathcal P^i$。例如垂直入射的准直光束中，每份能量 $E$ 携带法向动量 $E/c$，故完全吸收光束的平面所受压强为 $S/c$，其中 $S$ 是入射能流密度。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.9\linewidth]{field-flux}
+    \caption[动量通量与压强]{动量通量与压强。(a) 分子从左向右穿过法向沿 $x$ 轴的小面，同时携带 $x$ 和 $y$ 两个方向的动量。(b) 在流体静止系中，反向穿过小面的分子也对法向动量通量作正贡献。}
+    \label{fig:field-flux}
+\end{figure}
+
+例如在\figref{fig:field-flux}中，速度为 $\bm v$、数密度为 $n$ 的一群分子，在 $\D t$ 内通过面积 $\D A$ 的有向数目为 $n v_x\D t\D A$。每个分子携带动量 $p_y$，故对 $T^{xy}$ 的贡献是 $n v_x p_y$。当分子反向运动时，$v_x$ 和 $p_x$ 一起变号，乘积 $v_xp_x$ 的符号不变。在各向同性气体中，平均能流为零，三个相等的法向动量通量却都等于压强 $p$。
+
+\paragraph{无压物质、理想流体与电磁场}
+在流体元的瞬时静止系中，若压强各向同性，且没有黏滞应力和热传导，就有
+\[
+    (T^{\hat a\hat b}) = \diag(\varepsilon,p,p,p).
+\]
+其中 $\varepsilon$ 包含静能和内能。记 $U^\mu$ 为流体的四维速度。将任意矢量沿 $U$ 的分量扣除，余下与 $U$ 正交的分量，相应的投影张量为
+\[
+    h^\mu{}_\nu = \delta^\mu{}_\nu + U^\mu U_\nu/c^2.
+\]
+由于 $U^\nu U_\nu = -c^2$，有 $h^\mu{}_\nu U^\nu = 0$。在静止系中，把时间部分写成 $\varepsilon U^\mu U^\nu/c^2$，把空间部分写成 $p h^{\mu\nu}$，相加就得到适用于任意坐标的理想流体（perfect fluid）能动张量
+\begin{equation}
+    T^{\mu\nu} = \frac{\varepsilon + p}{c^2}U^\mu U^\nu + p g^{\mu\nu}.
+    \label{eq:gr-perfect}
+\end{equation}
+若各粒子随同一速度运动，忽略随机运动和相互作用，取固有质量密度 $\rho$、$\varepsilon = \rho c^2$、$p = 0$，就得到无压物质（dust）的 $T^{\mu\nu} = \rho U^\mu U^\nu$。
+
+沿用《电动力学》第九章的 SI 制和场强张量 $F_{\mu\nu} = \p_\mu A_\nu - \p_\nu A_\mu$。真空电磁场的能动张量为
+\begin{equation}
+    T^{\mu\nu}_\electromagnetic
+    = \frac{1}{\mu_0}\left(F^{\mu\lambda}F^\nu{}_\lambda
+        - \frac14 g^{\mu\nu}F_{\alpha\beta}F^{\alpha\beta}\right).
+    \label{eq:gr-em}
+\end{equation}
+在局域惯性系，$T^{00}_\electromagnetic$ 为电磁能量密度，$cT^{i0}_\electromagnetic$ 为 Poynting 矢量分量，$T^{ij}_\electromagnetic$ 为 Maxwell 应力张量的负值。式\eqref{eq:gr-em}在四维时空中的迹为零。若光子在各方向均匀分布，取迹得 $-\varepsilon + 3p = 0$，所以辐射压强为 $\varepsilon/3$。
+
+\paragraph{能量和动量的局域收支}
+将小体积内四动量的增加率与边界流出的通量相加，在局域惯性系的原点得到 $\p_\mu T^{\mu\nu}=0$。将普通导数写成该点与它相等的协变导数，所得张量方程在所有坐标中成立，
+\begin{equation}
+    \nabla_\mu T^{\mu\nu}
+      = \p_\mu T^{\mu\nu} + \Gamma^\mu{}_{\mu\lambda}T^{\lambda\nu}
+        + \Gamma^\nu{}_{\mu\lambda}T^{\mu\lambda} = 0.
+    \label{eq:gr-conservation}
+\end{equation}
+这里要把相互交换能量和动量的各部分都算在内。例如电流为 $J^\mu$ 的物质与电磁场相互作用时，由 Maxwell 方程及 Lorentz 力定律，
+\begin{align*}
+    \nabla_\mu T^{\mu\nu}_\electromagnetic &= -F^{\nu\lambda}J_\lambda,\\
+    \nabla_\mu T^{\mu\nu}_\matter &= F^{\nu\lambda}J_\lambda .
+\end{align*}
+右端相消才得到式\eqref{eq:gr-conservation}。在一般弯曲时空，异地矢量的比较依赖路径，这一局域等式并不自动给出任意时空中守恒的总能量。若存在类时 Killing 矢量 $K$，则可由对称性另得 $\nabla_\mu(T^{\mu\nu}K_\nu) = 0$，进而研究给定区域内的能量收支。
+
+\paragraph{沿四维速度和垂直方向投影}
+对没有外力的单一理想流体，记沿流体元世界线的固有时导数为 $\dot f = U^\mu\nabla_\mu f$，流体膨胀率为 $\vartheta = \nabla_\mu U^\mu$，四维加速度为 $a^\nu = U^\mu\nabla_\mu U^\nu$。把式\eqref{eq:gr-perfect}代入式\eqref{eq:gr-conservation}，用乘积法则展开，
+\[
+    0 = \frac{U^\nu}{c^2}
+        [\dot\varepsilon + \dot p + (\varepsilon+p)\vartheta]
+       + \frac{\varepsilon+p}{c^2}a^\nu + \nabla^\nu p.
+\]
+用 $U_\nu$ 缩并，由 $U_\nu a^\nu = \tfrac12 U^\mu\nabla_\mu(U^\nu U_\nu)=0$，
+末项给出的 $\dot p$ 正好抵消方括号内的压强导数，故
+\begin{equation}
+    \dot\varepsilon + (\varepsilon + p)\vartheta = 0.
+    \label{eq:gr-fluid-energy}
+\end{equation}
+对随流体运动的小体积 $V$，瞬时静止系中三个边长的相对变化率之和就是 $\vartheta = \dot V/V$，因而上式相当于 $\d(\varepsilon V) = -p\d V$。
+
+改用 $h^\alpha{}_\nu$ 投影，沿 $U$ 的第一项消失，四维加速度本来就与 $U$ 正交，故
+\begin{equation}
+    \frac{\varepsilon + p}{c^2}a^\alpha
+       = -\left(g^{\alpha\nu} + \frac{U^\alpha U^\nu}{c^2}\right)\nabla_\nu p .
+    \label{eq:gr-fluid}
+\end{equation}
+这就是相对论 Euler 方程。无压时 $a^\alpha = 0$，每个流体元都沿测地线运动。有压强时，恒星内部静止在固定半径处的流体元靠压强梯度维持平衡，其世界线一般不是测地线。
+
+\subsection{缩并 Bianchi 恒等式与场方程的形式}\label{subsec:gr-bianchi}
+
+\paragraph{曲率须满足的恒等式}
+由式\eqref{eq:gr-tidal}，一小团试验质点的相对运动可以测出一部分曲率。设它们在初始时刻围成边长为 $L_i$、体积为 $V$ 的微小长方体，各点相对静止。沿三条边分别量出加速度差在该边方向上的投影。由于初始边长变化率为零，剪切引起的角度变化对初始体积的二阶导数也无贡献，故
+\[
+    \left.\frac{\ddot V}{V}\right|_0
+    = \left.\sum_{i=1}^3\frac{\ddot L_i}{L_i}\right|_0
+    = -c^2\sum_{i=1}^3 R^{\hat i}{}_{\hat0\hat i\hat0}
+    = -c^2 R_{\hat0\hat0}.
+\]
+在 Newton 理论中，同一操作给出 $-\laplacian\Phi = -4\pi G\rho$。于是很自然地可以先试取 $R_{\mu\nu} = \kappa T_{\mu\nu}$，这里 $\kappa$ 是待定常量。局域守恒律要求这一试探方程满足 $\nabla^\mu R_{\mu\nu} = 0$，下面检验它是否成立。
+
+任选一点，在该点取局域惯性坐标。由式\eqref{eq:gr-riemann}，对曲率求一次导数，含两个联络的乘积求导后仍有一个因子在该点为零，故
+\[
+    \nabla_\lambda R^\rho{}_{\sigma\mu\nu}
+     = \p_\lambda\p_\mu\Gamma^\rho{}_{\nu\sigma}
+     - \p_\lambda\p_\nu\Gamma^\rho{}_{\mu\sigma}.
+\]
+把 $\lambda,\mu,\nu$ 循环置换三次相加，混合偏导成对抵消。所得等式为张量等式，故在任意坐标中有微分 Bianchi 恒等式
+\begin{equation}
+    \nabla_\lambda R^\rho{}_{\sigma\mu\nu}
+    + \nabla_\mu R^\rho{}_{\sigma\nu\lambda}
+    + \nabla_\nu R^\rho{}_{\sigma\lambda\mu} = 0 .
+    \label{eq:gr-bianchi}
+\end{equation}
+
+先令 $\rho = \mu$ 求和。第三项用末两指标反对称性，得
+\[
+    \nabla_\lambda R_{\sigma\nu}
+    + \nabla_\rho R^\rho{}_{\sigma\nu\lambda}
+    - \nabla_\nu R_{\sigma\lambda} = 0.
+\]
+再乘 $g^{\sigma\nu}$。中间一项中，$g^{\sigma\nu}R^\rho{}_{\sigma\nu\lambda} = -R^\rho{}_\lambda$，负号来自降下首指标后交换前两个指标。因此
+\[
+    \nabla_\lambda R - \nabla_\rho R^\rho{}_\lambda
+        - \nabla^\sigma R_{\sigma\lambda} = 0.
+\]
+后两项相等。利用度规相容性，得到\textbf{缩并 Bianchi 恒等式}
+\begin{equation}
+    G_{\mu\nu} = R_{\mu\nu} - \frac12 Rg_{\mu\nu},\qquad
+    \nabla^\mu G_{\mu\nu} = 0 .
+    \label{eq:gr-einstein-tensor}
+\end{equation}
+这里 $G_{\mu\nu}$ 称为 Einstein 张量。单取 Ricci 张量会额外要求 $\nabla_\nu R=0$，从而要求物质能动张量的迹处处相同，连一般的非均匀尘埃分布也无法容纳。
+
+\paragraph{选择场方程}
+等效原理说明局域非引力实验怎样进行。一般协变性要求物理方程在坐标变换下保持张量形式。这两条要求还容许许多种引力动力学。现在另外假定引力只由度规描述，方程的几何一边只用度规和曲率作代数缩并，至多含曲率的一次幂，系数为常量。根据曲率的指标对称性，可写的对称二阶张量为
+\[
+    A R_{\mu\nu} + B Rg_{\mu\nu} + Cg_{\mu\nu}.
+\]
+其散度为 $(A/2+B)\nabla_\nu R$。要求它恒等于零，并取 $A\ne 0$ 才有曲率响应，则 $B=-A/2$。除以 $A$ 得候选方程
+\begin{equation}
+    G_{\mu\nu} + \Lambda g_{\mu\nu} = \kappa T_{\mu\nu}.
+    \label{eq:gr-candidate}
+\end{equation}
+其中 $\Lambda = C/A$ 是宇宙学常量（cosmological constant），量纲为长度的负二次方。此处 $\kappa$ 仍待实验确定。若允许曲率的高次项、曲率的导数或独立的标量场，上述选择范围就会改变。%
+\footnote{推导采用现代记号。Einstein 在 1915 年 11 月先计算了水星近日点进动，随后于 11 月 25 日提交完整场方程，当时未含宇宙学常量。见 \href{https://www.einstein.caltech.edu/news/one-hundred-years-of-einsteins-field-equations-and-of-the-explanation-of-mercurys-perihelion}{Einstein Papers Project 的文献说明}。}
+
+\subsection{Newton 极限与引力耦合常量}\label{subsec:gr-newton}
+
+\paragraph{由落体确定时间分量}
+在一小片近似静态的弱场区域中，选用近似直角坐标，令 $g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$，$\abs{h_{\mu\nu}}\ll 1$，取 $g_{0i}=0$。物体相对于这些坐标缓慢运动，故 $\d x^i/\nd\tau$ 与 $\d x^0/\nd\tau$ 之比为 $v^i/c$。只保留空间测地线方程中两个下指标均为零的项，
+\[
+    \dv[2]{x^i}{\tau} \simeq
+    -c^2\Gamma^i{}_{00}\left(\dv{t}{\tau}\right)^2,\qquad
+    \Gamma^i{}_{00} \simeq -\frac12\delta^{ij}\p_j g_{00}.
+\]
+用 $\d^2x^i/\nd\tau^2 = (\d t/\nd\tau)^2\d^2x^i/\nd t^2 + v^i\d^2 t/\nd\tau^2$ 换元。由时间分量方程，静态时 $\Gamma^0{}_{00}=0$，末项相对于主项含两个速度小因子。故
+\[
+    \dv[2]{x^i}{t} \simeq \frac{c^2}{2}\p_i g_{00} = -\p_i\Phi .
+\]
+在 $\Phi=0$ 处用静止钟校准 $t$，确定积分常量，得到
+\begin{equation}
+    g_{00} \simeq -\left(1 + \frac{2\Phi}{c^2}\right).
+    \label{eq:gr-newton}
+\end{equation}
+静止钟有 $\d\tau \simeq (1 + \Phi/c^2)\d t$。在近地小范围取 $\D\Phi \simeq gh$，便回到加速舱中钟速的差别。这个近似只从慢速物体的运动定出了时间分量。光的速度为 $c$，求光路时同阶的空间度规修正也须保留。
+
+\paragraph{由 Poisson 方程确定常量}
+在四维时空中 $g^{\mu\nu}g_{\mu\nu}=4$。对式\eqref{eq:gr-candidate}取迹，记 $T = g^{\mu\nu}T_{\mu\nu}$，得 $-R + 4\Lambda = \kappa T$。消去 $R$ 后，
+\begin{equation}
+    R_{\mu\nu} = \kappa\left(T_{\mu\nu} - \frac12 g_{\mu\nu}T\right)
+                  + \Lambda g_{\mu\nu}.
+    \label{eq:gr-tracerev}
+\end{equation}
+即使真空中 $T_{\mu\nu} = 0$，仍有 $R_{\mu\nu} = \Lambda g_{\mu\nu}$。在以下局部实验中忽略宇宙学常量的贡献。将曲率只保留到 $h_{\mu\nu}$ 的一阶，联络的乘积为二阶小量，时间导数因静态性消失，故
+\begin{align*}
+    R_{00} &\simeq \p_\rho \Gamma^\rho{}_{00} - \p_0\Gamma^\rho{}_{\rho 0}
+       = -\frac12\laplacian g_{00}\\
+       &\simeq \frac{\laplacian\Phi}{c^2}.
+\end{align*}
+物质运动缓慢，且内能密度、压强都远小于静能密度。此时 $T_{00}\simeq\rho c^2$，$T\simeq-\rho c^2$，$g_{00}\simeq-1$，故式\eqref{eq:gr-tracerev}给出
+\[
+    \frac{\laplacian\Phi}{c^2}
+    \simeq \kappa\left(\rho c^2 - \frac12\rho c^2\right)
+    = \frac{\kappa}{2}\rho c^2 .
+\]
+与 $\laplacian\Phi = 4\pi G\rho$ 比较，得 $\kappa=8\pi G/c^4$。因子 2 正是消去标量曲率时出现的迹项所给出的。
+
+\begin{law}{Einstein 引力场方程}{gr-einstein}
+时空度规及物质的总能动张量满足
+\begin{equation}
+    R_{\mu\nu} - \frac12 Rg_{\mu\nu} + \Lambda g_{\mu\nu}
+    = \frac{8\pi G}{c^4}T_{\mu\nu}.
+    \label{eq:gr-einstein}
+\end{equation}
+沿用式\eqref{eq:gr-riemann}的曲率符号，时间坐标取 $x^0 = ct$。这里将宇宙学常量留在几何一侧。
+\end{law}
+
+\paragraph{压强的引力效应}
+对理想流体改在它的局域静止系中计算，保留 $p$。此时 $T=-\varepsilon+3p$，式\eqref{eq:gr-tracerev}给出
+\[
+    R_{\hat0\hat0}
+    = \frac{4\pi G}{c^4}(\varepsilon + 3p) - \Lambda.
+\]
+三项压强来自三个正交方向的动量通量。若忽略 $\Lambda$，在能量密度相同的条件下，各向同性辐射的 $p = \varepsilon/3$，它使初始相对静止的小球团产生的体积收缩加速度正好是无压物质的两倍。与此同时，式\eqref{eq:gr-fluid}中抵抗加速的系数为 $(\varepsilon + p)/c^2$。求中子星的静力平衡时，这两种作用都不能仅靠把 Newton 方程中的质量密度换成 $\varepsilon/c^2$ 来计入。
+
+\subsectionstar{Einstein–Hilbert 作用量与初值约束}\label{subsec:gr-action}
+
+\paragraph{度规作为待求的场}
+求测地线时，保持度规不变，改变试验粒子的路径。现在固定物质场的独立变量，比较邻近的度规。度规一变，物质场各分量的缩并、时空体积元和曲率都随之改变。设 $g = \det(g_{\mu\nu})$。在坐标变换下，度规矩阵左右各乘一次 Jacobi 矩阵或其转置，故
+\[
+    g' = g\left[\det\left(\pv{x^\mu}{x^{\prime\nu}}\right)\right]^2 .
+\]
+在所取号差下 $g<0$，因而 $\sqrt{-g}\d^4x$ 是不变体积元。取标量曲率和一个常量作引力作用量的被积函数，
+\begin{equation}
+    S = \frac{c^3}{16\pi G}\int_{\mathcal V}
+        (R - 2\Lambda)\sqrt{-g}\d^4x + S_\matter.
+    \label{eq:gr-action}
+\end{equation}
+$S_\matter$ 包括物质和非引力场。前因子的选择要与刚求出的 Newton 极限一致。现检验它能否给出式\eqref{eq:gr-einstein}。另对物质场变分才得到物质的运动方程。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{field-slices}
+    \caption[度规变分的支集与空间切片]{两种不同的区域选择。(a) 变分的支集，即度规改变量不为零的点集的闭包，包含在积分区域内部。(b) 坐标时间方向沿法向和沿空间切片的位移分别由 $N$ 与 $\beta^\mu$ 决定。图中省略公共因子 $c\d t$。}
+    \label{fig:field-slices}
+\end{figure}
+
+\paragraph{逆度规与体积元的变分}
+取 $\vd g^{\mu\nu}$ 为独立变分。对 $g_{\mu\rho}g^{\rho\nu}=\delta_\mu{}^\nu$ 变分，乘以 $g_{\nu\lambda}$ 后得
+\[
+    \vd g_{\mu\lambda} = -g_{\mu\rho}g_{\lambda\nu}\vd g^{\rho\nu}.
+\]
+利用行列式的余子式展开，$g_{\mu\nu}$ 的代数余子式为 $g\,g^{\nu\mu}$，所以
+\begin{align*}
+    \vd g &= g\,g^{\mu\nu}\vd g_{\mu\nu}
+           = -g\,g_{\mu\nu}\vd g^{\mu\nu},\\
+    \vd\sqrt{-g}
+         &= -\frac{\vd g}{2\sqrt{-g}}
+          = -\frac12\sqrt{-g}\,g_{\mu\nu}\vd g^{\mu\nu}.
+\end{align*}
+再对 $R = g^{\mu\nu}R_{\mu\nu}$ 用乘积法则，合并同类项，
+\begin{equation}
+    \begin{aligned}
+      \vd\bigl[(R - 2\Lambda)\sqrt{-g}\bigr]
+      = \sqrt{-g}\Bigl[&
+          (R_{\mu\nu} - \tfrac12 Rg_{\mu\nu}
+                        + \Lambda g_{\mu\nu})\vd g^{\mu\nu}\\
+          &+ g^{\mu\nu}\vd R_{\mu\nu}\Bigr].
+    \end{aligned}
+    \label{eq:gr-variation}
+\end{equation}
+第一次推导中由缩并 Bianchi 恒等式决定的 $-Rg_{\mu\nu}/2$，在这里来自体积元的变分。
+
+\paragraph{曲率变分与边界}
+两个联络之差作用在同一矢量上时，普通偏导项相消，差值按张量变换。因此 $\vd\Gamma^\rho{}_{\mu\nu}$ 是张量。在一点取原度规的局域惯性坐标，将式\eqref{eq:gr-connection}变分。原度规一阶导数为零，只需对括号内的度规变分，再恢复协变形式，得
+\[
+    \vd\Gamma^\rho{}_{\mu\nu} = \frac12 g^{\rho\sigma}
+    (\nabla_\mu\vd g_{\sigma\nu} + \nabla_\nu\vd g_{\sigma\mu}
+       - \nabla_\sigma\vd g_{\mu\nu}).
+\]
+同样，在式\eqref{eq:gr-riemann}中两个联络的乘积变分后，在该点每项都含一个为零的原联络。缩并第一、第三指标得 Palatini 恒等式
+\[
+    \vd R_{\mu\nu}
+       = \nabla_\rho\vd\Gamma^\rho{}_{\nu\mu}
+          - \nabla_\nu\vd\Gamma^\rho{}_{\rho\mu}.
+\]
+因 $\nabla g=0$，乘逆度规后可将它移入导数，
+\begin{align*}
+    g^{\mu\nu}\vd R_{\mu\nu} &= \nabla_\rho V^\rho,\\
+    V^\rho &= g^{\mu\nu}\vd\Gamma^\rho{}_{\mu\nu}
+               - g^{\mu\rho}\vd\Gamma^\nu{}_{\nu\mu}.
+\end{align*}
+再由 $\Gamma^\mu{}_{\mu\rho} = g^{\mu\nu}\p_\rho g_{\mu\nu}/2 = \p_\rho\ln\sqrt{-g}$ 得
+\[
+    \sqrt{-g}\,\nabla_\rho V^\rho = \p_\rho(\sqrt{-g}\,V^\rho).
+\]
+如\figref{fig:field-slices}\,(a)，选取支集为区域内部紧集的光滑变分，边界附近 $\vd g_{\mu\nu}$ 及其导数均为零，故此项只给出一个为零的边界积分。若只在边界上令度规变分为零，法向导数未必为零。在有非零边界贡献的变分问题中，还要按所给边界条件处理引力作用量的边界项。
+
+\paragraph{物质作用量与场方程}
+在 $x^0=ct$ 的约定下，$\d^4x$ 含有因子 $c$。沿用《电动力学》的定义，
+\begin{equation}
+    \vd S_\matter
+       = -\frac{1}{2c}\int_{\mathcal V}
+          T_{\mu\nu}\vd g^{\mu\nu}\sqrt{-g}\d^4x.
+    \label{eq:gr-matter-action}
+\end{equation}
+例如对电磁场保持 $A_\mu$ 不变，$F_{\mu\nu}$ 不变，而 $F^{\mu\nu}$ 的两个逆度规都参与变分。因
+\[
+    \vd(F_{\alpha\beta}F^{\alpha\beta})
+      = 2F_{\mu\lambda}F_\nu{}^\lambda\vd g^{\mu\nu},
+\]
+对 $-F_{\alpha\beta}F^{\alpha\beta}\sqrt{-g}/(4\mu_0 c)$ 变分就得到式\eqref{eq:gr-em}，其中第二项也来自体积元。
+
+将式\eqref{eq:gr-variation}与式\eqref{eq:gr-matter-action}代入总作用量的变分，
+\[
+    \vd S = \frac{c^3}{16\pi G}
+      \int_{\mathcal V}\left(G_{\mu\nu}+\Lambda g_{\mu\nu}
+                  -\frac{8\pi G}{c^4}T_{\mu\nu}\right)
+                  \vd g^{\mu\nu}\sqrt{-g}\d^4x .
+\]
+区域内部可任取对称变分，要求 $\vd S=0$ 就再次得到\lawref{law:gr-einstein}。用这里的归一化，耦合系数中有四次 $c$，其中一次来自物质作用量的时间积分。%
+\footnote{作用量推导参见 \href{https://arxiv.org/abs/gr-qc/9712019}{Carroll 讲义第四章}。以下空间切片的约定见 \href{https://arxiv.org/abs/gr-qc/0703035}{É. Gourgoulhon，\textit{3+1 Formalism and Bases of Numerical Relativity}}。}
+
+\paragraph{初始资料、约束与演化}
+在两体问题中，给定某时刻的位置和速度就能积分以后的运动。在时空中，相应的初始资料要给在一张类空超曲面 $\Sigma_t$ 上。设 $n^\mu$ 为指向未来的单位法矢，$n^\mu n_\mu=-1$。度规在曲面内的投影 $\gamma_{\mu\nu}=g_{\mu\nu}+n_\mu n_\nu$ 给出同一切片上短尺量到的距离。将坐标时间方向的基矢 $t^\mu = (\p_0)^\mu$ 分成
+\[
+    t^\mu = N n^\mu + \beta^\mu,\qquad n_\mu\beta^\mu = 0 .
+\]
+相邻切片间沿法向经过的固有时为 $N\d t$，沿切片的坐标位移由平移矢量 $\beta^\mu$ 指定（\figref{fig:field-slices}\,(b)）。函数 $N$ 称为 lapse，$\beta^\mu$ 称为 shift。选择它们相当于规定切片及各片之间空间坐标的衔接。
+
+为看清哪些方程约束初始资料，从初始面各点沿法线发出自由落体的世界线。各条线上保留出发点的空间坐标，以 $x^0 = c\tau$ 标记沿途事件。在这些线相交以前，局部可取 $N = 1$、$\beta^\mu = 0$，度规化为
+\[
+    \d s^2 = -(\d x^0)^2 + \gamma_{ij}(x^0,\bm x)\d x^i\d x^j.
+\]
+把空间度规沿法向变化率的负一半称为该切片的外曲率（extrinsic curvature）。在这组坐标中，
+\[
+    K_{ij} = -\frac12\p_0\gamma_{ij},\qquad
+    K = \gamma^{ij}K_{ij},\qquad
+    \p_0\gamma^{ij} = 2K^{ij}.
+\]
+这里空间指标用 $\gamma_{ij}$ 升降。记切片自身的协变导数为 $D_i$，Ricci 张量为 $\mathcal R_{ij}$，标量曲率为 $\mathcal R$。初始 $\gamma_{ij}$ 和 $K_{ij}$ 分别给定了空间几何及其变化率。
+
+由式\eqref{eq:gr-connection}，带时间指标的非零联络只有 $\Gamma^0{}_{ij}=-K_{ij}$ 与 $\Gamma^i{}_{0j}=\Gamma^i{}_{j0}=-K^i{}_j$。代入式\eqref{eq:gr-riemann}并缩并，纯空间联络的项合成切片内的曲率和协变导数，
+\begin{align*}
+    R_{00} &= \p_0 K - K_{ij}K^{ij},\\
+    R_{0i} &= D_i K - D_j K^j{}_i,\\
+    R_{ij} &= \mathcal R_{ij} - \p_0 K_{ij}
+        + K K_{ij} - 2 K_{ik}K^k{}_j .
+\end{align*}
+取空间部分的迹时，$\gamma^{ij}\p_0 K_{ij} = \p_0 K - 2K_{ij}K^{ij}$。因此
+\[
+    R = -R_{00} + \gamma^{ij}R_{ij}
+      = \mathcal R - 2\p_0 K + K^2 + K_{ij}K^{ij}.
+\]
+在 $G_{00}=R_{00}+R/2$ 中，$\p_0 K$ 恰好消去，而 $G_{0i}=R_{0i}$ 原本就没有时间导数作用在 $K_{ij}$ 上。记物质沿法向的能量密度和 $c$ 倍的空间动量密度为
+\[
+    E = T_{\mu\nu}n^\mu n^\nu,\qquad
+    j_i = -\gamma_i{}^\mu T_{\mu\nu}n^\nu .
+\]
+在上述坐标中 $E=T_{00}$，$j_i=-T_{0i}$。于是场方程的这四个分量给出
+\begin{subequations}\label{eq:gr-constraints}
+\begin{align}
+    \mathcal R + K^2 - K_{ij}K^{ij} &= 2\Lambda + \frac{16\pi G}{c^4}E,\\
+    D_j(K^{ij} - \gamma^{ij}K) &= \frac{8\pi G}{c^4}j^i .
+\end{align}
+\end{subequations}
+这些方程不含 $K_{ij}$ 的法向导数。例如对时间反演对称的初始切片，$K_{ij}=0$，第一式已把空间曲率同能量密度联系起来，二者不可任意独立指定。
+
+余下的六个空间投影给出几何的演化。取场方程左右两边之差为 $C^{\mu\nu}$，由式\eqref{eq:gr-einstein-tensor}和式\eqref{eq:gr-conservation}有 $\nabla_\mu C^{\mu\nu}=0$。在沿法向取时间轴的局域惯性系中，这一式的主部为 $\p_0 C^{0\nu}=-\p_i C^{i\nu}$。空间演化方程满足时，四个约束的演化构成齐次系统。在适当的初边条件下，初始满足的约束随演化保持。实际数值计算中可用约束余量检查误差。

@@ -1,0 +1,400 @@
+% !TeX root = ../AST.tex
+\section{银河系结构与河外距离}\label{sec:galactic}
+
+\subsection{恒星计数、星际消光与银河系结构}\label{subsec:gal-count}
+
+\paragraph{相同视场内的恒星计数}
+保持口径和放大倍数不变，将望远镜从银河光带移向远离光带的天区，数出每个视场中可以分辨的星点。为减小偶然遇到一群亮星的影响，可以在相邻几处重复计数，再取平均。
+
+1785 年 William Herschel 发表了对 $683$ 个天区的恒星计数。在他的星数表中，赤经 $0^\raHour7^\raMinute54^\raSecond$ 那一行列出的星数为 $11.3$，赤经 $0^\raHour9^\raMinute52^\raSecond$ 的另一行列出 $4.1$。表中注明两处都取了 $10$ 个视场，因而对应的总数是 $113$ 颗和 $41$ 颗。两行的赤经很接近，距北天极的角度却分别为 $\ang{74;13}$ 和 $\ang{113;17}$。这种测量称为恒星计数（star counts，当时称为 star gages）。%
+\footnote{观测方法见 \href{https://sites.berry.edu/wp-content/uploads/sites/37/2015/08/HerschelStarGages.pdf}{The Physics Teacher，第 51 卷，第 48 页起}，其中转载了 Herschel 所绘的银河系截面。原表开头几行见 \href{https://nexsci.caltech.edu/workshop/2022/Invited_talk_slides_ToddHenry_96.pdf\#page=9}{Henry 展示的影印件}，赤经和极距照录当时的数值。}
+先用第三章的《亮星星表》作一次类似的比较。现代星表有统一的星等标尺，可以在各个方向选取相同的视星等上限。
+
+取大致沿银河光带中线的大圈为\textbf{银道}（Galactic equator），从银道向南、北量出的角距离称为银纬（Galactic latitude） $b$，向北为正。垂直于银道面的直线与天球相交于两个银极，靠近后发座的一个称为北银极。沿银道量出的角度称为银经（Galactic longitude） $l$。面向银心、北银极朝上时，从银心方向附近的零点向左量至 $\ang{90}$，继续量到 $\ang{180}$ 就到了背向银心的方向。这里借用现代确定的坐标标记观测方向，以下将独立研究星数分布的中心在何处。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.99\linewidth]{gal-sky}
+    \caption[亮星的全天分布与银纬计数]{《亮星星表》中 $V \le 5$ 的 $\astGalCount$ 条记录。(a) 以银心方向为图心作 Hammer 等面积投影，星点大小表示视亮度。(b) 把南北两侧合并，按 $\abs{\sin b}$ 每隔 $0.1$ 分组。虚线表示同样多的星均匀散布在天球上时每组的期望数。}
+    \label{fig:gal-sky}
+\end{figure}
+
+在天球半径取为 $1$ 的球面上，银纬相差 $\d b$ 的两条纬圈相距 $\d b$，沿银纬圈转过 $\d l$ 所走的弧长却只有 $\cos b\d l$。所以每个小格的立体角为
+\[
+    \d\Omega = \cos b\d b\d l = \d(\sin b)\d l .
+\]
+令 $u = \abs{\sin b}$，把两半球对应的带状天区合并，从 $u_1$ 到 $u_2$ 的总立体角为 $4\pi(u_2 - u_1)$。若每隔相同的银纬分一组，靠近银极的组即使星数较少，也可能只因面积较小。按 $u$ 等分就消去了这个影响。
+
+在\figref{fig:gal-sky}\,(b) 中，最靠近银道的一组 $\abs{b} < \ang{5.74}$ 有 $\astGalFirst$ 条记录，最靠近两极的一组 $\abs{b} \ge \ang{64.16}$ 只有 $\astGalLast$ 条。两组各占全天的十分之一，平均每单位立体角的星数相差 $\astGalContrast$ 倍。%
+\footnote{沿用\figref{fig:astro-orion}的\href{https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=V/50}{星表}与转录本。将 J2000.0 赤道位置按 \href{https://gea.esac.esa.int/archive/documentation/GDR1/Data_processing/chap_cu3ast/sec_cu3ast_intro.html}{Gaia 的银道坐标约定}换算，取北银极赤经 $\ang{192.85948}$、赤纬 $\ang{27.12825}$。计数单位是星表条目，未将未分辨的双星拆开。}
+这些亮星多在太阳附近。肉眼所见的银河还包括大量不能逐颗分辨的暗星，两种观测给出的量不同。一个视场中每颗星对计数都贡献 $1$，对总亮度的贡献却与收到的通量成正比。
+
+\paragraph{从星数恢复银河系的截面}
+在太阳所在的 $O$ 点向外取两个立体角同为 $\Omega$ 的小视场。先假定恒星的空间数密度 $n$ 处处相同，系统在每个方向各有一确定的边界，直到边界的恒星都能被分辨和记录。距 $O$ 为 $s$ 的球面上，视场截出的面积为 $\Omega s^2$。厚度 $\d s$ 内的恒星数为 $n\Omega s^2\d s$。若从太阳到边界的距离为 $D$，则平均计数为
+\begin{equation}
+    N = n\Omega\int_0^D s^2\d s = \frac{n\Omega D^3}{3}.
+    \label{eq:gal-gauge}
+\end{equation}
+同一望远镜朝两个方向所见星数之比因此给出边界距离之比的三次方，
+\[
+    \frac{D_1}{D_2} = \left(\frac{N_1}{N_2}\right)^{1/3}.
+\]
+在这些假设下，Herschel 表中这两处天区的边界距离之比为 $(11.3/4.1)^{1/3} \simeq 1.40$。星数相差近三倍，推得的深度只相差约四成。沿每条视线从 $O$ 画一条长与 $N^{1/3}$ 成正比的线段，依次连接端点，就能得到截面的相对轮廓。这个推理允许恒星光度各异，关键假设在于最暗的一类星也能一直看到系统的边缘。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.97\linewidth]{gal-cone}
+    \caption[恒星计数所能探测的空间]{计数所能探测的空间。(a) 两个视场有相同的张角，蓝色薄层的体积随 $s^2$ 增大。(b) 以扁平的恒星系统为例，$O$ 为太阳，$C$ 为中心。若观测只能达到虚线圆，沿银道向左右看去的计数可以相同，即使到两侧边缘的距离相差很大。}
+    \label{fig:gal-cone}
+\end{figure}
+
+如\figref{fig:gal-cone}\,(b)，若垂直银道时能看到系统上下两面，沿银道时却只看得到两侧边界以前的一小段，那么近银道方向所见星数仍较多。从这样的计数推得银河系扁平是有根据的。可是从相反两方向星数相近断定太阳位于中心附近，就还需要检验望远镜究竟看到了多远。
+
+\paragraph{视星等限与可见体积}
+先在一个通带内只选绝对星等为 $M$ 的一类恒星。设暗于 $m_\limiting$ 的星一概漏掉，亮于此限者都能测到。忽略消光时，由距离模数公式\eqref{eq:photo-modulus}，其最远可见距离满足
+\begin{equation}
+    s_{\max}(M) = \qty{10}{\parsec}\times 10^{(m_\limiting - M)/5}.
+    \label{eq:gal-limit}
+\end{equation}
+即使两类星的空间数密度相同，绝对星等相差五等，较亮的一类在均匀、透明且足够大的空间中可被观测到的体积也会大 $10^3$ 倍。把星表中的亮星与暗星分开计数，所得之比一般不能直接代表两类星在相同体积内的数目之比。
+
+在同一方向上还可以检验式\eqref{eq:gal-gauge}。若每次都因视星等限而中断，减小望远镜所能接收的最小通量，使星等限提高一等，在上述均匀分布下应有
+\[
+    \frac{N(<m_\limiting + 1)}{N(<m_\limiting)}
+    = \left(10^{1/5}\right)^3 \simeq 3.98 .
+\]
+若计数早已达到实际边界，再把星等限提高一等，星数应不再增加。用同一星表作近似检验，$V \le 5$ 的记录有 $\astGalCount$ 条，$V \le 6$ 有 $\astGalDeeper$ 条，比值为 $\astGalRatio$。星数仍随星等限增加，但增加得比最简单的均匀模型慢。恒星密度向外减小、星际消光和观测漏检都可以使增幅变小。
+
+\paragraph{将星际消光计入距离}
+若途中有尘埃，式\eqref{eq:gal-limit}右边的星等差还要减去 $A(s_{\max})$。例如，沿一条视线假定每千秒差距增加一等消光，取 $m_\limiting = 15$，则 $M = 0$ 的星在没有消光时可以看到 $\qty{10}{\kilo\parsec}$。有消光时，以 $q = s/(\qty{1}{\kilo\parsec})$ 表示距离的数值，极限条件变成
+\[
+    15 = 5\log_{10}q + 10 + q .
+\]
+取 $q = 2.7$ 和 $2.8$ 时，右端分别约为 $14.86$ 和 $15.04$。在其间继续二分，得 $q \simeq 2.78$。即使恒星密度没有变化，该方向同一类星的可见体积也只剩无消光时的 $(2.78/10)^3 \simeq 2.15\%$。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.95\linewidth]{gal-extinction}
+    \caption[不同银纬方向的可见深度]{不同银纬方向的可见深度。取 $M = 0$，$m_\limiting = 15$。(a) 尘埃集中在银道附近，向高银纬观测时累计消光很快趋于一个定值。(b) 各条视星等曲线和水平虚线的交点给出最远可见距离。两图用相同颜色标记同一银纬，参数均为模型示例。}
+    \label{fig:gal-extinction}
+\end{figure}
+
+银道附近的消光比高银纬方向强，一种可以检验的解释是尘埃也集中在扁平的层内。假定太阳在层的中面，单位路程引起的消光随距中面的高度 $z$ 作指数衰减，取 $\d A/\d s = a_0\e^{-\abs{z}/h_\dust}$。这里 $h_\dust$ 是尘埃的标高（scale height）。常量 $a_0$ 为中面上单位路程的消光。沿银纬 $b$ 方向有 $z = s\sin b$，故在 $b \ne 0$ 时
+\begin{equation}
+    A(s,b) = \int_0^s a_0\e^{-s'\abs{\sin b}/h_\dust}\d s'
+    = \frac{a_0 h_\dust}{\abs{\sin b}}
+    (1 - \e^{-s\abs{\sin b}/h_\dust}).
+    \label{eq:gal-dust}
+\end{equation}
+当 $b \to 0$ 时，展开指数即得上例的线性关系 $A = a_0s$。向银极看去，穿过几倍标高后，消光已接近 $a_0h_\dust$。\figref{fig:gal-extinction}取 $h_\dust = \qty{0.10}{\kilo\parsec}$、$a_0 = 1/\unit{\kilo\parsec}$。在银极方向，极限距离约为 $\qty{9.55}{\kilo\parsec}$。这个距离表示把一颗这样的星放在那里仍能探测到，实际能看到多少颗还要由恒星的密度决定。
+
+\paragraph{恒星计数方程}
+在位置 $\bm r$ 的单位体积内，把绝对星等在 $M$ 到 $M + \d M$ 之间的恒星数记作 $\Phi(M,\bm r)\d M$。$\Phi$ 称为恒星光度函数（stellar luminosity function），这里按单位星等给出。设在方向 $(l,b)$ 上，沿途位置为 $\bm r(s)$。在距离 $s$ 处，尚可入选的最暗绝对星等为
+\[
+    M_\limiting(s) = m_\limiting - 5\log_{10}\frac{s}{\qty{10}{\parsec}} - A(s,l,b).
+\]
+先在每个薄层中把满足条件的星数相加，再沿视线积分，就得到
+\begin{equation}
+    \dv{N(<m_\limiting)}{\Omega}
+    = \int_0^\infty s^2\d s
+      \int_{-\infty}^{M_\limiting(s)} \Phi(M,\bm r(s))\d M .
+    \label{eq:gal-count}
+\end{equation}
+若有些比星等限亮的星也因拥挤而漏测，可将内层积分改为对全部 $M$ 积分，并在被积函数中乘以这类星进入星表的概率。实际测定这种概率时，可以在已有底片的数字图像上加入已知星等的人造星像，重新按同样的程序搜寻，统计能找回多少颗。
+
+反过来，在没有消光且所有恒星的绝对星等都已知为同一个 $M_0$ 时，视星等便能唯一决定距离。由 $m = M_0 + 5\log_{10}[s/(\qty{10}{\parsec})]$ 得 $\d s/\d m = (\ln 10)s/5$。将 $\d N = n(s)s^2\d s\d\Omega$ 中的 $\d s$ 换为 $\d m$，得到
+\begin{equation}
+    n(s) = \frac{5}{\ln 10}\frac{1}{s^3}
+    \frac{\p^2 N}{\p m\p\Omega} .
+    \label{eq:gal-inverse}
+\end{equation}
+这是由计数恢复空间密度的一个特例。若同一视星等既可来自近处的暗星，也可来自远处的亮星，就要借助颜色、光谱或周期挑出一类光度可独立标定的天体。
+
+\paragraph{由球状星团寻找银心}
+球状星团（globular cluster）在望远镜中呈近圆形，恒星向中央密集。一个星团的成员近似等距，因此即使某一颗星的距离难以测准，仍可利用许多颗星的共同性质估计星团距离。例如，选取化学成分相近的两个星团，比较它们在颜色与星等图上同一段主序的位置。校正红化和消光后，在尚未明显偏离主序的一段取相同颜色，近似认为对应的绝对星等相同。若第二团的视星等减第一团得 $\D m_0$，由式\eqref{eq:photo-modulus}便有
+\[
+    d_2/d_1 = 10^{\D m_0/5}.
+\]
+只要其中一个星团的距离已知，另一个的距离就可以估计。还可以选用星团中亮度周期性变化的恒星测距。
+
+1918 年 Shapley 研究了球状星团的分布。星团向人马座方向集中，而且在垂直于银道的两个方向上都能延伸很远。他据此把银河系中心放在远离太阳、朝向人马座的地方。%
+\footnote{见 \href{https://doi.org/10.1086/122686}{Shapley（1918），Globular Clusters and the Structure of the Galactic System}及\href{https://www.nature.com/articles/102271a0}{同年 Nature 的天文报道}。以下复算用现代星团距离，不能把所得数值归于 Shapley。}
+这个判断有两步。第一步只比较方向，第二步才需要距离。
+
+取太阳为原点，$x$ 轴朝 $l = \ang{0}$，$y$ 轴朝 $l = \ang{90}$，$z$ 轴指向北银极。将星团的距离 $d$ 先投影在银道面，再分解到坐标轴上，
+\begin{equation}
+    x = d\cos b\cos l,\qquad
+    y = d\cos b\sin l,\qquad
+    z = d\sin b .
+    \label{eq:gal-xyz}
+\end{equation}
+朝向银心一侧的半球有 $\cos l > 0$，这一条件与 $d$ 无关。在 Harris 星团表收录的 $157$ 个星团中，有 $\astClusterToward$ 个落在这个半球，另一个半球只有 $\astClusterAway$ 个。%
+\footnote{数据取自 \href{https://physics.mcmaster.ca/~harris/mwgc.dat}{Harris 1996（2010 edition），AJ，112，1487，星表第一部分}。星团表的日心直角坐标保留到 $\qty{0.1}{\kilo\parsec}$。采用这些坐标时无须使用表中预设银心距一栏。}
+若星团空间分布以太阳为中心且在两半球的检出率相同，计数就应大致相等。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.95\linewidth]{gal-clusters}
+    \caption[球状星团的日心坐标]{球状星团的日心坐标。(a) 从北银极向下看。(b) 向银道面侧视。两图画出同一批 $\astClusterShown$ 个星团，选取 $-12 \le x \le 28$、$\abs{y},\abs{z} \le 20$ 的区域，坐标数值以千秒差距计。金色点为太阳，虚线标出全表 $x$ 坐标的中位数。}
+    \label{fig:gal-clusters}
+\end{figure}
+
+再加入距离信息。\figref{fig:gal-clusters}中星团最密集的部分在太阳前方。为减小最外围少数星团的影响，可以分别将全表的 $x,y,z$ 排序，取各自居中的第 $79$ 个数，得到
+\[
+    (x_\medianVal,y_\medianVal,z_\medianVal)
+    = (\astClusterMed)\,\unit{\kilo\parsec}.
+\]
+全表还有 $\astClusterHigh$ 个星团满足 $\abs{z} > \qty{3}{\kilo\parsec}$。这些高出银道面很远的星团示踪了包围\textbf{银盘}（Galactic disc）的稀疏恒星成分，即\textbf{恒星晕}（stellar halo）。一些星团也属于盘或中央的核球（bulge）。从地球上看，银盘沿视线重叠的部分形成银河光带，许多遥远星团却在光带以外。
+
+中位数给出了银心方向和距离的粗略估计。若银盘中的尘埃遮住更多远侧星团，这一估计会偏近。现代还有一项几何检验。对银心附近的恒星 S2 同时量取天球上的角轨道和光谱给出的视向速度，可以仿照双星轨道的求法，由分光观测定出线尺度，再除以角尺度求距离。GRAVITY 合作组在 2019 年给出 $R_0 = \qty{\astSgrDistance}{\kilo\parsec}$，统计和系统不确定度分别为 $\qty{\astSgrStat}{\kilo\parsec}$ 和 $\qty{\astSgrSys}{\kilo\parsec}$。%
+\footnote{见 \href{https://arxiv.org/abs/1904.05721}{GRAVITY 合作组（2019）对 S2 轨道的联合拟合}。}
+以下取银心为 $(R_0,0,0)$，忽略太阳偏离银道中面的微小高度。距银心轴线的柱坐标半径便满足
+\begin{equation}
+    R^2 = (R_0 - x)^2 + y^2
+        = R_0^2 + d^2\cos^2 b - 2R_0d\cos b\cos l .
+    \label{eq:gal-radius}
+\end{equation}
+
+把\figref{fig:gal-clusters}中的球状星团 NGC\,5466 放到银河系结构图中，便能看出两个投影各自保留了哪些信息。
+它的日心坐标为 $(\astExampleGX,\astExampleGY,\astExampleGZ)\,\unit{\kilo\parsec}$。
+从北银极俯视，它投影在银盘上，靠近棒的一端，如\figref{fig:gal-structure}\,(a) 所示。
+沿银道面侧视，才看出它高出盘面达 $\astExampleGZ\,\kpc$，属于恒星晕。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.98\linewidth]{gal-structure}
+    \caption[银河系的俯视图与侧视图]{银河系的两种外观。两图比例尺相同，十字标出银心，金圈和青圈分别标出太阳和 NGC\,5466。
+    (a) 棒与旋臂在银道面内的分布。(b) 尘埃在银盘中形成暗带，核球向盘面两侧隆起。
+    星团位置取自 Harris 星表，银河系的形态参照 \href{https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-s-decade-of-discoveries-unravelling-the-intricacies-of-our-galaxy}{ESA/Gaia} 作示意。}
+    \label{fig:gal-structure}
+\end{figure}
+
+球状星团的分布给出银心的大致位置和星团系统的范围。
+要分辨盘中的棒和旋臂，还须测量盘内恒星和气体的分布。
+
+\subsection{造父变星与河外距离尺度}\label{subsec:gal-cepheid}
+
+\paragraph{从反复摄取的底片到光变周期}
+在\figref{fig:photo-same-flux}中，单凭一张底片分不清近处的暗星和远处的亮星。
+若星的亮度周期性地变化，接连拍摄同一天区，还能量出两次相邻极大之间的时间。
+在可以忽略红移的范围内，把同一颗变星移远，光从它到我们这里所需的时间虽变长，两次极大的到达时间之差却不变。
+
+要从周期推断光度，可以先在一群远近相仿的星中比较这两个量。
+在\figref{fig:gal-panorama}右下方可以找到两片离开银河光带的亮斑，大的一片叫大麦哲伦云（Large Magellanic Cloud），另一片叫小麦哲伦云（Small Magellanic Cloud，SMC）。
+若一片云的纵深远小于它到我们的距离，云内各星就近似等距。
+若各星所受的消光也相近，同一通带内的视亮度比就近似等于光度比，无须知道这片云有多远。
+
+Henrietta S. Leavitt 比较了在不同日期摄取的麦哲伦云底片。其中一些星在某些底片上比邻近的参照星亮，在另一些底片上又比它们暗。设两张底片记录到相邻两次极大时刻 $t_1,t_2$，周期便是 $P = t_2 - t_1$。实际常有许多夜晚缺测，若一次间隔中漏掉了若干次极大，测到的就只是周期的整数倍。
+
+为利用全部底片，先试取一个周期 $P$，任选参考时刻 $t_0$，对每个观测时刻 $t_i$ 算出
+\begin{equation}
+    \phi_i = \frac{t_i - t_0}{P}
+         - \left\lfloor\frac{t_i - t_0}{P}\right\rfloor .
+    \label{eq:gal-fold}
+\end{equation}
+把星等按 $\phi_i$ 而非按日期排列，就把各次循环叠到同一周期内，称为相位折叠（phase folding）。其中 $\lfloor x\rfloor$ 是不大于 $x$ 的最大整数，$\phi_i$ 是从参考时刻起经过的周期数的小数部分。若试取的周期偏长 $\D P$，经过 $n$ 次循环后，预报的极大便要晚 $n\D P$。所以把时间相隔很久的两批底片并用，能显著提高周期精度。还须检验隔日观测造成的其他候选周期，以及一次循环有两个极小的食双星光变。
+
+\paragraph{小麦哲伦云中的周光关系}
+1912 年 Leavitt 报告了小麦哲伦云中 $25$ 颗变星的周期及最亮和最暗时的照相星等。%
+\footnote{见 \href{https://www.hep.shef.ac.uk/cartwright/phy306/papers/leavitt1912.pdf}{Harvard College Observatory Circular 173，表 I 及图 1、2}。通报由 Edward C. Pickering 发布，正文开头说明这项研究出自 Leavitt。这里直接按原表的暂定照相星等重绘。}
+
+例如，HV 1505 的周期仅 $\qty{\astShortPeriod}{\day}$，最亮时为 $\astShortMag$ 等。
+HV 818 的周期为 $\qty{\astLongPeriod}{\day}$，可达 $\astLongMag$ 等。
+周期长达 $\qty{\astLongestPeriod}{\day}$ 的 HV 821 可达 $\astLongestMag$ 等。
+
+\begin{astobservation}
+    在这 $25$ 颗变星中，周期越长，极大光和极小光时的照相星等通常都越小。
+\end{astobservation}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.97\linewidth]{gal-leavitt}
+    \caption[小麦哲伦云中变星的周光关系]{Leavitt 的 $25$ 颗变星。金色实心点和蓝色空心点分别表示极大光和极小光时的星等，亮星在上。(a) 横坐标取周期。(b) 横坐标取周期的常用对数，两列点分别作等权直线拟合。}
+    \label{fig:gal-leavitt}
+\end{figure}
+
+在\figref{fig:gal-leavitt}\,(a) 中，多数点挤在左端。像 Leavitt 那样改用对数横坐标，将周期为 $1$ 日、$10$ 日和 $100$ 日的三颗星等间隔排开，便出现两条近乎平行的直线。为使截距有明确意义，取 $x = \log_{10}(P/P_0)$，$P_0 = \qty{10}{\day}$，以 $m = a + bx$ 拟合一列星等。令残差平方和对 $a,b$ 的偏导数为零，
+\[
+    \sum_i (m_i - a - bx_i) = 0,\qquad
+    \sum_i x_i(m_i - a - bx_i) = 0 .
+\]
+第一式给出 $a = \avg m - b\avg x$。将第二式减去第一式的 $\avg x$ 倍，得到
+\[
+    b = \frac{\sum_i (x_i - \avg x)(m_i - \avg m)}
+               {\sum_i (x_i - \avg x)^2}.
+\]
+对原表的两列分别复算，极大光时 $(a,b) \simeq \astMaxFit$，极小光时为 $\astMinFit$。
+周期相差十倍，长周期的星约亮两等。
+在相同距离、相同消光下，由式\eqref{eq:photo-ratio}，它在照相通带内的光度约为短周期星的 $10^{0.4 \times 2} \simeq 6.3$ 倍。
+
+现在把这项比较用于距离未知的两颗同类变星。
+若它们在极大时看起来一样亮，消光也相近，那么周期较长的一颗本身通常较亮，因而离我们较远。
+
+\phantomsection\label{obj:cephei}仙王座 $\delta$ 星（$\delta$ Cephei）的中文名是造父一。
+和\figref{fig:astro-orion}中的参宿四一样，这个星名也按星官编次，“造父”是星官名，“一”是这颗星在星官中的编号。
+这类脉动变星以造父一为代表，因而得名\textbf{造父变星}（Cepheid variable）。%
+\footnote{星官“造父”见香港太空馆\href{https://hk.space.museum/sc/web/spm/resources/teachers-corner/constellations-and-myths/glossary-of-chinese-star-regions-asterisms-and-star-names.html}{《中国星区、星官及星名英译表》}危宿条。变星的得名见何香涛\href{https://www.ecsponline.com/yz/B7B1159E9BAAB45CF992EA1EB6F51D432000.pdf\#page=28}{《观测宇宙学》“造父视差”}。}
+
+现代测光通常对一个周期内的通量取平均，再换算为星等。
+由式\eqref{eq:photo-apparent}，瞬时星等 $m_X(t)$ 对应的信号是零等信号的 $10^{-0.4m_X(t)}$ 倍，故强度平均星等为
+\[
+    \langle m_X\rangle = -2.5\log_{10}
+    \left[\frac{1}{P}\int_0^P 10^{-0.4m_X(t)}\d t\right].
+\]
+一颗星在极大和极小附近停留的时间可以相差很多，最亮与最暗两个星等的算术平均通常不能代表这个量。下文 $V$ 和 $I$ 分别表示视觉波段和靠近红外一端的通带，应用现代标定时均取强度平均星等。
+
+\paragraph{脉动与平均密度}
+造父变星的吸收线也作周期性的红移和蓝移。谱线反映光球的径向运动。表面膨胀时，面向观测者的一侧趋近，收缩时则远离。半径与有效温度随之变化，由式\eqref{eq:photo-teff}取对数微分，
+\[
+    \frac{\d L}{L} = 2\frac{\d R}{R} + 4\frac{\d T_\eff}{T_\eff}.
+\]
+因此最亮时刻一般并不等于半径最大时刻。
+
+设质量为 $M_\star$、半径为 $R_\star$ 的星作微小径向振动，位移为 $\xi$。恒星表面引力加速度的量级为 $GM_\star/R_\star^2$。在相似的内部结构和同一振动模式下，重力与压强合力的线性改变量具有这个加速度乘以 $\xi/R_\star$ 的量级。设稳定振动的无量纲恢复系数为 $C > 0$，则
+\[
+    \ddot\xi \simeq -C\frac{GM_\star}{R_\star^3}\xi,\qquad
+    P \simeq \frac{2\pi}{\sqrt C}\sqrt{\frac{R_\star^3}{GM_\star}} .
+\]
+写成平均密度 $\bar\rho = 3M_\star/(4\pi R_\star^3)$，上式就是 $P^2\bar\rho \simeq 3\pi/(CG)$。在 $C$ 相近的星中，平均密度越小，周期越长。在一段有限的有效温度范围内，半径较大的星通常也有较高的光度。这给出了周期与光度相关的物理依据。精确的斜率还取决于质量、温度与内部结构，必须由观测或脉动模型求得。基频和泛音对应的 $C$ 不同，年轻的经典造父变星（classical Cepheid）与老年低质量的 II 型造父变星也须分别标定。
+
+\paragraph{由周年视差标定零点}
+把同类、同一脉动模式的造父变星在通带 $X$ 中的\textbf{周光关系}（period–luminosity relation，Leavitt law）写成
+\begin{equation}
+    M_X = a_X + b_X\log_{10}\frac{P}{P_0}.
+    \label{eq:gal-pl}
+\end{equation}
+$a_X$ 是周期为 $10$ 日时的绝对星等，称为零点。若一群星都在同一距离 $d$ 且已校正消光，观测到的直线斜率仍为 $b_X$，截距则是 $a_X + 5\log_{10}[d/(\qty{10}{\parsec})]$。单凭这群星，任意增加零点再等量减小距离模数，都给出同样的预报。
+
+要由周期求出绝对星等，须先给这条直线定出零点。
+对近邻造父变星，周年视差给出距离，因而能由视星等求出绝对星等。
+将式\eqref{eq:astro-parsec}代入式\eqref{eq:photo-modulus}，以毫角秒（mas）为视差单位。视差相对误差较小时，有
+\begin{equation}
+    M_X = m_X - A_X - 10 + 5\log_{10}\frac{\varpi}{\mas} .
+    \label{eq:gal-parallax}
+\end{equation}
+例如 $\delta$ Cephei 的周期为 $\qty{\astCepPeriod}{\day}$，Benedict 等采用 $V = \astCepV$、$A_V = \astCepExt$，测得 $\varpi = (\astCepPlx \pm \astCepErr)\,\mas$。%
+\footnote{近邻星的周期、星等、消光、视差与标定结果见 \href{https://arxiv.org/pdf/astro-ph/0612465}{Benedict 等（2007），表 2、11、12}。原文还对通过视差估计的绝对星等作了统计偏差改正。}
+直接计算得 $d \simeq \qty{\astCepD}{\parsec}$、$M_V \simeq \astCepAbs$。对式\eqref{eq:gal-parallax}微分，仅视差一项造成的星等标准差约为
+\[
+    \sigma_{M_V} \simeq \frac{5}{\ln 10}\frac{\sigma_\varpi}{\varpi}
+    \simeq \astCepStd .
+\]
+若暂取该研究对 $10$ 颗银河系造父变星求得的 $V$ 波段斜率 $b_V = \astCepSlope$，由这一颗星估计 $a_V \simeq \astCepSingle$。联合全部标定星则得 $a_V \simeq \astCepZero$。此处采用现代 $V$ 通带的平均星等，不能沿用前面由照相底片极大光星等所得的斜率。
+
+\paragraph{仙女座星云中的变星}
+1923 年 10 月 5 日夜至 6 日凌晨，Edwin Hubble 用 Wilson 山的 Hooker 望远镜拍摄仙女座星云（M31）。当时人们把这类呈弥散光斑的天体统称为星云（nebula），这个名称本身并不说明距离。他先在底片上用 N 标出三颗疑似新星（nova），即突然增亮、随后又逐渐暗下去的星。比较其他日期的底片后，他发现其中一颗反复变亮、变暗，便划去 N，改写为 VAR!（variable，变星）。这颗星后来编号为 M31-V1。%
+\footnote{观测经过见 \href{https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/}{NASA 的历史记录}。\figref{fig:gal-v1}取自 \href{https://esahubble.org/images/opo1115d/}{ESA/Hubble，opo1115d}。左图为 R. Gendler 所摄，右下为 Edwin Hubble 的底片。组图署名 NASA、ESA、Z. Levay（STScI）及 Hubble Heritage Team（STScI/AURA），依 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} 使用。}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.78\linewidth]{gal-v1}
+    \caption[M31-V1 所在的天区]{M31-V1 所在的天区。左图的大框对应右下方日期为 1923 年 10 月 6 日的底片，小框对应右上方 Hubble 空间望远镜广角相机 3 的视场。小白圈标出 V1。}
+    \label{fig:gal-v1}
+\end{figure}
+
+一张底片可以标明变星的位置，周期还要从许多张底片定出。Hubble 发表的表格用儒略日（Julian Date，JD）连续计日，含小数的日数可以直接相减。V1 栏中带加号的记录只说明变星比所列星等更暗。下文用其余有确定读数的 $36$ 次观测。
+令 $t$ 表示从 $\julianDay\,2420000$ 起经过的时间。取表中的参考时刻 $t_0 = \qty{\astFoldEpoch}{\day}$，试把 $t = \qty{\astFoldA}{\day}$ 和 $\qty{\astFoldB}{\day}$ 两次同为 $\astFoldMag$ 等的记录按式\eqref{eq:gal-fold}折叠。两次相隔 $\astFoldSep$ 日，约为六个周期。若 $P = \qty{31}{\day}$，六个周期只占 $186$ 日，已错开 $\astFoldError$ 日。若 $P = \qty{\astFoldPeriod}{\day}$，六个周期为 $\astFoldSix$ 日，按表列时刻计算，两张底片的相位约为 $\astFoldPhaseA$ 和 $\astFoldPhaseB$。相位 $1$ 与 $0$ 重合，故两点只相隔约 $\astFoldDiff$ 个周期。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.96\linewidth]{gal-fold}
+    \caption[M31-V1 光变曲线的相位折叠]{将同一组 M31-V1 的照相星等 $m_\photographic$ 按两个试探周期折叠。各图的左右边缘代表同一相位。(a) 相近相位处的亮度仍很分散。(b) 快速增亮、缓慢变暗的过程在各次循环中重复。}
+    \label{fig:gal-fold}
+\end{figure}
+
+仅用两张底片还可能数错循环数，同一亮度也可能出现在增亮和变暗两段。\figref{fig:gal-fold}取原表一整页上有明确星等读数的 $36$ 次观测，前后相隔近千日。按第二个周期折叠后，较暗的读数集中在周期后段，最亮的读数则集中在相位零附近。%
+\footnote{见 \href{https://articles.adsabs.harvard.edu/pdf/1929ApJ....69..103H\#page=10}{Hubble（1929），第 112 页表 I 的第 1 号变星}。周期和参考时刻见第 119 页表 III，周光图的比较见第 122--123 页。}
+Hubble 由完整记录得到 $P = \qty{\astFoldPeriod}{\day}$。Templeton 等将他的 $130$ 次有星等读数的观测重新数字化，得到 $\qty{31.394 +- 0.003}{\day}$。用 2010 至 2011 年的观测独立测定，结果为 $\qty{31.4 +- 0.1}{\day}$。%
+\footnote{光变曲线与周期复算见 \href{https://arxiv.org/pdf/1111.0262}{Templeton 等，§§3、4}。早期的照相星等存在比较星标定和通带上的不确定性。}
+观测设备和通带虽不同，周期仍可直接核对。
+
+\paragraph{从两张周光图的间隔估计距离}
+Hubble 把两地的周光图画在透明纸上，对齐周期轴，沿星等方向平移，直到同一周期处的点列尽量重合。他先将三角座星云 M33 的 $35$ 颗造父变星调暗 $0.1$ 等，与 M31 的 $40$ 颗合并，再把小麦哲伦云的极大光星等整体加上 $4.65$ 等来匹配这批星。若同周期的绝对星等相同，忽略两地消光及照相星等标尺的差异，由式\eqref{eq:photo-modulus}，
+\[
+    4.65 = 5\log_{10}\frac{d_\Andromeda}{d_\SMC},
+    \qquad \frac{d_\Andromeda}{d_\SMC} = 10^{4.65/5} \simeq 8.51 .
+\]
+这一步只需相对亮度。当时他采用 Shapley 对小麦哲伦云给出的距离模数 $17.55$，于是 M31 的距离模数为 $17.55 + 4.65 = 22.20$，得到
+\[
+    d_\Andromeda = \qty{10}{\parsec}\times 10^{22.20/5}
+         \simeq \qty{275}{\kilo\parsec}.
+\]
+这个估值远超过由球状星团分布估计的银心距离。若要进一步确定误差来自相对星等、消光还是起点的距离，就须回到零点已独立标定的同一组通带中重新测量。
+
+\paragraph{用两个通带消去消光}
+对同一颗星，由式\eqref{eq:photo-modulus}有 $V = M_V + \mu_0 + A_V$、$I = M_I + \mu_0 + A_I$。
+两式相减，距离项消去，留下与式\eqref{eq:photo-reddening}类似的色余
+\[
+    E(V - I) = (V - I) - (M_V - M_I) = A_V - A_I .
+\]
+若已知沿途尘埃的消光规律，便可用它给出的比值 $\mathcal R = A_V/(A_V - A_I)$，将色余换成 $V$ 通带的消光 $A_V = \mathcal R E(V - I)$。
+把它代入 $\mu_0 = V - M_V - A_V$，将视星等和绝对星等分别合并，得到一对 Wesenheit 指数
+\begin{equation}
+    W = V - \mathcal R(V - I),\qquad
+    M_W = M_V - \mathcal R(M_V - M_I).
+    \label{eq:gal-w}
+\end{equation}
+两者之差直接给出真距离模数，
+\begin{equation}
+    \mu_0 = W - M_W,\qquad
+    d = \qty{10}{\parsec}\times 10^{\mu_0/5}.
+    \label{eq:gal-distance}
+\end{equation}
+按 Benedict 等的标定，取 $\mathcal R = \astDirectR$ 时，
+\[
+    M_W = \astDirectZero - \astDirectSlope\log_{10}\frac{P}{\qty{10}{\day}} .
+\]
+这个标定已在光度和颜色之间作了一次特定组合，应用它时也要使用相同的系数。
+
+\begin{example}{由 M31 中一颗造父变星估计距离}{gal-m31}
+DIRECT 巡天在 M31 的 D 天区测得变星 V7381 的周期为 $\qty{\astDirectPeriod}{\day}$，强度平均星等为 $V = \astDirectV$、$I = \astDirectI$。将它作为经典造父变星，采用上面的消光规律和标定，求距离。数据见 \href{https://arxiv.org/pdf/astro-ph/9902382}{Kaluzny 等，表 2}。
+\begin{solution}
+由两个通带的星等先求得 $W$。再由周期得 $M_W$，
+\begin{align*}
+    W &= \astDirectV - \astDirectR(\astDirectV - \astDirectI) = \astDirectW,\\
+    M_W &= \astDirectZero - \astDirectSlope\log_{10}(\astDirectPeriod/10) \simeq \astDirectAbs .
+\end{align*}
+所以 $\mu_0 \simeq \astDirectMu$，由式\eqref{eq:gal-distance}得 $d \simeq \qty{\astDirectD}{\kilo\parsec}$。这个数约为太阳至银心距离的 $92$ 倍，远超银盘的尺度。这里只用一颗星，计算保留的位数是为了复核代入过程。
+\end{solution}
+\end{example}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.97\linewidth]{gal-ladder}
+    \caption[银河系与 M31 中造父变星的周光关系]{由银河系标定星到 M31。(a) 具有几何视差的 $10$ 颗近邻造父变星，直线取 Benedict 等的标定。(b) DIRECT 的 D 天区中同时给出 $V,I$ 的 $36$ 颗变星。将左图直线按距离模数的样本中位数移到视星等标度，红点为例题中的 V7381。两图纵轴每格均为一等。}
+    \label{fig:gal-ladder}
+\end{figure}
+
+其余变星给出了一项必要的检验。将同一张表中同时具有 $V,I$ 读数的 $36$ 颗造父变星逐颗代入，所得 $\mu_0$ 的中位数为 $\astDirectMedian$，对应约 $\qty{\astDirectDistance}{\kilo\parsec}$。算术平均却只有 $\astDirectMean$，样本标准差为 $\astDirectStd$ 等。个别点偏离很远，采用哪种统计量已经会明显改变距离。上述复算保留了原表中的全部双通带条目，未逐一检验脉动模式、邻星污染和光变采样，因而只宜用于判断距离的量级。
+
+利用同一仪器和一组匹配的可见光、近红外通带，Li 等以大麦哲伦云造父变星作标定，得到 $\mu_0 = 24.407 \pm 0.032$，即 $\qty{761 +- 11}{\kilo\parsec}$。%
+\footnote{见 \href{https://arxiv.org/abs/2107.08029}{Li 等对 M31 的测距}。Hubble 早期的距离尺度见\href{https://articles.adsabs.harvard.edu/pdf/1929ApJ....69..103H}{他在 1929 年发表的 M31 研究}。}
+现代值与 Hubble 当时采用的距离模数相差约 $24.41 - 22.20 = 2.21$ 等。早期距离标度虽有很大误差，所测变星却已远得难以归入银河系的恒星盘。光变随时间的规律、周光关系的零点和星云是否为独立星系，是三个可以分别检验的问题。
+
+\paragraph{消光规律、丰度与样本截断}
+上面的消去依赖于沿这条视线的消光规律。若实际系数为 $\mathcal R_\trueVal$，所用系数为 $\mathcal R$，且绝对星等以所用系数一致地组合，则残余误差为
+\[
+    \D\mu_0 = (\mathcal R_\trueVal - \mathcal R)E(V - I).
+\]
+即使消光规律完全正确，两个通带的测光误差仍会传入结果。由 $W = -\astDirectCoeff V + \astDirectR I$，若两通带的误差独立且标准差均为 $0.05$ 等，就有 $\sigma_W = 0.05\sqrt{\astDirectCoeff^2 + \astDirectR^2} \simeq \astDirectSigma$ 等。
+
+恒星中重于氦的元素含量也会影响恒星结构和谱线对通带辐射的吸收。用铁丰度相对于太阳的常用对数
+\[
+    Z_\iron = [\iron/\hydrogen]
+    = \log_{10}\frac{(n_\iron/n_\hydrogen)_\star}{(n_\iron/n_\hydrogen)_\sun}
+\]
+作为金属丰度（metallicity）的指标。若在有限范围内，固定周期的绝对星等比标定关系多出 $\gamma_X(Z_\iron - Z_{\iron,0})$，则忽略这项时，所估计的距离模数与真值之差正是这项改正量。$\gamma_X$ 还取决于通带，须在具有独立距离与丰度资料的样本上检验。%
+\footnote{不同波段的丰度检验可参见 \href{https://arxiv.org/abs/1103.6235}{Freedman 与 Madore 对周光关系的研究}。}
+
+最后，假设在相同的周期下，实际绝对星等比周光关系的均值偏离 $\epsilon$，在完整样本中 $\epsilon$ 的平均为零。测得的星等必须满足
+\[
+    \epsilon \le m_\limiting - \mu_0 - A_X - M_X(P).
+\]
+在刚好能看见平均亮度的距离处，右端为零，偏暗的一半便会从对称分布中漏掉。若 $\epsilon$ 服从标准差为 $\sigma$ 的零均值正态分布，保留下来的平均偏离为
+\[
+    \frac{\int_{-\infty}^0 \epsilon\e^{-\epsilon^2/(2\sigma^2)}\d\epsilon}
+         {\int_{-\infty}^0 \e^{-\epsilon^2/(2\sigma^2)}\d\epsilon}
+    = \frac{-\sigma^2}{\sigma\sqrt{\pi/2}}
+    = -\sigma\sqrt{\frac{2}{\pi}} .
+\]
+这样求出的距离模数系统性偏小。短周期星通常较暗，受这种截断的影响尤大。实际可逐步提高入选的最短周期，检查结果是否稳定，再用人造星实验测得的检出率校正样本。由式\eqref{eq:gal-distance}，距离模数每偏差 $0.1$ 等，距离就相差约 $4.6\%$。当这种距离又用来标定更亮的天体时，标定误差会随之传下去。

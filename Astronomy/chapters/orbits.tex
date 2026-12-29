@@ -1,0 +1,507 @@
+% !TeX root = ../AST.tex
+\section{精密测角、望远镜观测与行星轨道}\label{sec:orbit}
+
+\subsection{火星轨道的重建与 Kepler 面积定律、椭圆定律}\label{subsec:orbit-mars}
+
+\paragraph{两次观测确定一个轨道位置}
+设在某夜测得火星的黄经。即使地球的位置已经确定，火星仍可位于观测射线上任意一点。次夜地球的位置变了，火星也有移动，两条视线的交点通常没有直接的物理意义。
+
+由相邻两次冲的平均间隔约 $780$ 日，利用式\eqref{eq:mod-synodic}可求得火星相对于恒星运行一周约需 $687$ 日。选取相隔这个时间的两次记录，在轨道不随时间变化的近似下，火星回到了原处，地球却尚差约 $43$ 日才运行满两周。于是地球轨道本身提供了测距的基线。若改用相邻两次冲的记录，重复的只是两颗行星相对于太阳的方位关系，火星并未回到原来的位置。
+
+以下将轨道投影在黄道面上。以太阳 $O$ 为原点，黄经零点的方向为 $x$ 轴正向。观测者所见的太阳黄经加上 $\ang{180}$ 即为地球日心黄经 $L$（按周角取余）。以 $r_j$ 表示两次观测时的地日距离，$\lambda_j$ 表示火星地心黄经。记
+\[
+    \bm u(\alpha) = (\cos\alpha,\sin\alpha),\qquad
+    \bm r_j = r_j\bm u(L_j),\quad j = 1,2.
+\]
+太阳黄经的观测只能给出 $L_j$。为确定 $r_j$，还需一个地球轨道模型。粗算时取 $r_1 = r_2 = a_\earth$，精算时则须改进地球轨道、统一黄经的起点，并将测站所见的方向改正到地心。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.91\linewidth]{orbit-cross}
+    \caption[火星位置的交会测量]{火星位置的交会测量。(a) 按表\ref{tab:orbit-mars}的角度作图，地球轨道近似为圆。(b) 将基线和两条视线单独画出，向第二条视线的法线方向投影，便可消去未知的第二段距离。}
+    \label{fig:orbit-cross}
+\end{figure}
+
+设火星的投影位置为 $\bm r$，地球两次所在的位置为 $E_1,E_2$，沿视线的投影距离为 $s_1,s_2$。从太阳出发，先到地球再到火星，两次走法应当给出同一个终点 $P$。由\figref{fig:orbit-cross}\,(a)，
+\begin{equation}
+    \bm r = \bm r_1 + s_1\bm u(\lambda_1)
+          = \bm r_2 + s_2\bm u(\lambda_2).
+    \label{eq:orbit-rays}
+\end{equation}
+如\figref{fig:orbit-cross}\,(b) 所示，取与第二条视线垂直的单位矢量 $\bm n_2 = (\sin\lambda_2,-\cos\lambda_2)$。沿这个方向，第二段距离的投影为零，第一段的投影为 $s_1\sin\psi$，其中 $\psi = \lambda_2 - \lambda_1$。用点积写出两个方向的投影因子，
+\begin{align*}
+    \bm n_2 \cdot \bm u(\lambda_2) &= 0,\\
+    \bm n_2 \cdot \bm u(\lambda_1) &= \sin\lambda_2\cos\lambda_1 - \cos\lambda_2\sin\lambda_1
+       = \sin\psi .
+\end{align*}
+将式\eqref{eq:orbit-rays}的后两项分别与 $\bm n_2$ 点乘，得
+\begin{equation}
+    s_1 = \frac{(\bm r_2 - \bm r_1) \cdot \bm n_2}{\sin(\lambda_2 - \lambda_1)}.
+    \label{eq:orbit-intersection}
+\end{equation}
+若两视线近于平行，分母接近零，微小的角度误差就足以使交点大幅移动。设第二条视线和两次地球位置都已准确给定，只有第一次黄经有误差 $\D\lambda_1$。式\eqref{eq:orbit-intersection}的分子便是常量，而分母中 $\psi$ 的改变量为 $-\D\lambda_1$。取一阶近似，
+\[
+    \frac{\D s_1}{s_1} \simeq \frac{\cos\psi}{\sin\psi}\D\lambda_1 .
+\]
+例如黄经误差同为 $\ang{;1}$，即约 $\num{2.91e-4}$ 弧度，若 $\psi = \ang{45}$，相对距离误差约为 $0.03\%$，若 $\psi = \ang{1}$，就增至约 $1.7\%$。因此，观测日期的选择也影响轨道的测定精度。
+
+\begin{example}{火星在黄道面上的位置}{orbit-mars}
+根据下表求火星相对于太阳的位置。取地球轨道为单位圆，忽略火星的黄纬。两组数据取自 \href{https://publikationen.badw.de/de/002334739/002334739.pdf\#page=274}{Kepler《新天文学》第 42 章}。
+将原表的太阳黄经加上 $\ang{180}$ 并按周角取余，得到地球日心黄经。
+两次观测相隔约 $687$ 日。
+\begin{notecaptionblock}
+    \begin{tabular}{ccc}
+        \toprule
+        观测日期 & 地球日心黄经 & 火星地心黄经 \\
+        \midrule
+        \astTychoRows
+        \bottomrule
+    \end{tabular}
+    \captionof{table}{相隔一个火星公转周期的两组黄经}\label{tab:orbit-mars}
+\end{notecaptionblock}
+\begin{solution}
+以 $a_\earth$ 为长度单位，两次地球位置分别约为 $\astTychoA$ 和 $\astTychoB$。代入式\eqref{eq:orbit-intersection}，得 $s_1 \simeq \astTychoRay$。保留中间计算的有效数字，
+\[
+    \bm r = \bm r_1 + s_1(\cos\lambda_1,\sin\lambda_1)
+          \simeq \astTychoP.
+\]
+故日火距离约为 $\astTychoRange a_\earth$，火星日心黄经约为 $\ang{\astTychoAngle}$。若把 $s_1$ 误作日火距离，所得轨道半径甚至小于地球的轨道半径。
+这里仅求出了火星在轨道上一处的日心距，要定出半长轴还须测量其他位置。
+\end{solution}
+\end{example}
+
+\paragraph{角位置与距离的联合检验}
+上述交会法说明了轨道复原的几何依据。实际的困难在于地球和火星的轨道都要确定。Kepler 在《新天文学》中检验过一种偏心圆方案，放宽了匀速点与圆心之间的距离限制。在冲日附近，计算黄经与观测的差别可小至 $2'$ 以内。利用黄纬等资料独立约束距离，再检查轨道模型时，却出现了约 $8'$ 的偏差。%
+\footnote{见 \href{https://plato.stanford.edu/entries/kepler/}{D. A. Di Liscia，Johannes Kepler，§§4.4、5}。该处区分了替代假说对冲日黄经的拟合和进一步的观测检验。}
+这超过了 Tycho 测角的误差范围。仅凭这一偏差尚不能决定新轨道的形状，仍需同时考察行星在轨道上各处的距离和运动快慢。
+
+以下用第一章求月球黄纬的几何关系作一次现代复算。
+把\figref{fig:per-nodes}\,(a) 的原点从地心换到太阳，白道面换成火星轨道面。
+火星由南向北穿过黄道面时，从太阳看去的火星方向就是升交点方向。
+设已由其他观测确定这一方向的日心黄经 $\Omega$ 和轨道面与黄道面的夹角 $i$。
+从升交点方向沿黄道向东转 $\ang{90}$，取为 $y'$ 轴，$z$ 轴指向黄北极。
+沿交线看去，火星轨道面在 $y'z$ 平面上投影成直线 $z = y'\tan i$。
+
+设一次记录给出火星地心黄经 $\lambda$ 和黄纬 $\beta$。地球的日心黄经为 $L$，日心距离为 $r_\earth$。地火连线在黄道面上的投影长为 $s$，故火星高出黄道面的有向距离为 $s\tan\beta$。沿 $y'$ 轴把日地、地火两段投影相加，得
+\[
+    y' = r_\earth\sin(L - \Omega) + s\sin(\lambda - \Omega).
+\]
+令 $s\tan\beta = y'\tan i$，将含 $s$ 的两项移到一侧，得到
+\begin{equation}\label{eq:orbit-latitude-distance}
+    s = \frac{r_\earth\sin(L - \Omega)\tan i}
+             {\tan\beta - \sin(\lambda - \Omega)\tan i}.
+\end{equation}
+这样，只要视线与轨道面交角足够大，单次观测也给出了沿视线的位置。若地球恰在两平面的交线上，地球和火星都在火星轨道面内，分子、分母便同时为零，黄纬也就无法分辨视线上各点的远近。
+
+\paragraph{扫过的面积}
+以下在行星的轨道平面内计算。轨道上离太阳最近和最远的两点，分别称为近日点（perihelion）和远日点（aphelion）。从太阳指向行星的矢量称为日心向径，长度记为 $r$。从近日点方向沿公转方向量到日心向径的角称为真近点角（true anomaly），记为 $f$。用下标 $1,2$ 区分相邻两次观测，日心向径在这段时间内扫过的面积可近似为三角形面积
+\[
+    \D A \simeq \frac12 r_1 r_2 \sin(f_2 - f_1).
+\]
+缩短间隔，$\sin(\D f)/\D f$ 趋于一，因而 $\d A/\nd t = r^2\dot f/2$。用不同时段的面积除以时间，可以比较近日点和远日点附近的运动。若轨道半径减小，维持相同的面积速度要求角速度按半径的平方反比增大，见\figref{fig:orbit-anomaly}\,(a)。
+
+\begin{law}{Kepler 面积定律}{orbit-area}
+行星与太阳的连线在相等时间内扫过相等的面积。若轨道所围面积为 $A_0$，周期为 $T$，则
+\begin{equation}
+    \dv{A}{t} = \frac12 r^2\dot f = \frac{A_0}{T}.
+    \label{eq:orbit-area}
+\end{equation}
+\end{law}
+
+\paragraph{轨道的形状}
+面积定律说明沿已知轨道如何计时，轨道形状仍须由位置资料确定。以太阳为极点，若试用 $1/r = C + B\cos f$，则在近日点与远日点分别有 $1/r_\periapsis = C + B$ 和 $1/r_\apoapsis = C - B$。两端的距离确定了 $C,B$，其余位置即可检验这个关系。设
+\[
+    a = (r_\apoapsis + r_\periapsis)/2,\qquad
+    e = (r_\apoapsis - r_\periapsis)/(r_\apoapsis + r_\periapsis),
+\]
+因而 $r_\periapsis = a(1 - e)$，$r_\apoapsis = a(1 + e)$。将两个倒数相加和相减，分别得到
+\[
+    C = \frac{1}{a(1 - e^2)},\qquad B = \frac{e}{a(1 - e^2)}.
+\]
+例如在与近日点方向成直角处，模型就预言距离为 $1/C = a(1 - e^2)$。这可用交会法另求一个位置来检验。这里采用现代解析几何表述这种检验。
+
+\begin{law}{Kepler 椭圆定律}{orbit-ellipse}
+行星的轨道是椭圆，太阳位于一个焦点。半长轴为 $a$，偏心率（eccentricity）为 $e$，真近点角为 $f$ 时，
+\begin{equation}
+    r = \frac{a(1 - e^2)}{1 + e\cos f},\qquad 0 \le e < 1.
+    \label{eq:orbit-ellipse}
+\end{equation}
+\end{law}
+将式\eqref{eq:orbit-ellipse}写成 $r + ex = a(1 - e^2)$，其中 $x = r\cos f$。移项平方并利用 $r^2 = x^2 + y^2$，得
+\[
+    (1 - e^2)x^2 + 2ae(1 - e^2)x + y^2 = a^2(1 - e^2)^2 .
+\]
+将前两项配方，再除以 $a^2(1 - e^2)$，得
+\begin{equation}
+    \frac{(x + ae)^2}{a^2} + \frac{y^2}{b^2} = 1,\qquad
+    b = a\sqrt{1 - e^2}.
+    \label{eq:orbit-axes}
+\end{equation}
+椭圆中心在 $(-ae,0)$，焦距的一半为 $\sqrt{a^2 - b^2} = ae$，故原点恰为右焦点。圆轨道 $e = 0$ 是两个焦点重合的特例，此时可任选一个固定方向为 $f$ 的起点。Kepler 在 1609 年发表了上述两条定律，今通称椭圆定律为第一定律，面积定律为第二定律。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{orbit-anomaly}
+    \caption[由椭圆轨道上的扫过面积求时刻]{从面积求时刻。(a) 两片阴影面积相同，近日点附近扫过的角度较大。(b) 用辅助圆计算从近日点 $P$ 到 $Q$ 的扫过面积。椭圆中心为 $C$，太阳为 $O$，$Q'$ 是 $Q$ 在辅助圆上的对应点。图中偏心率取较大值以便辨认。}
+    \label{fig:orbit-anomaly}
+\end{figure}
+
+\paragraph{由时刻求位置}
+如\figref{fig:orbit-anomaly}\,(b) 所示，将椭圆的纵坐标放大 $a/b$ 倍即得半径为 $a$ 的圆。以圆心 $C$ 为顶点的角 $\angle PCQ' = \mathcal E$ 称为偏近点角（eccentric anomaly）。相对于太阳，
+\begin{equation}
+    x = a(\cos\mathcal E - e),\qquad y = b\sin\mathcal E.
+    \label{eq:orbit-param}
+\end{equation}
+圆扇形 $PCQ'$ 的面积为 $a^2\mathcal E/2$，减去三角形 $COQ'$ 的有向面积 $a^2e\sin\mathcal E/2$，再把纵坐标缩回原来的比例，得到
+\[
+    A = \frac{ab}{2}(\mathcal E - e\sin\mathcal E).
+\]
+设通过近日点的时刻为 $t_\periapsis$，将 $A_0 = \pi ab$ 代入式\eqref{eq:orbit-area}，便得 Kepler 方程
+\begin{equation}
+    \mathcal E - e\sin\mathcal E = \frac{2\pi}{T}(t - t_\periapsis).
+    \label{eq:orbit-kepler}
+\end{equation}
+右端是随时间均匀增长的角，称为平近点角（mean anomaly），记为 $\mathcal M$。左端对 $\mathcal E$ 的导数为 $1 - e\cos\mathcal E > 0$，故给定时刻后解是唯一的。在试值 $\mathcal E_k$ 处将左端展开到一阶，令展开式等于 $\mathcal M$，解出新的近似值，便得到 Newton 迭代式
+\begin{equation}
+    \mathcal E_{k+1} = \mathcal E_k -
+    \frac{\mathcal E_k - e\sin\mathcal E_k - \mathcal M}
+         {1 - e\cos\mathcal E_k}.
+    \label{eq:orbit-iterate}
+\end{equation}
+偏心率较小时可取 $\mathcal E_0 = \mathcal M$。例如 $e = 0.1$ 的行星通过近日点后运行了四分之一个周期，取 $\mathcal M = \pi/2$，前两次迭代给出 $\mathcal E_1 \simeq 1.670796$、$\mathcal E_2 \simeq 1.670302$。把后者代入式\eqref{eq:orbit-param}，得
+\[
+    r = \sqrt{x^2 + y^2} = a(1 - e\cos\mathcal E) \simeq 1.010a,\qquad
+    f = \operatorname{atan2}(y,x) \simeq \ang{101.38}.
+\]
+这里 $\operatorname{atan2}(y,x)$ 表示由两个坐标共同确定象限的有向角。本例 $x < 0,y > 0$，故 $f$ 落在第二象限。经过相同的时间，平近点角只增加了 $\ang{90}$。真近点角多出的 $\ang{11.38}$ 反映了近日点附近较快的角运动。分别求出地球和火星的位置后，还须把两者转入同一坐标系再相减，才能同地面记录的火星方向比较。
+
+\subsection{金星的相位与木星的卫星}\label{subsec:orbit-venus}
+
+\paragraph{相位和视直径的联合预言}
+行星的黄经和黄纬给出了观测者至行星的方向。
+由金星亮面的形状还可推断相位角，即从金星看太阳和地球两个方向的夹角。
+亮面超过视圆面的一半而又未满时，称为凸相（gibbous phase）。
+1610 年，Galileo 开始用望远镜观测金星。
+
+\begin{astobservation}
+    金星呈细弯月时视直径大，呈凸相时视直径小。%
+    \footnote{参见 \href{https://catalogue.museogalileo.it/indepth/PhasesVenus.html}{Museo Galileo，Phases of Venus}。\figref{fig:orbit-venus}按几何关系绘制。}
+\end{astobservation}
+
+设太阳、地球和金星分别位于 $O,E,V$。以地日距离为单位，取 $OV = q$，$\ell = \angle EOV$，$EV = s$，相位角 $\alpha = \angle OVE$。由余弦定理，
+\begin{subequations}\label{eq:venus-phase}
+\begin{align}
+    s^2 &= 1 + q^2 - 2q\cos\ell,\\
+    \cos\alpha &= \frac{s^2 + q^2 - 1}{2sq} = \frac{q - \cos\ell}{s}.
+\end{align}
+\end{subequations}
+要从这个角算出所见亮面的大小，将视圆面切成许多细窄的横条。取 $x$ 轴指向太阳在天球上的投影，$z$ 轴从金星指向地球。任取一条半长为 $w$ 的横弦，沿视线剖开金星，截面是半径为 $w$ 的圆。朝向地球的半圆满足 $x^2 + z^2 = w^2$、$z \ge 0$。在平行照明近似下，指向太阳的单位矢量在这两个轴上的分量分别为 $\sin\alpha,\cos\alpha$。明暗分界处，太阳光与球面相切，故
+\[
+    x\sin\alpha + z\cos\alpha = 0.
+\]
+取可见半圆上的解，得 $x = -w\cos\alpha$、$z = w\sin\alpha$。横弦上从这点的投影到向日一端 $x = w$ 的部分是亮的。它占整条弦的比例为 $(w + w\cos\alpha)/(2w)$，与弦的位置无关。因此忽略大气散射和透视效应时，亮面占整个视圆面的面积分数（fraction illuminated）为
+\begin{equation}
+    k = \frac{1 + \cos\alpha}{2}.
+    \label{eq:venus-lit}
+\end{equation}
+这里的 $k$ 只计面积。预报亮度还须知道表面对各个方向的反射特性。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{orbit-venus}
+    \caption[金星的相位和视直径]{金星的相位和视直径。(a) 从轨道面上方看，取 $q = \astVenusQ$，天体大小已放大。
+    虚线从金星分别连向太阳和地球，B 处的视线与轨道相切。
+    (b) 从地球看到的金星，向日方向统一朝右。横线标出按 $1/s$ 缩放的视直径，百分数为亮面所占的面积分数。云层明暗仅作示意。}
+    \label{fig:orbit-venus}
+\end{figure}
+
+\figref{fig:orbit-venus}\,(a) 中，金星在四处都有一半受阳光照射，从地球看去，能看到的受照部分却各不相同。
+在 B 处，$\cos\ell = q$，恰有 $k = 1/2$。
+位置 A 在切点的近地一侧，$\cos\ell > q$，故 $k < 1/2$。
+位置 C 和 D 在远侧，$k > 1/2$。
+比较\figref{fig:orbit-venus}\,(b) 中的 A 和 D，弯月的两尖相距很远，近乎全亮的圆面反而很小。
+由式\eqref{eq:venus-phase}，两处到地球的距离之比约为 $1:\astVenusSizeRatio$，因而 A 处的视直径约为 D 处的 $\astVenusSizeRatio$ 倍。
+
+在传统 Ptolemy 体系的简化构图中，金星本轮的圆心位于日地连线 $EO$ 上，整个本轮介于地球和太阳之间，因而落在以 $EO$ 为直径的圆内。由圆周角定理，$\angle OVE \ge \ang{90}$，即 $k \le 1/2$。这与观测到的凸相矛盾。若允许金星环绕太阳运动，金星就可以经过太阳的远侧。在 Copernicus 和 Tycho 的体系中，上述三角形的三条边相同，因而金星的相位也相同。仅凭这项观测还不能判定地球是否公转。
+
+\paragraph{木星附近的相对运动}
+1610 年 1 月 7 日晚，Galileo 用望远镜在木星附近看见三个几乎排成直线的亮点。
+起初他以为这三颗小星都是恒星。%
+\footnote{逐夜所绘的星位图见 \href{https://galileo.library.rice.edu/sci/observations/jupiter_satellites.html}{Rice University，Satellites of Jupiter}。}
+\begin{astrecord}
+    {https://la.wikisource.org/wiki/Sidereus_nuncius}
+    {Galileo《星际信使》（节译）}
+    \begin{tabular}{@{}l@{\quad}l@{}}
+        七日 & 两颗星在木星以东，一颗在西。\\
+        八日 & 三颗小星全在西边，离木星比前夜近，\\
+             & 彼此也靠得更近，间隔相等。\\
+        十日 & 只见两颗星，都在木星以东。
+    \end{tabular}
+\end{astrecord}
+木星在恒星间移动，也能使原在它东边的星转到它的西边。
+但若三个亮点都是背景恒星，它们彼此间的角距在一夜之间应当几乎不变，八日所见的间距却比七日小。
+继续观测下去，各亮点的间距不断改变，它们却长期伴随木星在恒星间运动。
+Galileo 逐渐辨认出四颗绕木星运行的卫星，今合称 \href{https://science.nasa.gov/jupiter/jupiter-moons/io/facts/}{Galileo 卫星}（Galilean satellites）。
+
+对近圆且近乎侧视的卫星轨道，设轨道半径为 $b$，周期为 $P$，木星距观测者为 $d$。短期内将 $d$ 视为常量，则沿轨道投影长轴的角位移近似为
+\[
+    \theta(t) = \frac{b}{d}\cos\left(\frac{2\pi t}{P} + \phi_0\right).
+\]
+两端附近角速度小，经过木星附近时角速度大。卫星在木星背后或进入木星本影时还会暂时消失。各自反复出现的周期使这些亮点得以逐一辨认。木星系统表明，一颗行星在运动中可以保有自己的卫星，因而月球环绕地球的事实也可与地球公转相容。
+
+\subsection{望远镜的放大率、角分辨率与天体测位精度}\label{subsec:orbit-resolution}
+
+\paragraph{物镜成像与目镜放大}
+对准木星后，木星和卫星发来的光从略有不同的方向进入望远镜。
+先看 Kepler 式折射望远镜怎样增大这两个方向之间的夹角。
+如\figref{fig:orbit-telescope}\,(a)，镜筒迎向天体的一端装有物镜，靠近眼睛的一端装有目镜。
+物镜在镜筒内成实像，观测者透过目镜看这个像。
+将两镜都看作会聚薄透镜，两镜中心 $O,E$ 的连线称为光轴。
+平行于光轴的光束经物镜会聚于焦点 $F$，物镜的焦距为 $OF = f_\objective$。
+过 $F$ 垂直于光轴的平面称为焦面。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.96\linewidth]{orbit-telescope}
+    \caption[Kepler 式折射望远镜的光路]{Kepler 式折射望远镜。(a) 镜筒剖面。口径为 $D$，轴上平行光在两镜的共同焦面上会聚。
+    (b) 来自同一离轴物点的三条光线交于 $P$。
+    经过物镜中心 $O$ 的光线给出入射角 $\alpha$，经过目镜中心 $E$ 的另一条光线给出出射角 $\beta$。图中夸大了倾角。}
+    \label{fig:orbit-telescope}
+\end{figure}
+
+设木星中心在光轴上，它的像在 $F$。
+一颗卫星与木星中心相距小角 $\alpha$，来自这颗卫星的光线彼此近似平行，经物镜后会聚在焦面上另一点 $P$。
+即使移去目镜，把感光器件放在焦面上，仍可记录这两个实像。
+如\figref{fig:orbit-telescope}\,(b)，通过薄透镜中心的光线方向不变，故由直角三角形 $OFP$ 得到两像的间距 $h = f_\objective\tan\alpha$。
+
+将焦距为 $f_\eyepiece$ 的目镜放在 $F$ 之后，使 $FE = f_\eyepiece$，两镜间距即为 $f_\objective + f_\eyepiece$。这时物镜的后焦面与目镜的前焦面重合。依据光路的可逆性，从焦面上任一点发出的光经目镜后成为一束平行光，眼睛可以像看远物一样观察。来自 $F$ 的光平行于光轴射出。来自 $P$ 的光与光轴成角 $\beta$，由直角三角形 $EFP$ 得 $h = f_\eyepiece\tan\beta$。
+
+以向下为正，\figref{fig:orbit-telescope}\,(b) 中入射光和出射光的倾角分别为 $\alpha$ 和 $-\beta$。
+近轴时 $\tan\alpha \simeq \alpha$，$\tan\beta \simeq \beta$，故角放大率（angular magnification）为
+\begin{equation}
+    M = -\frac{\beta}{\alpha} \simeq -\frac{f_\objective}{f_\eyepiece} .
+    \label{eq:orbit-magnification}
+\end{equation}
+例如物镜焦距为 $\qty{1}{m}$、目镜焦距为 $\qty{20}{mm}$，放大倍数就是 $50$。两颗相距 $2''$ 的星，若能分开，透过目镜所见的角距离约为 $100''$。
+
+Galileo 所用望远镜的目镜是发散透镜，放在光线到达物镜焦面之前，截住仍在会聚的光束并使之平行射出。两镜之间没有形成实像，看到的是正像。取发散透镜的焦距为负，放大率仍可由式\eqref{eq:orbit-magnification}中的焦距比 $-f_\objective/f_\eyepiece$ 求得。现存的一架 Galileo 望远镜的物镜和目镜焦距分别为 $\qty{1330}{mm}$ 和 $\qty{-94}{mm}$，算得 $M \simeq +14$。%
+\footnote{两种光路可对照 Museo Galileo 的\href{https://brunelleschi.imss.fi.it/esplora/cannocchiale/dswmedia/esplora/eesplora2.html}{光学原理图}。焦距取自该馆\href{https://catalogue.museogalileo.it/object/GalileosTelescope.html}{约 1610 年的藏品，编号 2427}。}
+
+\paragraph{星像宽度的成因}
+在望远镜中减小有效口径，大行星的清晰边缘逐渐模糊，恒星中央亮斑的角宽却可随之增大。若亮斑的边界就是恒星表面的边界，恒星在同一时刻的视直径不应随望远镜的口径改变。早期望远镜中的小圆面一度使恒星大小的争论更为复杂。%
+\footnote{\href{https://arxiv.org/abs/1003.4918}{Graney 与 Grayson}整理了早期恒星视圆面的观测和解释。以下用现代衍射理论分析这些观测。}
+
+从天体一侧看，限制入射光束的光阑所成的像称为入瞳（entrance pupil）。
+在\figref{fig:orbit-telescope}\,(a) 中，物镜的通光面就是入瞳。
+设入瞳为直径 $D$ 的圆孔，入射光波长为 $\lambda$。
+
+轴上点光源在焦面上形成以 $F$ 为中心的衍射亮斑，周围有明暗相间的圆环。
+设物镜中心 $O$ 到焦面上一点的连线与光轴成角 $\theta$。
+由《电动力学》卷的圆孔远场衍射公式，光强分布为
+\begin{equation}
+    \frac{I(\theta)}{I(0)} =
+    \left[\frac{2J_1(x)}{x}\right]^2,\qquad
+    x = \frac{\pi D\sin\theta}{\lambda}.
+    \label{eq:airy-ast}
+\end{equation}
+$J_1$ 是一阶 Bessel 函数，它的第一个正零点 $x_1 \simeq \astAiryRoot$ 对应第一暗环。
+第一暗环以内的中央亮斑称为 Airy 斑（Airy disk）。
+在小角近似下，它的角半径为
+\begin{equation}
+    \theta_1 \simeq \frac{x_1}{\pi}\frac{\lambda}{D}
+    \simeq \astAiryFactor\frac{\lambda}{D}.
+    \label{eq:orbit-rayleigh}
+\end{equation}
+取 $\lambda = \qty{\astAiryWave}{nm}$，$D = \qty{\astAiryWide}{cm}$，得 $\theta_1 \simeq \qty{\astAiryMicro}{\micro\radian}$，约为 $\astAiryWideAngle''$。
+圆孔直径减至 $\qty{\astAiryNarrow}{cm}$ 时，第一暗环的角半径增至 $\astAiryNarrowAngle''$。
+
+\paragraph{星芒的成因}
+\figref{fig:orbit-diffraction} 中，物镜前的十二片弧形叶片围成通光孔，$D$ 为其内切圆直径。
+轴上点源在入瞳各处产生的光波同相。
+由光程差求出各次波到达焦面同一点时的相位差，再叠加复振幅。
+光强与合振幅模的平方成正比。
+图中 (a)、(b) 的第一暗环近似圆形，角半径与同口径圆孔的结果相差不到 $1\%$。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.95\linewidth]{orbit-diffraction}
+    \caption[可变光阑对单色点源成像的影响]{可变光阑对单色点源成像的影响。(a)、(b) 按左侧的通光孔形状计算，视场均为 $\astIrisDetail'' \times \astIrisDetail''$，以相对光强 $I/I(0)$ 的立方根显示。
+    金线从像心延伸到第一暗环。
+    (c) 将 (b) 的视场扩大到 $\astIrisField'' \times \astIrisField''$，按对数色标显示相对光强。}
+    \label{fig:orbit-diffraction}
+\end{figure}
+
+\figref{fig:orbit-diffraction}\,(c) 显出星像外围的\textbf{星芒}（diffraction spikes）。
+设通光孔有一段直边。
+焦面上的观察点从像心沿直边的法线移开时，直边上各点发出的次波仍同相到达。
+若观察点偏离这条法线，光程沿边变化，各段的贡献便会部分抵消。
+因此星芒沿法线向两侧伸展。
+图中叶片的边缘略弯，法线方向随位置改变，星芒因而展宽。
+相对叶片的星芒重合，六对叶片共形成十二条星芒。
+绕光轴转动光阑，星芒也随之转动。
+
+\paragraph{角分辨率}
+望远镜的角分辨率（angular resolution）常用两个点源刚能分辨时的角距离表示。
+对于圆形入瞳，两颗等亮、不相干的点源相距 $\theta_1$ 时，一颗的中央极大恰在另一颗的第一暗环上，见\figref{fig:orbit-resolution}\,(a)。
+这是 Rayleigh 判据采用的分辨尺度。
+仍取 $\lambda = \qty{\astAiryWave}{nm}$，相距 $2''$ 的双星用 $\qty{\astAiryWide}{cm}$ 的口径可以分辨，口径减半后便不再满足这一判据。
+换用焦距减半的目镜虽能把两像中心的视角间距加倍，每个 Airy 斑的视角半径也同时加倍。
+要改变式\eqref{eq:orbit-rayleigh}给出的分辨尺度，须改变口径或观测波长。
+实测星像还受大气湍流、像差、跟踪误差和探测器采样的影响。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.92\linewidth]{orbit-resolution}
+    \caption[分辨双星与测定单星位置]{分辨双星与测定单星位置。(a) 虚线为两颗等亮点源各自的光强，实线为强度之和。(b) 同一颗星两次曝光的剖面，虚线标出像心。两图都以单星中央极大光强和第一暗环角半径归一化。}
+    \label{fig:orbit-resolution}
+\end{figure}
+
+\paragraph{星像中心的位置}
+以光强为权求星像各点的位置平均值，所得位置称为像心（centroid）。设在已选定的测量窗口内，第 $i$ 个光子落在横坐标 $x_i$ 处。若背景可忽略，各次探测独立，分布中心为 $x_0$，方差为 $\sigma^2$，则由 $N$ 个光子的平均位置估计像心时，
+\begin{equation}
+    \Var(\avg x) = \frac{1}{N^2}\sum_{i=1}^N\Var(x_i)
+                 = \frac{\sigma^2}{N}.
+    \label{eq:orbit-centroid}
+\end{equation}
+当 $\sigma = 1''$、$N = 10^4$ 时，随机误差的标准差仅为 $0.01''$。\figref{fig:orbit-resolution}\,(b) 中两次曝光各有一个光斑，若两次测量独立且精度相同，像心之差的方差为两次方差之和，标准差只有约 $0.014''$。因而有可能测出远小于光斑半径的位移。真实的星位测量还要标定焦面尺度、扣除大气折射并检验参考星是否稳定。重复曝光不能消除所有系统误差。
+
+因此，\secref{sec:mod}中的两项判断应分别处理。对尚未分辨的恒星，以星像宽度代入小角公式会高估恒星直径。另一方面，判断周年视差能否测出，应比较视差与跨季节测量相对星位的误差，直接拿第一暗环的半径作为检出限也不合适。
+
+\subsection{Kepler 第三定律与太阳系的绝对尺度}\label{subsec:orbit-scale}
+
+\paragraph{轨道尺度之比}
+一旦各行星的轨道均以地球轨道半长轴为单位表示，便能比较周期和轨道大小。设 $n$ 满足 $T/T_\earth = (a/a_\earth)^n$。用火星的数据估计，
+\[
+    n = \frac{\ln(\astMarsPeriod)}{\ln(\astMarsAxis)} \simeq \astMarsExponent.
+\]
+只用一颗行星和地球总能确定一个指数。其他行星能否给出同一指数，才是对这一关系的检验。若 $n = 3/2$，则每颗行星的周期比 $T/T_\earth$ 的平方都应等于半长轴比 $a/a_\earth$ 的立方。\tabref{tab:orbit-third}最后一列列出前者除以后者所得的商，应当接近 1。
+
+\begin{table}[htbp]
+    \centering
+    \caption{行星的相对轨道尺度与公转周期。半长轴取自\href{https://ssd.jpl.nasa.gov/planets/approx_pos.html}{JPL 近似轨道要素}表 1 的 J2000.0 值，恒星公转周期取自\href{https://nssdc.gsfc.nasa.gov/planetary/factsheet/}{NASA 行星资料}。$a_\earth$ 为地月质心的轨道半长轴，$T_\earth$ 为恒星年。地月质心的位置为地球与月球的位置按质量所作的加权平均。}
+    \label{tab:orbit-third}
+    \begin{tabular}{lrrc}
+    \toprule
+    行星 & $a/a_\earth$ & $T/T_\earth$ & $(T/T_\earth)^2/(a/a_\earth)^3$ \\
+    \midrule
+    \astKeplerRows
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{law}{Kepler 第三定律}{orbit-third}
+对于绕同一中心天体运行的行星，若可忽略行星质量及行星间的引力，公转周期的平方就与椭圆轨道半长轴的立方成正比，
+\begin{equation}
+    \frac{T_1^2}{a_1^3} = \frac{T_2^2}{a_2^3}.
+    \label{eq:orbit-third}
+\end{equation}
+\end{law}
+Kepler 于 1619 年发表这一关系。
+描述轨道大小、形状、空间取向及天体在指定时刻所处位置的一组参数，称为轨道要素（orbital elements）。
+\tabref{tab:orbit-third}中的小偏差还涉及行星质量和轨道要素的取法，下一节将给出两体问题的修正。
+
+以地球轨道半长轴近似表示一个天文单位（astronomical unit，au），便可按同一比例画出各行星的轨道。
+在\figref{fig:orbit-planets}左图中，水星、金星、地球和火星的轨道都挤在图心附近。
+在右图中可以看出，太阳偏离了水星和火星轨道的中心。
+若将各条轨道同时放大相同倍数，从地球看各行星的方向、周期之比和式\eqref{eq:orbit-third}均不变。
+要知道一个天文单位合多少千米，还需在这幅轨道图上独立量出一段长度。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.99\linewidth]{orbit-planets}
+    \caption[太阳系行星轨道与小行星的分布]{从黄道北极看太阳系的行星轨道。各点表示\astOrbitEpoch（太阳系质心动力学时）的日心位置，天体大小未按比例绘制。黄点为太阳，地球用地月质心表示。
+    细点为从 \href{https://ssd.jpl.nasa.gov/tools/sbdb_query.html}{JPL 小天体数据库}中选取的小行星。主带位于火星与木星轨道之间，特洛伊小行星（Jupiter Trojans）在木星前后各聚成一群。}
+    \label{fig:orbit-planets}
+\end{figure}
+
+\paragraph{由火星视差测定地日距离}
+在火星接近地球时，从两地对同一组背景星测量火星的位置。设两测站连线在垂直于视线方向的平面上投影长为 $B_\perp$，经时刻改正后的视方向之差为 $\delta$（弧度），地火距离为 $d$。设根据轨道要素算得当日 $d/a_\earth = q_\mars$，则小角近似给出
+\begin{equation}
+    d \simeq \frac{B_\perp}{\delta},\qquad
+    a_\earth \simeq \frac{B_\perp}{q_\mars\delta}.
+    \label{eq:orbit-scale}
+\end{equation}
+$q_\mars$ 必须按观测日期计算。即使火星恰好在冲日方向，椭圆轨道上的日心距离仍随真近点角改变，不能直接用两轨道半长轴之差。
+
+1672 年，Cassini 在巴黎、Richer 在 Cayenne 观测火星，当次近距离会合时 $q_\mars$ 约为 $0.38$。两地不易严格同步，必须计入火星在观测间隔内的移动。地日距离为一个天文单位时，太阳在地球赤道上的地平视差称为太阳视差（solar parallax）。Cassini 归算出的这个角约为 $9.5''$。%
+\footnote{\href{https://dms.cosmos.esa.int/COSMOS/doc_fetch.php?id=1265128}{F. Mignard，Solar parallax with Gaia，第 11--12 页}。太阳视差以地球赤道半径为基线，区别于式\eqref{eq:orbit-scale}中两站所测的火星视方向之差。现代\href{https://aa.usno.navy.mil/faq/asa_glossary}{天文单位的定义值}为 $\qty{\astRefAU}{m}$。}
+将太阳视差记为 $p_\sun$，用地球赤道半径 $R_\earth \simeq \qty{6378}{km}$ 复算，
+\[
+    a_\earth = \frac{R_\earth}{\sin p_\sun}
+        \simeq \frac{\qty{6378}{km}}{9.5/206265}
+        \simeq \qty{1.38e8}{km}.
+\]
+由此确定了行星轨道的长度尺度。给定任意时刻，仍须按式\eqref{eq:orbit-param}和\eqref{eq:orbit-kepler}求当时的地日距离。
+
+\paragraph{金星凌日与雷达测距}
+在下合附近，若从地球看到金星的小圆面移过日面，就发生了金星凌日（transit of Venus）。如\figref{fig:orbit-transit}\,(a) 所示，从测站 $A$ 换到测站 $B$，金星和日面中心的视方向都向上移。设金星和太阳到地球的距离分别为 $d_\venus,d_\sun$，两站所见金星的方向相差 $\delta_\venus \simeq B_\perp/d_\venus$，所见日面中心的方向相差 $\delta_\sun \simeq B_\perp/d_\sun$。把两幅图的日面中心对齐，金星相对于日面的角位移就只剩下
+\begin{equation}
+    \delta_\relative = \delta_\venus - \delta_\sun
+       \simeq B_\perp
+       \left(\frac{1}{d_\venus} - \frac{1}{d_\sun}\right).
+    \label{eq:orbit-transit}
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=\linewidth]{orbit-transit}
+    \caption[两地观测同一次金星凌日]{两地观测同一次金星凌日。
+    (a) 从地表的 $A,B$ 两站看去，灰色虚线指向日心 $O$。
+    通过金星中心 $V$ 的两条视线延长至过日心的投影面，分别交于 $V_A,V_B$。
+    (b) 对齐日面后，蓝、青两条弦分别是 $A,B$ 两站所见金星中心的轨迹。
+    黑圆表示金星与日面两次内切时的位置。
+    图中夸大了视差，天体大小和间距未按比例绘制。}
+    \label{fig:orbit-transit}
+\end{figure}
+
+Halley 提出用计时求两条轨迹的间距。%
+\footnote{见 NASA Goddard 的\href{https://pwg.gsfc.nasa.gov/stargaze/Svenus1.htm}{两站计时方法}及\href{https://pwg.gsfc.nasa.gov/stargaze/Svenus2.htm}{两次内切的几何关系}。}
+先取投影基线垂直于金星在日面上的运动方向。把两条轨迹近似为平行直线，沿轨迹的相对角速度大小都取为 $\omega$，可由地球和金星的相对轨道及周期算出。金星刚完全进入日面和即将移出日面时，两圆内切，分别称为第二、第三接触。此时两圆心的角距等于太阳与金星的角半径之差 $\rho$，故金星中心落在\figref{fig:orbit-transit}\,(b) 的虚线上。$A$ 站所见的弦更靠近日面中心，弦长较大，两次接触的间隔也较长。
+
+设第 $i$ 站测得的这一间隔为 $\tau_i$，对应弦到日面中心的角距离为 $b_i$。半弦长为 $\omega\tau_i/2$，由勾股定理，
+\[
+    b_i = \sqrt{\rho^2 - \left(\frac{\omega\tau_i}{2}\right)^2},
+    \qquad i = A,B .
+\]
+图中两条弦在日面中心同侧，故 $\delta_\relative = b_B - b_A$。若两弦分居日面中心两侧，则应取 $b_B + b_A$，这一步须查验两站的轨迹图。记轨道计算所得的两个距离比为 $q_\venus = d_\venus/a_\earth$ 和 $q_\sun = d_\sun/a_\earth$。将式\eqref{eq:orbit-transit}中两项的公因子 $1/a_\earth$ 提出，得
+\[
+    a_\earth \simeq \frac{B_\perp}{\delta_\relative}
+    \left(\frac{1}{q_\venus} - \frac{1}{q_\sun}\right).
+\]
+实际归算还须计入地球自转引起的投影基线变化，接触附近金星边缘和太阳边缘的模糊也会影响计时。
+
+雷达测距则量发射与接收回波的时间差 $\D t$。在目标和测站运动可忽略时，反射点距离为 $c\D t/2$，其中 $c$ 为光速。高精度测量还须改正往返期间的相对运动及反射点至行星中心的距离。
+
+\paragraph{木卫一食与光的传播时间}
+历史上也可以反过来，由已知的长度估计光速。四颗 Galileo 卫星中，最靠近木星的是木卫一。它从木星本影中重新出现的现象称为出食。设木卫一相邻两次出食之间的间隔为 $P$，第 $j$ 次出食时光传播到地球的路程为 $d_j$。先略去周期的微小变化，收到第 $j$ 次信号的时刻为
+\[
+    t_j = t_0^\emission + jP + d_j/c,
+\]
+其中 $t_0^\emission$ 为第一次信号的发出时刻，$d_j/c$ 是光从木卫一传播到地球所需的时间，称为光行时（light-time）。
+从首次收到信号的时刻 $t_0$ 起按固定周期 $P$ 预报，用实测时刻减去预报时刻，所得的差叫作计时残差。
+经过 $N$ 个周期，
+\begin{equation}
+    t_N - t_0 - NP = \frac{d_N - d_0}{c}.
+    \label{eq:orbit-roemer}
+\end{equation}
+以木星的会合周期 $S_\jupiter$ 为时间单位，从冲时的 $A$ 出发，沿\figref{fig:orbit-io}中的圆轨道跟踪地球的位置。
+地球经 $B$ 远离木星时，出食信号要多走一段路，计时残差逐次增大。
+经 $D$ 接近木星时，残差又逐次减小。
+若仅是所取周期有固定误差，残差将随 $N$ 线性累积，不会因地球由远离转为接近而改变增长方向。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.99\linewidth]{orbit-io}
+    \caption[木卫一食的光行时效应]{木卫一食的光行时效应。
+    (a) 固定日木连线，木卫一沿箭头方向移出木星本影。
+    天体大小和木卫一的轨道半径未按比例绘制。
+    (b) 用共面圆轨道近似，以地木距离 $d$ 代替光程，把冲时的距离 $d_A$ 作为基准。
+    空心点 $C$ 表示合时的最大光程差，此时木星在太阳方向附近，难以观测。}
+    \label{fig:orbit-io}
+\end{figure}
+
+由图可见，从冲到合，光程增加了一个地球轨道直径，相应的光行时增加 $2a_\earth/c$。
+只要测得一段时间内计时残差的变化，配合这段时间内地木距离的变化，就可以估计光速。
+1676 年 Rømer 估计光传播一个地球轨道直径约需 $22$ 分钟。%
+\footnote{见 \href{https://www.optica-opn.org/home/articles/volume_20/issue_7/features/ole_r\%C3\%B8mer_and_the_speed_of_light/}{Optics \& Photonics News，Ole Rømer and the Speed of Light}。Rømer 报告的是传播时间。}
+若配合上文由火星视差得到的长度尺度，算得 $c \simeq \qty{2.1e5}{km/s}$。这是将两个历史估计合用的复算。这里的 $22$ 分钟已经折算到整个轨道直径，并非任取相隔半年的两次出食就能直接量得。

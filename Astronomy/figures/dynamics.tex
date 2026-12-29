@@ -1,0 +1,494 @@
+% !TeX root = tikz.tex
+\input{../generated/dynamics_data.tex}
+
+\begin{tikzpicture}
+  \label{dyn-tangent}
+  % 以 R_0 为单位沿视线量距，左图 1 个单位为 4 cm。
+  % 两团气体的银心距均为 5R_0/8，故它们分居切点两侧各 3R_0/8。
+  \pgfmathsetmacro{\dT}{cos(30)}
+  \pgfmathsetmacro{\dNear}{\dT - 3/8}
+  \pgfmathsetmacro{\dFar}{\dT + 3/8}
+  \coordinate (S) at (0,0);
+  \coordinate (C) at (4,0);
+  \coordinate (T) at (30:{4*\dT});
+  \coordinate (P) at (30:{4*\dNear});
+  \coordinate (Q) at (30:{4*\dFar});
+  \tikzset{
+    near gas/.style={draw=skyBlue,fill=white,line width=1.05pt},
+    far gas/.style={draw=white,fill=skyBlue,line width=.55pt},
+    tangent gas/.style={draw=white,fill=skyRed,line width=.65pt},
+    gas guide/.style={densely dashed,line width=.56pt}}
+  \shade[left color=white,right color=skyBlue!9] (S)--(C)--(T)--cycle;
+  \foreach \r in {.36,.34,...,.08}
+    \fill[sunFace,opacity=.064] (C) circle(\r);
+  % 云团的轮廓只示意气体的分布，空、实圆点标出取速度的位置。
+  \foreach \p/\turn/\mirror in {P/65/1,Q/-8/-1}{
+    \begin{scope}[shift={(\p)},rotate=\turn,xscale=\mirror]
+      \foreach \x/\y/\size in {-.33/-.05/.105,-.23/.05/.13,-.15/-.12/.095,
+          -.08/-.03/.19,.05/.13/.115,.09/-.02/.15,.19/.04/.13,.29/-.07/.105,
+          .34/.01/.08,.40/.06/.048}{
+        \foreach \factor/\tone in {1.5/.07,1.1/.12,.8/.15,.55/.2}
+          \fill[skyBlue!65!skyTeal,opacity=\tone] (\x,\y) circle({\size*\factor});
+      }
+      \foreach \x/\y in {-.34/.02,-.26/-.12,-.18/.08,-.13/-.08,-.08/.17,
+          .04/-.14,.16/.14,.25/-.01,.31/-.12,.35/.09}
+        \fill[skyBlue!65!skyTeal,opacity=.42] (\x,\y) circle(.62pt);
+    \end{scope}}
+  \astAngle{C--S--T}{9mm}{l}
+  \draw[skyRed!68,line width=.85pt] (C)++(88:2) arc(88:180:2);
+  \draw[skyBlue!78,dashed,semithick] (C)++(59:2.5) arc(59:196:2.5);
+  \draw[skyGrey,semithick] (S)--(C) node[midway,below] {$R_0$};
+  \draw[skyRed,semithick] (C)--(T) node[midway,right] {$R_\tangentPoint$};
+  \draw[sight,preaction={draw=skyInk,opacity=.10,line width=3pt}] (S)--(30:6.34)
+    node[sloped,above,pos=.90] {视线};
+  \astRightAngle{C--T--Q}
+  \draw[motion,velocityInk,line width=1.3pt] (S)--++(0,1.28) node[right] {$V_0$};
+  \draw[motion,velocityInk,line width=1.3pt] (T)--++(30:1.16)
+    node[midway,above=12pt,sloped] {$V(R_\tangentPoint)$};
+  \filldraw[fill=skyInk,draw=white] (C) circle(2pt) node[below=7pt] {银心 $C$};
+  \astSolarDisk{S}{.15}
+  \node[below=5pt] at (S) {$S$};
+  \filldraw[near gas] (P) circle(2.4pt) node[skyBlue,above left=4pt] {$P_1$};
+  \filldraw[far gas] (Q) circle(2.8pt) node[skyBlue,below right=5pt] {$P_2$};
+  \filldraw[tangent gas] (T) circle(2.8pt) node[skyRed,below=4pt,xshift=-2pt] {$T$};
+  \begin{scope}[shift={(7.52,0)},x=3.13cm,y=6cm]
+    \draw[->] (0,0)--(1.93,0) node[below] {$d/R_0$};
+    \draw[->] (0,-.058)--(0,.6) node[above] {$v_\LSR/V_0$};
+    \draw[gas guide,skyBlue!80] (0,.3) node[left] {$0.3$}--(\dFar,.3)--(\dFar,0)
+      (\dNear,.3)--(\dNear,0);
+    \draw[gas guide,skyRed!80] (0,.5) node[left] {$0.5$}--(\dT,.5)--(\dT,0)
+      node[below] {$0.866$};
+    \draw[curve,domain=0:2*\dT,samples=101,variable=\x,line width=1.1pt]
+      plot(\x,{.5/sqrt((\x - \dT)^2 + .25) - .5});
+    \filldraw[near gas] (\dNear,.3) circle(2.4pt) node[skyBlue,above left=1pt] {$P_1$};
+    \filldraw[far gas] (\dFar,.3) circle(2.8pt) node[skyBlue,above right=1pt] {$P_2$};
+    \filldraw[tangent gas] (\dT,.5) circle(2.8pt) node[skyRed,above=2pt] {$T$};
+    \node[below left] at (0,0) {$0$};
+  \end{scope}
+  \astPanelTitle{2.63,-1.2}{a}{银道面内的视线}
+  \astPanelTitle{10.37,-1.2}{b}{同一视线上的速度}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{dyn-hi}
+  \begin{scope}[x=.08cm,y=.028cm]
+    \draw[->] (10,0)--(83,0) node[below] {$l$};
+    \draw[->] (10,0)--(10,152) node[above right] {$v_\terminal/(\unit{km/s})$};
+    \foreach \y in {0,40,80,120}
+       \draw (10,\y)--++(-1,0) node[left] {$\y$};
+    \foreach \x in {20,30,...,70}
+       \draw (\x,0)--++(0,-3) node[below] {$\ang{\x}$};
+    \draw[dataInk,line width=.56pt] \astDynTerminal;
+    \fill[skyRed] (\astHILonA,\astHIObsA) circle(2pt);
+  \end{scope}
+  \begin{scope}[shift={(6.21,-9.9)},x=.95cm,y=.055cm]
+    \draw[->] (2,180)--(8.46,180) node[below] {$R/\kpc$};
+    \draw[->] (2,180)--(2,257.4) node[above right] {$V/(\unit{km/s})$};
+    \foreach \y in {180,200,220,240}
+       \draw (2,\y)--++(-.09,0) node[left] {$\y$};
+    \foreach \x in {2,3,...,7}
+       \draw (\x,180)--++(0,-1.54) node[below] {$\x$};
+    \draw[dataInk,line width=.56pt] \astDynGalaxy;
+    \draw[referenceInk,dashed,thick] \astHIModel;
+    \fill[skyRed] (\astHIPoint) circle(2pt);
+  \end{scope}
+  \astPanelTitle{3.61,-.9}{a}{中性氢终端速度}
+  \astPanelTitle{10.86,-.9}{b}{银心距与圆周速率}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{dyn-spirals}
+  \node[inner sep=0pt] at (0,0)
+      {\includegraphics[height=6.20cm]{observations/eso9845d.jpg}};
+  \node[inner sep=0pt] at (6.52,0)
+      {\includegraphics[height=6.20cm]{observations/eso0525a.jpg}};
+  \astPanelTitle{0,-3.64}{a}{NGC 1232}
+  \astPanelTitle{6.52,-3.64}{b}{NGC 4565}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{dyn-disk}
+  % 盘面绕 X 轴转过 i，第三个分量沿远离观测者的视线。
+  \let\inc\astFieldTilt
+  \def\az{40}
+  \pgfmathsetmacro{\minorAxis}{2.56*cos(\inc)}
+  \begin{scope}[x={(1.94cm,.36cm)},y={(.906cm,-.77cm)},z={(0cm,1.978cm)}]
+    \coordinate (O) at (0,0,0);
+    \coordinate (P) at ({cos(\az)},{sin(\az)*cos(\inc)},{sin(\az)*sin(\inc)});
+    \coordinate (Q) at ({cos(\az)},{sin(\az)*cos(\inc)},0);
+    \filldraw[draw=planeInk!55,fill=planeFill,fill opacity=.75]
+      (-1.13,-.93,0)--(1.13,-.93,0)--(1.13,.93,0)--(-1.13,.93,0)--cycle;
+    \draw[skyGrey,densely dashed] plot[domain=0:360,samples=81]
+        ({cos(\x)},{sin(\x)*cos(\inc)},0);
+    \draw[->,skyGrey] (0,-1.12,0)--(0,1.32,0) node[right] {$Y$};
+    \draw[orbitInk,fill=orbitInk,fill opacity=.14] plot[domain=0:360,samples=81]
+        ({cos(\x)},{sin(\x)*cos(\inc)},{sin(\x)*sin(\inc)})--cycle;
+    \draw[->] (-1.25,0,0)--(1.45,0,0) node[right] {$X$};
+    \draw[skyGrey] (O)--(P) node[pos=.52,above left,inner sep=1pt] {$R$};
+    \draw[angleAlt] plot[domain=0:\az]
+      ({.38*cos(\x)},{.38*sin(\x)*cos(\inc)},{.38*sin(\x)*sin(\inc)});
+    \node[angleAlt] at (.52,.09,.155) {$\phi$};
+    \draw[guide] (P)--(Q);
+    \fill (Q) circle(1.45pt) node[below right,inner sep=2pt] {$P'$};
+    \begin{scope}[shift={(P)}]
+      \coordinate (W) at (0,{.84*cos(\az)*cos(\inc)},{.84*cos(\az)*sin(\inc)});
+      \coordinate (V) at ({-.84*sin(\az)},{.84*cos(\az)*cos(\inc)},{.84*cos(\az)*sin(\inc)});
+      \draw[guide] (V)--(W);
+      \draw[velocityInk,motion] (P)--(V) node[above] {$V$};
+      \draw[velocityInk!65!skyInk,motion] (P)--(W) node[above] {$V\cos\phi$};
+    \end{scope}
+    \fill (P) circle(1.75pt) node[right] {$P$};
+    \fill (O) circle(1.25pt);
+  \end{scope}
+  \begin{scope}[shift={(6.44,.63)}]
+    \begin{scope}
+      \clip (0,0) ellipse [x radius=2.56cm,y radius=\minorAxis cm];
+      \node[inner sep=0pt,anchor=north] at (0,\minorAxis)
+        {\includegraphics[width=5.12cm]{../generated/velocity-field.pdf}};
+    \end{scope}
+    \draw[skyGrey,thin] (0,0) ellipse [x radius=2.56cm,y radius=\minorAxis cm];
+    \draw[->] (-2.71,0)--(2.87,0) node[below] {$X$};
+    \draw[->] (0,-1.36)--(0,1.64) node[right] {$Y$};
+    \coordinate (Q) at ({2.56*cos(\az)},{\minorAxis*sin(\az)});
+    \draw[white,densely dashed,semithick] (Q|-0,0)--(Q)--(Q-|0,0);
+    \filldraw[fill=skyInk,draw=white,line width=.6pt] (Q) circle(1.95pt)
+      node[above right,inner sep=2pt] {$P'$};
+    \node[approachInk] at (-1.96,1.36) {接近};
+    \node[recedeInk] at (1.96,1.36) {退行};
+    \begin{scope}
+      \clip (-2.25,-1.83) rectangle (2.25,-1.61);
+      \node[inner sep=0pt,anchor=south] at (0,-1.83)
+        {\includegraphics[width=4.5cm]{../generated/velocity-field.pdf}};
+    \end{scope}
+    \foreach \k in {-4,-2,0,2,4}{
+      \pgfmathtruncatemacro{\speed}{\k*\astFieldStep}
+      \draw (\k*.45,-1.83)--++(0,-.07) node[below,inner sep=1.4pt] {$\speed$};}
+    \node at (0,-2.54) {$(v_\los - v_\systemic)/(\unit{km/s})$};
+  \end{scope}
+  \begin{scope}[xshift=11.65cm]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (\inc:2.25);
+    \coordinate (H) at (2.03,0);
+    \astAngle{H--A--B}{6.3mm}{i}
+    \draw[->] (-1.33,0)--(H) node[below] {$Y$};
+    \draw[->] (0,-1.17)--(0,2.31) node[above] {远离观测者};
+    \draw[skyGrey] ({\inc-180}:1.64)--(\inc:2.56);
+    \draw[motion,velocityInk!65!skyInk] (A)--(B) node[pos=.62,above,sloped] {$V\cos\phi$};
+    \draw[guide] (B)--(B|-A);
+    \draw[guide] (B)--(A|-B);
+    \draw[recedeInk,motion] (A)--(A|-B) node[midway,left] {$v_\los - v_\systemic$};
+  \end{scope}
+  \astPanelTitle{0,-2.57}{a}{盘内速度}
+  \astPanelTitle{6.44,-2.57}{b}{视向速度场}
+  \astPanelTitle{11.82,-2.57}{c}{视向分量}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{dyn-sparc}
+  \begin{scope}[x=.127cm,y=.024cm]
+    \draw[->] (0,0)--(48,0) node[below] {$R/\kpc$};
+    \draw[->] (0,0)--(0,182) node[above right] {$V/(\unit{km/s})$};
+    \foreach \y in {0,50,100,150} \draw (0,\y)--++(-.64,0) node[left] {$\y$};
+    \foreach \x in {0,10,...,40} \draw (\x,0)--++(0,-3.35) node[below] {$\x$};
+    \draw[skyTeal,thick] \astDynSpiralHalf;
+    \draw[skyGold,densely dashed,thick] \astDynSpiralOne;
+    \begin{scope}
+      \clip (0,0) rectangle (47,180);
+      \foreach \r/\v/\err in \astDynSpiralPoints{
+        \draw[dataInk,thin] (\r,{\v-\err})--(\r,{\v+\err});
+        \fill[dataInk] (\r,\v) circle(1.25pt);
+      }
+    \end{scope}
+  \end{scope}
+  \begin{scope}[shift={(7.74,0)},x=.925cm,y=.078cm]
+    \draw[->] (0,0)--(6.6,0) node[below] {$R/\kpc$};
+    \draw[->] (0,0)--(0,56) node[above right] {$V/(\unit{km/s})$};
+    \foreach \y in {0,10,...,50} \draw (0,\y)--++(-.09,0) node[left] {$\y$};
+    \foreach \x in {0,1,...,5} \draw (\x,0)--++(0,-1.03) node[below] {$\x$};
+    \draw[skyTeal,thick] \astDynDwarfHalf;
+    \draw[skyGold,densely dashed,thick] \astDynDwarfOne;
+    \foreach \r/\v/\err in \astDynDwarfPoints{
+      \draw[dataInk,thin] (\r,{\v-\err})--(\r,{\v+\err});
+      \fill[dataInk] (\r,\v) circle(1.55pt);
+    }
+  \end{scope}
+  \astPanelTitle{2.92,-.98}{a}{NGC 3198}
+  \astPanelTitle{10.57,-.98}{b}{DDO 154}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{dyn-relax}
+  \draw[guide] (-3.06,1.5)--(3.05,1.5);
+  \draw[curve] (-3.06,1.5) .. controls (-.91,1.5) and (.45,1.45) .. (3.04,.52);
+  \draw[motion,skyBlue] (-2.9,1.5)--(-1.65,1.5) node[midway,above] {$v$};
+  \draw[skyGrey] (0,0)--(-1.29,1.5) node[midway,left] {$r$};
+  \draw[skyGrey] (0,1.27)--(.23,1.27)--(.23,1.5);
+  \draw[<->,skyTeal] (0,0)--(0,1.5) node[midway,right] {$b$};
+  \fill[skyBlue] (-1.29,1.5) circle(2pt);
+  \draw[forceInk,motion] (-1.29,1.5)--(-1.29,.60) node[left] {$a_\perp$};
+  \fill[skyInk] (0,0) circle(3pt) node[below=3pt] {$m$};
+  \begin{scope}[shift={(7.57,.55)}]
+    \fill[skyTeal!18,even odd rule] (0,0) circle(1.78) (0,0) circle(1.47);
+    \foreach \r in {1.47,1.78} \draw[skyTeal] (0,0) circle(\r);
+    \draw[->] (0,0)--(1.47,0) node[above,pos=.88] {$b$};
+    \draw[skyTeal] (1.48,0)--(2.18,.46) node[right] {$\d b$};
+    \foreach \t in {26,99,151,219,280,331}{
+      \fill[skyInk] (\t:1.62) circle(1.8pt);
+      \draw[forceInk,->] (\t:.28)--(\t:.92);
+    }
+    \fill[skyBlue] (0,0) circle(2.4pt);
+  \end{scope}
+  \astPanelTitle{0,-1.8}{a}{小角偏转}
+  \astPanelTitle{7.57,-1.8}{b}{相同碰撞参数的近遇}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{dyn-jeans}
+  \coordinate (O) at (0,0);
+  \coordinate (F) at (1.34,0);
+  \coordinate (P) at (1.34,1.3);
+  \coordinate (Z) at (1.34,3.05);
+  \coordinate (Q) at (2.69,2.61);
+  \foreach \r in {.95,1.85,2.34}\draw[reference line] (0,0) circle(\r);
+  \astAngle{Q--P--Z}{6.8mm}{\vartheta}
+  \astRightAngle{O--F--P}
+  \draw[skyGrey] (O)--(F) node[pos=.35,below] {$R$};
+  \draw[sight,->] (1.34,-2.29)--(Z) node[above] {$z$};
+  \draw[skyGrey] (O)--(P) node[pos=.28,above left] {$r$};
+  \draw[skyRed,motion] (P)--(Q) node[right] {$v_r$};
+  \draw[skyTeal,motion] (P)--(2.30,.31) node[right] {$v_\theta$};
+  \fill (O) circle(1.85pt) node[below left] {$O$};
+  \fill (P) circle(1.85pt);
+  \begin{scope}[shift={(5.15,-1.88)},x=5cm,y=1.55cm]
+    \draw[->] (0,0)--(1.23,0) node[below] {$r/r_\reference$};
+    \draw[->] (0,0)--(0,3.2) node[above] {$M/M_0$};
+    \foreach \y in {1,2,3}\draw (0,\y)--++(-.018,0) node[left] {$\y$};
+    \foreach \x in {0,0.5,1}\draw (\x,0)--++(0,-.055) node[below] {$\x$};
+    \foreach \c/\b/\y in {skyRed/{-1}/2.667,skyBlue/0/2,skyTeal/{1/2}/1.333}
+      \draw[\c,thick] (0,0)--(1,\y) node[right] {$\beta = \b$};
+  \end{scope}
+  \astPanelTitle{0,-2.98}{a}{视线与径向}
+  \astPanelTitle{7.95,-2.98}{b}{同一组观测允许的质量}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{lens-abell}
+  \node[inner sep=0pt,anchor=south west] at (0,0)
+      {\includegraphics[width=7.68cm]{observations/heic0805d.jpg}};
+  % Center (475,408) and (795,882) in the 1280 x 1329 source.
+  \foreach \x/\y/\yy/\id/\col in {2.85/5.526/6.31/b/sunFace,4.77/2.682/2.02/c/earthFace}{
+    \draw[\col,line width=.65pt] (\x,\y)++(-.9,-.66) rectangle ++(1.8,1.32);
+    \node[anchor=south west,text=\col,inner sep=2pt] at ({\x-.9},{\y+.66}) {(\id)};
+    \begin{scope}[shift={(10.54,\yy)}]
+      \clip (-2.22,-1.628) rectangle (2.22,1.628);
+      \node[inner sep=0pt,anchor=south west] at ({-2.46667*\x},{-2.46667*\y})
+          {\includegraphics[width=18.944cm]{observations/heic0805d.jpg}};
+    \end{scope}
+    \astPanel{10.54,{\yy-2.04}}{\id}
+  }
+  \draw[white,thick] (.38,.59)--(1.576,.59) node[midway,above] {$30''$}
+       (.38,.52)--(.38,.66) (1.576,.52)--(1.576,.66);
+  \astPanelTitle{3.84,-.43}{a}{Abell 1689}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{lens-thin}
+  % 过光轴和光源的截面。观测方向 OP 延长后与源平面相交于 I。
+  \coordinate (O) at (0,0);
+  \coordinate (L) at (6,0);
+  \coordinate (A) at (12.6,0);
+  \coordinate (P) at ($(L)+(0,2.25)$);
+  \coordinate (S) at ($(A)+(0,1.9)$);
+  \coordinate (I) at (intersection of O--P and A--S);
+  % 两个顶点看同一条线段 SI。两个平面在本截面内都是垂直于光轴的直线。
+  \tikzset{
+    line of sight/.style={line width=.8pt,dash pattern=on 3.4pt off 2.1pt},
+    ray/.style={draw=lightInk,line width=1.05pt,
+      preaction={draw=sunFace!55,line width=3.5pt}},
+    dimension/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]},semithick}}
+  \shade[left color=white,right color=skyBlue!8] (O)--(I)--(S)--cycle;
+  \shade[left color=white,right color=angleMain!9] (P)--(I)--(S)--cycle;
+  \foreach \u/\v/\c/\name in {L/P/skyBlue/透镜平面,A/I/skyTeal/源平面}{
+    \draw[\c!64,line width=.7pt] ($(\u)+(0,-.51)$)--($(\v)+(0,.84)$)
+      node[above=1pt,text=\c] {\name};}
+  \draw[planeInk,semithick] (O)--($(A)+(.68,0)$)
+    node[pos=.86,sloped,below] {光轴};
+  \draw[skyBlue,line width=1pt] (L)--(P) node[pos=.61,right] {$\xi$};
+
+  % 角位置都从光轴起算。两个红色角分别为 SOP 和 SPI。
+  \astAngle[angle color=skyTeal,fill opacity=.17]{L--O--S}{22mm}{}
+  \node[skyTeal] at (2.59,.194) {$\beta$};
+  \astAngle{S--O--P}{28mm}{}
+  \node[angleMain] at (3.60,.93) {$\theta - \beta$};
+  \astAngle[angle color=skyBlue,fill=none,line width=.85pt]{L--O--P}{46mm}{}
+  \node[skyBlue] at (4.86,1.21) {$\theta$};
+  \astAngle{S--P--I}{19mm}{\hat\alpha}
+  \draw[line of sight,skyTeal] (O)--(S) node[pos=.75,sloped,below=1pt] {无透镜时的视线};
+  \draw[line of sight,skyBlue] (P)--(I) node[pos=.53,sloped,above=1pt] {像的方向};
+  \draw[ray] (S)--(P)--(O);
+  \foreach \a/\b/\f in {S/P/.55,P/O/.64}
+    \draw[lightInk,-{Stealth[length=3mm,width=2.3mm]},line width=1.05pt]
+      ($(\a)!.35!(\b)$)--($(\a)!\f!(\b)$);
+  \draw[angleMain!65,thin] (S)--++(.85,0) (I)--++(.85,0);
+  \draw[angleMain,dimension] ($(S)+(.72,0)$)--($(I)+(.72,0)$)
+    node[midway,right] {$SI$};
+
+  \draw[guide] (0,-.13)--(0,-1.59);
+  \foreach \x in {L,A} \draw[guide] ($(\x)+(0,-.51)$)--($(\x)+(0,-1.59)$);
+  \draw[dimension] (0,-.87)--(L |- 0,-.87) node[midway,below] {$D_\lens$};
+  \draw[dimension] (L |- 0,-.87)--(A |- 0,-.87) node[midway,below] {$D_\lensToSource$};
+  \draw[dimension] (0,-1.54)--(A |- 0,-1.54) node[midway,below] {$D_\lensSource$};
+
+  % 星系只标记透镜中心，示意图的大小不参与距离或角度的计算。
+  \node[inner sep=0pt] at (L) {\includegraphics[width=2.40cm]{../generated/lens-galaxy.png}};
+  \filldraw[fill=skyInk,draw=white] (L) circle(1.45pt)
+    node[below right=6pt,xshift=8pt] {$L$};
+  \coordinate (E) at (-.38,0);
+  \astTerra{E}{.38}
+  \filldraw[fill=skyInk,draw=white] (O) circle(2pt) node[above=6pt,xshift=2pt] {$O$};
+  \filldraw[fill=skyBlue,draw=white] (P) circle(2.7pt) node[above left=1pt] {$P$};
+  % 实源与反向延长线的交点分别用实心和空心记号。
+  \foreach \r in {16,...,1}
+    \fill[skyTeal,opacity=.09] (S) circle({.023*\r});
+  \filldraw[fill=skyTeal,draw=white,thick] (S) circle(3.1pt) node[below left=5pt] {$S$};
+  \draw[skyBlue,thick,fill=white] (I) circle(3.1pt) node[above left=2pt] {$I$};
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{lens-images}
+  % lens_images.py 中下排每个 Einstein 半径 200 像素，上排 900 像素。
+  \begin{scope}
+    \clip (0,0) rectangle (16.2,3.9);
+    \node[inner sep=0pt,anchor=south west] at (0,0)
+      {\includegraphics[width=16.2cm]{../generated/lens-images.png}};
+  \end{scope}
+  \begin{scope}
+    \clip (5.4,4.66) rectangle (16.2,8.26);
+    \node[inner sep=0pt,anchor=north west] at (0,8.26)
+      {\includegraphics[width=16.2cm]{../generated/lens-images.png}};
+  \end{scope}
+  % 透镜居中，光路用图 (c) 中源中心的角偏移。
+  \let\offset\astLensOffset
+  \begin{scope}[shift={(2.34,6.39)}]
+    \coordinate (O) at (.40,-1.47);
+    \coordinate (L) at (0,0);
+    \coordinate (S) at ({-.40+2*1.26*\offset},1.47);
+    \foreach \y/\c in {1.47/skyTeal,0/skyBlue}{
+      \begin{scope}[yshift=\y cm]
+        \filldraw[fill=\c,fill opacity=.09,draw=\c!56]
+          (-2.22,-.27)--(2.34,-.27)--(2.72,.27)--(-1.84,.27)--cycle;
+      \end{scope}}
+    \draw[guide] (O)--(-.40,1.47) (O)--(S);
+    \draw[guide] (L) ellipse(1.26 and .18);
+    \foreach \sg/\c in {1/skyBlue,-1/skyGold}{
+      \coordinate (P) at ({.63*(\offset+\sg*sqrt(\offset^2+4))},0);
+      \draw[\c,thick] (S)--(P)--(O);
+      \draw[\c,motion] ($(P)!.24!(O)$)--($(P)!.52!(O)$);
+      \fill[\c] (P) circle(2pt);}
+    \fill (O) circle(1.9pt) node[left] {$O$};
+    \fill[skyTeal] (S) circle(2.75pt) node[right=1pt] {$S$};
+    \fill[skyViolet] (L) circle(2.5pt) node[below right=13pt,inner sep=1pt] {$L$};
+    \node[skyTeal] at (-1.15,1.47) {源平面};
+  \end{scope}
+  \foreach \x in {9,12.6}\draw[white] (\x,4.66)--(\x,8.26);
+  \foreach \x/\c/\name in {5.4/sunFace/内像,9/skyTeal!45!white/源,12.6/skyMotion/外像}
+    \node[anchor=north west,text=\c,inner sep=5pt] at (\x,8.26) {\name};
+  \astPanelTitle{2.67,4.15}{a}{同一光源的两条光路}
+  \astPanelTitle{10.8,4.15}{b}{图 (c) 中两像与源的比较}
+  \foreach \x in {5.4,10.8}\draw[white] (\x,0)--(\x,3.9);
+  \foreach \u/\id [count=\k from 0] in \astLensOffsets {
+    \pgfmathsetmacro{\dx}{2.7+5.4*\k}
+    \begin{scope}[shift={(\dx,1.95)}]
+      \ifdim\u pt>0pt
+        \begin{scope}[even odd rule]
+          \clip (-1.6,-1.6) rectangle (1.6,1.6) ({1.5*\u},0) circle({1.5*\astLensRadius+.01});
+          \draw[white!65!nightSky,densely dashed,thin] (0,0) circle(1.5);
+        \end{scope}
+      \fi
+      \draw[skyTeal!48!white,thin] ({1.5*\u},0) circle({1.5*\astLensRadius});
+      \draw[white,thin] (-.09,0)--(.09,0) (0,-.09)--(0,.09);
+      \astPanelTitle{0,-2.46}{\id}{$\beta/\theta_\einstein = \u$}
+    \end{scope}
+  }
+  \draw[white!86!nightSky,-{Stealth[length=1.6mm]},thin] (13.5,1.95) -- ++(36:1.5) node[midway,above,sloped] {$\theta_\einstein$};
+  \node[sunFace] at (1.78,1.4) {内像};
+  \node[skyMotion] at (4.94,1.4) {外像};
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{lens-shear}
+  \input{../generated/shear-field.tex}
+  % 两行共用角比例尺，固定会聚度，只改变剪切。
+  \foreach \dy/\shear/\id/\name in {
+      1.47/0/a/各向同性放大,-1.46/\astShearInput/b/会聚与剪切}{
+    \begin{scope}[yshift=\dy cm]
+      \def\rsource{.54}
+      \pgfmathsetmacro{\a}{1.5*\rsource/(1+\shear)}
+      \pgfmathsetmacro{\b}{1.5*\rsource/(1-\shear)}
+      \begin{scope}[xshift=-1.08cm]
+        \filldraw[skyTeal,fill=skyTeal!14,thick] (0,0) circle(\rsource);
+        \draw[skyTeal,thin] (-\rsource,0)--(\rsource,0) (0,-\rsource)--(0,\rsource);
+        \node[skyTeal,left] at (-.58,0) {源};
+      \end{scope}
+      \draw[skyGrey,motion] (-.35,0)--(.25,0);
+      \begin{scope}[xshift=1.25cm]
+        \filldraw[curve,fill=skyBlue!11] (0,0) ellipse(\a cm and \b cm);
+        \draw[guide] (0,0) circle(\rsource);
+        \draw[skyTeal,->] (0,0)--(\a,0) node[right] {$r$};
+        \draw[skyRed,->] (0,0)--(0,\b);
+        \node[skyRed] at (.19,.27) {$t$};
+        \node[skyBlue] at (-.95,.60) {像};
+      \end{scope}
+      \astPanelTitle{0,-1.43}{\id}{\name}
+    \end{scope}}
+  \node[inner sep=0pt] at (8,.16)
+    {\includegraphics[width=10.4cm]{../generated/shear-field.png}};
+  \draw[white,line width=1.5pt] (8,-2.44)--(8,2.76);
+  \foreach \dx in {5.40,10.60}{
+    \begin{scope}[shift={(\dx,.16)}]
+      \draw[white,semithick] (-.105,0)--(.105,0) (0,-.105)--(0,.105);
+    \end{scope}}
+  \astPanelTitle{5.4,-2.89}{c}{剪切前 $\astShearBefore/\astShearTotal$}
+  \node[subpanel] at (10.6,-2.89) {剪切后 $\astShearAfter/\astShearTotal$};
+\end{tikzpicture}
+
+% 两图共用速度轴。每个色块对应一条视线的一个谱道。
+\begin{tikzpicture}[y=.021cm]
+    \label{dyn-lab}
+    \begin{scope}[x=.043cm]
+        \draw[->] (0,-81)--(0,175) node[above] {$v_\los/(\unit{km/s})$};
+        \draw[->] (0,-81)--(126,-81);
+        \foreach \v in {-80,-40,...,160}{
+            \draw (0,\v)--(-2,\v) node[left] {$\v$};
+            \draw[skyGrey!22] (0,\v)--(120,\v);}
+        \foreach \t in {0,40,...,120}
+            \draw (\t,-81)--++(0,-4) node[below] {$\t$};
+        \node at (60,-122) {$T_\mathrm{B}/\unit{K}$};
+        \draw[skyBlue,thick] \astDynProfile;
+        \draw[skyRed,<-] (\astLABMax,\astLABPeak)--(104,-12) node[below,tag] {$\qty{\astLABPeak}{km/s}$};
+    \end{scope}
+    \begin{scope}[shift={(6.64,0)},x=.105cm]
+        \foreach \j in {0,...,140}{
+            \ifnum\j<71
+                \pgfmathtruncatemacro{\pct}{round(100*\j/70)}
+                \xglobal\colorlet{lab\j}{skyTeal!\pct!nightSky}
+            \else
+                \pgfmathtruncatemacro{\pct}{round(100*(\j-70)/70)}
+                \xglobal\colorlet{lab\j}{sunFace!\pct!skyTeal}
+            \fi}
+        \astLABImage
+        \draw[white,densely dashed] (27.5,-81) rectangle (32.5,161);
+        \foreach \l in {20,30,...,70}
+            \draw (\l,-81)--++(0,-4) node[below] {$\l^\circ$};
+        \node at (45,-122) {$l$};
+        \foreach \v in {-80,-40,...,160}
+            \draw (17.5,\v)--++(-.82,0) node[left] {$\v$};
+        \foreach \j in {0,...,139}
+            \fill[lab\j] (77,{-81+242/140*\j}) rectangle ++(3,1.8);
+        \foreach \t in {0,70,140}
+            \draw (80,{-81+242/140*\t})--++(.84,0) node[right] {$\t$};
+        \node at (78,180) {$T_\mathrm{B}/\unit{K}$};
+    \end{scope}
+    \astPanelTitle{2.58,-156}{a}{$l = \ang{30}$ 处的谱线}
+    \astPanelTitle{11.37,-156}{b}{银经与视向速度}
+\end{tikzpicture}

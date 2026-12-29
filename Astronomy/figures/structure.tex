@@ -1,0 +1,505 @@
+% !TeX root = tikz.tex
+\input{../generated/structure-data.tex}
+
+\begin{tikzpicture}
+  \label{stellar-shell}
+  \path[sun disk,fill=sunFace!25] (0,0) circle (2.13);
+  \fill[sunFace] (0,0) circle (1.48);
+  \fill[white] (0,0) circle (1.17);
+  \foreach \r in {1.17,1.48} \draw[sunRim] (0,0) circle(\r);
+  \draw[->] (0,0)--(133:1.17) node[midway,below left] {$r$};
+  \fill (0,0) circle (1.3pt);
+  \node at (0,-.55) {$m(r)$};
+  \fill[skyRed!65] (1.17,-.21) rectangle (1.48,.21);
+  \foreach \a in {-142,-84,62,118,171}{
+    \draw[skyTeal,motion] (\a:1.47)--(\a:2.01);}
+  \draw[skyTeal,motion] (33:1.47)--(33:2.54) node[right] {$L_r + \d L_r$};
+  \draw[skyBlue,motion] (-38:.47)--(-38:1.16);
+  \draw[skyBlue] (-38:.87) -- ++(.8,-1.16) -- ++(.74,0) node[right] {$L_r$};
+  \draw[guide] (1.48,.21)--(6,1.04) (1.48,-.21)--(6,-1.04);
+  \begin{scope}[xshift=6cm]
+    \fill[skyRed!12] (0,-1.04) rectangle (2.65,1.04);
+    \draw[skyRed] (0,-1.04) rectangle (2.65,1.04);
+    \draw[guide] (0,1.04)--(0,1.65) (2.65,1.04)--(2.65,1.65);
+    \draw[<->] (0,1.5)--(2.65,1.5) node[midway,above] {$\d r$};
+    \draw[skyBlue,motion] (-1.65,0)--(0,0) node[pos=.4,above] {$PA$};
+    \draw[skyBlue,motion] (3.81,0)--(2.65,0)
+      node[pos=.14,above] {$(P + \d P)A$};
+    \fill (1.325,0) circle(1.5pt);
+    \draw[forceInk,motion] (1.325,0)--(.835,0);
+    \node[forceInk] at (1.325,-.55) {$\rho A g\d r$};
+    \draw[->,skyGrey] (0,-1.54)--(2.65,-1.54) node[midway,below] {径向向外};
+  \end{scope}
+  \astPanelTitle{0,-2.69}{a}{球壳的能量收支}
+  \astPanelTitle{7.32,-2.69}{b}{压强与引力}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{stellar-poly}
+  \foreach \offset/\q/\letter/\titletext/\ylab in
+    {0/Density/a/密度分布/{\rho/\rho_\central},7.3/Mass/b/质量分布/{m/M}} {
+    \begin{scope}[xshift=\offset cm,x=5.45cm,y=3.9cm]
+      \draw[skyGrey!38] (0,1)--(1,1)--(1,0);
+      \draw[guide] (.5,0)--(.5,1);
+      \draw[->] (0,0)--(1.08,0) node[right] {$r/R$};
+      \draw[->] (0,0)--(0,1.1) node[above] {$\ylab$};
+      \foreach \x in {0,0.5,1} \draw (\x,0)--++(0,-.018) node[below] {$\x$};
+      \foreach \y in {0.5,1} \draw (0,\y)--++(-.012,0) node[left] {$\y$};
+      \foreach \ind/\col in {One/skyBlue,Half/skyTeal,Three/skyRed} {
+        \edef\curve{\csname ast\q\ind\endcsname}
+        \draw[very thick,\col] plot coordinates {\curve};
+      }
+      \astPanelTitle{.5,-.29}{\letter}{\titletext}
+    \end{scope}
+  }
+  \foreach \idx/\col/\n in {0/skyBlue/1,1/skyTeal/1.5,2/skyRed/3} {
+      \draw[very thick,\col] (3+2.65*\idx,5.19)--++(.62,0) node[right] {$n = \n$};
+  }
+\end{tikzpicture}
+
+\begin{tikzpicture}[
+    cno path/.style={skyBlue,line width=1.05pt,-{Stealth[length=2.15mm,bend]}},
+    cno in/.style={skyTeal,line width=.88pt,postaction={decorate},
+      decoration={markings,mark=at position .64 with {\arrow{Stealth[length=1.8mm]}}}},
+    cno out/.style={skyRed,line width=.88pt,-{Stealth[length=1.8mm,bend]}}]
+  \label{stellar-cno}
+  \foreach \a/\mass/\el in {90/12/C,30/13/N,-30/13/C,-90/14/N,-150/15/O,150/15/N}{
+    \node[font=\normalsize] at (\a:2.12) {${}^{\mass}\mathrm{\el}$};
+  }
+  % 反应点处，主环与外侧的粒子弧线相切。局部 x 轴沿径向向外。
+  \foreach \a in {60,0,-60,-120,180,120}{
+    \begin{scope}[rotate=\a]
+      \draw[cno path] (20:2.12) arc (20:-20:2.12);
+      \draw[cno out] (2.12,0) .. controls (2.12,-.35) and (2.42,-.62) .. (2.89,-.62);
+    \end{scope}
+  }
+  \foreach \a/\product in {60/\gamma,-60/\gamma,-120/\gamma,120/{}^4\helium}{
+    \begin{scope}[rotate=\a]
+      \draw[cno in] (2.89,.62) .. controls (2.42,.62) and (2.12,.35) .. (2.12,0);
+      \node[skyTeal] at (3.24,.62) {$\proton$};
+      \node[skyRed] at (3.24,-.62) {$\product$};
+    \end{scope}
+  }
+  \foreach \a/\first/\second in {0/\electron^+/\nu_\electron,180/\nu_\electron/\electron^+}{
+    \begin{scope}[rotate=\a]
+      \draw[cno out] (2.12,0) .. controls (2.12,.35) and (2.42,.62) .. (2.89,.62);
+      \node[skyRed] at (3.24,.62) {$\first$};
+      \node[skyRed] at (3.24,-.62) {$\second$};
+    \end{scope}
+  }
+  \foreach \a in {60,0,-60,-120,180,120}
+    \fill[skyInk] (\a:2.12) circle (1.45pt);
+  \node[font=\normalsize] at (0,0) {CNO-I};
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{stellar-convection}
+  \draw[->] (0,0)--(5.8,0) node[right] {$\ln(T/T_*)$};
+  \draw[->] (0,0)--(0,4.38) node[above] {$\ln(P_*/P)$};
+  \draw[guide] (0,3.1)--(4.82,3.1) (0,.36)--(5.05,.36);
+  \foreach \x/\col/\txt in {1/skyRed/不稳定,2.74/skyTeal/绝热,4.48/skyBlue/稳定}{
+    \draw[motion,\col] (5.05,.36)--(\x,3.1);
+    \node[\col,above] at (\x,3.2) {\txt};
+  }
+  \draw[skyRed,thick] (1,3.1)--(2.74,3.1);
+  \draw[skyBlue,thick] (2.74,3.1)--(4.48,3.1);
+  \fill (5.05,.36) circle(1.8pt) node[above right] {初态};
+  \draw[skyGrey,->] (.42,.36)--(.42,3.1) node[midway,right] {上升};
+  \begin{scope}[shift={(9.6,2.16)}]
+    \path[sun disk,fill=sunFace!22] (0,0) circle (2.16);
+    \filldraw[fill=sunFace!77,draw=sunRim] (0,0) circle (1.54);
+    \fill (0,0) circle(1.25pt);
+    \draw[->,skyInk] (0,0)--(0,-1.54) node[midway,right] {$0.713R_\sun$};
+    \foreach \ang/\dist/\col/\txt in {24/.32/skyBlue/低,64/1.69/skyTeal/高} {
+      \draw[\col,very thick] (180-\ang:2.16) .. controls
+        ({-1.75*cos(\ang)},{(4*\dist-2.16*sin(\ang))/3}) and
+        ({1.75*cos(\ang)},{(4*\dist-2.16*sin(\ang))/3}) .. (\ang:2.16);
+      \fill[\col] (0,\dist) circle(1.65pt);
+      \node[\col,right] at (\ang:2.18) {\txt $\ell$};
+    }
+  \end{scope}
+  \astPanelTitle{2.85,-.57}{a}{上升至同一压强}
+  \astPanelTitle{9.6,-.57}{b}{太阳内部的声线}
+\end{tikzpicture}
+
+% x = 14 log(40000 K / T) / log(16), y = log10(L/L_sun).
+% Only the point density is rasterized. Axes, contours and stars remain vector graphics.
+\begin{tikzpicture}[
+    hr tick/.style={text=skyPaper,font=\footnotesize,inner sep=2pt},
+    hr grid/.style={draw=white!10!nightSky,line width=.27pt},
+    hr leader/.style={draw=skyPaper,line width=.4pt},
+    hr star/.style={draw=white,fill=nightSky,line width=.55pt},
+    hr label/.style={text=white,inner sep=2pt}]
+  \label{stellar-hr}
+  \path[sky field] (-1.28,-6.12) rectangle (14.52,6.87);
+  \foreach \y in {-5,...,6}{
+    \draw[hr grid] (0,\y)--(14,\y);
+    \draw[skyPaper,thin] (0,\y)--++(-.07,0)
+      node[left,hr tick] {\ifnum\y=0 $1$\else $10^{\y}$\fi};
+  }
+  \foreach \x/\t in {0/40000,1.453/30000,3.5/20000,4.953/15000,7/10000,
+                    8.127/8000,9.579/6000,10.5/5000,11.627/4000,13.079/3000,14/2500}{
+    \draw[hr grid] (\x,-5)--(\x,6);
+    \draw[skyPaper,thin] (\x,-5)--++(0,-.07) node[below,hr tick] {$\t$};
+  }
+  \draw[skyPaper!65!nightSky,thin] (0,-5) rectangle (14,6);
+  \node[skyPaper] at (-.61,6.43) {$L/L_\sun$};
+  \node[skyPaper] at (7,-5.77) {$T_\eff/\unit{K}$};
+  % Indicative spectral classes for main-sequence stars.
+  \foreach \lo/\hi/\letter/\tone in {
+    0/1.453/O/{skyBlue!52!white},1.453/7/B/{skyBlue!33!white},
+    7/8.453/A/{skyBlue!12!white},8.453/9.579/F/{sunFace!15!white},
+    9.579/10.302/G/{sunFace!80!white},10.302/12.020/K/{sunFace!61!skyRed},
+    12.020/14/M/{skyRed!75!white}}{
+    \draw[\tone,line width=1.15pt] (\lo+.03,6.13)--(\hi-.03,6.13)
+        node[midway,above=1.5pt,font=\bfseries] {\letter};
+  }
+  \begin{scope}
+    \clip (0,-5) rectangle (14,6);
+    \foreach \p/\rad/\x in {-2/0.01/11.65,-1/0.1/1.51,0/1/1.51,1/10/1.51,2/100/9.25,3/1000/13.02}{
+      \draw[white!48!nightSky,line width=.38pt,dash pattern=on 2.3pt off 2.1pt]
+          (0,{3.362935 + 2*\p})--(14,{-1.453545 + 2*\p});
+      \node[rotate=-18.99,above=1pt,text=white!75!nightSky,font=\footnotesize,inner sep=.6pt]
+          at (\x,{3.362935 + 2*\p - .3440343*\x}) {$\rad R_\sun$};
+    }
+  \end{scope}
+  \node[inner sep=0pt,anchor=south west] at (0,-5)
+      {\includegraphics[width=14cm,height=11cm]{../generated/stellar-hr.png}};
+  \node[skyPaper] at (5.35,3.94) {主序};
+  \node[sunFace!62!white] at (12.95,2.08) {红巨星支};
+  \node[skyPaper] at (6.35,-3.64) {白矮星};
+  % Temperatures (K) and luminosities in solar units are given in the text and its sources.
+  \foreach \x/\y/\name/\tone/\dx/\dy/\anchor in {
+    \astRigelX/\astRigelY/参宿七/{skyBlue!33!white}/.74/.36/right,
+    \astBetelX/\astBetelY/参宿四/{skyRed!65!sunFace}/-.83/.36/left,
+    \astHrXA/\astHrYA/{天狼星 A}/{skyBlue!20!white}/-1.17/-.44/left,
+    \astHrSun/0/太阳/sunFace/-.94/-.53/left,
+    \astHrXB/\astHrYB/{天狼星 B}/{skyBlue!40!white}/-.72/-.58/left}{
+    \draw[hr leader] (\x,\y)--++({.57*\dx},\dy)--++({.43*\dx},0)
+      node[hr label,\anchor] {\name};
+    \path[hr star] (\x,\y) circle (2.65pt);
+    \fill[\tone] (\x,\y) circle (1.75pt);
+  }
+\end{tikzpicture}
+
+% Use the same observed BP-RP colour scale for both clusters. The isochrones
+% include extinction in each Gaia DR2 passband, but no distance modulus.
+\input{../generated/cluster-isochrones.tex}
+\begin{tikzpicture}[
+    cmd grid/.style={white!11!nightSky,line width=.27pt},
+    cmd tick/.style={text=skyPaper,font=\footnotesize,inner sep=2pt},
+    cmd ref/.style={draw=cmdGreen,line width=.86pt,
+        preaction={draw=nightSky,opacity=.78,line width=1.55pt}},
+    cmd younger/.style={draw=sunFace,line width=.78pt,dash pattern=on 3.5pt off 2pt},
+    cmd older/.style={draw=cmdLilac,line width=.82pt,dash pattern=on 1pt off 1.9pt},
+    cmd leader/.style={draw=skyPaper,thin, text=skyPaper, font=\footnotesize}]
+  \label{stellar-clusters}
+  \definecolor{cmdGreen}{HTML}{68F1D0}
+  \definecolor{cmdLilac}{HTML}{DAB0FF}
+  \def\astClusterBand#1#2{%
+    \definecolor{starTint}{HTML}{#1}%
+    \path[starTint,opacity=.13] plot[only marks,mark=*,mark size=1.52pt,mark options={draw=none}] coordinates {#2};
+    \path[starTint,opacity=.86] plot[only marks,mark=*,mark size=.78pt,mark options={draw=none}] coordinates {#2};}
+  \path[sky field] (-.92,.10) rectangle (14.96,-10.04);
+  \foreach \offset/\name/\letter/\titletext/\age/\older/\legendstart in
+    {0/Pleiades/a/昴星团/1.1/5/7.01,7.46/Cancer/b/{M\,67}/35/56/6.24}{
+    \begin{scope}[xshift=\offset cm,x=2.45cm,y=-.72cm,shift={(.32,3.63)}]
+      \foreach \x in {0,0.5,1,1.5,2}{
+        \draw[cmd grid] (\x,-2.5)--(\x,8.55);
+        \draw[skyPaper,thin] (\x,8.55)--++(0,.10) node[below,cmd tick] {$\x$};
+      }
+      \foreach \y in {-2,0,2,4,6,8}{
+        \draw[cmd grid] (-.32,\y)--(2.4,\y);
+        \draw[skyPaper,thin] (-.32,\y)--++(-.025,0) node[left,cmd tick] {$\y$};
+      }
+      \draw[skyPaper!65!nightSky,thin] (-.32,-2.5) rectangle (2.4,8.55);
+      \node[skyPaper,anchor=west,inner sep=0pt] at (-.32,-3.04) {$G - \mu_0$};
+      \node[white,font=\bfseries] at (1.04,-3.04) {(\letter)\enspace\titletext};
+      \node[skyPaper] at (1.04,9.63) {$G_\gaiaBP - G_\gaiaRP$};
+      \edef\referenceiso{\csname ast\name Ref\endcsname}
+      \edef\olderiso{\csname ast\name Older\endcsname}
+      \edef\turnpoint{\csname ast\name Turn\endcsname}
+      \begin{scope}
+        \clip (-.32,-2.5) rectangle (2.4,8.55);
+        \csname ast\name\endcsname
+        \draw[cmd older] plot coordinates {\olderiso};
+        \ifdim\offset pt>0pt
+          \draw[cmd younger] plot coordinates {\astCancerYounger};
+        \fi
+        \draw[cmd ref] plot coordinates {\referenceiso};
+      \end{scope}
+      \draw[cmd ref] (-.14,\legendstart)--(.17,\legendstart) node[right,cmd tick] {$\age$ 亿年};
+      \draw[cmd older] (-.14,7.78)--(.17,7.78) node[right,cmd tick] {$\older$ 亿年};
+      \ifdim\offset pt>0pt
+        \draw[cmd younger] (-.14,7.01)--(.17,7.01) node[right,cmd tick] {$20$ 亿年};
+        \draw[cmd leader] (\turnpoint)--(.36,2.83)--(.17,2.83) node[left] {转折点};
+        \draw[cmd leader] (1,\astSubgiantPoint)--(1.40,2.86)--(1.62,2.86) node[right] {亚巨星支};
+        \draw[cmd leader] (1.35,.56)--(1.66,1.17)--(1.83,1.17) node[right] {红巨星支};
+      \else
+        \draw[cmd leader] (\turnpoint)--(.25,-1.46)--(.47,-1.46) node[right] {模型转折点};
+        \draw[cmd leader] (.74,4.35)--(1.11,3.82)--(1.32,3.82) node[right] {主序};
+      \fi
+      \draw[draw=cmdGreen,fill=nightSky,line width=.78pt] (\turnpoint) circle (2.48pt);
+    \end{scope}
+  }
+\end{tikzpicture}
+
+% EEP 202, 454 and 707 mark ZAMS, TAMS and the end of core He burning.
+\input{../generated/stellar-tracks.tex}
+\begin{tikzpicture}[
+    y=1.1cm,
+    track grid/.style={draw=skyGrey!20,thin},
+    track tick/.style={font=\footnotesize,inner sep=1.8pt},
+    track end/.style={diamond,fill=white,draw,line width=.8pt,inner sep=1.55pt},
+    track arrows/.style={postaction={decorate},decoration={markings,#1}},
+    /pgf/decoration/at age/.style={mark=at position #1 with {\arrow{Stealth[length=2.05mm,width=1.65mm]}}}]
+  \label{stellar-tracks}
+  \foreach \offset/\wid in {0/9.3,9.98/5}{
+    \begin{scope}[xshift=\offset cm,x=\wid cm]
+      \foreach \y in {0,...,5} \draw[track grid] (0,\y)--(1,\y);
+      \draw[skyGrey,thin] (0,-.7) rectangle (1,5.4);
+      \node at (.5,-1.37) {$T_\eff/\unit{K}$};
+    \end{scope}
+  }
+  \node[anchor=east] at (-.02,5.43) {$L/L_\sun$};
+  \foreach \y/\lum in {0/1,1/10,2/10^2,3/10^3,4/10^4,5/10^5}
+    \draw (0,\y)--++(-.07,0) node[left,track tick] {$\lum$};
+  \begin{scope}[x=9.3cm]
+    \foreach \x/\t in {0/40000,.25/20000,.5/10000,.68424/6000,.83048/4000,1/2500}{
+      \draw[track grid] (\x,-.7)--(\x,5.4);
+      \draw (\x,-.7)--++(0,-.06) node[below,track tick] {$\t$};
+    }
+    \foreach \seq/\mass/\col/\x/\y/\arrows in {
+        Fifteen/15/skyRed/.14/4.02/{at age=.38,at age=.75},
+        Seven/7/skyViolet/.285/3.00/{at age=.19,at age=.58,at age=.82},
+        Three/3/skyBlue/.47/1.67/{at age=.26},
+        One/1/skyTeal/.61/-.23/{at age=.12,at age=.56}}{
+      \edef\msdata{\csname astTrack\seq MS\endcsname}
+      \edef\postdata{\csname astTrack\seq Post\endcsname}
+      \draw[\col,line width=1.45pt] plot[mark=*,mark indices={1},mark size=1.8pt]
+          coordinates {\msdata} coordinate (turn);
+      \draw[\col,line width=.82pt,track arrows/.expand once=\arrows]
+          plot coordinates {\postdata} node[track end] {};
+      \draw[\col,fill=white,line width=.8pt] (turn) circle (2.15pt);
+      \node[\col] at (\x,\y) {$\mass M_\sun$};
+    }
+    \fill[skyInk] (.055,1.12) circle (2.2pt) node[right=4pt] {主序起点};
+    \draw[line width=.8pt] (.055,.57) circle (2.15pt) node[right=4pt] {中心氢耗尽};
+    \node[track end] at (.055,.02) {};
+    \node[right=4pt] at (.055,.02) {中心氦耗尽};
+    \astPanelTitle{.5,-1.95}{a}{不同初始质量的恒星}
+  \end{scope}
+  \begin{scope}[xshift=9.98cm,x=5cm]
+    \foreach \x/\t in {.11301/100000,.33333/40000,.66667/10000,.88699/4000}{
+      \draw[track grid] (\x,-.7)--(\x,5.4);
+      \draw (\x,-.7)--++(0,-.06) node[below,track tick] {$\t$};
+    }
+    \draw[skyTeal,line width=.88pt,track arrows={at age=.042,at age=.69,at age=.92}]
+       plot coordinates {\astTrackRemnant};
+    \node[skyTeal,track end] at (\astRemnantStart) {};
+    \node[skyTeal] at (.52,3.94) {高温星核显露};
+    \node[skyTeal,anchor=east] at (.89,2.71) {壳层燃烧};
+    \node[skyTeal,anchor=west] at (.275,.67) {白矮星冷却};
+    \astPanelTitle{.5,-1.95}{b}{$1M_\sun$ 恒星的后续演化}
+  \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{stellar-degeneracy}
+  \begin{scope}[x=1.34cm,y=11.25cm,shift={(2,-1.3)}]
+    \draw[->] (-2,1.3)--(2.12,1.3);
+    \draw[->] (-2,1.3)--(-2,1.705) node[above] {$\d\ln P/\d\ln\rho$};
+    \draw[guide] (-2,1.66667)--(2,1.66667) (-2,1.33333)--(2,1.33333) (0,1.3)--(0,1.66667);
+    \node[left] at (-2,1.66667) {$5/3$};
+    \node[left] at (-2,1.33333) {$4/3$};
+    \foreach \x/\tick in {-2/0.01,-1/0.1,0/1,1/10,2/100}
+      \draw (\x,1.3)--++(0,-.006) node[below] {$\tick$};
+    \draw[very thick,modelInk] plot coordinates {\astGamma};
+    \node at (0,1.22) {$p_\fermi/(m_\electron c)$};
+  \end{scope}
+  \begin{scope}[xshift=7.72cm,x=3.49cm,y=2.15cm]
+    \draw[->] (0,0)--(1.62,0);
+    \draw[->] (0,0)--(0,2.12) node[above] {$R/(\qty{1e4}{km})$};
+    \foreach \x in {0,0.5,1,1.5}
+        \draw (\x,0)--++(0,-.03) node[below] {$\x$};
+    \foreach \y in {0.5,1,1.5,2}
+        \draw (0,\y)--++(-.02,0) node[left] {$\y$};
+    \draw[skyInk,densely dashed] (\astChandraPoint,0)--(\astChandraPoint,1.95) node[above] {$M_\chandrasekhar$};
+    \draw[referenceInk,thick,dashed,domain=.09:1.45,samples=60] plot(\x,{.888*pow(\x,-1/3)});
+    \node[referenceInk] at (.88,1.51) {非相对论};
+    \draw[modelInk,very thick] plot coordinates {\astWhiteDwarfs};
+    \draw[dataInk] (\astSiriusB,\astSiriusWD)--(.69,.29) node[left] {天狼星 B};
+    \filldraw[draw=white,fill=dataInk] (\astSiriusB,\astSiriusWD) circle(2.55pt);
+    \node at (.78,-.42) {$M/M_\sun$};
+  \end{scope}
+  \astPanelTitle{2.68,-1.62}{a}{压强的对数斜率}
+  \astPanelTitle{10.44,-1.62}{b}{质量与半径}
+\end{tikzpicture}
+
+% 视线和轨道法线所张平面内的正投影。轨道面在此投影中成为线段。
+\begin{tikzpicture}
+  \label{stellar-timing}
+  \begin{scope}
+    \coordinate (O) at (0,0);
+    \coordinate (Z) at (3.01,0);
+    \coordinate (N) at (63:2.1);
+    \coordinate (Far) at (-27:2.57);
+    \coordinate (Near) at (153:2.57);
+    \coordinate (Top) at (0,2.25);
+    \astAngle{Z--O--N}{7mm}{i}
+    \astRightAngle[2.8mm]{N--O--Near}
+    \draw[sightInk,->] (-2.9,0)--(Z) node[right] {$z$};
+    \draw[guide] (Top)--(0,-1.99);
+    \draw[motion,orbitInk] (O)--(N) node[pos=.88,sloped,below=2pt] {轨道法线};
+    \draw[orbitInk,line width=.9pt] (Near)--(Far)
+       node[pos=.76,sloped,above,inner sep=1pt] {$a_j$};
+    \draw[guide] (Far)--(Far |- 0,-1.99);
+    \draw[<->] (0,-1.78)--(Far |- 0,-1.78) node[midway,below] {$a_j\sin i$};
+    \draw[sunlight,->] (Far)--(-2.64,0 |- Far) node[pos=.78,sloped,above,lightInk] {向地球};
+    \fill (O) circle(1.5pt) node[below left] {$C$};
+    \fill[skyBlue] (Near) circle(2.6pt) node[above] {近端};
+    \fill[skyRed] (Far) circle(2.6pt) node[right] {远端};
+    \astPanelTitle{0,-2.85}{a}{侧看轨道与视线}
+  \end{scope}
+  \begin{scope}[shift={(4.74,0)},x=5.85cm,y=1.42cm]
+    \draw[guide] (0,1)--(1,1) (0,-1)--(1,-1);
+    \draw[->] (0,-1.3)--(0,1.39) node[above] {$\D t_\roemer/x_j$};
+    \draw[->] (0,0)--(1.1,0) node[right] {$\psi$};
+    \foreach \x/\v/\anchor in {.25/90/north,.5/180/north east,.75/270/south,1/360/south east}{
+      \draw (\x,.042)--(\x,-.042);
+      \node[anchor=\anchor] at (\x,0) {$\ang{\v}$};}
+    \foreach \y in {-1,0,1}{
+      \draw (0,\y)--(-.013,\y) node[left] {$\y$};}
+    \draw[orbitInk,line width=.9pt] plot[domain=0:1,samples=93] (\x,{sin(360*\x)});
+    \filldraw[fill=skyRed,draw=white] (.25,1) circle[radius=2.8pt] node[above,skyRed] {晚到};
+    \filldraw[fill=skyBlue,draw=white] (.75,-1) circle[radius=2.8pt] node[below,skyBlue] {早到};
+    \astPanelTitle{.5,-2.007}{b}{圆轨道的几何时延}
+  \end{scope}
+\end{tikzpicture}
+
+% 太阳剖面与分析程序共用球心和太阳半径。折线示意能量传递，并非单个光子的历程。
+\begin{tikzpicture}[x=3.35cm,y=3.35cm,
+  solar guide/.style={preaction={draw=white,line width=1.35pt,opacity=.92},line width=.55pt},
+  solar flow/.style={line width=1.55pt,-{Stealth[length=2.1mm,width=1.85mm]},
+    preaction={draw=white,line width=2.8pt,shorten >=-.7pt,-{Stealth[length=2.8mm,width=2.7mm]}}}]
+  \label{stellar-solar}
+  \node[inner sep=0] at (0,0) {\includegraphics[width=6.7cm]{../generated/solar-cutaway.pdf}};
+  \foreach \x/\y/\h/\what in {-.56/.55/.79/光球,-.227/.33/.33/对流区,
+      -.147/.042/-.18/辐射区,-.011/-.073/-.625/产能核心}{
+    \draw[solar guide] (\x,\y)--(-1.1,\h)--(-1.34,\h) node[left] {\what};
+    \filldraw[fill=skyInk,draw=white,line width=.55pt] (\x,\y) circle(1.7pt);}
+  \draw[solar guide,line width=.82pt,->] (.033,.052)--(.11,.093)--(.078,.16)
+    --(.169,.13)--(.173,.22)--(.236,.181)--(.211,.106)--(.32,.151)
+    --(.294,.251)--(.26,.304)--(.361,.27)--(.375,.193)--(.432,.208)
+    --(.416,.301)--(.495,.338)--(.475,.254)--(.582,.244);
+  \node at (.36,-.002) {辐射扩散};
+  \draw[skyRed!80!purple,solar flow] (.625,.278) .. controls (.707,.354) and (.8,.393) .. (.813,.293);
+  \draw[skyBlue,solar flow] (.835,.242) .. controls (.86,.144) and (.758,.151) .. (.676,.12);
+  \foreach \a in {18,23,28} \draw[lightInk,motion] (\a:1.03)--(\a:1.46);
+  \node[right,lightInk] at (1.40,.57) {出射光};
+  \draw[skyTeal,motion,preaction={draw=white,line width=2pt}]
+      (.064,-.090)--(1.37,-.748) node[right] {中微子};
+\end{tikzpicture}
+
+% 上排星体半径取自演化轨迹。下排独立放大核反应区。
+\begin{tikzpicture}
+  \label{stellar-fuel}
+  \node[inner sep=0pt,anchor=north west] at (0,0)
+    {\includegraphics[width=15cm]{../generated/stellar-fuel.pdf}};
+  \foreach \i/\phase in {0/主序星,1/红巨星,2/核心燃氦,3/双壳层燃烧,4/白矮星}{
+    \node[panel] at (1.5+3*\i,-2.70) {\phase};
+    \ifnum\i<4
+      \draw[white!70!skyGrey,motion] (2.69+3*\i,-1.2)--(3.27+3*\i,-1.2);
+    \fi}
+  \foreach \i/\size in \astFuelRadii
+    \node at (1.5+3*\i,-3.13) {$\size\,R_\sun$};
+  \definecolor{fuelH}{RGB}{42,132,201}
+  \definecolor{fuelHe}{RGB}{249,190,67}
+  \definecolor{fuelCO}{RGB}{132,97,186}
+  \foreach \x/\col/\txt in {1.35/fuelH/富氢物质,4.85/fuelHe/富氦物质,8.35/fuelCO/碳氧物质}{
+    \fill[\col] (\x,-5.99) rectangle ++(.48,.29);
+    \node[right] at (\x+.55,-5.85) {\txt};}
+  \draw[skyRed,line width=4pt] (11.85,-5.85)--++(.49,0) node[right=3pt,skyInk] {核反应区};
+  \draw[orange,line width=1.6pt] (11.85,-5.85)--++(.49,0);
+\end{tikzpicture}
+
+\input{../generated/pulsar.tex}
+\begin{tikzpicture}
+  \label{stellar-beam}
+  \definecolor{beamGold}{HTML}{EC940D}
+  \definecolor{beamRim}{HTML}{CB6709}
+  \definecolor{beamField}{HTML}{3785B9}
+  \pgfmathsetmacro{\entry}{\astBeamAzimuth-360*\astBeamHalf}
+  \pgfmathsetmacro{\leave}{\astBeamAzimuth+360*\astBeamHalf}
+  \coordinate (C) at (0,\astBeamHeight);
+  \coordinate (A) at ($(C)+(\entry:\astBeamOrbit\space and \astBeamMinor)$);
+  \coordinate (B) at ($(C)+(\leave:\astBeamOrbit\space and \astBeamMinor)$);
+  % 自转一周扫出的锥面及磁轴上一点的轨迹。
+  \fill[skyBlue!5] (0,0)--($(C)+(180:\astBeamOrbit\space and \astBeamMinor)$)
+    arc (180:360:\astBeamOrbit\space and \astBeamMinor)--cycle;
+  \draw[guide] (0,0)--($(C)+(-\astBeamOrbit,0)$)
+    arc (180:0:\astBeamOrbit\space and \astBeamMinor)--cycle;
+  \draw[skyBlue,motion] ($(C)+(-\astBeamOrbit,0)$)
+    arc (180:244:\astBeamOrbit\space and \astBeamMinor);
+  \draw[skyBlue,motion] (0,-1.45)--(0,4.10)
+    node[pos=.79,above,sloped,inner sep=2pt] {自转轴};
+  \begin{scope}[rotate=\astBeamAngle]
+    % 正投影下，母线轮廓与椭圆形端口相切。
+    \pgfmathsetmacro{\cap}{\astBeamDepth*\astBeamRadius}
+    \coordinate (M) at (\astBeamLength,0);
+    \coordinate (U) at ($(M)+(\astBeamTangent:\cap\space and \astBeamRadius)$);
+    \coordinate (D) at ($(M)+(-\astBeamTangent:\cap\space and \astBeamRadius)$);
+    \shade[left color=beamGold,right color=beamGold!10,opacity=.75] (0,0)--(U)
+      arc (\astBeamTangent:-\astBeamTangent:\cap\space and \astBeamRadius)--cycle;
+    \foreach \factor in {.06,.14,...,.96}{
+      \fill[beamGold,opacity=.075] (0,0)--($(M)!\factor!(U)$)
+        --($(M)!\factor!(D)$)--cycle;}
+    \draw[beamGold!90!black] (U)--(0,0)--(D);
+    \filldraw[fill=beamGold!25,fill opacity=.46,draw=beamGold]
+      (M) ellipse [x radius=\cap cm,y radius=\astBeamRadius cm];
+    \draw[beamRim,semithick] (-1,0)--(M) node[pos=.63,rotate=\astBeamAngle,above,inner sep=1pt] {磁轴};
+    % 磁轴所在的两个子午面内，投影出两组偶极磁力线。
+    \foreach \r in {.89,1.12,1.39,1.70,2.03}{
+      \draw[beamField!62,thin] plot[domain=0:360,samples=73]
+        ({sqrt(1-\astBeamDepth^2)*\r*cos(\x)*sin(\x)^2},{\r*sin(\x)^3});}
+    \foreach \r in {1.06,1.57,2.01}{
+      \draw[beamField!32,thin] plot[domain=0:360,samples=73]
+        ({\r*sin(\x)^2*(sqrt(1-\astBeamDepth^2)*cos(\x)-.74*\astBeamDepth*sin(\x))},
+         {.673*\r*sin(\x)^3});}
+    \shade[inner color=skyBlue!8,outer color=skyBlue!20] (0,0) circle (.63);
+    \shade[inner color=skyBlue,outer color=skyInk!68!black] (0,0) circle (.60);
+    \begin{scope}
+      \clip (0,0) circle (.59);
+      \foreach \k in {1,...,25}{
+        \fill[cyan!30!white,opacity=.084] (.41,0) circle ({.86*(1-\k/26)});}
+      \shade[inner color=white,outer color=sunFace] (.44,0) ellipse (.09 and .145);
+    \end{scope}
+  \end{scope}
+  \draw[sightInk,thick,densely dashed] (\astSightAngle:.57)--(\astSightAngle:5.15)
+    node[pos=.88,sloped,below,inner sep=2pt] {视线};
+  \path[earth disk] (\astSightAngle:5.15) circle (.135) node[right=4pt,skyInk] {地球};
+  \draw[skyBlue] ($(C)+(244:\astBeamOrbit\space and \astBeamMinor)$)
+    arc (244:360:\astBeamOrbit\space and \astBeamMinor);
+  \draw[beamRim,line width=1.7pt] (A) arc (\entry:\leave:\astBeamOrbit\space and \astBeamMinor);
+  \filldraw[fill=skyTeal,draw=white] (A) circle(2.4pt) node[above,skyTeal,inner sep=4pt] {$A$};
+  \filldraw[fill=skyViolet,draw=white] (B) circle(2.4pt) node[above left,skyViolet,inner sep=3pt] {$B$};
+  \draw[skyInk] (-.47,-.24)--(-1.65,-.63)--(-1.95,-.63) node[left] {中子星};
+  \draw[beamRim] (2.16,1.60)--(2.96,.52)--(3.32,.52) node[right] {射电波束};
+  \begin{scope}[shift={(5.94,-.64)},x=3.26cm,y=3.03cm]
+    \coordinate (F) at (.48,0);
+    \coordinate (G) at (1.48,0);
+    \draw[->] (0,0)--(1.97,0) node[right] {$t$};
+    \draw[->] (0,0)--(0,1.36) node[above] {接收强度};
+    \fill[beamGold!24] (.48-\astBeamHalf,0) rectangle (.48+\astBeamHalf,1.04);
+    \draw[guide] (.48,1)--(.48,1.28) (1.48,1)--(1.48,1.28);
+    \draw[<->] (.48,1.21)--(1.48,1.21) node[midway,above] {$P_\spinPeriod$};
+    \draw[skyTeal,densely dashed] (.48-\astBeamHalf,0)--++(0,1.04);
+    \draw[skyViolet,densely dashed] (.48+\astBeamHalf,0)--++(0,1.04);
+    \foreach \p in {F,G}
+      \draw[skyInk,line width=1.2pt,shift={(\p)}] plot coordinates {\astPulseShape};
+    \fill[skyTeal] (.48-\astBeamHalf,0) circle (2pt) node[below left,inner sep=1.5pt] {$A$};
+    \fill[skyViolet] (.48+\astBeamHalf,0) circle (2pt) node[below right,inner sep=1.5pt] {$B$};
+  \end{scope}
+  \astPanelTitle{.78,-1.89}{a}{波束随磁轴转动}
+  \astPanelTitle{9.09,-1.89}{b}{地球上收到的脉冲}
+\end{tikzpicture}

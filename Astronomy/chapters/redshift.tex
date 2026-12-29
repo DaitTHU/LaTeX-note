@@ -1,0 +1,295 @@
+% !TeX root = ../AST.tex
+\section{星系红移与宇宙几何}\label{sec:redshift}
+
+\subsection{星系红移与 Hubble–Lemaître 关系}\label{subsec:hubble}
+
+\paragraph{谱线的共同位移}
+把星系光谱与实验室光谱并排放在同一波长标尺上。
+若只看到一条线，既可能是波长较短的线向红端移了很多，也可能是波长较长的另一条线只移了一点。
+若能同时认出一组线，就可以检查各对波长的比值是否保持不变。
+在\figref{fig:cos-lines}中，$\hydrogen\beta$ 从蓝绿色移入绿色，$\hydrogen\alpha$ 仍在红光区，两条线都向长波方向移动。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.95\linewidth]{cos-lines}
+    \caption[用氢的 Balmer 发射线辨认红移]{用氢的 Balmer 发射线辨认红移。
+    上排按静止波长绘制，下排各线的波长均为上排的 $\astSpectralFactor$ 倍。
+    虚线连接同一跃迁。颜色按各自波长近似显示，线宽与明暗为示意。}
+    \label{fig:cos-lines}
+\end{figure}
+
+把式\eqref{eq:photo-redshift}用于一组谱线。为同时标记跃迁和参考系，以 $\lambda_{*,i}$ 表示第 $i$ 条线的静止波长，$\lambda_i$ 表示接收波长，频率也用相同的下标。若各条线共有同一红移 $z$，则
+\begin{equation}
+    z = \frac{\lambda_i - \lambda_{*,i}}{\lambda_{*,i}},
+    \qquad 1 + z = \frac{\nu_{*,i}}{\nu_i}.
+    \label{eq:cos-z}
+\end{equation}
+图中 $\hydrogen\beta$ 从 $\qty{\astBetaLab}{nm}$ 移到 $\qty{\astBetaReceived}{nm}$，$\hydrogen\alpha$ 从 $\qty{\astAlphaLab}{nm}$ 移到 $\qty{\astAlphaReceived}{nm}$。
+两条线的波长分别增加了 $\qty{\astBetaShift}{nm}$ 和 $\qty{\astAlphaShift}{nm}$，除以各自的静止波长，都给出 $z \simeq \astSpectralZ$。
+
+若实验室波长的误差可略，各线心的测量相互独立，标准差为 $\sigma_i$，可令 $b = 1 + z$，使下式最小，
+\[
+    Q(b) = \sum_i \frac{(\lambda_i - b\lambda_{*,i})^2}{\sigma_i^2}.
+\]
+逐项对 $b$ 求导，极小值处的条件为
+\[
+    -\frac12\dv{Q}{b}
+       = \sum_i\frac{\lambda_{*,i}(\lambda_i - b\lambda_{*,i})}{\sigma_i^2} = 0.
+\]
+把含 $b$ 的项移到等号右边，解得红移估计值 $\hat z$ 满足
+\begin{equation}
+    1 + \hat z =
+    \frac{\sum_i \lambda_{*,i}\lambda_i/\sigma_i^2}
+         {\sum_i \lambda_{*,i}^2/\sigma_i^2}.
+    \label{eq:cos-z-fit}
+\end{equation}
+当谱线很密时，在 $\ln\lambda$ 轴上，所有线都平移了 $\ln(1 + z)$。把模板光谱逐步平移，求它与观测光谱的相关最大值，便可利用许多条单独看很弱的线。若狭缝只覆盖一个盘星系的一侧，还会量到上一章所讨论的转动。要求星系整体的红移，须取中心光谱或比较两侧的速度场。
+
+\paragraph{早期的距离与速度表}
+对于低速运动，式\eqref{eq:photo-doppler}给出 $v_r \simeq cz$。早期文献常将谱线位移直接列成速度。\phantomsection\label{obj:lemaitre}1927 年，Lemaître 从一个半径随时间变化的宇宙模型出发，预言在近处速度应与距离成正比。他从 Strömberg 汇编的视向速度与 Hubble 所列的视星等中选出 42 个河外星云。只有少数星云能逐颗辨认其中的变星，因而他采用了一个粗略的定距假设，把每个星云整体的绝对星等都取作 $M = -15.2$。由式\eqref{eq:photo-modulus}，忽略消光，得
+\[
+    \log_{10}\frac{d}{\unit{\parsec}}
+      = 1 + \frac{m - M}{5} = 0.2m + 4.04 .
+\]
+若某个星云的实际绝对星等偏离这个均值两等，所得距离就可能大到真值的 $10^{2/5} \simeq 2.51$ 倍，或小到约 $0.40$ 倍。这样大的散布使单独一对星云很难显示速度与距离的关系。Lemaître 改正了太阳运动，降低了远处星云的权重，再用平均速度与平均距离之比估计斜率。原文给出每百万秒差距约 $\qty{625}{km/s}$，等权时约为 $\qty{575}{km/s}$。%
+\footnote{见 \href{https://physics.umd.edu/grt/taj/675e/Lemaitre1927.pdf}{Lemaître（1927）}式 (23) 至 (24) 之间的估计和注 8。他给第 $i$ 个星云的权重正比于 $[1 + (d_i/\unit{\mega\parsec})^2]^{-1/2}$。早期的距离标尺与今天相差很大。}
+
+1929 年 Hubble 选取了 24 个有单独距离估计或可借所在星系团定距的天体。将原表中的距离 $d_i$、视向速度 $v_i$ 直接画在\figref{fig:cos-hubble}中。先不作太阳运动改正，试用一条过原点的直线拟合。对斜率 $K$ 求导，同式\eqref{eq:cos-z-fit}的计算给出
+\[
+    \hat K = \frac{\sum_i d_i v_i}{\sum_i d_i^2}
+    = \frac{\astHubbleSum}{\astHubbleNorm}\,\unit{\kilo\metre\per\second\per\mega\parsec}
+    \simeq \qty{\astHubbleRound}{\kilo\metre\per\second\per\mega\parsec}.
+\]
+最后四个天体同属室女座星系团，原表都取 $d = \qty{2}{\mega\parsec}$。它们贡献了分母的 $\astVirgoNorm/\astHubbleShort$，约占一半。若只拟合其余 20 个天体，斜率变为约 $\qty{\astHubbleField}{\kilo\metre\per\second\per\mega\parsec}$。同团成员共享星系团的整体运动以及同一个距离误差，不能把它们当作四次独立的距离标定。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.98\linewidth]{cos-hubble}
+    \caption[Hubble 1929 年的星系距离与速度]{由 Hubble 1929 年表 1 重画的距离与速度。(a) 圆点与方点合计 24 个，直线为本节等权拟合，方点为室女座星系团成员。(b) 从原表速度中减去该直线给出的速度，保留原有的散布和符号。}
+    \label{fig:cos-hubble}
+\end{figure}
+
+太阳的运动在天空不同方向的投影不同。若 $\bm n_i$ 是从太阳指向天体的单位矢量，$\bm v_\sun$ 是太阳相对所选平均静止系的速度，线性模型应写成
+\[
+    v_i = K d_i - \bm v_\sun \cdot \bm n_i + u_i .
+\]
+这里 $u_i$ 包括天体相对平均运动的偏离以及测量误差。Hubble 同时求解 $K$ 和太阳运动的三个分量，逐个拟合得到 $465 \pm 50$，按方向和距离合并成九组得到 $513 \pm 60$，单位都是 $\unit{\kilo\metre\per\second\per\mega\parsec}$。%
+\footnote{见 \href{https://www.astro.rug.nl/~weygaert/tim1publication/cosmo2007/literature/hubble.1929.pdf}{Hubble（1929）}表 1 和文中的两组解。图用原表数字，其中 NGC 224 即仙女座星系，表列速度为 $\qty{-220}{km/s}$，与篇首引述的 Slipher 早期测值来自不同的测定。}
+
+\paragraph{斜率的不确定度}
+改正观测者的运动后，把随大尺度膨胀而变的红移记作 $z_\cosmological$。星系相对当地平均运动还可有\textbf{本动速度}（peculiar velocity）。若其远离观测者的分量为 $v_\parallel$，忽略引力红移，各段波长比相乘，
+\[
+    1 + z_\observed = (1 + z_\cosmological)
+        \left[1 + \frac{v_\parallel}{c} + O(v^2/c^2)\right].
+\]
+在 $z_\cosmological \ll 1$、$v \ll c$ 时，略去乘积项 $z_\cosmological v_\parallel/c$，便有 $cz_\observed \simeq cz_\cosmological + v_\parallel$。将观测所得的平均关系写成 $cz_\cosmological\simeq H_0 d$，便得到近邻星系的\textbf{Hubble–Lemaître 关系}，
+\begin{equation}
+    c z_\observed \simeq H_0 d + v_\parallel .
+    \label{eq:cos-local}
+\end{equation}
+$H_0$ 是今天的平均膨胀率。取便于估算的 $H_0 = \qty{70}{\kilo\metre\per\second\per\mega\parsec}$，$\qty{300}{km/s}$ 的本动在 $\qty{10}{\mega\parsec}$ 处相当于膨胀速度的 $43\%$，到 $\qty{100}{\mega\parsec}$ 处只占 $4.3\%$。在本星系群内，引力束缚使若干成员彼此接近。只靠仙女座的蓝移无法检验这条大尺度关系。
+
+距离的共同标定误差有另一种后果。由式\eqref{eq:photo-modulus}，若扣除消光后的距离模数 $\mu_0$ 都增加同一数值 $\D\mu_0$，就有
+\[
+    d' = 10^{\D\mu_0/5}d,\qquad H_0' = 10^{-\D\mu_0/5}H_0.
+\]
+$\D\mu_0 = 0.10$ 已使斜率降低约 $4.5\%$。增加共用这个零点的星系数目，仍会留下这项误差。更远处还要重新考察距离的定义，因为我们收到的光在很早以前就已发出。
+
+\subsection{均匀各向同性时空与宇宙学距离}\label{subsec:flrw}
+
+\paragraph{从两个星系分别观测}
+想象在两个时刻各有一张按同一比例尺绘制的星系位置图。把两张图中的星系 $A$ 对准，发现离 $A$ 越远的星系，两次位置相差越大。若每一对星系的间距都乘了同一因子，把 $B$ 对准也会看到同样的图景（\figref{fig:cos-comoving}）。实际观测不能在人的寿命内取得这样两张相隔甚久的位置图。这个思想实验说明，一条正比于距离的速度定律可以与各处地位相同的假设相容。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{cos-comoving}
+    \caption[从两个星系看均匀膨胀]{同一组相对位置的两次比较。空圈和实点分别标出较早和较晚的位置，所有间距扩大到原来的 $1.45$ 倍。(a) 固定 $A$。(b) 将两幅底图各自平移到 $B$ 重合。}
+    \label{fig:cos-comoving}
+\end{figure}
+
+在平直空间中给每个随平均运动的星系一个不变的标记 $\bm x_i$。若其位置写作 $\bm r_i(t) = a(t)\bm x_i$，相减再求导便得
+\begin{equation}
+    \dot{\bm r}_i - \dot{\bm r}_j
+      = H(t)(\bm r_i - \bm r_j),\qquad H(t) = \frac{\dot a(t)}{a(t)}.
+    \label{eq:cos-H}
+\end{equation}
+$a(t)$ 称为\textbf{尺度因子}（scale factor），取接收时刻即今天 $t_0$ 的 $a_0 = a(t_0) = 1$。点表示对 $t$ 求导，$H_0 = H(t_0)$。下文只对足够大范围内的平均分布采用这一描述。一个星系内相邻两颗恒星的轨道仍由当地引力场决定。
+
+\paragraph{空间切片上的标尺}
+从一个地点看各方向的统计性质相同，称为各向同性（isotropy）。壳层密度只随到我们的距离而变化的分布也能满足这个条件。另加上各地点等价的假设，即均匀性（homogeneity），才排除了这个例子。将这两条要求用于同一宇宙时刻的空间切片，称为宇宙学原理（cosmological principle）。其适用尺度须与星系统计、微波背景等观测相核对。
+
+随平均物质运动的观测者称为\textbf{共动观测者}（comoving observer）。在其静止系中没有优先方向，平均流的加速度和旋转矢量都为零。因而可取与这些世界线正交的空间切片，用共动钟的固有时作为宇宙时（cosmic time） $t$，令空间坐标沿世界线保持不变。正交性使 $g_{0i} = 0$，取 $x^0 = ct$ 则 $g_{00} = -1$。若各方向的相对伸长率有差异，在每个地点就能挑出伸长最快的方向。各向同性和均匀性因此要求空间度规 $\gamma_{ij}$ 满足
+\[
+    \p_t\gamma_{ij} = 2H(t)\gamma_{ij},\qquad
+    \gamma_{ij}(t,\bm x) = a^2(t)\bar\gamma_{ij}(\bm x).
+\]
+系数 2 来自度规量度长度的平方。横线表示 $t_0$ 的空间几何。
+
+在今天的切片上，从任一点沿测地线量出径向长度 $\chi$。把半径为 $\chi$ 的测地球面上一条大圆的周长记作 $2\pi S_k(\chi)$。局部平直性要求 $S_k(0) = 0$、$S_k'(0) = 1$，撇号表示对 $\chi$ 求导。两条由原点出发、初始夹角为 $\d\theta$ 的测地线在该球面上相距 $S_k(\chi)\d\theta$。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.97\linewidth]{cos-curvature}
+    \caption[不同空间曲率下的径向标尺与横向标尺]{径向标尺与横向标尺。(a) 在半径 $R_\curvature$ 的球面上沿经线量出 $\chi$，相应纬圈的半径是 $R_\curvature\sin(\chi/R_\curvature)$。(b) 固定初始夹角后，三种空间中横向间距随径向路程的变化。弯曲空间取 $R_\curvature = 1/\sqrt{\abs{k}}$。}
+    \label{fig:cos-curvature}
+\end{figure}
+
+在一个点任选二维切面，它的截面曲率（sectional curvature）由沿此面张开的两条测地线的相对弯曲给出。各向同性使所有切面有相同的曲率，均匀性又使它处处相同，记为 $k$。具体地，在径向单位矢量 $n$ 旁平行移动一个与它正交的单位矢量 $e$，在这两个正交方向上，空间 Riemann 张量的收缩
+\[
+    \bar{\mathcal R}_{enen}
+       \equiv \bar{\mathcal R}_{ijkl} e^i n^j e^k n^l = k
+\]
+就给出该切面的截面曲率。将式\eqref{eq:gr-deviation}用于三维空间，以弧长 $\chi$ 代替固有时，取偏离矢量沿 $e$ 的分量，得到
+\[
+    \dd[2]{\chi}\bigl(S_k\d\theta\bigr)
+        = -k S_k\d\theta .
+\]
+除去固定的初始小角，得 $S_k'' = -kS_k$。再乘以 $2S_k'$ 积分，由原点条件得 $(S_k')^2 + kS_k^2 = 1$。满足两个初值的解为
+\begin{equation}
+    S_k(\chi) =
+    \begin{cases}
+       \sin(\sqrt{k}\chi)/\sqrt{k}, & k > 0,\\
+       \chi, & k = 0,\\
+       \sinh(\sqrt{-k}\chi)/\sqrt{-k}, & k < 0.
+    \end{cases}
+    \label{eq:cos-S}
+\end{equation}
+\figref{fig:cos-curvature}(a) 给出第一种情形的二维类比。这里 $a$ 无量纲，$\chi$ 有长度量纲，$k$ 的量纲为长度的负二次方。时刻 $t$ 的空间截面曲率是 $k/a^2(t)$。曲率给出局部几何，单由 $k$ 的符号还不能确定整体拓扑。
+
+在球面上取极角 $\theta$ 和方位角 $\phi$，把单位球面上线元的平方记作 $\d\Omega^2 = \d\theta^2 + \sin^2\theta\d\phi^2$。这里沿用度规中的惯用记法，立体角元则是 $\d\Omega = \sin\theta\d\theta\d\phi$。合并以上结果，得到 \textbf{Friedmann–Lemaître–Robertson–Walker 度规}（FLRW metric）
+\begin{equation}
+    \d s^2 = -c^2\d t^2
+       + a^2(t)\left[\d\chi^2 + S_k^2(\chi)\d\Omega^2\right].
+    \label{eq:cos-flrw}
+\end{equation}
+沿同一时刻的径向线段积分得固有距离 $D(t) = a(t)\chi$。两端共动时，$\dot D = H D$ 对三种曲率都成立。这里比较的是一系列同时切片上的长度。远处可有 $\dot D > c$，任何当地观测者测得的真空光速仍为 $c$。
+
+\paragraph{相邻两次发光}
+光源固定在 $\chi$，接收者在原点。设第一个波峰于 $t_\emitted$ 发出，在 $t_0$ 到达。由球对称性，指向原点的径向光线角坐标不变。在式\eqref{eq:cos-flrw}中取 $\d s^2 = 0$，选向内传播的负号，
+\[
+    \dv{\chi}{t} = -\frac{c}{a(t)},\qquad
+    \chi = \int_{t_\emitted}^{t_0}\frac{c\d t}{a(t)} .
+\]
+定义共形时间（conformal time） $\d\eta = \d t/a(t)$，则 $\d\chi/\nd\eta = -c$。在\figref{fig:cos-null}中，同一光源相继发出的两个波峰经过相同的共动距离，故两条光线在共形时间图上平行。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.94\linewidth]{cos-null}
+    \caption[膨胀宇宙中两个光信号的传播]{两个信号的传播。横轴都是共动距离。(a) 共形时间图中发射和接收间隔相等。(b) 改用共动钟读数，后来的同一段共形时间对应更长的固有时间。图按 $a\propto t^{2/3}$ 绘制，为便于分辨而放大了信号间隔。}
+    \label{fig:cos-null}
+\end{figure}
+
+第二个波峰的发射和接收时刻各比第一个晚 $\D t_\emitted$、$\D t_0$。两次路程积分相等，扣除共同区间，
+\[
+    \int_{t_\emitted}^{t_\emitted + \D t_\emitted}\frac{\d t}{a(t)}
+      = \int_{t_0}^{t_0 + \D t_0}\frac{\d t}{a(t)} .
+\]
+在一个周期内可忽略尺度因子的变化。因此 $\D t_0/\D t_\emitted = a_0/a(t_\emitted)$。两端的共动观测者都用本地光速乘周期求波长。以 $\lambda_\emitted$ 表示发射波长，$\lambda_\observed$ 表示接收波长。以下暂略去本动和局部引力场的影响，单独考察宇宙学红移，记作 $z$，则
+\begin{equation}
+    1 + z = \frac{\lambda_\observed}{\lambda_\emitted}
+       = \frac{\D t_0}{\D t_\emitted}
+       = \frac{a_0}{a(t_\emitted)} .
+    \label{eq:cos-redshift}
+\end{equation}
+把波峰换成一次爆发的两个特征时刻，只要间隔远小于膨胀时标，同一推导仍适用。红移为 $0.5$ 的爆发，光变曲线上原本相隔 20 日的两个特征，接收时相隔 30 日。这给谱线测得的红移提供了一项独立的时间检验。
+
+\paragraph{把光谱的演化当作钟}
+有一种假说设想，光子在静态空间中每走一段路程便损失一定比例的能量，称为疲劳光假说（tired light）。适当选择损失率，可以使近处的红移也正比于路程。如果损失只改变每个光子的能量，先后发出的两束光走同一路径所用的时间仍相等，接收间隔就应等于发射间隔。式\eqref{eq:cos-redshift}却预言两者相差一个 $1 + z$ 因子。
+
+超新星爆发后，膨胀抛射物的温度和电离状态随时间改变，光谱中不同吸收线的相对强度也随之改变。选用极大光度附近通常没有明显氢线、却有很强的电离硅吸收特征的一类，称为\textbf{Ia 型超新星}（type Ia supernova）。这一类主要由白矮星物质的热核爆炸产生，与第三章讨论的大质量恒星核心坍缩有不同的起源。先用近邻样本编成一系列按日期排列的模板，约定某一通带最亮时为第零日。将远处超新星的谱线移回静止波长，再按谱形与模板比对，便能给每次曝光估计一个\textbf{光谱年龄} $t_\spectral$。这一步用到波长比，却没有把两次曝光的日期差预先除以 $1 + z$。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.97\linewidth]{cos-clocks}
+    \caption[用超新星光谱检验时间伸长]{超新星光谱的时间检验。(a) 横轴为首次观测后经过的天数。两条直线都从第一次光谱的估计年龄出发。(b) 每个点表示一颗超新星。虚线表示只损失光子能量、信号间隔不变的预言，实线表示共动光源的预言。}
+    \label{fig:cos-clocks}
+\end{figure}
+
+以\figref{fig:cos-clocks}(a) 中 $z = \astClockZ$ 的 SN 1997ex 为例。地球上经过了 $\astClockSpan$ 日，首、末两张光谱对应的年龄从 $\astClockStart$ 日变到 $\astClockEnd$ 日。只取两端，得到
+\[
+    \frac{\D t_\spectral}{\D t_0}
+       \simeq \frac{\astClockEnd - (\astClockStart)}{\astClockSpan} \simeq \astClockSecant,\qquad
+    \frac{1}{1 + z} \simeq \astClockTheory .
+\]
+用三次观测一起拟合，斜率为 $\astClockRate \pm \astClockError$。两端估值与理论值如此接近有偶然性。更有意义的是\figref{fig:cos-clocks}(b) 中 13 颗星随红移变化的整体趋势。%
+\footnote{光谱年龄与拟合斜率取自 \href{https://arxiv.org/pdf/0804.3595}{Blondin 等（2008），表 2、3}。近邻模板的适用性须在不同光谱类型和演化阶段分别检验。}
+观测排斥了上述没有时间伸长的能量损失模型。这项比较无需知道超新星的绝对光度。
+
+\paragraph{由红移到径向距离}
+沿过去的光路把不同时刻用 $1 + z = 1/a(t)$ 标记。求导得 $\d z/\nd t = -(1 + z)H$。在单调膨胀的一段历史中可用 $z$ 作积分变量，于是
+\begin{subequations}\label{eq:cos-integrals}
+\begin{align}
+    \chi(z) &= c\int_0^z \frac{\d z'}{H(z')},\label{eq:cos-chi}\\
+    t_0 - t_\emitted &= \int_0^z \frac{\d z'}{(1 + z')H(z')} .\label{eq:cos-lookback}
+\end{align}
+\end{subequations}
+第一式给出径向共动距离（comoving distance），第二式给出回望时间（lookback time）。当 $z \ll 1$ 时，$\chi \simeq cz/H_0$，从而恢复了式\eqref{eq:cos-local}的平均关系。到一阶以外，光行时间乘以 $c$ 已与今天的径向距离不同。
+
+\paragraph{量角与测光}
+一把在发光时垂直于视线的短尺，固有长度为 $\ell$，两端张角为 $\delta\theta$。
+如\figref{fig:cos-beams}\,(a)，以观测者 $O$ 为球心，沿两条视线反推到发射时的球面。
+当 $\delta\theta$ 很小时，短尺的长度可用两端之间的弧长近似，由度规得
+\[
+    \ell = a(t_\emitted) S_k(\chi)\,\delta\theta .
+\]
+由式\eqref{eq:lens-distance}定义的角直径距离为 $D_\angularDiameter = \ell/\delta\theta$。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.89\linewidth]{cos-beams}
+    \caption[平直空间中量角与测光所用的两个球面]{平直空间中量角与测光所用的两个球面。
+    (a) 发射时，短尺两端位于同一球面上，在 $O$ 处所张的角为 $\delta\theta$。
+    (b) 接收时，以光源为球心的波前经过 $O$。
+    图中只画出朝向观测者的一束光。}
+    \label{fig:cos-beams}
+\end{figure}
+
+现在把短尺换成各向同性发光的点源，光度 $L$ 与通量 $F$ 都取全波段值。
+如\figref{fig:cos-beams}\,(b)，这时改以光源为球心，今天波前的面积是 $4\pi a_0^2 S_k^2(\chi)$。
+发出的每份能量因光子红移减少为原来的 $1/(1 + z)$，接收这份能量所用的时间又增至原来的 $1 + z$ 倍。
+若沿途没有光子损失，便有
+\[
+    F = \frac{L}{4\pi a_0^2 S_k^2(\chi)(1 + z)^2}.
+\]
+按式\eqref{eq:photo-flux}的形式定义光度距离（luminosity distance） $D_\luminosity = \sqrt{L/(4\pi F)}$。用 $D_\transverseComoving$ 表示今天的横向共动距离，取 $a_0 = 1$ 得%
+\footnote{各种距离及其单位的对照见 \href{https://arxiv.org/abs/astro-ph/9905116}{Hogg，\textit{Distance measures in cosmology}}。这里的 $\chi$ 是径向共动距离，有些文献用同一字母表示以曲率半径为单位的角坐标。}
+\begin{subequations}\label{eq:cos-distances}
+\begin{align}
+    D_\transverseComoving(z) &= S_k\bigl(\chi(z)\bigr),\\
+    D_\angularDiameter(z) &= \frac{D_\transverseComoving(z)}{1 + z},\\
+    D_\luminosity(z) &= (1 + z)D_\transverseComoving(z) = (1 + z)^2 D_\angularDiameter(z).
+    \label{eq:cos-duality}
+\end{align}
+\end{subequations}
+最后的等式称为距离对偶关系（distance duality）。几何光学下，光线沿度规的类光测地线传播，反向追迹同一束光有几何互易性。再要求光子数守恒，才能由此比较亮度与张角。若沿途有光学厚度 $\tau$ 的灰吸收，通量要乘 $\e^{-\tau}$，忽略吸收推得的光度距离将偏大 $\e^{\tau/2}$ 倍。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.98\linewidth]{cos-distances}
+    \caption[同一红移下的几种宇宙学距离]{同一红移的几种距离。(a) 固定静止系光度的光源与固定横向长度的标尺给出不同距离。(b) 单独放大角直径距离，标出极大值。两图均采用下例的平直物质模型。}
+    \label{fig:cos-distances}
+\end{figure}
+
+\begin{example}{张角最小的红移}{cos-min-angle}
+在 $k = 0$、$H(z) = H_0(1 + z)^{3/2}$ 的模型中，同一固有长度的横向标尺在哪个红移处看起来最短？
+\begin{solution}
+将 $H(z)$ 代入式\eqref{eq:cos-chi}，积分得
+\[
+    \chi = \frac{2c}{H_0}\left(1 - \frac{1}{\sqrt{1 + z}}\right).
+\]
+令 $u = \sqrt{1 + z}$。由式\eqref{eq:cos-distances}，
+\[
+    \frac{H_0 D_\angularDiameter}{2c} = u^{-2} - u^{-3},\qquad
+    \dd{u}(u^{-2} - u^{-3}) = \frac{3 - 2u}{u^4}.
+\]
+$D_\angularDiameter$ 在 $u = 3/2$ 时最大，故最小张角出现在 $z = 5/4$。继续增大 $z$，共动距离还在增加，但发射时的尺度因子更小，横向固有长度相同的尺所占的角度反而增大。
+\end{solution}
+\end{example}
+
+回到上一章的引力透镜。将观测原点移到红移 $z_\lens$ 的透镜处，从那里看红移 $z_\lensSource > z_\lens$ 的源，径向共动间隔为 $\chi_\lensSource - \chi_\lens$，横向长度仍在源发光时量取。因此薄透镜方程\eqref{eq:lens-thin}中的距离为
+\begin{equation}
+    D_\lensToSource =
+       \frac{S_k(\chi_\lensSource - \chi_\lens)}{1 + z_\lensSource}.
+    \label{eq:cos-lens}
+\end{equation}
+即使 $k = 0$，直接用 $D_\lensSource - D_\lens$ 也会把透镜处的横向长度换算到错误的时刻。

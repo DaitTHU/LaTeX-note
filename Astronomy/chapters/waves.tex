@@ -1,0 +1,477 @@
+% !TeX root = ../AST.tex
+\section{黑洞与引力辐射}\label{sec:waves}
+
+\subsection{黑洞附近的轨道与光线}\label{subsec:gr-bh}
+
+\paragraph{从亮环的角直径到光线的去向}
+2017 年，分布在地球上多个地点的射电望远镜同时观测了 M87 的中心。M87 是一个遥远的星系，即由引力束缚的大量恒星、气体等构成的系统。事件视界望远镜（Event Horizon Telescope，EHT）合作组将各站接收的信号两两相关，在不同基线上取得天区亮度分布的空间 Fourier 分量。如\figref{fig:bh-rays}\,(a)，由这些数据重建的图像在中心附近较暗，周围有一条不均匀的亮环，直径约为 $42\pm3$ 微角秒。%
+\footnote{见 \href{https://arxiv.org/abs/1906.11238}{EHT 合作组，First M87 Event Horizon Telescope Results. I}。环的直径指发射环的角直径。}
+亮环给出的是到达望远镜的光在天空中的方向。要把这个角度同黑洞质量联系起来，须先判断哪些方向能接收到光。
+
+在\figref{fig:bh-rays}\,(b)、(c) 中，先考虑无自转黑洞，并设它远处各方向都有背景光源。从观测者沿一条视线向过去追溯，若这条光路通往远处的背景，观测者便能看到背景。若这条视线对应的入射光会被黑洞俘获，则该方向缺少背景光。不同方向可用在无穷远处的碰撞参数 $b$ 区分。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.95\linewidth]{bh-rays}
+    \caption[M87$^*$ 的亮环与黑洞的阴影]{M87$^*$ 的亮环与 Schwarzschild 黑洞的阴影。
+    (a) \href{https://www.eso.org/public/images/eso1907a/}{EHT Collaboration} 根据 2017 年观测重建的射电图像，截取中央区域。
+    (b) 光从左射入，金色虚圆表示光子球，深色圆的边界为事件视界。图取 $b/r_\gravRadius = 4.3,3\sqrt3,6.7$，按式\eqref{eq:sph-binet}积分。从入射端起顺时针量 $\varphi$，以 $(-r\cos\varphi,r\sin\varphi)$ 作图。
+    (c) 从远处看到的均匀背光下的阴影。与 (a) 的角尺度不同。标尺表示垂直视线的像平面内的长度，假定沿途没有其他发光物质。}
+    \label{fig:bh-rays}
+\end{figure}
+
+\paragraph{光子球与临界碰撞参数}
+对光线取 $\delta = 0$。径向入射的光直接穿过视界。对 $\ell \ne 0$ 的光线，把式\eqref{eq:sph-effective}除以 $\ell^2$，
+\[
+    \frac{\dot r^2}{\ell^2} + W(r) = \frac{1}{b^2},\qquad
+    W(r) = \frac{1}{r^2} - \frac{2r_\gravRadius}{r^3}.
+\]
+入射光在 $W(r) = 1/b^2$ 处可能折返。因 $W' = -2(r - 3r_\gravRadius)/r^4$，$W$ 在 $r = 3r_\gravRadius$ 处有一个极大值 $1/(27r_\gravRadius^2)$。临界情形下，光可沿径向速度和加速度同时为零的圆轨道运行。这些圆轨道可以处于任意过中心的平面，组成\textbf{光子球}（photon sphere）。这一圆轨道不稳定。略向外偏移的光可以逃到远处，略向内偏移的光可以落入黑洞。由极大值求得
+\begin{equation}
+    b_\critical = 3\sqrt3\,r_\gravRadius .
+    \label{eq:bh-critical}
+\end{equation}
+当 $b > b_\critical$ 时，从远处入射的光在外侧的根处折返。当 $b < b_\critical$ 时没有转向点。当两根合并时，临界入射光渐近地绕行于光子球上。
+
+设观测者静止在 $r = D$ 处。令 $k^\mu = \d x^\mu/\nd\sigma$ 为光线切矢量。由\ssecref{subsec:schwarzschild}中的正交标架，时间分量为 $k^{\hat0} = \sqrt{F(D)}\dot x^0 = \mathcal E/\sqrt{F(D)}$，横向分量为 $k^{\hat\varphi} = D\dot\varphi = \ell/D$。类光条件给出空间分量的模等于 $k^{\hat0}$，故光线偏离视场中心的角度 $\vartheta$ 满足
+\[
+    \sin\vartheta = \frac{\abs{k^{\hat\varphi}}}{k^{\hat0}}
+       = \frac{b\sqrt{F(D)}}{D}.
+\]
+当 $D \gg r_\gravRadius$ 时，临界视线围成的\textbf{阴影}（shadow）的角半径约为 $3\sqrt3\,r_\gravRadius/D$。事件视界和光子球的面积半径分别为 $2r_\gravRadius$ 和 $3r_\gravRadius$，二者都小于由阴影角半径乘以距离所得的长度。若有发光气体分布在视线前方，暗区也能接收到辐射。%
+\footnote{有光学薄气体时的一种具体计算见 \href{https://arxiv.org/abs/1910.02957}{R. Narayan 等，The Shadow of a Spherically Accreting Black Hole}。}
+
+以 EHT 合作组采用的 $D = 16.8\,\Mpc$（$1\,\Mpc = 10^6\,\mathrm{pc}$）和从图像建模估得的 $M = 6.5\times10^9M_\sun$ 为例。$r_\gravRadius \simeq \qty{9.60e12}{m} \simeq 64.2\,\auUnit$，利用秒差距的定义，阴影角直径约为
+\[
+    \frac{2b_\critical}{D}
+      \simeq \frac{6\sqrt3 \times 64.2}{16.8\times10^6}\,\arcsecUnit
+      \simeq 39.7\times10^{-6}\,\arcsecUnit.
+\]
+这一角直径同\figref{fig:bh-rays}\,(a) 中发射亮环的角直径量级相符。亮度峰值的位置还取决于自旋、发光气体的分布及其运动。上述质量已经用到了图像信息，这项复算只能检验尺度是否相容。
+
+\paragraph{物质的最内稳定圆轨道}
+令 $\delta = 1$。把小质量物体放在圆轨道上，需满足 $\mathcal E^2 = V_1$ 和 $V_1' = 0$。固定 $\ell$ 求导，
+\[
+    V_1' = \frac{2}{r^4}(r_\gravRadius r^2 - \ell^2r + 3r_\gravRadius\ell^2).
+\]
+解出该圆轨道的角动量，再代回能量式，
+\begin{equation}
+    \ell^2 = \frac{r_\gravRadius r^2}{r - 3r_\gravRadius},
+    \qquad
+    \mathcal E^2 = \frac{(1 - 2r_\gravRadius/r)^2}{1 - 3r_\gravRadius/r}.
+    \label{eq:bh-circular}
+\end{equation}
+要有实角动量，必须 $r > 3r_\gravRadius$。作小径向扰动 $\xi$，从 $\ddot r = -V_1'/2$ 得 $\ddot\xi = -V_1''\xi/2$。仍然先固定 $\ell$ 求导，再代入圆轨道条件，
+\[
+    V_1'' = \frac{2(2r_\gravRadius r - \ell^2)}{r^4}
+         = \frac{2r_\gravRadius(r - 6r_\gravRadius)}{r^3(r - 3r_\gravRadius)} .
+\]
+如\figref{fig:bh-orbits}\,(a)，当 $r > 6r_\gravRadius$ 时扰动振荡，当 $3r_\gravRadius < r < 6r_\gravRadius$ 时存在增长解。边界 $r_\marginalOrbit = 6r_\gravRadius$ 称为最内稳定圆轨道（innermost stable circular orbit，ISCO），恰处于边际稳定状态。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.93\linewidth]{bh-orbits}
+    \caption[黑洞周围的圆轨道及其稳定性]{物质的圆轨道。(a) 固定 $\ell$ 时的径向有效势。取 $\ell = 4r_\gravRadius$ 时，极大值和极小值分别位于 $4r_\gravRadius$ 和 $12r_\gravRadius$。减至 $\ell = \sqrt{12}\,r_\gravRadius$ 时二者合并。(b) 旋转黑洞赤道面内的顺行、逆行最内稳定圆轨道。横坐标为自旋参数，纵坐标采用 Boyer–Lindquist 径向坐标。}
+    \label{fig:bh-orbits}
+\end{figure}
+
+\paragraph{吸积盘的辐射与成像}
+气体绕黑洞旋转，相邻环带之间的应力将角动量向外输送，气体便能逐渐移向束缚更深的轨道。
+在冷却足够快的情形下，气体聚集在轨道面附近，形成几何上很薄的\textbf{吸积盘}（accretion disk）。
+设气体沿近圆轨道缓慢内移，在最内稳定圆轨道处应力降为零，此后气体迅速下落。
+若释放的能量都能辐射出去，并忽略光子被黑洞俘获的损失，则从无穷远开始吸积的辐射效率为 $\eta = 1 - \mathcal E_\marginalOrbit$。
+由式\eqref{eq:bh-circular}，无自转时 $\eta = 1 - \sqrt{8/9} \simeq 5.72\%$。
+
+现在把\figref{fig:bh-rays}\,(c) 中的均匀背景换成发光的薄盘，设盘面不透明。
+从远处沿视线反向追迹，光线第一次遇到盘面的地方，便是这一方向上所见的发光部位。
+如\figref{fig:bh-disk}，近侧盘面横过视场，远侧盘面却在黑洞上方拱起。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.98\linewidth]{bh-disk}
+    \caption[Schwarzschild 黑洞周围的薄盘成像]{从与盘法线成 $\ang{\astDiskTilt}$ 的方向看 Schwarzschild 黑洞周围的薄盘。
+    发光区取 $\astDiskInner r_\gravRadius \le r \le \astDiskOuter r_\gravRadius$，两个标记 $A$、$B$ 对应的发光半径均为 $\astDiskPatch r_\gravRadius$。
+    光路由式\eqref{eq:sph-binet}积分得到。颜色表示压缩明暗反差后的全波段亮度，盘面条纹为示意。}
+    \label{fig:bh-disk}
+\end{figure}
+
+图中的 $A$、$B$ 分别是同一小块盘面上、下两面的像。
+沿 $A$ 方向反向追迹，光线从黑洞上方弯向远侧盘面。
+沿 $B$ 方向反向追迹，光线先在盘的外缘以外穿过赤道面，再从黑洞下方弯向同一位置，照见盘的底面。
+盘面本身仍是平的，上下两道弧来自光线的弯曲。
+
+左右两侧的亮度差则与气体的运动有关。
+图中左侧的气体朝向观测者运动，右侧的气体远离观测者。
+对半径相同、在各自静止系中同样明亮的两块气体，Doppler 效应使左侧看起来更亮。
+
+\paragraph{旋转黑洞的最内稳定圆轨道}
+有自转的孤立稳态真空黑洞用 Kerr 度规描述。令角动量大小为 $J$，$\chi = cJ/(GM^2)$ 为无量纲自旋，$a_\kerr = \chi r_\gravRadius$，$0 \le \chi \le 1$。采用 Boyer–Lindquist 坐标，定义 $\Sigma = r^2 + a_\kerr^2\cos^2\theta$，$\Delta_\kerr = r^2 - 2r_\gravRadius r + a_\kerr^2$。度规为
+\begin{equation}
+\begin{aligned}
+    \d s^2 ={}& -\left(1 - \frac{2r_\gravRadius r}{\Sigma}\right)(\d x^0)^2
+    - \frac{4r_\gravRadius r a_\kerr\sin^2\theta}{\Sigma}\d x^0\d\varphi
+    + \frac{\Sigma}{\Delta_\kerr}\d r^2 + \Sigma\d\theta^2\\
+    &+ \left(r^2 + a_\kerr^2 +
+       \frac{2r_\gravRadius r a_\kerr^2\sin^2\theta}{\Sigma}\right)
+       \sin^2\theta\d\varphi^2 .
+\end{aligned}
+\label{eq:bh-kerr}
+\end{equation}
+这里 $r$ 已失去面积半径的含义。令 $a_\kerr = 0$ 即得式\eqref{eq:sph-schwarzschild}。当 $a_\kerr > 0$ 时，由于交叉项 $g_{0\varphi}$ 存在，即使轴向角动量 $\ell = g_{0\varphi}\dot x^0 + g_{\varphi\varphi}\dot\varphi$ 为零，仍有 $\d\varphi/\nd t = -cg_{0\varphi}/g_{\varphi\varphi} > 0$。这称为惯性系拖曳（frame dragging）。
+
+在赤道面内令 $x = r/r_\gravRadius$，$j = \ell/r_\gravRadius$。将 $\ell$ 和 $\mathcal E = -g_{00}\dot x^0 - g_{0\varphi}\dot\varphi$ 看作关于 $\dot x^0,\dot\varphi$ 的线性方程组。其求逆所需的 $g_{0\varphi}^2 - g_{00}g_{\varphi\varphi}$ 在赤道面恰为 $\Delta_\kerr$。解得
+\[
+    \dot x^0 = \frac{g_{\varphi\varphi}\mathcal E + g_{0\varphi}\ell}{\Delta_\kerr},
+    \qquad
+    \dot\varphi = -\frac{g_{0\varphi}\mathcal E + g_{00}\ell}{\Delta_\kerr}.
+\]
+把模方条件写成 $-1 = -\mathcal E\dot x^0 + \ell\dot\varphi + r^2\dot r^2/\Delta_\kerr$。代入上式，消去分母并改用无量纲半径，得到三次多项式
+\[
+    x^3\dot r^2 =
+      (\mathcal E^2 - 1)x^3 + 2x^2
+      + [\chi^2(\mathcal E^2 - 1) - j^2]x + 2(j - \chi\mathcal E)^2 .
+\]
+圆轨道对应重根，边际稳定时二阶导数也为零，故右边必须等于 $(\mathcal E^2 - 1)(x - x_\marginalOrbit)^3$。比较系数，
+\[
+    \mathcal E_\marginalOrbit^2 = 1 - \frac{2}{3x_\marginalOrbit},\qquad
+    j^2 = 2x_\marginalOrbit - \frac{2\chi^2}{3x_\marginalOrbit},\qquad
+    (j - \chi\mathcal E_\marginalOrbit)^2 = \frac{x_\marginalOrbit^2}{3}.
+\]
+例如令 $s = \pm1$ 分别标记顺行和逆行，把 $j = \chi\mathcal E_\marginalOrbit + s x_\marginalOrbit/\sqrt3$ 代入第二式，消去能量，化为
+\[
+    x_\marginalOrbit^2 - 6x_\marginalOrbit + 3\chi^2
+    + 2s\chi\sqrt{x_\marginalOrbit(3x_\marginalOrbit - 2)} = 0.
+\]
+将它视作关于 $s\chi$ 的二次方程。沿从 $\chi = 0$、$x_\marginalOrbit = 6$ 连续延伸的分支，取 $3s\chi = \sqrt{x_\marginalOrbit}(4 - \sqrt{3x_\marginalOrbit - 2})$。移项隔离根号，再平方得到%
+\footnote{Kerr 圆轨道的完整分类见 \href{https://doi.org/10.1086/151796}{J. M. Bardeen、W. H. Press 和 S. A. Teukolsky 的旋转黑洞研究}。}
+\begin{equation}
+    x_\marginalOrbit^2 - 6x_\marginalOrbit
+      \pm 8\chi\sqrt{x_\marginalOrbit} - 3\chi^2 = 0 .
+    \label{eq:bh-isco}
+\end{equation}
+上号为顺行，下号为逆行。在极端自旋端点，顺行解 $x_\marginalOrbit = 1$ 应按 $\chi\to1^-$ 的极限理解。如\figref{fig:bh-orbits}\,(b)，当 $\chi = 0.9$ 时，顺行与逆行轨道的 $x_\marginalOrbit$ 分别约为 $2.32$ 和 $8.72$，相应效率约为 $15.6\%$ 和 $3.9\%$。在相同质量和吸积率下，顺行薄盘可延伸到更深处，其内缘温度和辐射谱都可能改变。由谱反推自旋时，还必须确定盘的倾角并检验内缘应力和能量输运的假设。
+
+\subsection{线性化引力场与双星辐射}\label{subsec:gr-waves}
+
+\paragraph{两种计时实验}
+双星轨道若缓慢收缩，连续两次通过近星点的间隔就会逐渐缩短。
+即使一个周期内的改变量极小，经过许多周期也能在脉冲到达时刻中积累明显的偏差。
+对第一颗双星脉冲星 PSR B1913+16 的长期计时提供了这种观测。
+另一种实验是在地面上比较两束激光在互相垂直的方向上往返的时间。
+对于等臂干涉仪，两臂长度变化之差与原臂长之比称为差分应变 $h_\detector$。
+
+\begin{astobservation}
+    2015 年 9 月 14 日，LIGO 的 Livingston 站先记录到一段短暂的振荡，约 $\qty{7}{ms}$ 后，Hanford 站也记录到了这段振荡。
+    这次事件记为 GW150914。%
+    \footnote{见 \href{https://arxiv.org/abs/1602.03837}{LIGO 与 Virgo 合作组的首次探测报告}。
+    \figref{fig:gw-strain}据 \href{https://gwosc.org/events/GW150914/}{GWOSC 公开数据}（\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}）重绘。}
+\end{astobservation}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.97\linewidth]{gw-strain}
+    \caption[GW150914 的实测应变]{GW150914 的实测应变，时间从 2015 年 9 月 14 日 09:50:45 UTC 起算。
+    (a) GWOSC 发布的校准应变（V2），未另作滤波。
+    (b) 首次探测报告中经 $\qtyrange{35}{350}{Hz}$ 带通滤波并滤除仪器谱线的记录。
+    为比较波形，将 H1 的曲线向左平移 $\qty{\astGwShift}{ms}$，并按两台干涉仪的相对取向反号。}
+    \label{fig:gw-strain}
+\end{figure}
+
+在\figref{fig:gw-strain}\,(a) 中，信号淹没在低频噪声中。
+滤波后，图 (b) 中两条曲线的波峰和波谷在末段几乎一一对应。
+相邻波峰的间隔逐渐缩短，形成一段频率不断升高的\textbf{啁啾}（chirp）。
+振幅先增大，在 $t \simeq \qty{420}{ms}$ 后迅速减小。
+
+两个黑洞在绕转中逐渐靠近，并合后新形成的黑洞还会短暂振荡。
+广义相对论给出的这一过程的引力波（gravitational wave）波形与两站记录相符。
+脉冲计时跟踪双星的轨道，干涉仪记录传到远处的波。
+下面将轨道周期的变化与波的频率变化联系起来。
+
+\paragraph{在平直时空上展开场方程}
+写 $g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$，选取使 $\abs{h_{\mu\nu}} \ll 1$ 的坐标，只保留扰动的一阶项。此阶以 $\eta_{\mu\nu}$ 升降扰动的指标，$g^{\mu\nu} \simeq \eta^{\mu\nu} - h^{\mu\nu}$。记 $h = \eta^{\mu\nu}h_{\mu\nu}$，$\Box = \p_\mu\p^\mu = \nabla^2 - c^{-2}\p_t^2$。联络本身已是一阶量，曲率中的联络乘积可以略去。因此
+\begin{align*}
+    \Gamma^{(1)\rho}{}_{\mu\nu}
+      &= \frac12(\p_\mu h^\rho{}_\nu + \p_\nu h^\rho{}_\mu - \p^\rho h_{\mu\nu}),\\
+    R^{(1)}_{\mu\nu}
+      &= \p_\rho\Gamma^{(1)\rho}{}_{\mu\nu} - \p_\nu\Gamma^{(1)\rho}{}_{\mu\rho}\\
+      &= \frac12(\p_\mu\p_\rho h^\rho{}_\nu + \p_\nu\p_\rho h^\rho{}_\mu
+         - \Box h_{\mu\nu} - \p_\mu\p_\nu h),\\
+    R^{(1)} &= \p_\rho\p_\sigma h^{\rho\sigma} - \Box h .
+\end{align*}
+定义迹反转扰动 $\bar h_{\mu\nu} = h_{\mu\nu} - \eta_{\mu\nu}h/2$。在四维中 $\bar h = -h$，再作一次迹反转便回到 $h_{\mu\nu}$。令 $C_\nu = \p^\rho\bar h_{\rho\nu}$，把上式代入 Einstein 张量，
+\[
+    2G^{(1)}_{\mu\nu} = -\Box\bar h_{\mu\nu}
+      + \p_\mu C_\nu + \p_\nu C_\mu - \eta_{\mu\nu}\p^\rho C_\rho .
+\]
+无穷小坐标变换 $x'^\mu = x^\mu + \xi^\mu$ 使 $h_{\mu\nu}$ 改变 $-\p_\mu\xi_\nu - \p_\nu\xi_\mu$。取迹反转再求散度，两个混合导数项抵消，有 $C'_\nu = C_\nu - \Box\xi_\nu$。选择 $\Box\xi_\nu = C_\nu$ 的一个解，便实现 Lorenz 规范。场方程变为
+\begin{equation}
+    \p^\mu\bar h_{\mu\nu} = 0,\qquad
+    \Box\bar h_{\mu\nu} = -\frac{16\pi G}{c^4}T_{\mu\nu}.
+    \label{eq:gw-lorenz}
+\end{equation}
+对于无入射波的孤立源，由推迟 Green 函数得到
+\begin{equation}
+    \bar h_{\mu\nu}(t,\bm x) = \frac{4G}{c^4}
+     \int\frac{T_{\mu\nu}(t - \abs{\bm x - \bm x'}/c,\bm x')}
+                    {\abs{\bm x - \bm x'}}\d^3x' .
+    \label{eq:gw-retarded}
+\end{equation}
+系数 $4G/c^4$ 来自 $\nabla^2(1/r) = -4\pi\delta^{(3)}(\bm r)$。这里描述的是弱扰动。强场双星并合的近区不能用此式将物质的 $T_{\mu\nu}$ 直接代入求解。
+
+\paragraph{两种偏振与镜间距离}
+在远区真空中取平面波 $\bar h_{\mu\nu} = \Re(\bar A_{\mu\nu}\e^{\i k_\rho x^\rho})$。式\eqref{eq:gw-lorenz}要求 $k_\rho k^\rho = 0$ 和 $k^\mu\bar A_{\mu\nu} = 0$。取沿 $z$ 正向传播的波，$k^\mu = (\omega/c)(1,0,0,1)$，后一个条件即 $\bar A_{0\nu} + \bar A_{3\nu} = 0$。仍可作满足 $\Box\xi^\mu = 0$ 的变换。设 $A_{\mu\nu}$ 为 $h_{\mu\nu}$ 的振幅。同一波矢的坐标变换振幅 $B_\mu$ 使它改变 $-\i(k_\mu B_\nu + k_\nu B_\mu)$。由于 $k_0 \ne 0$，先定 $B_0$ 可使 $A_{00} = 0$，再分别定 $B_i$ 可使 $A_{0i} = 0$。这时 $\nu = 0$ 的规范条件给出 $A^\mu{}_\mu = 0$，余下条件给出 $A_{3i} = 0$。只剩横向无迹（transverse traceless，TT）的空间分量。令 $h_+,h_\times$ 表示 $t - z/c$ 的两个独立函数，则有
+\begin{equation}
+    (h_{ij}^\TT) =
+    \begin{pmatrix}
+      h_+ & h_\times & 0\\
+      h_\times & -h_+ & 0\\
+      0 & 0 & 0
+    \end{pmatrix}.
+    \label{eq:gw-tt}
+\end{equation}
+
+在中心质点的局域惯性系中，$R_{i0j0} = -\p_t^2 h_{ij}^\TT/(2c^2)$。若探测器的尺寸远小于波长，以 $X_0^j$ 表示波到来前相互静止的质点间距，在式\eqref{eq:gr-deviation}的右端仅需保留这一零阶间距。于是
+\[
+    \dv[2]{\D X^i}{t} = \frac12\pv[2]{h_{ij}^\TT}{t}X_0^j,\qquad
+    \D X^i = \frac12 h_{ij}^\TT X_0^j .
+\]
+后一式以波到来前扰动及其导数为零为初始条件。若一臂的长度为 $L$，方向为单位矢量 $\bm u$，则 $X_0^i = Lu^i$。将位移投影到臂上便得 $\D L_u/L = u^iu^jh_{ij}^\TT/2$。两臂方向分别为 $\bm u,\bm v$ 的等臂干涉仪给出差分应变（strain）
+\begin{equation}
+    h_\detector = \frac{\D L_u - \D L_v}{L}
+       = \frac12(u^iu^j - v^iv^j)h_{ij}^\TT.
+    \label{eq:gw-strain}
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.97\linewidth]{gw-detector}
+    \caption[引力波与等臂干涉仪]{引力波与等臂干涉仪。
+    (a)、(b) 两种线偏振的简谐波分别沿纸面法线入射，周期均为 $T$。
+    灰虚圆表示未受扰动的自由质点环，红点标出原在 $x$ 轴正向的同一质点，形变已放大。
+    (c) 光在分束面上分往两臂，经端镜反射后重新会合，探测器读出干涉信号。
+    图中将往返光线略微错开，省略了臂内谐振腔和返回激光器方向的光。}
+    \label{fig:gw-detector}
+\end{figure}
+
+在\figref{fig:gw-detector}\,(a) 中，质点环沿 $x$ 轴伸长时沿 $y$ 轴缩短，半个周期后伸缩方向互换。
+图 (b) 中的伸缩方向相对图 (a) 转过了 $\ang{45}$。
+相应地，两臂沿 $x,y$ 轴时 $h_\detector = h_+$，将仪器绕 $z$ 轴转过 $\ang{45}$ 则得到 $h_\times$。
+在单次往返且往返时间远小于波周期的极限下，波长为 $\lambda_\laser$ 的激光在两臂间积累的相位差改变量为 $4\pi Lh_\detector/\lambda_\laser$。
+对 $\qty{4}{km}$ 长的臂，$10^{-21}$ 的应变对应 $\qty{4e-18}{m}$ 的臂长差。
+实际的 LIGO 在两臂内使用 Fabry–Pérot 腔，须按光在腔内的储存时间和仪器响应校准读数。
+
+\paragraph{从波源到四极辐射}
+以下用点表示对波源质心系时间 $t$ 求导。设源的尺度为 $a$，典型速度远小于 $c$，故 $a$ 远小于辐射波长。远区观测点到源的距离 $D$ 远大于波长。于是式\eqref{eq:gw-retarded}分母可取 $D$，同一时刻源内各点的推迟时间也可近似取 $t - D/c$。余下的空间积分涉及应力。为把它化为可从轨道求出的量，考虑一个满足 $\p_\mu\mathcal T^{\mu\nu} = 0$ 的对称、局域化的有效源。对于靠自身引力维持轨道的双星，须把引力场的应力也计入有效源，最低阶的质量密度仍为 $\rho \simeq \mathcal T^{00}/c^2$。由守恒律和两次分部积分，略去边界项，
+\begin{align*}
+    \dd{t}\int\mathcal T^{00} x_i x_j\d^3x
+        &= -c\int(\p_k\mathcal T^{k0})x_i x_j\d^3x
+         = c\int(\mathcal T^{i0}x_j + \mathcal T^{j0}x_i)\d^3x,\\
+    \dd[2]{t}\int\mathcal T^{00}x_i x_j\d^3x
+        &= -c^2\int[(\p_k\mathcal T^{ik})x_j + (\p_k\mathcal T^{jk})x_i]\d^3x
+         = 2c^2\int\mathcal T^{ij}\d^3x .
+\end{align*}
+总质量守恒，质量偶极矩的一阶导数又是守恒的总动量。领先的时变辐射来自质量四极矩（mass quadrupole moment）。取其无迹部分
+\[
+    Q_{ij} = \int \rho\left(x_i x_j - \frac13\delta_{ij}r^2\right)\d^3x .
+\]
+将应力积分换成上式的二阶导数并作 TT 投影，得到
+\begin{equation}
+    h_{ij}^\TT(t,\bm x)
+    \simeq \frac{2G}{Dc^4}\ddot Q_{ij}^\TT(t - D/c) .
+    \label{eq:gw-quadrupole}
+\end{equation}
+
+波携带的能量是振幅的二阶量。这里引用由二阶场方程平均所得的远区能流密度公式，其中尖括号表示在若干周期上平均，空间指标按欧几里得度规求和，%
+\footnote{线性化、TT 投影和引力波能量的二阶计算参见 \href{https://arxiv.org/abs/gr-qc/9712019}{S. M. Carroll，Lecture Notes on General Relativity，第 6 章}。}
+\[
+    \mathcal F_\GW =
+       \frac{c^3}{32\pi G}\ave{\dot h_{ij}^\TT\dot h_{ij}^\TT} .
+\]
+为在球面上积分，沿传播方向 $\bm n$ 作横向投影 $P_{ij} = \delta_{ij} - n_i n_j$。对称无迹张量 $A_{ij} = \dddot Q_{ij}$ 的 TT 部分为 $A_{ij}^\TT = P_{ik}P_{jl}A_{kl} - P_{ij}P_{kl}A_{kl}/2$，其中末项减去二维横向平面内的迹。平方求和，得
+\[
+    A_{ij}^\TT A_{ij}^\TT
+        = A_{ij}A_{ij} - 2n_i A_{ij}A_{jk}n_k + \frac12(n_i n_j A_{ij})^2 .
+\]
+用横线表示方向平均。由各向同性和 $n_i n_i = 1$，
+\[
+    \overline{n_i n_j} = \frac{\delta_{ij}}3,\qquad
+    \overline{n_i n_j n_k n_l}
+       = \frac{\delta_{ij}\delta_{kl} + \delta_{ik}\delta_{jl}
+                     + \delta_{il}\delta_{jk}}{15}.
+\]
+因 $A_{ii} = 0$，平方和的平均为 $(1 - 2/3 + 1/15) A_{ij}A_{ij} = 2 A_{ij}A_{ij}/5$。由式\eqref{eq:gw-quadrupole}，总辐射功率为
+\begin{equation}
+    P_\GW = 4\pi D^2\overline{\mathcal F_\GW}
+         = \frac{G}{5c^5}\ave{\dddot Q_{ij}\dddot Q_{ij}} .
+    \label{eq:gw-power}
+\end{equation}
+
+\paragraph{近圆双星的周期缩短}
+双星总质量为 $M = m_1 + m_2$，约化质量为 $\mu = m_1m_2/M$。记公转周期为 $T$，角速度为 $\Omega = 2\pi/T$。设在几个周期内可以忽略间距 $a$ 的变化，相对位矢为 $\bm r = a(\cos\Omega t,\sin\Omega t,0)$。两星相对于质心的位置为 $-m_2\bm r/M$ 与 $m_1\bm r/M$，故二阶质量矩为 $\mu r_i r_j$。扣除常量部分，四极矩中随时间变化的部分为
+\[
+    Q_{ij}^{\mathrm{osc}} =
+      \frac{\mu a^2}{2}
+      \begin{pmatrix}
+        \cos 2\Omega t & \sin 2\Omega t & 0\\
+        \sin 2\Omega t & -\cos 2\Omega t & 0\\
+        0 & 0 & 0
+      \end{pmatrix}.
+\]
+每转过半周，二阶质量矩就恢复原值，因此主导的引力波频率 $f = \Omega/\pi$ 是轨道频率的两倍。每求一次导数，振幅都乘以 $2\Omega$。把四个时变分量的三阶导数各自平方再相加，两组正弦、余弦的平方和各为一。由式\eqref{eq:gw-power}和 $\Omega^2 = GM/a^3$，
+\begin{equation}
+    P_\GW = \frac{G}{5c^5}\frac{\mu^2a^4}{4}\,2(2\Omega)^6
+            = \frac{32G^4\mu^2 M^3}{5c^5a^5}.
+    \label{eq:gw-circular}
+\end{equation}
+轨道总能量在最低阶为 $E = -G\mu M/(2a)$。若只因引力辐射而损失能量，令 $\dot E = -P_\GW$，得
+\[
+    \frac{G\mu M}{2a^2}\dot a = -P_\GW,\qquad
+    \dot a = -\frac{64G^3\mu M^2}{5c^5a^3}.
+\]
+计时观测直接给出的是周期 $T$ 及其变化率。
+由 $T \propto a^{3/2}$，有 $\dot T/T = 3\dot a/(2a)$，右端含有因子 $\mu M^2/a^4$。
+用 $a^3 = GMT^2/(4\pi^2)$ 消去 $a$ 后，在给定周期下，两星的质量只通过组合 $\mu M^{2/3}$ 影响周期的变化率。
+取这个组合的 $3/5$ 次方，所得的量具有质量的量纲，称为\textbf{啁啾质量}（chirp mass） $\mathcal M = \mu^{3/5}M^{2/5}$。
+将 $\mu M^{2/3}$ 写成 $\mathcal M^{5/3}$，再由 $f = 2/T$ 得
+\begin{subequations}\label{eq:gw-chirp}
+\begin{align}
+    \dot T &= -\frac{192\pi}{5}
+       \left(\frac{2\pi G\mathcal M}{Tc^3}\right)^{5/3},\\
+    \dot f &= \frac{96}{5}\pi^{8/3}
+       \left(\frac{G\mathcal M}{c^3}\right)^{5/3} f^{11/3}.
+       \label{eq:gw-sweep}
+\end{align}
+\end{subequations}
+轨道能量降低，双星反而转得越来越快。若轨道有显著偏心率，近星点附近的辐射较强，须沿椭圆重算式\eqref{eq:gw-power}的周期平均。
+
+\paragraph{由双星脉冲的到达时刻检验辐射功率}
+PSR B1913+16 的轨道周期约为 $\qty{\astDecayT}{s}$，偏心率为 $\astDecayE$。由近星点进动、脉冲星沿轨道运动的钟速变化等计时参数，在广义相对论下可分别求得两星质量约为 $\astDecayA M_\sun$ 和 $\astDecayB M_\sun$。这一步没有使用周期变化率，因而还可以独立检验由四极辐射预言的 $\dot T$。%
+\footnote{数据和质量的确定见 \href{https://arxiv.org/pdf/1606.02744\#page=4}{J. M. Weisberg 和 Y. Huang（2016），表 2 及第 4.3 节}。下文的偏心率修正及观测检验参见原文式（22）、（23）及图 3。}
+
+在一个周期内仍把轨道视为 Kepler 椭圆。记径向和切向的单位矢量为 $\bm n,\bm m$，相对速度为 $\bm v = v_r\bm n + v_\perp\bm m$。由 $\dot{\bm v} = -GM\bm n/r^2$、$\dot{\bm n} = v_\perp\bm m/r$，
+\[
+    \ddot{\bm v} = \frac{GM}{r^3}(2v_r\bm n - v_\perp\bm m).
+\]
+对二阶矩 $\mu r_i r_j$ 求三次导数，得到
+$\mu(\ddot v_i r_j + r_i\ddot v_j + 3\dot v_i v_j + 3v_i\dot v_j)$。代入加速度及其导数，再减去迹，
+\[
+    \dddot Q_{ij} = -\frac{2G\mu M}{r^2}
+       \left[v_r\left(n_i n_j - \frac{\delta_{ij}}3\right)
+            + 2v_\perp(n_i m_j + m_i n_j)\right].
+\]
+两组括号内的张量相互正交，平方缩并分别为 $2/3$ 和 $2$。故式\eqref{eq:gw-power}成为
+\[
+    P_\GW = \frac{8G^3\mu^2 M^2}{15c^5}
+      \biggave{\frac{v_r^2 + 12v_\perp^2}{r^4}} .
+\]
+以 $\varphi$ 表示从近星点起算的真近点角，令 $p = a(1 - e^2)$，$w = 1 + e\cos\varphi$，则 $r = p/w$。由面积定律 $r^2\dot\varphi = \sqrt{GMp}$，
+\[
+    v_r = \sqrt{\frac{GM}{p}}e\sin\varphi,\qquad
+    v_\perp = \sqrt{\frac{GM}{p}}w,\qquad
+    \frac{\d t}{T} = \frac{(1 - e^2)^{3/2}}{w^2}\frac{\d\varphi}{2\pi}.
+\]
+最后一式使近星点附近较短的停留时间得到相应的权重。与半长轴相同的圆轨道比较，能量仍为 $-G\mu M/(2a)$，故 $\dot T$ 与辐射功率乘上同一因子。用 $\cos^2\varphi$ 和 $\cos^4\varphi$ 对方位角的平均值 $1/2$ 和 $3/8$，得
+\begin{equation}
+    \begin{aligned}
+        \frac{\dot T(e)}{\dot T(0)}
+        &= \frac{1}{(1 - e^2)^{7/2}}
+           \int_0^{2\pi} w^2\left(w^2 + \frac{e^2\sin^2\varphi}{12}\right)
+                     \frac{\d\varphi}{2\pi}\\
+        &= \frac{1 + 73e^2/24 + 37e^4/96}{(1 - e^2)^{7/2}} .
+    \end{aligned}
+    \label{eq:gw-eccentric}
+\end{equation}
+代入上述轨道参数，偏心率修正因子约为 $\astDecayFactor$。式\eqref{eq:gw-chirp}给出圆轨道的 $\dot T(0) \simeq \astDecayCircle\times10^{-13}$，修正后预言 $\dot T \simeq \astDecayRate\times10^{-12}$。
+
+计时实验实际记录的是许多周期积累的偏移。若 $\dot T$ 近似不变，经过 $k$ 周后周期改变量约为 $kT\dot T$。经过 $N$ 周，近星点通过时刻相对于等周期预报的偏差为
+\[
+    \D t_\periapsis \simeq \sum_{k=0}^{N-1} kT\dot T
+       = \frac{N(N - 1)}{2}T\dot T
+       \simeq \frac{\dot T}{2T}t^2 .
+\]
+经过 30 年，近星点通过时刻将提前约 $\qty{\astDecayTime}{s}$。
+\figref{fig:gw-periastron}中，近星点通过时刻逐年提前，曲线也越来越陡。
+若只是低估或高估了一个恒定的周期，图上的点应沿直线排列。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.87\linewidth]{gw-periastron}
+    \caption[PSR B1913$+$16 近星点通过时刻的偏差]{PSR B1913$+$16 的近星点通过时刻相对于等周期预报的偏差。
+    圆点及误差棒从 \href{https://arxiv.org/pdf/1011.0718\#page=14}{Weisberg、Nice 和 Taylor（2010）图 2} 读出，多数误差棒小于点径。
+    红线用上文的 $\dot T$ 复算，以约 1974.8 年为计时起点。}
+    \label{fig:gw-periastron}
+\end{figure}
+
+精确检验 $\dot T$ 还要扣除双星与太阳系相对加速度的影响。
+Weisberg 和 Huang 对 35 年资料的分析给出 $\dot T_\observed = (-2.423 \pm 0.001)\times10^{-12}$。太阳系与脉冲星在两者所属的恒星系统（银河系）中的相对加速度等运动学效应贡献 $(-0.025 \pm 0.004)\times10^{-12}$。扣除这项后，内禀值为 $(-2.398 \pm 0.004)\times10^{-12}$。原文用未取整的参数所得观测值与理论值之比为 $0.9983 \pm 0.0016$，检验精度主要受运动学改正限制。
+
+\paragraph{从旋近波形测量质量}
+把式\eqref{eq:photo-redshift}用于引力波。相邻两个波峰在波源处和地球上经过的固有时间间隔分别为 $\D\tau_\gwSource$ 和 $\D\tau_\observed$。两处局部波长都等于 $c$ 乘以周期，故 $1 + z = \D\tau_\observed/\D\tau_\gwSource$。第六章将由式\eqref{eq:cos-redshift}说明宇宙膨胀怎样产生这种效应。若在短暂的观测期间 $z$ 近似为常量，则
+\[
+    f_\observed = \frac{f_\gwSource}{1 + z},\qquad
+    \dot f_\observed = \frac{\dot f_\gwSource}{(1 + z)^2}.
+\]
+将 $f_\gwSource = (1 + z)f_\observed$ 代入式\eqref{eq:gw-sweep}，右端多出 $(1 + z)^{11/3 - 2} = (1 + z)^{5/3}$，等价于把质量换成 $\mathcal M_z = (1 + z)\mathcal M$。以下 $t,f$ 都指接收端的读数。逐周期相减估计 $\dot f$ 会放大读数误差。更方便的办法是先对 $f^{-8/3}$ 求导，
+\begin{equation}
+    \dv{f^{-8/3}}{t} = -\frac83 f^{-11/3}\dot f
+       = -\frac{256}{5}\pi^{8/3}
+          \left(\frac{G\mathcal M_z}{c^3}\right)^{5/3}.
+    \label{eq:gw-slope}
+\end{equation}
+若近圆、慢速、缓慢收缩这些假设成立，$f^{-8/3}$ 对时间应近似为一条直线。这样可以用一段观测共同确定一个斜率。
+
+将\figref{fig:gw-strain}\,(b) 中已对齐的两条曲线相加，读出合成波形的过零时刻。
+在频率变化较慢时，相邻两次过零的时间间隔 $\D t$ 约为半个周期，故 $f \simeq 1/(2\D t)$。
+例如，对采样值作线性插值，得到相邻两次过零的时刻约为 $\qty{\astGwFirst}{ms}$ 和 $\qty{\astGwSecond}{ms}$。
+由此估得的 $\qty{\astGwEstimate}{Hz}$ 记在后一次过零的时刻。
+
+\begin{figure}[htbp]
+    \centering
+    \tikzfigure[width=.95\linewidth]{gw-sweep}
+    \caption[GW150914 在地面探测器中的频率演化]{GW150914 在地面探测器中的频率演化。(a) 由过零时刻估得的频率。(b) 将同一批读数变换为 $f^{-8/3}$，直线为等权最小二乘拟合。两图的点都按文献图中坐标近似读出，保留了偏离总体趋势的读数。}
+    \label{fig:gw-sweep}
+\end{figure}
+
+\begin{example}{由 GW150914 估计红移后的啁啾质量}{gw-mass}
+下表列出\figref{fig:gw-sweep}的九个近似读数。用式\eqref{eq:gw-slope}估计 $\mathcal M_z$。
+\begin{center}
+\small
+\begin{tabular}{@{}l*{9}{r}@{}}
+\toprule
+$t/\unit{ms}$ & \astGwTime\\
+$f/\unit{Hz}$ & \astGwFrequency\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{solution}
+把时刻换算为秒，记 $y_i = f_i^{-8/3}$，用横线表示样本平均。拟合直线 $y = \bar y - B(t - \bar t)$，得到
+\[
+    B = -\frac{\sum_i(t_i - \bar t)(y_i - \bar y)}
+                  {\sum_i(t_i - \bar t)^2}
+       \simeq \astGwSlope\times10^{-4}\,\mathrm s^{5/3}.
+\]
+用 $GM_\sun/c^3 \simeq \qty{\astGwSolarTime}{\micro\second}$ 消去引力常量，
+\[
+    \frac{\mathcal M_z}{M_\sun}
+     = \frac{c^3}{GM_\sun}
+       \left(\frac{5B}{256\pi^{8/3}}\right)^{3/5} \simeq \astGwMass .
+\]
+\end{solution}
+\end{example}
+
+这次粗估与 LIGO 和 Virgo 合作组用过零点得到的约 $37M_\sun$ 接近。首次发表的完整波形参数分析给出的探测器系啁啾质量约为 $30.4M_\sun$，源系约为 $28.0M_\sun$。%
+\footnote{表中读数取自 \href{https://arxiv.org/pdf/1608.01940\#page=3}{The Basic Physics of the Binary Black Hole Merger GW150914，图 3}，时间以 2015 年 9 月 14 日 09:50:45 UTC 为起点。完整波形结果见 \href{https://arxiv.org/pdf/1602.03840\#page=2}{Properties of the Binary Black Hole Merger GW150914，表 I}。}
+
+\paragraph{检验旋近近似的适用范围}
+若只取表中最早的五个点，重复同样的拟合，所得 $\mathcal M_z$ 约为 $\astGwEarly M_\sun$。早期信号弱，过零时刻容易受噪声影响，取较短的时间区间又会放大个别读数对斜率的影响。延长拟合区间虽能增加样本，但晚期的高速运动也使式\eqref{eq:gw-slope}失去精度。
+
+可以直接用波的频率估计展开参数的量级。由 $(m_1 - m_2)^2 \ge 0$ 得 $\mu/M \le 1/4$。又因 $\mathcal M = M(\mu/M)^{3/5}$，红移后的总质量满足
+\[
+    M_z = (1 + z)M \ge 4^{3/5}\mathcal M_z .
+\]
+取完整波形分析的中心值 $\mathcal M_z = 30.4M_\sun$，下限约为 $\astGwLower M_\sun$，等质量时取到。按最低阶圆轨道关系 $v = a\Omega$、$\Omega = \pi f_\gwSource$，相对速率的估计式为
+\[
+    \frac{v}{c} \simeq \left(\frac{GM\Omega}{c^3}\right)^{1/3}
+        = \left(\frac{\pi GM_z f_\observed}{c^3}\right)^{1/3}.
+\]
+即使取这个质量下限，表中首末两点对应的 $v/c$ 也分别约为 $\astGwSlow$ 和 $\astGwFast$。因此到末段时，相对阶数为 $v^2/c^2$ 的修正已不能忽略。上式本身也只能估计速度尺度。只靠这一小段频率的斜率，可以估计一个质量组合的量级。要分别估计两个质量和自旋，还须利用更高阶的相位演化以及并合和随后衰减振荡中的信息。

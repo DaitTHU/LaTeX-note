@@ -1,0 +1,66 @@
+% !TeX root = tikz.tex
+% 从北天极出发的射线经过距星，按赤经顺时针分出二十八宿。
+\newcommand{\astMansionRay}[3]{%
+    \draw[mansion#1!57!nightSky,line width=.33pt,dash pattern=on 1pt off 1.6pt]
+       (#2:{#3+.11})--(#2:7);}
+\newcommand{\astMansionArc}[5]{%
+    \fill[zone#1!#2!white] (#3:7.05) arc (#3:#4:7.05)
+        --(#4:7.71) arc (#4:#3:7.71)--cycle;
+    \draw[zone#1,line width=.52pt] (#3:7.01)--(#3:7.71);
+    \pgfmathsetmacro{\midangle}{.5*(#3+#4)}
+    \ifdim\dimexpr#3pt-#4pt\relax<4pt
+        \node[skyInk,font=\normalsize,inner sep=1pt] (outer#5) at (\midangle:8.06) {#5};
+        \draw[zone#1,thin] (\midangle:7.50)--(outer#5);
+    \else
+        \node[skyInk,font=\normalsize] at (\midangle:7.38) {#5};
+    \fi}
+\newcommand{\astSymbolArc}[4]{%
+    \pgfmathsetmacro{\midangle}{.5*(#2+#3)}
+    \draw[zone#1,line width=1.35pt,line cap=butt] (#2:7.71) arc (#2:#3:7.71);
+    \draw[zone#1,line width=.65pt] ({#2-.6}:8.38) arc ({#2-.6}:{\midangle+10}:8.38)
+        ({\midangle-10}:8.38) arc ({\midangle-10}:{#3+.6}:8.38);
+    \ifdim\midangle pt<0pt
+        \path[orbit name={zone#1}{|\large\bfseries|#4}]
+           ({\midangle-11}:8.54) arc ({\midangle-11}:{\midangle+11}:8.54);
+    \else
+        \path[orbit name={zone#1}{|\large\bfseries|#4}]
+           ({\midangle+11}:8.22) arc ({\midangle+11}:{\midangle-11}:8.22);
+    \fi}
+\begin{tikzpicture}
+  \label{asterism-map}
+  \colorlet{mansion0}{skyTeal!42!white}
+  \colorlet{mansion1}{skyMotion}
+  \colorlet{mansion2}{white}
+  \colorlet{mansion3}{skyMars!76!white}
+  \colorlet{mansionWall}{skyLunar}
+  \colorlet{zone0}{skyTeal}
+  \colorlet{zone1}{skyBlue}
+  \colorlet{zone2}{skyGrey}
+  \colorlet{zone3}{skyRed}
+  \fill[nightSky] (0,0) circle (7);
+  \foreach \r in {1.5,3,6}
+    \draw[white,opacity=.15,thin] (0,0) circle (\r);
+  \draw[skyMotion,opacity=.45,densely dashed] (0,0) circle (4.5);
+  \foreach \h in {0,2,...,22}
+    \draw[white,opacity=.14,thin] (0,0) -- ({90-15*\h}:7);
+  \input{../generated/asterism-widths.tex}
+  \draw[sunFace,line width=.45pt] (-.09,0)--(.09,0) (0,-.09)--(0,.09);
+  \input{../generated/asterism-map.tex}
+  \begin{scope}[every node/.style={font=\normalsize,inner sep=.25pt,fill=nightSky}]
+    % 宿名贴近金圈，必要时盖住时圈虚线，避开主星官连线。
+    \foreach \zone/\names in {
+        0/{角/right,亢/right,氐/right,房/below right,心/right,尾/above,箕/below right},
+        1/{斗/right,牛/left,女/above,虚/above,危/above,室/left,壁/above},
+        2/{奎/above,娄/above left,胃/right,昴/above,毕/left,觜/left,参/below},
+        3/{井/above right,鬼/right,柳/right,星/above right,张/below right,翼/below right,轸/above}}{
+      \foreach \name/\side in \names
+        \node[font=\small,text=mansion\zone,\side=3.8pt] at (mark\name) {\name};}
+    \node[text=mansionWall] at (0,-.46) {紫微垣};
+    \node[text=mansionWall] at (-.18,-3.87) {太微垣};
+    \node[text=mansionWall] at (-4.08,-.65) {天市垣};
+    \path[orbit name={skyMotion}{|\small|天赤道}] (75:4.57) arc (75:62:4.57);
+    \foreach \h in {0,2,...,22}{
+      \draw[white!68!nightSky,thin] ({90-15*\h}:6.89)--({90-15*\h}:7);
+      \node[text=white!86!nightSky,font=\small] at ({90-15*\h}:6.57) {$\h^{\mathrm h}$};}
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,296 @@
+% !TeX root = tikz.tex
+% 火星地心位置  https://spider.seds.org/spider/Mars/Eph/me2022.txt
+% 从 2022-08-30 00 UT 起每 10 日读 J2000.0 赤经、赤纬。
+% 将单位方向矢量绕 x 轴转 -23.4393 度，横轴向左为东。
+% 背景星见 mars-field.tex。
+\begin{tikzpicture}[x=-.48cm,y=1cm]
+  \label{mod-mars}
+  \colorlet{directArc}{skyMotion}
+  \colorlet{retroArc}{skyViolet!45!white}
+  \fill[sky field] (89,-2) rectangle (63,4);
+  \foreach \longitude in {65,70,75,80,85}{
+    \draw[white!15!nightSky,thin] (\longitude,4) -- (\longitude,-2)
+      node[below=2pt,text=skyInk] {$\longitude$};
+  }
+  \foreach \latitude in {-1,0,1,2,3}{
+    \draw[white!15!nightSky,thin] (63,\latitude) -- (89,\latitude)
+      node[left=2pt,text=skyInk] {$\latitude$};
+  }
+  \draw[sky ecliptic] (89,0) -- (63,0)
+    node[pos=.956,sloped,above=1pt] {黄道};
+  \node at (76,-2.8) {黄经 $\lambda/\unit{\degree}$};
+  \node[rotate=90] at (91.2,1) {黄纬 $\beta/\unit{\degree}$};
+  \astMarsField{1}
+  % 相同黄经，不同黄纬。用一颗实际参照星说明火星先后三次经过同一经线。
+  \draw[white!55!nightSky,densely dotted] (\astMarsRefLon,-1.45)--(\astMarsRefLon,3.53);
+  \node[font=\footnotesize,anchor=west,text=white] at (71.97,.75) {HR 1497};
+  \tikzset{track/.style={line width=1.1pt,postaction={decorate},
+    decoration={markings,mark=at position #1 with {\arrow{Stealth[length=2.4mm]}}}}}
+  \draw[track=.42,directArc] plot[smooth,tension=.7] coordinates {\astMarsFirst};
+  \draw[track=.25,retroArc] plot[smooth,tension=.7] coordinates {\astMarsBack};
+  \draw[track=.64,directArc] plot[smooth,tension=.7] coordinates {\astMarsLast};
+  \draw[retroArc] \astMarsEast--(86.28,1.27) node[above] {留};
+  \draw[retroArc] \astMarsWest--(66.2,3.39) node[right] {留};
+  \draw[retroArc] \astMarsOpp--(76.24,.91) node[below] {12 月 8 日冲};
+  \draw[directArc] \astMarsStart--(66.54,-1.1) node[above left] {8 月 30 日};
+  \edef\marsSamples{\astMarsDirect,\astMarsReverse}
+  \foreach \lon/\lat in \marsSamples{\astMarsMark{\lon,\lat}{.58}}
+  \node[directArc] at (87.26,2.63) {3 月 18 日};
+  \node[retroArc] at (81.7,.63) {逆行};
+  \node[directArc] at (79.5,-1.53) {顺行};
+  \node[directArc] at (79.2,3.22) {顺行};
+\end{tikzpicture}
+
+% 左图为冲时，右图为同一偏心均轮，Q 位于 D 右方。
+% 均轮与外行星的日心运动同色，本轮与地球的周年运动同色，沿用到相对位置图。
+\begin{tikzpicture}
+  \label{mod-epicycle}
+  \begin{scope}
+    \coordinate (E) at (0,0);
+    \coordinate (C) at (3.74,0);
+    \coordinate (P) at (2.22,0);
+    \draw[orbit] (E) ++(-40:3.74) arc (-40:40:3.74);
+    \draw[earthOrbit,line width=.9pt] (C) circle (1.52);
+    \draw[motion,orbitInk] (E) ++(19:3.74) arc (19:34:3.74);
+    \draw[motion,earthOrbit,line width=1.3pt] (C) ++(14:1.52) arc (14:61:1.52);
+    \draw[skyInk] (E) -- (C);
+    \draw[guide,->] (C) -- (5.9,0) node[right] {$x$};
+    \draw[guide,->] (E) -- (0,1.92) node[above] {$y$};
+    \draw[motion,orbitInk] (C) -- ++(0,1.04) node[right] {$Rn$};
+    \draw[motion,earthOrbit] (P) -- ++(0,-1.55) node[left] {$rN$};
+    \draw[skyGrey,<->] (0,-.64) -- (3.74,-.64) node[pos=.33,tag] {$R$};
+    \draw[skyGrey,<->] (2.22,.48) -- (3.74,.48) node[midway,tag] {$r$};
+    \draw[guide] (0,-.08) -- (0,-.77) (3.74,-.08) -- (3.74,-.77) (P) -- ++(0,.61);
+    \path[orbit name={orbitInk}{均轮}] (E) ++(43:3.34) arc (43:23:3.34);
+    \path[orbit name={earthOrbit}{本轮}] (C) ++(-84:1.92) arc (-84:-46:1.92);
+    \path[earth mark] (E) circle (3pt) node[below left] {$E$};
+    \fill[skyInk] (C) circle (2pt) node[below right] {$C$};
+    \fill[marsOrbit] (P) circle (2.7pt) node[above left] {$P$};
+    \astPanelTitle{2.7,-3.08}{a}{冲时的本轮运动}
+  \end{scope}
+  \begin{scope}[shift={(10,0)}]
+    \coordinate (D) at (0,0);
+    \coordinate (Q) at (.86,0);
+    \coordinate (G) at (-.86,0);
+    \draw[orbit] (D) circle (2.43);
+    \draw[guide] (-2.85,0) -- (2.85,0);
+    % 从 Q 量起的极角为 12, 48, 132, 168 度。
+    % 若射线的方向角为 α，圆心角为 α - arcsin[(h/R) sin α]。
+    \foreach \a/\id in {12/one,48/two,132/three,168/four}{
+      \coordinate (\id) at ({\a - asin(.86*sin(\a)/2.43)}:2.43);
+    }
+    \astAngle{one--Q--two}{7.2mm}{}
+    \astAngle{three--Q--four}{7.2mm}{}
+    \foreach \id in {one,two,three,four} \draw[skyInk,thin] (Q) -- (\id);
+    \draw[motion,orbitInk,line width=1.6pt] (one) arc (7.7803:32.7515:2.43);
+    \draw[motion,orbitInk,line width=1.6pt] (three) arc (116.7515:163.7803:2.43);
+    \node[above] at (three) {$C_3$};
+    \node[left] at (four) {$C_4$};
+    \node[right] at (one) {$C_1$};
+    \node[above right] at (two) {$C_2$};
+    \path[earth mark] (G) circle (3pt) node[below=2pt] {$E$};
+    \fill[skyInk] (D) circle (1.8pt) node[below=2pt] {$D$};
+    \fill[angleMain] (Q) circle (2.4pt) node[below=2pt] {$Q$};
+    \foreach \x in {-.86,0,.86} \draw[guide] (\x,-.56) -- (\x,-1.18);
+    \draw[<->,skyGrey] (-.86,-1) -- (0,-1) node[midway,tag] {$h$};
+    \draw[<->,skyGrey] (0,-1) -- (.86,-1) node[midway,tag] {$h$};
+    \astPanelTitle{0,-3.08}{b}{从匀速点看均轮}
+  \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{mod-relative}
+  \begin{scope}
+    \coordinate (O) at (0,0);
+    \coordinate (E) at (-39:1.65);
+    \coordinate (P) at (52:2.52);
+    \draw[orbit] (O) circle (2.52);
+    \draw[orbit,earthOrbit!70] (O) circle (1.65);
+
+    \astAngle{E--O--P}{7.1mm}{\abs\psi}
+    \draw[earthOrbit,motion] (O) -- (E) node[midway,below left] {$\bm r_\earth$};
+    \draw[orbitInk,motion] (O) -- (P) node[midway,above left] {$\bm r$};
+    \draw[sightInk,motion] (E) -- (P) node[pos=.58,left=2pt] {$\bm\rho$};
+    \draw[earthOrbit,motion] (148:1.65) arc (148:193:1.65);
+    \draw[orbitInk,motion] (148:2.52) arc (148:193:2.52);
+    \path[sun mark] (O) circle (4pt) node[left=3pt,skyInk] {$O$};
+    \path[earth mark] (E) circle (2.9pt) node[below right,skyInk] {$E$};
+    \fill[orbitInk] (P) circle (2.9pt) node[above right,skyInk] {$P$};
+    \astPanelTitle{0,-3.15}{a}{日心位置}
+  \end{scope}
+  \begin{scope}[shift={(5.68,-1.04)}]
+    \coordinate (E) at (0,0);
+    \coordinate (O) at (141:1.65);
+    \coordinate (C) at (52:2.52);
+    \coordinate (P) at ($(C)+(O)$);
+    \fill[skyPaper] (E) -- (O) -- (P) -- (C) -- cycle;
+    \draw[orbit] (E) ++(-16:2.52) arc (-16:94:2.52);
+    \draw[orbit,earthOrbit!70] (C) circle (1.65);
+    \draw[sightInk,motion] (E) -- (P) node[pos=.34,left=2pt] {$\bm\rho$};
+    \draw[orbitInk,motion] (E) -- (C) node[pos=.55,below right=1pt] {$\bm r$};
+    \draw[earthOrbit,motion] (C) -- (P) node[pos=.53,above right=1pt] {$-\bm r_\earth$};
+    \draw[earthOrbit,motion] (E) -- (O) node[midway,below left] {$-\bm r_\earth$};
+    \draw[orbitInk,motion] (O) -- (P) node[midway,above left] {$\bm r$};
+    \path[sun mark] (O) circle (4pt) node[left=3pt,skyInk] {$O$};
+    \path[earth mark] (E) circle (2.9pt) node[below=2pt,skyInk] {$E$};
+    \fill[orbitInk] (P) circle (2.9pt) node[above left,skyInk] {$P$};
+    \fill[skyInk] (C) circle (2pt) node[right=2pt] {$C$};
+    \path[orbit name={earthOrbit}{本轮}] (C) ++(59:1.78) arc (59:21:1.78);
+    \path[orbit name={orbitInk}{均轮}] (E) ++(-17:2.93) arc (-17:7:2.93);
+    \astPanelTitle{.9,-2.11}{b}{地心位置的两种分解}
+  \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{mod-scale}
+  \begin{scope}
+    \coordinate (O) at (0,0);
+    \coordinate (E) at (3.32,0);
+    \coordinate (V) at (43.7:2.40);
+    \fill[venusOrbit!7] (O) -- (E) -- (V) -- cycle;
+    \astAngle[angle eccentricity=2.42]{V--E--O}{6.8mm}{\varepsilon_{\max}}
+    \draw[orbit,venusOrbit!70] (O) circle (2.40);
+    \draw[orbit,earthOrbit!70] (O) ++(-35:3.32) arc (-35:35:3.32);
+    \draw[venusOrbit,thick] (O) -- (V) node[midway,above left,skyInk] {$a_\venus$};
+    \draw[earthOrbit,thick] (O) -- (E) node[pos=.44,below,skyInk] {$a_\earth$};
+    \draw[sightInk,thick] (E) -- ($(E)!1.24!(V)$);
+    \draw[sightInk,dashed] (E)--(-43.7:2.40);
+    \draw[guide] (-2.40,0)--(O);
+    \foreach \a/\pos/\txt in {180/above/上合,0/below/下合,-43.7/below/东大距}{
+      \fill[venusOrbit] (\a:2.40) circle(2.9pt) node[\pos=3pt,tag] {\txt};}
+    \astRightAngle{O--V--E}
+    \path[orbit name={venusOrbit}{金星轨道}] (O) ++(207:2.20) arc (207:263:2.20);
+    \path[sun mark] (O) circle (4pt) node[left=3pt,skyInk] {$O$};
+    \path[earth mark] (E) circle (2.9pt) node[right=2pt,skyInk] {$E$};
+    \fill[venusOrbit] (V) circle (2.9pt) node[above right=2pt,skyInk] {$V$（西大距）};
+    \astPanelTitle{.55,-3.02}{a}{内行星}
+  \end{scope}
+  \begin{scope}[shift={(8.51,0)},scale=.80]
+    \coordinate (O) at (0,0);
+    \coordinate (E) at (2.12,0);
+    \coordinate (M) at (2.12,2.44);
+    \fill[marsOrbit!6] (O) -- (E) -- (M) -- cycle;
+    \astAngle[angle eccentricity=1.6]{E--O--M}{7.1mm}{\abs\psi}
+    \draw[orbit,marsOrbit!70] (O) circle(3.2324);
+    \draw[orbit,earthOrbit!70] (O) ++(-38:2.12) arc (-38:132:2.12);
+    \draw[marsOrbit,thick] (O) -- (M) node[pos=.32,above left,skyInk] {$a_\mars$};
+    \draw[earthOrbit,thick] (O) -- (E) node[midway,below,skyInk] {$a_\earth$};
+    \draw[sightInk,thick] (E) -- (M);
+    \draw[sightInk,dashed] (E)--(2.12,-2.44);
+    \draw[guide] (-3.2324,0)--(O) (E)--(3.2324,0);
+    \fill[marsOrbit] (-3.2324,0) circle(2.9pt) node[left=2pt] {合};
+    \fill[marsOrbit] (3.2324,0) circle(2.9pt) node[right=2pt] {冲};
+    \fill[marsOrbit] (2.12,-2.44) circle(2.9pt) node[below right=1pt] {东方照};
+    \astRightAngle{M--E--O}
+    \path[orbit name={marsOrbit}{火星轨道}] (O) ++(123:2.82) arc (123:73:2.82);
+    \path[orbit name={earthOrbit}{地球轨道}] (O) ++(131:1.71) arc (131:65:1.71);
+    \path[sun mark] (O) circle (4pt) node[left=3pt,skyInk] {$O$};
+    \path[earth mark] (E) circle (2.9pt) node[below right=2pt,skyInk] {$E$};
+    \fill[marsOrbit] (M) circle (2.9pt) node[above right=2pt,skyInk] {$M$（西方照）};
+    \astPanelTitle{0,-3.775}{b}{外行星}
+  \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{mod-parallax}
+  % 同一段 OF 的两端分别量全角 2p 和 theta。上下两图的角弧取相同半径。
+  \def\starDistance{9.1}
+  \def\orbitRadius{1.24}
+  \def\starRadius{1.58}
+  \tikzset{diameter span/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]},semithick}}
+  \begin{scope}
+    \coordinate (O) at (0,0);
+    \coordinate (F) at (\starDistance,0);
+    \coordinate (A) at (0,\orbitRadius);
+    \coordinate (B) at (0,-\orbitRadius);
+    \fill[earthOrbit!6] (A) -- (F) -- (B) -- cycle;
+    \draw[earth orbit] (O) ellipse [x radius=.69,y radius=\orbitRadius];
+    \draw[guide] (O)--(F) node[midway,above=1pt,text=skyInk] {$d_\star$};
+    \astAngle[angle color=angleAlt,pic text options={fill=earthOrbit!6,fill opacity=1,
+      text=angleAlt,text opacity=1,inner sep=2pt},angle eccentricity=1.21]{A--F--B}{21mm}{2p}
+    \draw[guide] (A)--++(-1.15,0) (B)--++(-1.15,0);
+    \draw[diameter span,earthOrbit] (A)++(-1,0)--++(0,{-2*\orbitRadius}) node[midway,left] {$2a_\earth$};
+    \draw[sight] (A) -- (F) -- (B);
+    \draw[earthOrbit,very thick] (A)--(B);
+    \astRightAngle[2.7mm]{F--O--A}
+    \path[earth mark] (A) circle (2.9pt) node[above=2pt,skyInk] {$E_1$};
+    \path[earth mark] (B) circle (2.9pt) node[below=2pt,skyInk] {$E_2$};
+    \path[sun mark] (O) circle (3.5pt) node[left=2pt,skyInk] {$O$};
+    \fill[skyRed] (F) circle (2.7pt) node[right=2pt] {$F$};
+    \astPanelTitle{4.92,-1.72}{a}{从恒星看地球轨道}
+  \end{scope}
+  \begin{scope}[yshift=-3.92cm]
+    \coordinate (O) at (0,0);
+    \coordinate (F) at (\starDistance,0);
+    \coordinate (A) at ($(F)+(0,\starRadius)$);
+    \coordinate (B) at ($(F)+(0,-\starRadius)$);
+    \pgfmathsetmacro{\halfAngle}{asin(\starRadius/\starDistance)}
+    \coordinate (U) at ($(F)+({90 + \halfAngle}:\starRadius)$);
+    \coordinate (L) at ($(F)+({270 - \halfAngle}:\starRadius)$);
+    \fill[skyRed!6] (U)--(O)--(L)--cycle;
+    \filldraw[skyRed,fill=skyRed!12,semithick] (F) circle (\starRadius);
+    \draw[guide] (O)--(F) node[midway,above=1pt,text=skyInk] {$d_\star$};
+    \astAngle[pic text options={fill=skyRed!6,fill opacity=1,
+      text=angleMain,text opacity=1,inner sep=2pt},angle eccentricity=1.21]{L--O--U}{21mm}{\theta}
+    % 在切点处作法线，直径的两端用尺寸线标出，避免把弦误读为直径。
+    \draw[sight] (U)--(O)--(L);
+    \draw[skyRed,very thick] (U)--(F);
+    \draw[guide] (F)--(L);
+    \astRightAngle{O--U--F}
+    \astRightAngle{F--L--O}
+    \filldraw[fill=skyRed,draw=white] (U) circle (2.3pt) node[above left=2pt,skyRed] {$T$};
+    \filldraw[fill=skyRed,draw=white] (L) circle (2.3pt);
+    \path[sun mark] (O) circle (3.5pt) node[left=2pt,skyInk] {$O$};
+    \fill[skyRed] (F) circle (2.7pt) node[right=2pt] {$F$};
+    \draw[guide] (A) -- ++(2.01,0) (B) -- ++(2.01,0);
+    \draw[diameter span,skyRed] (A)++(1.87,0)--++(0,{-2*\starRadius}) node[midway,right] {$D_\star$};
+    \astPanelTitle{4.92,-2.15}{b}{从太阳看恒星圆面}
+  \end{scope}
+\end{tikzpicture}
+
+% 与正文的匀速圆轨道模型共用 a、S 和恒星年。两图同号点同一时刻。
+\begin{tikzpicture}
+  \label{mod-sightlines}
+  \begin{scope}[scale=2.22]
+    \draw[earthOrbit!68] (-110:1) arc (-110:110:1);
+    \draw[marsOrbit!70] (-66:\astMarsCircle) arc (-66:66:\astMarsCircle);
+    \draw[earthOrbit,motion] (59:1) arc (59:76:1);
+    \draw[marsOrbit,motion] (34:\astMarsCircle) arc (34:45:\astMarsCircle);
+    \path[sun disk] (0,0) circle(.082) node[below=6pt] {太阳};
+    \node[earthOrbit] at (.07,.67) {地球};
+    \node[marsOrbit] at (1.63,1.10) {火星};
+    \foreach \j/\u/\ea/\ma/\angl in \astMarsSight{
+      \coordinate (E\j) at (\ea:1);
+      \coordinate (M\j) at (\ma:\astMarsCircle);
+      \draw[sightInk!80,-Stealth] (E\j)--(M\j)--++(\angl:.59)
+        node[right,skyInk] {$\j$};
+      \fill[earthOrbit] (E\j) circle(.038);
+      \fill[marsOrbit] (M\j) circle(.038);
+      \ifnum\j=1 \node[below=2pt,earthOrbit] at (E\j) {$\j$};
+      \else\ifnum\j=7 \node[above=2pt,earthOrbit] at (E\j) {$\j$};
+      \else \node[left=2pt,earthOrbit] at (E\j) {$\j$};\fi\fi
+    }
+  \end{scope}
+  \begin{scope}[shift={(9.43,0)},x=1.02cm,y=.16cm]
+    \fill[skyViolet!8] (-1,-18) rectangle (1,18);
+    \draw[guide] (-1,-18)--(-1,18) (1,-18)--(1,18);
+    \foreach \v in {-16,-8,0,8,16}{
+      \draw[skyGrey!26] (-3,\v)--(3,\v);
+      \draw (-3,\v)--(-3.07,\v) node[left] {$\v$};}
+    \draw[->] (-3,-18)--(-3,20) node[above] {$\varphi/\unit{\degree}$};
+    \draw[->] (-3,-18)--(3.35,-18) node[right] {$t/t_*$};
+    \foreach \u in {-3,...,3} \draw (\u,-18)--(\u,-18.5) node[below] {$\u$};
+    \draw[skyTeal,very thick] plot coordinates {\astMarsTurn};
+    \foreach \j/\u/\ea/\ma/\angl in \astMarsSight{
+      \fill[skyInk] (\u,\angl) circle(1.7pt);
+      \ifnum\j=7 \node[above left,inner sep=2pt] at (\u,\angl) {$\j$};
+      \else\ifnum\j=1 \node[right=2pt] at (\u,\angl) {$\j$};
+      \else\ifnum\j<4 \node[above right,inner sep=2pt] at (\u,\angl) {$\j$};
+      \else \node[below left,inner sep=2pt] at (\u,\angl) {$\j$};\fi\fi\fi}
+    \node[skyViolet] at (0,15.2) {逆行};
+    \node[skyTeal] at (-2.13,-9.7) {顺行};
+    \node[skyTeal] at (2.13,9.7) {顺行};
+  \end{scope}
+  \astPanelTitle{1.88,-3.83}{a}{从黄道北侧看地火视线}
+  \astPanelTitle{9.43,-3.83}{b}{从冲的位置向东量黄经差}
+\end{tikzpicture}

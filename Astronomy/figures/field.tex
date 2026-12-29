@@ -1,0 +1,56 @@
+% !TeX root = tikz.tex
+\begin{tikzpicture}
+  \label{field-flux}
+  \begin{scope}
+    \filldraw[fill=planeFill,draw=planeInk] (-.55,-1.57)--(.55,-1.17)--(.55,1.68)--(-.55,1.28)--cycle;
+    \node[planeInk] at (-.08,1) {$\D A$};
+    \draw[guide] (-2.45,-1.1)--(0,0);
+    \fill[skyTeal] (-2.12,-.95) circle (2.4pt);
+    \draw[motion,skyBlue] (0,0)--(1.92,0) node[right] {$p_x$};
+    \draw[motion,skyRed] (1.92,0)--(1.92,.86) node[right,midway] {$p_y$};
+    \draw[motion,skyTeal] (0,0)--(1.92,.86) node[above] {$\bm p$};
+    \fill (0,0) circle(1.25pt);
+    \draw[->] (-2.48,.42)--(-1.33,.42) node[right] {$x$};
+    \draw[->] (-2.48,.42)--(-2.48,1.56) node[above] {$y$};
+    \astPanelTitle{0,-2.3}{a}{斜向穿过小面}
+  \end{scope}
+  \begin{scope}[shift={(7.05,0)}]
+    \fill[planeFill] (-.07,-1.57) rectangle (.07,1.68);
+    \draw[planeInk,semithick] (0,-1.57)--(0,1.68) node[above] {$\D A$};
+    \foreach \x/\y/\endx/\col/\va/\pa in {-1.84/.77/1.86/skyTeal/+/+,1.86/-.73/-1.84/skyBlue/-/-}{
+      \fill[\col] (\x,\y) circle (2.4pt);
+      \draw[motion,\col] (\x,\y)--(\endx,\y);
+    }
+    \node[above,skyTeal] at (-1.24,.9) {$v_x > 0$};
+    \node[above,skyTeal] at (1.24,.9) {$p_x > 0$};
+    \node[below,skyBlue] at (1.24,-.86) {$v_x < 0$};
+    \node[below,skyBlue] at (-1.24,-.86) {$p_x < 0$};
+    \astPanelTitle{0,-2.3}{b}{反向穿过同一小面}
+  \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \label{field-slices}
+  \begin{scope}
+    \filldraw[fill=skyPaper,draw=skyGrey] (-2.42,-1.4) rectangle (2.42,2.1);
+    \filldraw[fill=skyTeal!12,draw=skyTeal,thick] (-1.63,.07)
+      .. controls (-1.42,1.62) and (.53,1.81) .. (1.54,.8)
+      .. controls (2.09,.11) and (.83,-.7) .. (-.52,-.75)
+      .. controls (-1.07,-.77) and (-1.71,-.49) .. cycle;
+    \node[skyTeal] at (0,.33) {$\operatorname{supp}(\vd g^{\mu\nu})$};
+    \node at (1.74,1.73) {$\mathcal V$};
+    \node[skyGrey,above left] at (-1.07,2.1) {$\p\mathcal V$};
+    \node at (0,-1.1) {$\vd g^{\mu\nu}=0$};
+    \astPanelTitle{0,-2.07}{a}{仅在区域内部改变度规}
+  \end{scope}
+  \begin{scope}[shift={(7.27,0)}]
+    \foreach \y/\labeltxt in {-.85/{\Sigma_t},1.59/{\Sigma_{t+\d t}}}{
+      \filldraw[fill=planeFill,draw=planeInk] (-2.55,\y)--++(4.88,0)--++(.58,.64)--++(-4.88,0)--cycle;
+      \node[planeInk] at (1.96,{\y+.32}) {$\labeltxt$};}
+    \draw[motion,skyTeal] (-.95,-.53)--(-.95,1.91) node[midway,left] {$Nn^\mu$};
+    \draw[motion,angleGold] (-.95,1.91)--(.78,1.91) node[midway,above=5pt] {$\beta^\mu$};
+    \draw[motion,skyBlue] (-.95,-.53)--(.78,1.91) node[midway,right] {$t^\mu$};
+    \fill (-.95,-.53) circle(1.6pt);
+    \astPanelTitle{0,-2.07}{b}{相邻空间切片间的坐标演化}
+  \end{scope}
+\end{tikzpicture}
