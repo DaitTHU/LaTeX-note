@@ -4,7 +4,7 @@
 
 ## 微积分与线性代数
 
-- **反函数的导数取值点。** 对连续可微的同维映射 $F$，若 $DF(x_0)$ 可逆，则 $F$ 在 $x_0$ 附近有可微逆映射。旧版混用了输入点和像点。令 $y_0=F(x_0)$，正确公式为 $D(F^{-1})(y_0)=[DF(x_0)]^{-1}$。导数在一点可逆给出局部结论。[微积分·隐函数与反函数](../Calculus/chapters/chap01.tex)
+- **反函数的导数取值点。** 对连续可微的同维映射 $F$，若 $DF(x_0)$ 可逆，则 $F$ 在 $x_0$ 附近有可微逆映射。旧版混用了输入点和像点。令 $y_0=F(x_0)$，正确公式为 $D(F^{-1})(y_0)=[DF(x_0)]^{-1}$。导数在一点可逆给出局部结论。（此条适用于旧版微积分卷。）
 - **原矩阵的列空间。** 行化简可用来找主元列的编号，列空间的基要回到原矩阵取。例如 $A=\left(\begin{smallmatrix}1&2\\1&2\end{smallmatrix}\right)$ 的第一列是 $(1,1)^{\mathsf T}$，化简后第一列 $(1,0)^{\mathsf T}$ 已经落在原列空间之外。[线性代数·向量空间](../Linear%20Algebra/chapters/chap03.tex)
 - **奇异点的行列式导数。** 对可微方阵 $A(t)$，有 $(\det A)'=\operatorname{tr}(\operatorname{adj}(A)A')$。只有 $A$ 可逆时，才可将伴随矩阵改写为 $(\det A)A^{-1}$。取 $A(t)=\operatorname{diag}(t,2,3)$，在 $t=0$ 处矩阵奇异，行列式 $6t$ 的导数仍为 $6$。[线性代数·行列式](../Linear%20Algebra/chapters/chap05.tex) · [Kahan 的 Jacobi 公式推导](https://people.eecs.berkeley.edu/~wkahan/MathH110/jacobi.pdf)
 

@@ -13,9 +13,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, BadZipFile, ZipFile
 
+if __package__:
+    from . import cache_matlab_figures, check_layout
+else:
+    import cache_matlab_figures
+    import check_layout
+
 ROOT = Path(__file__).resolve().parents[1]
 NOTES = {
-    "Calc": "Calculus",
     "LA": "Linear Algebra",
     "PS": "Probability and Statistics",
     "MMP": "Method of Mathematics and Physics",
@@ -25,7 +30,7 @@ NOTES = {
     "SM": "Statistical Mechanics",
     "ED": "Electrodynamics",
     "NRD": "Nuclear Radiation and Detection",
-    "CA": "Complex Analysis",  # This collection has only a standalone figure.
+    "AST": "Astronomy",
 }
 
 
@@ -65,6 +70,9 @@ def restore(source, entry, outputs):
     try:
         with ZipFile(entry) as archive:
             manifest = json.loads(archive.read("manifest.json"))
+            # XeTeX records absolute source paths in SyncTeX.
+            if not isinstance(manifest, dict) or manifest.get("synctex_root") != str(ROOT):
+                return False
             hashes = manifest["inputs"]
             required = {str(source.relative_to(ROOT)), str(Path(__file__).resolve().relative_to(ROOT))}
             if not isinstance(hashes, dict) or not required.issubset(hashes):
@@ -96,7 +104,8 @@ def save(source, entry, outputs):
                     data = output.read_bytes()
                     digests[output.name] = hashlib.sha256(data).hexdigest()
                     archive.writestr(output.name, data)
-                archive.writestr("manifest.json", json.dumps({"inputs": inputs, "outputs": digests}))
+                manifest = {"inputs": inputs, "outputs": digests, "synctex_root": str(ROOT)}
+                archive.writestr("manifest.json", json.dumps(manifest))
             staged.replace(entry)
     except (OSError, ValueError) as error:
         print(f"Skipping cache for {source.name}: {error}", file=sys.stderr)
@@ -104,9 +113,9 @@ def save(source, entry, outputs):
 
 def build(source: Path, cache_dir=None):
     entry = None
-    outputs = [source.with_suffix(".pdf")]
-    if source.name == "tikz.tex":
-        outputs.append(source.with_suffix(".aux"))
+    synctex = source.with_suffix(".synctex.gz")
+    # The atlas aux maps figure labels, the volume aux maps printed pages.
+    outputs = [source.with_suffix(".pdf"), synctex, source.with_suffix(".aux")]
     if cache_dir is not None:
         candidate = cache_dir / source.relative_to(ROOT).with_suffix(".zip")
         if candidate.resolve().is_relative_to(cache_dir) and source.parent.resolve().is_relative_to(ROOT):
@@ -115,8 +124,11 @@ def build(source: Path, cache_dir=None):
             print(f"Reused {source.relative_to(ROOT)}", flush=True)
             return
     print(f"Building {source.relative_to(ROOT)}", flush=True)
-    command = ["latexmk", "-xelatex", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error"]
-    if cache_dir:
+    command = [
+        "latexmk", "-xelatex", "-synctex=1", "-interaction=nonstopmode", "-halt-on-error",
+        "-file-line-error",
+    ]
+    if cache_dir or not all(output.is_file() for output in outputs):
         command.append("-g")
     result = subprocess.run(
         [*command, source.name],
@@ -142,10 +154,15 @@ def build(source: Path, cache_dir=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("notes", nargs="*", metavar="NOTE",
+    parser.add_argument("notes", nargs="*", metavar="NOTE", type=str.upper,
                         help="course code(s): " + ", ".join(NOTES) + "; default: all")
-    parser.add_argument("--archive", type=Path, metavar="ZIP",
-                        help="package the selected course PDFs in a ZIP file")
+    parser.add_argument("--list", action="store_true", help="list matching Make targets without building")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--atlas-only", action="store_true", help="build only the TikZ atlases")
+    mode.add_argument("--matlab-plan", action="store_true", help="list stale scripts without building")
+    mode.add_argument("--matlab-only", action="store_true", help="force redraw MATLAB figures only")
+    mode.add_argument("--archive", type=Path, metavar="ZIP",
+                      help="package the selected course PDFs in a ZIP file")
     parser.add_argument("--cache-dir", type=Path, metavar="DIR",
                         help="reuse outputs in a cache scoped to the toolchain and source file list")
     args = parser.parse_args()
@@ -154,24 +171,36 @@ def main():
     for name in args.notes:
         if name not in NOTES:
             parser.error(f"unknown course {name!r}; choose from {', '.join(NOTES)}")
+    notes = list(dict.fromkeys(args.notes or NOTES))
+    matlab_notes = [name for name in notes if (ROOT / NOTES[name] / "figures/matlab").is_dir()]
+    if args.list:
+        print(" ".join(name.lower() for name in (matlab_notes if args.matlab_only else notes)))
+        return
+    if args.matlab_only and not matlab_notes:
+        parser.error("no MATLAB figures for the selected courses")
+    if not args.atlas_only:
+        cache_matlab_figures.prepare([NOTES[name] for name in matlab_notes],
+                                     force=args.matlab_only, plan=args.matlab_plan,
+                                     cache=os.environ.get("MATLAB_CACHE"),
+                                     stage=os.environ.get("MATLAB_STAGE"))
+    if args.matlab_only or args.matlab_plan:
+        return
     if not shutil.which("latexmk") or not shutil.which("xelatex"):
         parser.error("latexmk and xelatex are required (TeX Live or MacTeX)")
     course_pdfs = []
     cache_dir = args.cache_dir.resolve() if args.cache_dir else None
-    for name in dict.fromkeys(args.notes or NOTES):
+    for name in notes:
         directory = ROOT / NOTES[name]
         atlas = directory / "figures/tikz.tex"
-        if name == "CA":
-            build(atlas, cache_dir)
-            continue
         if atlas.is_file():
             build(atlas, cache_dir)
+        if args.atlas_only:
+            continue
         source = directory / f"{name}.tex"
         build(source, cache_dir)
+        check_layout.check(source)
         course_pdfs.append(source.with_suffix(".pdf"))
     if args.archive:
-        if not course_pdfs:
-            parser.error("the selected collection has no course PDF to archive")
         with TemporaryDirectory(dir=args.archive.parent) as temporary:
             package = Path(temporary) / "course-notes.zip"
             with ZipFile(package, "w", ZIP_DEFLATED) as archive:
@@ -184,5 +213,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except RuntimeError as error:
+    except (RuntimeError, ValueError, OSError) as error:
         sys.exit(str(error))
