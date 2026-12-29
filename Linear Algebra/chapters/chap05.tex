@@ -74,9 +74,9 @@
 
 \section{行列式的性质}
 
-\paragraph{行列式作为线性映射的定义}
+\paragraph{行列式的多线性}
 
-可以由行列式的性质，给出行列式的另一定义。
+把矩阵的各行看成向量$a_1,\ldots,a_n$。固定其余各行，只改变其中一行，行列式就成为这一行的线性函数。
 
 \begin{definition}
 	{行列式·二}{determinant II}
@@ -96,7 +96,7 @@
 		\end{equation}
 		\item 单位化：$\det(I) = 1$。
 	\end{itemize}
-	可以证明，这个满足此定义的映射存在且唯一，并且与\dfnref{dfn:determinant}~是等价的。
+	满足这三个条件的映射唯一，用\dfnref{dfn:determinant}中的递归方法算出的行列式恰好满足这三个条件。
 \end{definition}
 \begin{lemma}
 	三种初等矩阵的行列式分别为
@@ -125,7 +125,9 @@
 \end{theorem}
 
 \begin{remark}
-	若实矩阵的全部$n^2$个元素的联合分布具有概率密度，则奇异矩阵集合$\det(A) = 0$的概率为零。但对离散分布或受结构约束的矩阵，不能据此断言奇异的概率很小；精确可逆也不保证数值求解良态。
+	若实方阵$A$的$n^2$个元素有联合概率密度，则$\det(A) = 0$的概率为零。这里要求的是联合分布有密度。例如把一行独立均匀分布的随机数抄成两行，每个元素都有密度，矩阵却一定奇异。
+
+	即使矩阵可逆，求解也可能对数据误差十分敏感。例如$A = \diag(1,10^{-6})$时，右端第二个分量的误差会在解中放大一百万倍。
 \end{remark}
 
 \begin{theorem}{行列式与矩阵乘法}{determinant of multiplication}
@@ -182,7 +184,7 @@
 
 \begin{definition}
 	{逆序数与奇偶性}{inversion number and parity}
-	$\sigma$中所有逆序组成的集合为逆序集，逆序集中元素的个数称为逆序数$\mathrm{inv}(\sigma)$。排序的奇偶性(parity)便定义为逆序数的奇偶性：
+	排列$\sigma$中逆序的总数称为逆序数，记为$\mathrm{inv}(\sigma)$。逆序数是奇数还是偶数，决定了排列的奇偶性(parity)，
 	\begin{equation}
 		\sgn(\sigma) = (-)^{\mathrm{inv}(\sigma)}.
 	\end{equation}
@@ -218,12 +220,12 @@
 	\end{equation}
 \end{theorem}
 \begin{proof}
-	由行列式的\dfnref{dfn:determinant III} 立得。
+	在\dfnref{dfn:determinant III}的展开式中，转置交换了行指标和列指标，原来对应排列$\sigma$的项就对应于逆排列$\sigma\inv$。二者符号相同，乘积中的因子也相同，故两式逐项相等。
 \end{proof}
 
 \subsectionstar{行列式的运算}
 
-下面研究分块矩阵的行列式，显然分块对角矩阵$\det(\diag(A,D)) = \det(A)\det(D)$，下面研究更一般的情况。
+分块对角矩阵满足$\det(\diag(A,D)) = \det(A)\det(D)$。如果在右上角再填入一块矩阵$B$，行列式会改变吗？
 
 \begin{theorem}{分块矩阵的行列式·一}{determinant of bolck matrix I}
 	若$A$是$m$阶方阵，$D$是$n$阶方阵，$B$是$m \times n$矩阵，则
@@ -285,7 +287,7 @@
 
 \begin{example}
 	{Weinstein--Aronszajn恒等式的应用}{}
-	\thmref{thm:Weinstein-Aronszajn identity} 适用于求解$m \gg n \sim 1$的情形，例如
+	下面这个$n$阶行列式可以用\thmref{thm:Weinstein-Aronszajn identity}化成二阶行列式来算。
 	\[
 		\begin{vmatrix}
 			1 + a_1 + b_1&a_1 + b_2&\cdots&a_1 + b_n\\
@@ -294,7 +296,7 @@
 			a_n + b_1&a_n + b_2&\cdots&1 + a_n + b_n
 		\end{vmatrix}
 	\]
-	定义 
+	去掉单位矩阵后，第$i$行第$j$列的元素是$a_i + b_j$，恰好是$(a_i,1)$和$(1,b_j)$的内积。令
 	\[
 		A = \begin{bmatrix}
 			a_1&a_2&\cdots&a_n\\
@@ -346,7 +348,7 @@
 	\]
 \end{proof}
 \begin{remark}
-	行列式的运算技巧不宜写得过多，因为这远非线性代数的精髓。
+	前面用分块消元和矩阵乘法简化了行列式的计算。反过来，行列式也能用来解方程组和表示矩阵的逆。
 \end{remark}
 \section{Cramer法则、伴随矩阵}
 \begin{theorem}{Cramer法则}{Cramer's rule}
@@ -370,7 +372,7 @@
 
 \begin{corollary}
 	% Cramer法则的应用之一是矩阵求逆，
-	利用$AA\inv = I$，把$A$左乘$A\inv$的每一列看做一个线性方程组，解得
+	设$A$可逆。由$AA\inv = I$可知，$A\inv$的第$j$列是$Ax = e_j$的解。用Cramer法则求$x_i$，再沿替换成$e_j$的第$i$列展开分子中的行列式，得
 	\begin{equation}\label{eq:la-cofactor-inverse-entries}
 		(A\inv)_{ij} = \frac{\cof(A)_{ji}}{\det(A)}.
 	\end{equation}
@@ -435,7 +437,10 @@
 		当$n = 2$时，上式直接表示$\adj(\adj(A)) = A$，对奇异矩阵也成立。
 		对可逆矩阵，若记$B = \adj(A)$、$d = \det(A)$，则反求关系为
 		\begin{equation}\label{eq:la-inverse-adjugate-recovery}
-			d^{n-1} = \det(B),\qquad A = dB\inv.
+			\begin{aligned}
+				d^{n-1} &= \det(B),\\
+				A &= dB\inv.
+			\end{aligned}
 		\end{equation}
 		不能无条件取实数幂而丢弃$d$的符号。例如$n = 3$时，$\adj(I) = \adj(-I) = I$，仅凭伴随矩阵不能唯一恢复原矩阵。
 		\item 当$n \geq 2$时，$A$可逆$\iff \adj(A)$可逆；此时
@@ -490,13 +495,13 @@
 \end{corollary}
 
 \begin{remark}
-	Cramer法则的计算代价取决于行列式的算法：逐项展开会产生阶乘量级的工作量；若分别用消元计算$n + 1$个行列式，通常需$\bigo(n^4)$次运算。实际求解一般用带选主元的LU分解或QR分解，避免重复计算行列式及其比值。Cramer法则的主要价值在于给出解对系数的显式依赖，不能把某种实现的复杂度或稳定性当作公式本身的普适属性。
+	Cramer法则把解的每个分量都写成两个行列式的比值，便于看出解怎样依赖于方程的系数。若要算出全部分量，就要计算$n + 1$个行列式。按排列展开一个$n$阶行列式就有$n!$项。即使改用消元法，分别计算这$n + 1$个行列式通常也需要$\bigo(n^4)$次运算。
 
-	因此在解题中建议用增广矩阵和Gauss--Jordan消元法求解线性方程组$Ax = b$：
+	实际计算时，用带主元选择的LU分解或QR分解只需分解一次系数矩阵。手算可直接对增广矩阵作Gauss--Jordan消元，
 	\[
 		[A,b] \sim [I,A\inv b];
 	\]
-	同时，不推荐用伴随矩阵$\adj(A)$求逆，因为其与Cramer法则等价。仍建议用增广矩阵和Gauss--Jordan消元法求逆：
+	若要求逆，把右端$b$换成单位矩阵就能一次求出逆矩阵的各列，省去了计算伴随矩阵中各个代数余子式的工作，
 	\[
 		[A,I] \sim [I,A\inv].
 	\]

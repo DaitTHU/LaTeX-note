@@ -12,10 +12,10 @@
 \end{definition}
 二元运算在$S$上是封闭的(property of closure)。
 \begin{definition}{恒等元}{identity element}
-	$e \in S$是恒等元(identity element)，若$\forall a \in S,\enspace e \circ a = a \circ e = a.$
+	若$e \in S$对每个$a \in S$都满足$e \circ a = a \circ e = a$，则称$e$为恒等元(identity element)，也称单位元。
 \end{definition}
 \begin{definition}{可逆}{inversible}
-	$a \in S$是可逆的(inversible)，若$\exists a\inv \in S,\enspace a \circ a\inv = a\inv \circ a = e.$
+	若存在$a\inv \in S$使$a \circ a\inv = a\inv \circ a = e$，则称$a$可逆(invertible)，称$a\inv$为$a$的逆元。
 \end{definition}
 在运算满足结合律并有单位元时，令$a^0 = e$；对正整数$m$，简记
 \[
@@ -25,7 +25,7 @@
 \section{群与子群}
 
 \begin{definition}{群}{group}
-	群(group)是有二元运算$\circ :G \times G \to G$和集合$G$并满足下列性质的组合$(G, \circ)$：
+	设集合$G$上定义了二元运算$\circ$。若下列条件成立，则称$(G,\circ)$为群(group)。
 	\begin{compactitem}
 		\item 结合律：$(a \circ b) \circ c = a \circ (b \circ c) \equiv a \circ b \circ c;$
 		\item 单位元：$\exists e \in G$使得$e \circ a = a \circ e = a;$
@@ -69,10 +69,10 @@
 	\end{subequations}
 \end{theorem}
 \begin{proof}
-	左乘/右乘$a\inv$.
+	第一式两边同时左乘$a\inv$，第二式两边同时右乘$a\inv$，都得到$b = c$。第三式把右边的$a$写成$e \circ a$或$a \circ e$，再用前两式消去$a$即可。
 \end{proof}
 \begin{remark}
-	逆$a\inv$的存在很关键，如果$G$上的运算只是结合的，则$(G, \circ)$是一个半群(semigroup)，有单位元的半群又叫幺半群(monoid)。
+	证明中用到了$a$的逆元。若只要求运算满足结合律，就得到半群(semigroup)。有单位元的半群又叫幺半群(monoid)。例如，整数在乘法下构成幺半群，但$0 \cdot 2 = 0 \cdot 3$，不能消去0。
 \end{remark}
 \begin{definition}{置换群和对称群}{permutation group and symmetric group}
 	给定有限集合$T$，所有可逆映射$f:T \to T$构成一个群$\sym(T)$，运算是映射的复合，称为集合$T$的对称群；它的任意子群称为$T$上的置换群(permutation group)
@@ -96,16 +96,20 @@
 		\end{align*}
 \end{example}
 \begin{example}{$S_3$}{symmetric group S3}
-	$S_3$：定义生成元$x,y$满足：
-	\begin{align*}
-		x(1) = 2,\quad x(2) = 3,\quad x(3) = 1;\\
-		y(1) = 2,\quad y(2) = 1,\quad y(3) = 3.
-	\end{align*}
-	可以证明生成元之间的关系：$x^3 = 1,\enspace y^2 = 1,\enspace x^2y = yx$，故$S_3$中所有元素都能写成生成元的积：
+	再看 $S_3$。下表给出了两个置换 $x,y$ 对每个元素的作用。
+	\[
+		\begin{array}{c|ccc}
+			i & 1 & 2 & 3 \\
+			\hline
+			x(i) & 2 & 3 & 1 \\
+			y(i) & 2 & 1 & 3
+		\end{array}
+	\]
+	逐个跟踪三个元素在置换下的去向，可得$x^3 = 1,\enspace y^2 = 1,\enspace yx = x^2y$。最后一个等式允许把$y$移到$x$的右边，再用前两个等式降低幂次。这样得到六个不同的置换，正好是$S_3$的全部元素，
 	\[
 		S_3 = \{1,x,x^2,y,xy,x^2y\},
 	\]
-	易知$S_3$不交换。根据生成元，$S_3$还可写为$S_3 = \set{x,y}{x^3 = 1,y^2 = 1,x^2y = yx}$。
+	这里$yx = x^2y \neq xy$，所以$S_3$不是交换群。用生成元$x,y$和它们满足的关系，可将群写为$S_3 = \set{x,y}{x^3 = 1,y^2 = 1,x^2y = yx}$。
 	
 	生成元及其关系称作一个群的表现(presentation)，一个群的表现不唯一。
 \end{example}
@@ -140,11 +144,11 @@
 \section{群同态}
 
 \begin{definition}{群同态}{group homomorphism}
-	$(G, \circ),(G', \circ ')$是群，映射$\phi:G \to G'$是群同态(group homomorphism)若$\forall a,b \in G$
+	设$(G, \circ),(G', \circ ')$是两个群。若映射$\phi:G \to G'$对任意$a,b \in G$都满足
 	\begin{equation}
 		\phi(a \circ b) = \phi(a) \circ '\phi(b).
 	\end{equation}
-	也称映射$\phi$和群上的乘法相容(compatible)。
+	就称$\phi$为群同态(group homomorphism)。也就是说，先在$G$中相乘再取像，与先分别取像再相乘，结果相同。
 \end{definition}
 \begin{theorem}{群同态下的单位元和逆元}{}
 	若$\phi:G \to G'$是群同态，$G,G'$的单位元分别为$1,1'$，$a \in G$，则
@@ -159,7 +163,7 @@
 \end{proof}
 \begin{example}
 	{}{}
-	线性空间和$+$构成一个群，线性映射都是群同态。
+	线性空间在向量加法下构成群。由于$L(u + v) = L(u) + L(v)$，线性映射也是加法群之间的群同态。
 \end{example}
 \begin{definition}{群同态的像}{image of group homomorphism}
 	群同态$\phi:G \to G'$的像(image) $\im\phi$定义为
@@ -219,8 +223,8 @@
 \end{proof}
 \begin{remark}~
 	\begin{itemize}
-		\item 群同态的核不仅告诉我们$G$中的哪些元素映射到1，也告诉我们哪些元素的像相同；
-		\item 上面的命题在线性方程组中的应用就是$Ax = b$的通解$=$特解$+\,\{Ax = 0\}$的通解。
+		\item 知道了群同态的核，就能找出与某个元素有相同像的全部元素。它们恰好组成核的一个陪集。
+		\item 例如，取加法群之间的同态$x \mapsto Ax$。若$x_0$是$Ax = b$的一个特解，则全部解都可写成$x_0 + z$，其中$Az = 0$。这正是零空间的一个陪集。
 	\end{itemize}
 \end{remark}
 \begin{corollary}
@@ -244,7 +248,7 @@
 \end{definition}
 \begin{example}{}{}
 	\begin{itemize}
-		\item 对实矩阵，行列式是GL的群同态：
+		\item 由于$\det(AB) = \det(A)\det(B)$，取行列式给出了从实可逆矩阵群到非零实数乘法群的同态
 		\[
 			\det:\GL(n,\RR) \to (\RR\backslash\{0\}, \times)
 		\]
@@ -259,7 +263,7 @@
 \begin{definition}{群同构}{isomorphism}
 	若群同态$\phi:G \to G'$是双射，则称$\phi$为群同构(isomorphism)，称$G,G'$是同构的(isomorphic)，记作$G \simeq G'$。
 	
-	群到自己的同构$\phi:G \to G$也叫自同构。(automorphism)
+	群到自身的同构$\phi:G \to G$称为自同构(automorphism)。
 \end{definition}
 恒等映射$\id:G \to G$是自同构。
 \begin{example}{群同构的例子}{}

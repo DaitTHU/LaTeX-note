@@ -2,16 +2,18 @@
 \section{线性空间}
 \begin{definition}{线性空间}{linear space}
 	数域$\FF$上的线性空间(linear space)~$V$是具有加法$+:V \times V \to V$和数乘$\cdot :\FF \times V \to V$运算且满足以下公理的集合。
-	\begin{compactenum}
-		\item 加法交换律\qqqquad\quad~$x + y = y + x;$
-		\item 加法结合律\qqqquad\quad~$x + (y + z) = (x + y) + z;$
-		\item 加法零元\qqqquad\qquad~$x + 0 = x;$
-		\item 加法逆元\qqqquad\qquad~$x + (-x) = 0;$
-		\item 数乘单位元\qqqquad\quad~$1x = x;$
-		\item 数乘结合律\qqqquad\quad~$(c_1c_2)x = c_1(c_2x);$
-		\item 数乘对向量的分配律\quad$c(x + y) = cx + cy;$
-		\item 数乘对标量的分配律\quad$(c_1 + c_2)x = c_1x + c_2x.$
-	\end{compactenum}
+	\begin{center}
+		\begin{tabular}{@{}rll@{}}
+			1. & 加法交换律 & $x + y = y + x$ \\
+			2. & 加法结合律 & $x + (y + z) = (x + y) + z$ \\
+			3. & 加法零元 & $x + 0 = x$ \\
+			4. & 加法逆元 & $x + (-x) = 0$ \\
+			5. & 数乘单位元 & $1x = x$ \\
+			6. & 数乘结合律 & $(c_1c_2)x = c_1(c_2x)$ \\
+			7. & 数乘对向量的分配律 & $c(x + y) = cx + cy$ \\
+			8. & 数乘对标量的分配律 & $(c_1 + c_2)x = c_1x + c_2x$
+		\end{tabular}
+	\end{center}
 \end{definition}
 
 \begin{example}
@@ -24,7 +26,7 @@
 	\begin{equation}\label{eq:la-subspace-closure}
 		v + w \in V_\mathrm s,\quad cv \in V_\mathrm s,
 	\end{equation}
-	则$V_\mathrm s$为$V$的子空间(subspace)。子空间中元素的线性组合都在同一个子空间，
+	则称$V_\mathrm s$为$V$的子空间(subspace)。换句话说，取$V_\mathrm s$中任意几个向量作线性组合，结果仍在$V_\mathrm s$中。
 \end{definition}
 
 \begin{corollary}
@@ -32,7 +34,7 @@
 \end{corollary}
 
 \begin{remark}
-	线性空间$V$的一个子集一般不是子空间，但我们可以通过其构造出子空间。
+	给定一组向量，怎样找到包含它们的最小子空间？子空间对加法和数乘封闭，所以必须把这些向量的所有线性组合都包括进来。
 \end{remark}
 
 \begin{definition}{线性扩张}{linear span}
@@ -40,25 +42,25 @@
 \end{definition}
 
 \begin{corollary}
-	$V$的子集的线性扩展是$V$的子空间。
+	$V$的子集的线性扩张是$V$的子空间。
 \end{corollary}
 
 \section{线性独立、基和维度}
 本章以下讨论有限维线性空间。
 \begin{definition}{线性独立}{linear independent}
-	$n$个向量$\{v_i\}$是线性独立的(linear independent)，当且仅当
+	把$v_1,\ldots,v_n$的线性组合写成零向量，得到关于系数$x_1,\ldots,x_n$的方程
 	\begin{equation}\label{eq:la-linear-independence}
 		\sum_{i=1}^nx_iv_i = 0,
 	\end{equation}
-	只在$x_i = 0$时成立，即只有零解。$n$个向量$\{v_i\}$不是线性独立，那么他们是线性相关的(linear correlate)。
-	
-	等价描述：集合中每一个向量都不能写成其它向量的线性组合。
+	若只有$x_1 = \cdots = x_n = 0$这一个解，就称这组向量线性无关或线性独立(linearly independent)。若有非零解，就称它们线性相关(linearly dependent)。
+
+	只要某个系数$x_i$不为零，就能从上式解出$v_i$，把它写成其余向量的线性组合。反过来，将这样的等式移项就得到一个非零解。
 \end{definition}
 \begin{remark}
-	向量是否线性独立同数域的选择有关。
+	线性无关要求系数取自指定的数域。例如在$\CC$中，$1$和$\i$在实数域上线性无关，在复数域上却有$\i \cdot 1 - 1 \cdot \i = 0$。
 \end{remark}
 \begin{definition}{线性空间的基}{base}
-	线性空间$V$的基(base)是一组线性无关的向量$\{v_i\}$，并且他们张成整个线性空间$V$。
+	若一组向量线性无关且张成整个空间$V$，就称它们构成$V$的一组基(basis)。
 \end{definition}
 \begin{example}
 	{}{}
@@ -84,7 +86,7 @@
 	\[
 		\sum_{i=1}^ma_{ji}x_i = 0,\quad\forall j,
 	\]
-	但是其未知数的个数$m >$方程的个数$n$，系数矩阵$A$一定有自由列，所以$x$有非零解。这与$\{v_i\}$线性无关矛盾！故$m = n.$
+	这个齐次方程组有$m$个未知数，却只有$n$个方程。因$m > n$，消元后至少有一个自由变量，故存在非零解$x$。这与$\{v_i\}$线性无关矛盾，故$m = n$。
 \end{proof}
 
 \begin{theorem}{}{}
@@ -92,11 +94,11 @@
 \end{theorem}
 
 \begin{proof}
-	这个定理是trivial的，证明留给读者。
+	$V_2$对线性组合封闭，所以$V_1$中的每个向量都属于$V_2$。取$V_1$的一组基，它在$V_2$中仍然线性无关，因此基向量的个数至多为$\dim(V_2)$。
 \end{proof}
 
 \begin{definition}{变换矩阵}{transfomation matrix}
-	不同基之间的变换相应的矩阵称为变换矩阵(transfomation matrix)。
+	把新基的每个基向量用原来的基表示。将所得的坐标列向量依次排成一个矩阵，就得到变换矩阵(transformation matrix)。用它左乘一个向量在新基下的坐标，便得到这个向量在原基下的坐标。
 \end{definition}
 
 \section{矩阵\textit{A}的四个子空间}
@@ -134,7 +136,7 @@
 \end{corollary}
 
 \begin{example}{子空间的基}{}
-	$\nullsp(A)$的基：显然$\nullsp(A) = \nullsp(\rref(A))$，而$\rref(A)$的每个自由列各给出一个$\nullsp(\rref(A))$的基向量。若第$j$列为自由列，则其对应的基$x$的分量为：
+	行变换不改变齐次方程组的解集，故$\nullsp(A) = \nullsp(\rref(A))$。求零空间的基时，轮流令一个自由变量为1，其余自由变量为0，再由主元所在的各行解出其他分量。若这次取$x_j = 1$，则所得基向量$x$的第$i$个分量为
 	\begin{equation}\label{eq:la-null-basis-components}
 		x_i = \begin{cases}
 			\delta_{ij},&\text{第$i$列为自由列}\\
@@ -143,7 +145,7 @@
 	\end{equation}
 	%$\dim(\rref(A))=\rref(A)$中自由列的数量；
 	\tcblower
-	$\colsp(A)$的基：先找出$\rref(A)$的主元列编号，再取原矩阵$A$中相应编号的列。行变换一般改变列空间，不能直接取$\rref(A)$的列作为$\colsp(A)$的基。
+	求$\colsp(A)$的基时，先找出$\rref(A)$的主元列编号，再取原矩阵$A$中相应编号的列。行变换保留各列之间的线性关系，但一般会改变列空间，所以要回到原矩阵中取列。
 \end{example}
 
 \begin{example}
@@ -181,7 +183,7 @@
 		\mathrm{11\,P_4+60\,CuSO_4+96\,H_2O=20\,Cu_3P+24\,H_3PO_4+60\,H_2SO_4}.
 	\]
 	\tcblower
-	但是这种方法也不是万能的，比如高锰酸钾与双氧水的反应：
+	有时，仅凭元素守恒和电荷守恒还不能唯一确定各物质的系数比。以高锰酸钾与双氧水的反应为例，
 	\[
 		\mathrm{MnO_4^-+H_2O_2+H^+\to Mn^{2+}+H_2O+O_2\uparrow}.
 	\]
@@ -236,7 +238,7 @@
 		x = x_{\mathrm p} + x_{\mathrm n},
 	\end{equation}
 	%其中$x_{\mathrm n}\in\nullsp(A)$，
-	特解满足$Ax_{\mathrm p} = b$，其各个分量可以由约化的增广矩阵$[\rref(A)\enspace b']$得到：
+	特解满足$Ax_{\mathrm p} = b$，其各个分量可以由约化的增广矩阵$\begin{bmatrix}\rref(A) & b'\end{bmatrix}$得到：
 	\begin{equation}\label{eq:la-particular-solution-components}
 		(x_{\mathrm p})_i = \begin{cases}
 			0,&\text{第$i$列为自由列}\\
@@ -249,10 +251,10 @@
 	~
 	\begin{itemize}
 		\item 若$A$列满秩，则$\rref(A)$没有自由列，$\nullsp(A) = \{0\}$。当$b \in \colsp(A)$时有唯一解，否则无解；
-		\item 若$A$行满秩，则$\rref(A)$没有零行，$\colsp(A) = \FF^m$，$\forall b$都有解，有唯一解或无穷多解。
+		\item 若$A$行满秩，则$\rref(A)$没有零行，$\colsp(A) = \FF^m$，故对每个$b$都有解。$m = n$时解唯一，$m < n$时有$n - m$个自由变量。
 	\end{itemize}
 \end{corollary}
-\paragraph{四个子空间的维度}已经知道，初等行变换就是用初等矩阵$E$左乘$A$，相应的，列变换就是$E$右乘$A$。
+\paragraph{四个子空间的维度}用初等矩阵左乘$A$，相当于对$A$做初等行变换。用初等矩阵右乘$A$，相当于对$A$做初等列变换。
 \begin{theorem}{初等变换和子空间}{}
 	\begin{compactitem}
 		\item $\nullsp(A) = \nullsp(EA)$，因为
@@ -274,7 +276,7 @@
 	\end{compactitem}
 \end{theorem}
 \begin{corollary}
-	矩阵$A$在初等变换下，$\dim(\colsp(A))$和$\dim(\nullsp(A))$均不变，而行变换下$\nullsp(A)$不变，列变换下$\colsp(A)$不变。
+	初等行变换和初等列变换都不改变列空间和零空间的维度。至于空间本身，行变换保持零空间$\nullsp(A)$不变，列变换保持列空间$\colsp(A)$不变。
 	因此，可以将$A$先由行变换为$\rref(A)$，再列变换为
 	\[
 		\tilde I = \begin{bmatrix}

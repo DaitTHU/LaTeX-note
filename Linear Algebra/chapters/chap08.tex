@@ -166,17 +166,17 @@
 			x_1\\\vdots\\x_n
 		\end{bmatrix} =: Ax.
 	\end{align*}
-	便唯一确定了一个矩阵$A$。
+	这里$A$的第$i$列恰好是$L(e_i)$，所以$L$唯一确定了$A$的每一列。
 \end{proof}
 
 \begin{remark}
-	线性映射给出了矩阵和向量乘法的自然定义。
+	按列看矩阵乘法$Ax$，就是把$x$在标准基下的各个系数保留下来，把基向量$e_i$逐一换成$L(e_i)$。
 \end{remark}
 
 \section{线性映射的性质}
-利用线性映射和矩阵的对应，线性映射的加法和数乘等价于矩阵的加法和数乘，零映射对应零矩阵，这些都是平凡的。
+设$F,G:V \to W$都是线性映射。要把它们相加，只须将同一个向量$v$的两个像相加，即$(F + G)(v) = F(v) + G(v)$。同样可定义$(cF)(v) = cF(v)$。零映射把所有向量都映到$W$中的零向量。
 
-给出加法、数乘、零映射的定义后，所有$V \to W$的线性映射的集合$\{T\}$便构成一个线性空间，可验证满足8条公理。
+这样，$\hom(V,W)$就构成了线性空间。在有限维空间中选定基后，映射的加法、数乘分别对应矩阵的加法、数乘，零映射对应零矩阵。
 \begin{definition}{线性映射的核}{kernel}
 	线性映射$F:V \to W$的核(kernel)是所有满足$F(v) = 0$的向量$v$的集合
 	\begin{equation}\label{eq:la-kernel-definition}
@@ -192,17 +192,17 @@
 	\end{center}
 \end{theorem}
 \begin{proof}
-	(矩阵版本)对应矩阵零空间为$\{0\}$，$Av = b$若有解则解必唯一。
+	对矩阵$A$而言，零空间只有零向量时，$Av = b$只要有解，解就唯一。这正是映射$v \mapsto Av$为单射的含义。
 	
-	(抽象版本)若$u,v \in V$满足$F(u) = F(v)$，则$F(u - v) = F(u) - F(v) = 0$，从而$u - v = 0.$
+	一般地，若$\ker(F) = \{0\}$且$F(u) = F(v)$，则$F(u - v) = 0$，故$u = v$。反之，若$F$是单射，由$F(v) = 0 = F(0)$就能推出$v = 0$。
 \end{proof}
 \begin{theorem}{核的性质}{characterist of kernel}
 	若线性映射$F:V \to W$的核$\ker(F) = \{0\}$，则对于线性无关的一组$v_1,\ldots,v_n \in V$，有$F(v_1),\ldots,F(v_n)$线性无关。
 \end{theorem}
 \begin{proof}
-	(矩阵版本)对应矩阵零空间为$\{0\}$，则列满秩，列之间线性无关。
+	在矩阵的情形，若$v_i$是标准基向量，其像就是矩阵的各列。零空间只有零向量的矩阵列满秩，所以这些列线性无关。
 	
-	(抽象版本)假设$x_1F(v_1) + \cdots + x_nF(v_n) = 0$，则
+	对任意一组线性无关的向量，假设$x_1F(v_1) + \cdots + x_nF(v_n) = 0$。由线性和核的条件，
 	\[
 		F(x_1v_1 + \cdots + x_nv_n) = 0 \implies x_1v_1 + \cdots + x_nv_n = 0.
 	\]
@@ -249,7 +249,7 @@
 	\end{equation}
 	显然$x_B:V \to \FF^n$是线性映射，且是一个双射。
 \end{definition}
-我们可以选取$V$上的另一组基$B' = \{u_1,\ldots,u_n\}$，基变换矩阵：
+另取$V$的一组基$B' = \{u_1,\ldots,u_n\}$。将$u_i$在原基$B$下的坐标写成矩阵$M$的第$i$列，就得到基变换公式
 \begin{equation}\label{eq:la-basis-change}
 	(u_1,\ldots,u_n) = (v_1,\ldots,v_n)M,
 \end{equation}
@@ -289,7 +289,7 @@ $v$也可以写成$v = y_1u_1 + \cdots + y_nu_n$，由于向量在基的变换�
 \end{proof}
 
 \begin{corollary}
-	$M_{B'}^B(L)$是所有线性变换$L:V \to W$到$\dim(W) \times \dim(V)$矩阵的线性映射，并且是一个双射。
+	固定两组基$B,B'$后，映射$L \mapsto M_{B'}^B(L)$是从$\hom(V,W)$到全体$m \times n$矩阵组成的空间的线性双射。
 \end{corollary}
 
 \begin{corollary}
@@ -318,7 +318,7 @@ $v$也可以写成$v = y_1u_1 + \cdots + y_nu_n$，由于向量在基的变换�
 	\end{equation}
 \end{theorem}
 \begin{proof}
-	利用$L = \id_W \circ L \circ \id_V$。
+	把$L$写成$\id_W \circ L \circ \id_V$。从右往左，先把输入向量的坐标从$B'$换到$B$，再用原矩阵计算像在$C$下的坐标，最后换到$C'$。这三步依次对应上式中从右往左的三个矩阵。
 \end{proof}
 \begin{corollary}
 	$L:V \to V$，$B,B'$是$V$上的两组基，则
@@ -330,7 +330,7 @@ $v$也可以写成$v = y_1u_1 + \cdots + y_nu_n$，由于向量在基的变换�
 
 \section{对偶空间}
 
-如何从已知的线性空间构造新的线性空间？
+一个向量在某组基下的第$i$个坐标是一个数。把每个向量映到它的第$i$个坐标，就得到一个取值于数域$\FF$的线性映射。把所有这类取标量值的线性映射放在一起，又得到一个线性空间。
 \begin{definition}{对偶空间}{dual space}
 	有限维线性空间$V$的对偶空间(dual space) $V^\ast$是所有线性映射$L:V \to \FF$构成的线性空间。
 \end{definition}
@@ -359,17 +359,16 @@ $v$也可以写成$v = y_1u_1 + \cdots + y_nu_n$，由于向量在基的变换�
 	\[
 		\hat f(k) = \int f(x)\e^{\i k\cdot x}\d^3x,
 	\]
-	其中可取$f \in L^1(\RR^3)$以保证积分存在。波矢$k$自然属于平移向量空间的对偶空间，指数中的$k \cdot x$是配对$k(x)$；选定Euclid内积后，才常将$k$也写作三维向量。Fourier变换是函数空间之间的线性映射，不是把单个空间向量映射成一个线性泛函。
+	取$f \in L^1(\RR^3)$，上式的积分就绝对收敛。这里有两种线性关系。固定波矢$k$，平移$x$引起的相位变化$k \cdot x$随$x$线性变化，因此$k$给出了一个作用在位移上的线性泛函。通常用Euclid内积把这个泛函写成与向量$k$的点积。再看整个积分，Fourier变换把函数$f$映为函数$\hat f$，它对$f$也是线性的。
 \end{example}
 \begin{example}{对偶的对偶}{double dual space}
-	依定义，对偶空间$V^\ast$的对偶空间$V^{\ast\ast}$是所有线性映射$F:V^\ast \to \RR$构成的线性空间。%我们可以构造一组基$\{v^{\ast\ast}_1,\ldots,v^{\ast\ast}_n\}$，满足
+	依定义，对偶空间$V^\ast$的对偶空间$V^{\ast\ast}$是所有线性映射$F:V^\ast \to \FF$构成的线性空间。%我们可以构造一组基$\{v^{\ast\ast}_1,\ldots,v^{\ast\ast}_n\}$，满足
 	%v^{\ast\ast}_i(v^{\ast j})=\delta_i{}^j.
 	$\forall u \in V$，可定义映射$u^{\ast\ast} \in V^{\ast\ast}$，使得$\forall L \in V^\ast$
 	\begin{equation}
 		u^{\ast\ast}(L) = L(u).
 	\end{equation}
-	在有限维条件下，这一映射是双射，因此$V^{\ast\ast}$和$V$是自然同构的(natural isomorphism)：$V^{\ast\ast} \cong V$。这是范畴论(category theory)的概念，粗糙地说就是这种同构关系不依赖于基的选取，而$V$和$V^\ast$的同构是依赖于基的。因此我们可以将$V^{\ast\ast}$和$V$视为同一个线性空间，
-	由此有限维情形中的高阶对偶可自然地交替识别为$V$和$V^\ast$；无限维空间需要另行区分代数对偶与连续对偶，不能直接沿用此结论。
+	当$V$有限维时，$u \mapsto u^{\ast\ast}$是双射。它只用到$L$在$u$处的取值，构造时无须选基，因而称为自然同构(natural isomorphism)。用它把$V^{\ast\ast}$与$V$等同，再取一次对偶就得到$V^{\ast\ast\ast} \cong V^\ast$。相比之下，若要把一组基映到它的对偶基来建立$V$与$V^\ast$的同构，所得映射一般随基而变。在无限维空间中，还需区分代数对偶和连续对偶，上述同构未必成立。
 \end{example}
 \begin{theorem}{对偶空间的基变换}{}
 	给定线性空间$V$及其中的两组基$\{v_1,\ldots,v_n\}$和$\{u_1,\ldots,u_n\}$，我们可以给出对偶空间$V^\ast$的基$\{v^{\ast 1},\ldots,v^{\ast n}\}$和$\{u^{\ast 1},\ldots,u^{\ast n}\}$，满足
@@ -435,7 +434,7 @@ $v$也可以写成$v = y_1u_1 + \cdots + y_nu_n$，由于向量在基的变换�
 \end{theorem}
 \section{张量}
 \begin{definition}{多重线性映射}{multiple linear mapping}
-	映射$L:V_1 \times \cdots \times V_r \to W$是一个多重线性映射(multiple linear mapping)，若其对于每一个变量都是线性的：
+	若固定其余变量后，映射$L:V_1 \times \cdots \times V_r \to W$对每一个变量都分别是线性的，就称它为多重线性映射(multilinear map)。例如，对第$i$个变量有
 	\begin{equation}\label{eq:la-multilinearity}
 		L(\ldots,au + bw,\ldots) = aL(\ldots,u,\ldots) + bL(\ldots,w,\ldots).
 	\end{equation}
@@ -467,7 +466,7 @@ $n^2$个函数值$L(v_i,v_j)$便可唯一确定函数$L$。
 	\]
 	$n^2$个张量$v^{\ast i} \otimes v^{\ast j}$构成$V^\ast \otimes V^\ast$的一组基。
 	\tcblower
-	张量$\forall w \in V^\ast \otimes V^\ast$，
+	任取张量$w \in V^\ast \otimes V^\ast$。将它按这组基展开，在$(v_i,v_j)$上取值就能读出相应的分量，
 	\begin{subequations}\label{eq:la-covariant-tensor-components}
 		\begin{align}
 			w &= \sum_{i,j}w_{ij}v^{\ast i} \otimes v^{\ast j},\\
@@ -485,7 +484,7 @@ $n^2$个函数值$L(v_i,v_j)$便可唯一确定函数$L$。
 	\begin{equation}\label{eq:la-covariant-component-change}
 		w'_{ij} = w(u_i,u_j) = w\biggp{\sum_{k=1}^nv_kA^k{}_i,\sum_{\ell=1}^nv_\ell A^\ell{}_j} = \sum_{k,\ell}w_{k\ell}A^k{}_iA^\ell{}_j.
 	\end{equation}
-	因此这也是协变(covariant)的含义：分量在坐标变换下同基的变换规律一致。
+	上式中每个下标都对应一个矩阵$A$，与基向量的变换使用同一个矩阵。这就是协变(covariant)的含义。
 \end{example}
 \begin{definition}{张量积}{tensor product}
 	$U,V$是两个线性空间，定义$u \in U,v \in V$的张量积(tensor product)是一个新的元素$u \otimes v$，且满足以下性质：
@@ -548,7 +547,7 @@ $n^2$个函数值$L(v_i,v_j)$便可唯一确定函数$L$。
 			v'^{ij} &= \sum_{k,\ell}(A\inv)^i{}_k(A\inv)^j{}_\ell v^{k\ell}.
 		\end{align}
 	\end{subequations}
-	逆变(contravariant)的含义：换基时分量每个指标对应的变换矩阵是基的变换矩阵的逆矩阵。
+	每个上标对应的都是基变换矩阵$A$的逆矩阵，这就是逆变(contravariant)的含义。
 \end{example}
 \begin{example}{混合张量$V \otimes V^\ast$}{}
 	$(1,1)$张量$v \in V \otimes V^\ast$可以写成
@@ -557,20 +556,20 @@ $n^2$个函数值$L(v_i,v_j)$便可唯一确定函数$L$。
 	\end{equation}
     通过$(u \otimes \alpha)(x) = \alpha(x)u$，这个空间自然同构于$\hom(V,V)$，因此系数$v^i{}_j$正是一个线性算符的矩阵。在基变换$(u_1,\ldots,u_n) = (v_1,\ldots,v_n)A$下，其分量矩阵满足$[v]' = A\inv[v]A$，与前文的相似变换一致。
 \end{example}
-\begin{example}{$V \otimes \cdots \otimes V \otimes V^\ast \otimes \cdots \otimes V^\ast = V^{\otimes k} \otimes V^{\ast\otimes\ell}$}{}
-	考虑
+\begin{example}{$(k,\ell)$阶张量的分量变换}{}
+	一般地，把$k$个$V$和$\ell$个$V^\ast$作张量积，得到空间
 	\begin{equation}\label{eq:la-mixed-tensor-space}
 		V^{\otimes k} \otimes V^{\ast\otimes\ell} := \underbrace{V \otimes \cdots \otimes V}_k \otimes \underbrace{V^\ast \otimes \cdots \otimes V^\ast}_\ell,
 	\end{equation}
-	的基： 
+	取$V$的一组基和相应的对偶基，便可写出这个空间的一组基
 	\[
 		\set{v_{i_1} \otimes \cdots \otimes v_{i_k} \otimes v^{\ast j_1} \otimes \cdots \otimes v^{\ast j_\ell}}{1 \leqslant i_1,\ldots,i_k,j_1,\ldots,j_\ell \leqslant n}
 	\]
-	$V^{\otimes k} \otimes V^{\ast\otimes\ell}$的元素
+	这个空间中的元素称为$(k,\ell)$阶张量。它按上述基的展开式为
 	\begin{equation}\label{eq:la-tensor-components}
 		v = \sum_{\substack{i_1,\ldots,i_k\\j_1,\ldots,j_\ell}}(v^{i_1\cdots i_k}{}_{j_1\cdots j_\ell})v_{i_1} \otimes \cdots \otimes v_{i_k} \otimes v^{\ast j_1} \otimes \cdots \otimes v^{\ast j_\ell}.
 	\end{equation}
-	是$(k,\ell)$阶张量。基变换
+	换基时，每个上标对应一个$A\inv$，每个下标对应一个$A$，故
 	\begin{align}\label{eq:la-mixed-tensor-component-change}
 		&v'^{i_1\cdots i_k}{}_{j_1\cdots j_\ell} = \sum_{\substack{p_1,\ldots,p_k\\q_1,\ldots,q_\ell}}(A\inv)^{i_1}{}_{p_1}\cdots(A\inv)^{i_k}{}_{p_k}(v^{p_1\cdots p_k}{}_{q_1\cdots q_\ell})A^{q_1}{}_{j_1}\cdots A^{q_\ell}{}_{j_\ell}.
 	\end{align}

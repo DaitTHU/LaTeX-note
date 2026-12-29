@@ -74,7 +74,7 @@
 
 \begin{definition}
 	{众数}{mode}
-	众数(mode)也是一种集中趋势的刻画，方便定义$\argmax f(x).$
+	对离散分布，概率最大的取值称为众数(mode)。对有密度的分布，通常取密度函数$f$达到最大值的位置为众数。两种情况下众数都可能不止一个。
 \end{definition}
 
 \section{方差}
@@ -137,11 +137,11 @@
 	当且仅当$c = \E(X)$时取到$g_{\min} = \E(X^2) - \E^2(X) = \Var(X)$。
 \end{example}
 \begin{example}{中位数在绝对值误差下的意义}{}
-	$m$为中位数，$\forall c$均有
+	设$\E(\abs X)$有限。若用一个常数$c$预测$X$，要让绝对误差的期望尽量小，可以取$X$的任一中位数$m$。对任意$c$都有
 	\begin{equation}\label{eq:ps-median-absolute-deviation}
 		\E(\abs{X - c}) \geqslant \E(\abs{X - m})
 	\end{equation}
-	取$=$当且仅当$c = m$。
+	等号成立当且仅当$c$也是中位数。例如，若$X$取0和1的概率各为$1/2$，则$[0,1]$中的每个$c$都是中位数，绝对误差的期望都为$1/2$。
 \end{example}
 \section{协方差及相关系数}
 % 考虑随机变量$X,Y$
@@ -149,9 +149,14 @@
 % 	\E(X)=\mu_1,\enspace\E(Y)=\mu_2,\enspace\Var(X)=\sigma_1^2,\enspace\Var(Y)=\sigma_2^2,
 % \]
 \begin{definition}{协方差}{covariance}
-	定义协方差(covariance)
+	对同一概率空间上的实平方可积随机变量，按概率测度$\P$取内积
+	\begin{equation}\label{eq:ps-random-variable-inner-product}
+		\inp{U}{V}_{\P} := \E(UV).
+	\end{equation}
+	几乎处处相等的随机变量视为同一个元素，相应的范数满足$\norm{U}_{L^2(\P)}^2 = \E(U^2)$。将$X,Y$分别减去各自的均值，它们的内积就是协方差(covariance)
 	\begin{equation}
-		\Cov(X,Y) := \E\bigb{(X - \E(X))(Y - \E(Y))} \equiv \E(XY) - \E(X)\E(Y).
+		\Cov(X,Y) := \inp{X - \E(X)}{Y - \E(Y)}_{\P}
+		= \E(XY) - \E(X)\E(Y).
 	\end{equation}
 	显然，$\Cov(X,X) = \Var(X)$。
 \end{definition}
@@ -206,18 +211,18 @@
 	\end{equation}
 \end{example}
 \begin{example}{配对问题的期望和方差}{}
-	继\exmref{exm:weak dependence condition} 中的配对问题，尽管$X =$拿到自己帽子的人数的分布列较为复杂：
+	在\exmref{exm:weak dependence condition}中，记$X$为拿到自己帽子的人数。它的分布列为
 	\begin{equation}
 		\P(X = k) = \frac1{k!} \cdot \frac{!(n - k)}{(n - k)!},\quad k = 0,1,\ldots,n,
 	\end{equation}
-	我们依然可以通过简单的方法得到其期望和方差。
+	直接用这个分布列求期望和方差，要对错排数求和。改为逐人计数会简单得多。
 	
 	记$X_i \sim \BernDist\bigp{\P(A_i)} = \BernDist(1/n)$表示第$i$个人是否拿到自己的帽子，从而
 	\[
 		X = X_1 + \cdots + X_n,
 	\]
 	尽管$X_i$之间并不独立，但其期望$\E(X_i) = 1/n$是相同的。
-	进而可以得到作为和的$X$的期望就是期望的和（这并不要求独立性）
+	利用期望的线性性，即使各项不独立，也有
 	\begin{equation}
 		\E(X) = \sum_{i=1}^n\E(X_i) = n \cdot \frac1n = 1.
 	\end{equation}
@@ -232,7 +237,7 @@
 			&= \frac1n \cdot \frac1{n - 1} - \frac1n \cdot \frac1n = \frac1{n^2(n - 1)}.
 		\end{aligned}
 	\end{equation}
-	因此作为和的$X$的方差
+	将每个人对应的方差以及不同人之间的协方差相加，得到
 	\begin{equation}
 		\begin{aligned}
 			\Var(X) &= \sum_{i=1}^n\Var(X_i) + \sum_{i\neq j}\Cov(X_i,X_j)\\
@@ -241,15 +246,15 @@
 	\end{equation}
 \end{example}
 \begin{definition}{相关系数}{correlation coefficient}
-	定义相关系数(correlation coefficient)
+	若$X,Y$的标准差均为正，标准化变量$Z_X = (X - \E(X))/\SD(X)$和$Z_Y = (Y - \E(Y))/\SD(Y)$的范数均为一。它们的内积称为相关系数(correlation coefficient)
 	\begin{equation}
-		\Corr(X,Y) := \frac{\Cov(X,Y)}{\sqrt{\Var(X)\Var(Y)}} \equiv \E\biggp{\frac{X - \E(X)}{\sqrt{\Var(X)}} \cdot \frac{Y - \E(Y)}{\sqrt{\Var(Y)}}},
+		\Corr(X,Y) := \inp{Z_X}{Z_Y}_{\P} = \frac{\Cov(X,Y)}{\SD(X)\SD(Y)}.
 	\end{equation}
 	若$\Corr(X,Y) = 0$，称为$X,Y$不（线性）相关(uncorrelated)。
 \end{definition}
 
 \begin{corollary}
-	独立是不相关的充分不必要条件：
+	若$X,Y$独立且标准差均为正，则它们不相关。反过来，若$X$在$[-1,1]$上均匀分布，$Y = X^2$，则由对称性可知$\E(X) = \E(XY) = 0$，二者不相关，但$X$完全决定了$Y$。判断是否不相关时，可用下列等价条件。
 	\begin{equation}
 		\Corr(X,Y) = 0
 		% \iff\Cov(X,Y)=0
@@ -317,15 +322,14 @@
 		\equiv \frac{\E(X^3) - 3\mu\sigma^2 - \mu^3}{\sigma^3}.
 	\end{equation}
 \end{definition}
-1阶标准矩为0，2阶标准矩为1。当中心往右偏时，偏度系数$< 0$。
+一阶标准矩为0，二阶标准矩为1。三阶标准矩保留了偏差的符号，均值右边的取值贡献正项，左边的取值贡献负项。若左边的负项在绝对值上占优势，偏度系数就小于0。
 \begin{definition}{峰度系数}{kurtosis}
 	定义4阶标准矩为峰度系数(kurtosis)
 	\begin{equation}
 		\mathrm{kurt}(X) := \E\biggb{\Bigp{\frac{X - \mu}\sigma}^4}.
 	\end{equation}
 \end{definition}
-正态分布的峰度系数为3%，以正态分布为标准，定义超额峰度系数=峰度系数$-~3$
-。一般地，尖峰厚尾的峰度系数$> 3$。
+正态分布的峰度系数为3。由于四次方会放大远离均值的取值的贡献，厚尾分布常有较大的峰度系数。
 \section{矩母函数}
 \begin{definition}{矩母函数}{moment generating funtion}
 	若下面期望在$t$的某含0邻域内存在，
@@ -391,11 +395,13 @@
 		f_2(x) = f_1(x)\bigb{1 + \sin(2\pi\ln x)} \geqslant 0.
 	\]
 
-	可以证明，$X_1,X_2$所有的矩均相等
-	\[
-		\E(X_2^n) = \E(X_1^n) + \intRplus x^nf_1(x)\sin(2\pi\ln x)\d x
-	\]
-	后面的积分做换元$y := \ln x - n$可积得结果为0.
+	对每个非负整数$n$，两分布的$n$阶矩之差为
+	\begin{align*}
+		\E(X_2^n) - \E(X_1^n)
+		&= \inp{X_1^n}{\sin(2\pi\ln X_1)}_{\P}\\
+		&= \intRplus x^n\sin(2\pi\ln x) f_1(x)\d x .
+	\end{align*}
+	令$y = \ln x - n$，则$\d x/x = \d y$。配方后，积分等于$\e^{n^2/2}/\sqrt{2\pi}$乘以奇函数$\e^{-y^2/2}\sin(2\pi y)$在全实轴上的积分，故为零。因此这个正弦扰动与每个单项式都正交，两分布的各阶矩也就相同。
 \end{example}
 \begin{corollary}
 	同矩不一定同分布，因此矩母函数相同是比所有矩相同更强的条件。
@@ -441,7 +447,7 @@
 		\CF_X(t) := \E\bigp{\e^{\i tX}}.
 	\end{equation}
 \end{definition}
-与矩母函数不同，特征函数总是存在的。
+因为$\abs{\e^{\i tX}} = 1$，所以特征函数对每个实数$t$都存在，即使矩母函数在原点附近不存在也无妨。
 \section{条件期望}
 \begin{definition}{条件期望}{conditional expectation}
 	定义条件期望
@@ -499,7 +505,7 @@
 	\[
 		\E(X_iX_j) = \E\bigb{\E(X_iX_j \mid X_j)} = \E\bigb{X_j\E(X_i \mid X_j)}.
 	\]
-	而$\E(X_i \mid X_j)$可以理解成先从$n$份中抽出$X_j$个$B_j$，剩下变成新的多项分布
+	已知$n$次试验中有$X_j$次属于第$j$类。余下$n - X_j$次只能落在其他类别中。将这些类别的概率除以它们的总和$1 - p_j$，就得到给定$X_j$后的多项分布（设$p_j < 1$），
 	\[
 		(\ldots,X_i,\ldots)_{i\neq j} \sim \MultDist\Bigp{n - X_j,\ldots,\frac{p_i}{1 - p_j},\ldots}_{i\neq j}
 	\]
@@ -524,11 +530,16 @@
 		\E\bigb{(Y - g(X))^2} \geqslant \E\bigb{(Y - \E(Y \mid X))^2}.
 	\end{equation}
 \end{theorem}
-这源于\exmref{exm:expectation under square error} 所给出的：
+给定$X$后，$g(X)$就成了一个常数。由\exmref{exm:expectation under square error}，用一个常数预测$Y$时，取当前条件下的均值可使均方误差最小，即
 \[
 	\E\bigb{(Y - g(X))^2 \mid X} \geqslant \E\bigb{(Y - \E(Y \mid X))^2 \mid X}.
 \]
-事实上这也给出了条件期望$\E(Y \mid X)$的几何意义：$Y$在所有关于$X$可测的平方可积随机变量所成闭子空间上的正交投影。
+两边再取期望就得到定理。这个结论还有一个几何解释。记$\hat Y = \E(Y \mid X)$。误差$Y - \hat Y$在给定$X$时的条件期望为零，因此对每个平方可积的$g(X)$，
+\begin{equation}\label{eq:ps-conditional-projection-orthogonality}
+	\inp{Y - \hat Y}{g(X)}_{\P}
+	= \E\bigb{g(X)\E(Y - \hat Y \mid X)} = 0 .
+\end{equation}
+只用$X$就能算出的所有平方可积预测值$g(X)$，在$L^2(\P)$中组成一个闭子空间。$\hat Y$属于这个子空间，误差$Y - \hat Y$又与其中每个向量都正交。因此$\hat Y$就是$Y$在这个子空间上的正交投影。
 \begin{example}{误差}{error}
 	$Y$对$X$的回归函数$\hat Y := \E(Y \mid X)$，误差$\tilde Y := Y - \hat Y$，易得
 	\[
@@ -549,18 +560,18 @@
 		\Var(Y \mid X) := \E\bigb{\bigp{Y - \E(Y \mid X)}^2 \mid X}
 	\end{equation}
 \end{definition}
-自然
+展开平方，并注意给定$X$后$\E(Y \mid X)$可当作常数，得到
 \begin{equation}
 	\Var(Y \mid X) = \E(Y^2 \mid X) - \E^2(Y \mid X).
 \end{equation}
 \begin{theorem}{全方差公式}{}
-	由\exmref{exm:error}
+	把$Y$写成条件均值与预测误差之和。由\exmref{exm:error}，两项不相关，故总方差等于两项方差之和，即
 	\begin{equation}
 		\Var(Y) = \E\bigb{\Var(Y \mid X)} + \Var\bigb{\E(Y \mid X)}.
 	\end{equation}
 \end{theorem}
-\begin{example}{随机变量个随机变量的和}{}
-	随机变量序列$X_1,X_2,\ldots$ iid，$N$是取值为非负整数的随机变量，且与整个序列独立，令$Y = X_1 + \cdots + X_N$，则
+\begin{example}{项数随机的和}{}
+	设$X_1,X_2,\ldots$相互独立，与$X$同分布。用非负整数值随机变量$N$表示项数，假设它与整个序列独立。记$Y = X_1 + \cdots + X_N$，约定$N = 0$时$Y = 0$。给定$N$后，和的条件均值与条件方差分别为$N\E(X)$和$N\Var(X)$。若$N,X$的二阶矩有限，由全期望公式和全方差公式得
 	\begin{subequations}
 		\begin{align}
 			\E(Y) &= \E\bigb{\E(Y \mid N)} = \E\bigb{N\E(X)} = \E(N)\E(X);\\

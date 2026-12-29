@@ -1,11 +1,11 @@
 \chapter{复线性空间}
 \label{chap:complex linear space}
 
-这一章我们将数域由实数域$\RR$扩展至复数域$\CC$，复数的定义和运算高中已经讲过，也可参见复变函数的笔记。在此略。
+本章将数域由实数域$\RR$扩展至复数域$\CC$。复平面上的解析函数与共形映射见《数学物理方法》的复变函数章。
 
 复数构成的向量$z$的共轭即将其中所有元素取共轭，记作$\bar z$。共轭转置记作$z\adjoint := \bar z\transp$。
 
-线性无关、维数和线性映射等代数概念可推广到复数域；内积、正交性和谱定理则必须加入复共轭，不能仅将实数符号机械地替换为复数。以下涉及基、对偶和谱分解的结论均在有限维空间中讨论。
+线性无关、维数和线性映射的定义仍然适用。内积却要作一点改动。例如，若仍用$z\transp z$表示长度的平方，那么非零向量$z = (1,\i)\transp$就会给出$1 + \i^2 = 0$。为保证长度的平方为正，需要给第一个向量取复共轭。以下涉及基、对偶和谱分解的结论均在有限维空间中讨论。
 \section{内积和内积空间}
 \begin{definition}{$\CC^n$标准内积}{standard inner product}
 	复向量$u,v$的内积
@@ -27,7 +27,7 @@
 	\end{compactitem}
 \end{definition}
 \begin{remark}
-	对第一个变量不是简单的线性，而是多一个复共轭：
+	《量子力学》中的$\braket{u}{v}$沿用这个次序。展开 $v$ 时，正交归一基矢 $u_i$ 的系数为 $\braket{u_i}{v}$。对第一个变量取复共轭，故
 	\begin{subequations}\label{eq:la-inner-product-antilinearity}
 		\begin{align}
 			\inp{cu}v &= \bar c\inp uv,\\
@@ -53,7 +53,7 @@
 	\]
 \end{proof}
 \begin{example}{内积与对偶空间}{inner product and dual space}
-	$V$的对偶空间$V^\ast$是所有$V \to \CC$的线性函数的集合。通过内积可以建立$V,V^\ast$的一一映射（共轭线性，而非复线性）
+	固定$v$，内积$\inp vw$对$w$线性，所以它定义了对偶空间$V^\ast$中的一个元素$g_v$。在有限维空间中，$V^\ast$中的每个元素都可以这样唯一地表示。注意$v \mapsto g_v$对$v$是共轭线性的。
 	\begin{equation}\label{eq:la-inner-product-dual-map}
 		\forall v \in V,g_v \in V^\ast,\enspace g_v(w) := \inp vw
 .	\end{equation}
@@ -89,7 +89,7 @@
 	        \mathrm{He}_2 &= x^2 - 1, &\mathrm{He}_3 &= x^3 - 3x.
 		\end{aligned}
 	\end{equation}
-	这里得到的是概率论约定的Hermite多项式$\mathrm{He}_n$。物理学中常用的$H_n$对应权重$\e^{-x^2}$，二者还涉及自变量缩放：$H_n(x) = 2^{n/2}\mathrm{He}_n(\sqrt2x)$，不能仅相差一个整体系数。
+	这里得到的是概率论中常用的Hermite多项式$\mathrm{He}_n$。物理学中常用的$H_n$对应权重$\e^{-x^2}$。从前者换到后者，除了乘一个系数，还要缩放自变量，即$H_n(x) = 2^{n/2}\mathrm{He}_n(\sqrt2x)$。
 \end{example}
 
 \section{幺正矩阵}
@@ -97,7 +97,7 @@
 在涉及内积的实矩阵公式中，应将转置换为共轭转置。例如复矩阵的SVD为$A = U\Sigma V\adjoint$，其奇异值由$A\adjoint A$决定。
 
 \begin{definition}{幺正矩阵}{unitary matrix}
-	方阵$U \in \CC^{n\times n}$是幺正的(unitary)若$U\adjoint U = I$；此时也有$UU\adjoint = I$。矩形矩阵仅满足$U\adjoint U = I$时是等距嵌入，不称为幺正矩阵。
+	若复方阵$U$满足$U\adjoint U = I$，则称$U$为幺正矩阵(unitary matrix)。此时$U\adjoint = U\inv$，故$UU\adjoint = I$。若$U$的行数多于列数，$U\adjoint U = I$仍保证映射$x \mapsto Ux$保持长度，但此时$U$只给出一个等距嵌入。
 \end{definition}
 幺正矩阵是正交矩阵(见\dfnref{dfn:orthogonal matrix})在复空间的推广。
 \begin{theorem}{幺正变换}{unitary transfomation}
@@ -158,7 +158,7 @@ Hermite矩阵是实对称矩阵(见\dfnref{dfn:symmetric matrix})在复空间的
 	Hermite矩阵$H$的特征值都是实数。
 \end{theorem}
 \begin{proof}
-	$Hz = \lambda z$，左乘$z\adjoint$得$z\adjoint Hz = \lambda z\adjoint z$，由$z\adjoint Hz,z\adjoint z$均是实数知，$\lambda$也是实数。
+	设$z$是属于$\lambda$的特征向量。在$Hz = \lambda z$两边左乘$z\adjoint$，得$z\adjoint Hz = \lambda z\adjoint z$。左边是实数，又因$z \neq 0$，有$z\adjoint z > 0$，所以$\lambda$是实数。
 \end{proof}
 \begin{theorem}{Hermite矩阵的特征向量}{eigenvalue of Hermite}
 	Hermite矩阵$H$不同特征值对应的特征向量正交。
@@ -196,7 +196,7 @@ Hermite矩阵是实对称矩阵(见\dfnref{dfn:symmetric matrix})在复空间的
 \begin{equation}\label{eq:la-adjoint-gram-matrix}
     [T\adjoint] = G\inv A\adjoint G.
 \end{equation}
-此时自伴条件是$A\adjoint G = GA$，不能直接要求$A\adjoint = A$。无限维空间的无界算符还需要指定定义域，不能直接照搬这里的有限维判定。
+所以在一般的基下，自伴条件是$A\adjoint G = GA$。若基正交归一，则$G = I$，上式便化为熟悉的$A\adjoint = A$。在无限维空间中判断无界算符是否自伴，还要比较它与伴随算符的定义域。
 
 \begin{definition}{正规矩阵}{normal matrix}
     方阵$A \in \CC^{n\times n}$满足$A\adjoint A = AA\adjoint$时，称为正规矩阵。Hermite矩阵和幺正矩阵都是正规矩阵。
@@ -213,5 +213,10 @@ Hermite矩阵是实对称矩阵(见\dfnref{dfn:symmetric matrix})在复空间的
     幺正相似变换保持正规性。比较$CC\adjoint = C\adjoint C$的左上元素，得$\abs{\lambda}^2 + \norm b^2 = \abs{\lambda}^2$，故$b = 0$。此时$B$也正规，对维数归纳即可完成幺正对角化。
 \end{proof}
 \begin{remark}
-    一般可对角化矩阵未必正规。例如$\begin{bmatrix}1&1\\0&2\end{bmatrix}$有两个不同特征值，因而可相似对角化，但不能幺正对角化。实正交矩阵也未必能在实数域上对角化，例如平面上转角$\pi/2$的旋转矩阵；其复特征值为$\pm\i$。
+    一般可对角化矩阵未必正规。例如，矩阵
+    \[
+        \begin{bmatrix}1&1\\0&2\end{bmatrix}
+    \]
+    有两个不同特征值，因而可相似对角化，但不能幺正对角化。
+    实正交矩阵也未必能在实数域上对角化，例如平面上转角 $\pi/2$ 的旋转矩阵的复特征值为 $\pm\i$。
 \end{remark}

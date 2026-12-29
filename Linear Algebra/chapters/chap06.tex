@@ -1,6 +1,6 @@
 
 \chapter{特征值和特征向量}
-本章的实矩阵默认在实数域上讨论；若特征多项式没有实根，可将矩阵视为复矩阵来求谱。可对角化和Jordan标准型都依赖所选数域，使用复数域时会明确说明。
+本章先在实数域上讨论实矩阵，遇到非实特征值时再扩展到复数域。所选的数域会影响矩阵能否对角化。
 \section{特征值和特征向量}
 \begin{definition}{特征值和特征向量}{eigenvalue and eigenvector}
 	给定方阵$A$，若存在$x \neq 0$和$\lambda \in \FF$满足：
@@ -30,7 +30,7 @@
 \begin{proof}
 	运用数学归纳法证明。$r = 1$时，$x_1 \neq 0$自然线性无关；
 	
-	假设$r = m - 1$时，$x_1,\ldots,x_{m-1}$线性无关；当$r = m$时，考虑
+	假设$x_1,\ldots,x_{m-1}$线性无关。若再添上$x_m$就线性相关，则可将$x_m$写成前$m - 1$个向量的线性组合，
 	\begin{equation}
 		\label{eqn:proof eigen 1}
 		x_m = c_1x_1 + \cdots + c_{m-1}x_{m-1},
@@ -40,11 +40,11 @@
 		\label{eqn:proof eigen 2}
 		\lambda_mx_m = c_1\lambda_1x_1 + \cdots + c_{m-1}\lambda_{m-1}x_{m-1},
 	\end{equation}
-	$\lambda_m$\eqref{eqn:proof eigen 1} $-$ \eqref{eqn:proof eigen 2}得，
+	将式\eqref{eqn:proof eigen 1}乘以$\lambda_m$，再减去式\eqref{eqn:proof eigen 2}，消去$x_m$，得到
 	\[
 		0 = c_1(\lambda_m - \lambda_1)x_1 + \cdots + c_{m-1}(\lambda_m - \lambda_{m-1})x_{m-1},
 	\]
-	由$x_1,\ldots,x_{m-1}$线性无关可得所有的$c_i = 0$，代回\eqref{eqn:proof eigen 1} 将得到$x_m = 0$，与特征向量非零矛盾。因此$x_m$不在前$m - 1$个向量张成的空间中，$x_1,\ldots,x_m$线性无关。
+	由线性无关性，每个$c_i(\lambda_m - \lambda_i)$都为零。又因$\lambda_i \neq \lambda_m$，所以$c_i = 0$。代回\eqref{eqn:proof eigen 1} 将得到$x_m = 0$，与特征向量非零矛盾。因此$x_m$不在前$m - 1$个向量张成的空间中，$x_1,\ldots,x_m$线性无关。
 
 	综上，定理对所有可能的$r$均成立。
 \end{proof}
@@ -52,7 +52,7 @@
 \section{特征多项式}
 
 \begin{definition}{特征子空间}{eigen-subspace}
-	$A$的所有特征值为$\lambda$的特征向量张成$\RR^n$的一个线性子空间：$\nullsp(A - \lambda I).$
+	给定$A$的特征值$\lambda$，把$Ax = \lambda x$改写成$(A - \lambda I)x = 0$。它的解空间$\nullsp(A - \lambda I)$由零向量和属于$\lambda$的全体特征向量组成，称为$\lambda$的特征子空间。
 \end{definition}
 
 % \begin{corollary}
@@ -61,7 +61,7 @@
 
 \begin{definition}
 	{特征方程和特征多项式}{characteristic equation and polynomial}
-	求特征值$\lambda$需要解特征方程(characteristic equation)：
+	$(\lambda I - A)x = 0$有非零解，当且仅当$\lambda I - A$不可逆。因此，求$n$阶矩阵$A$的特征值就归结为解特征方程(characteristic equation)
 	\begin{equation}\label{eq:la-characteristic-equation}
 		\det(\lambda I - A) = \lambda^n + a_1\lambda^{n-1} + \cdots + a_n = 0,
 	\end{equation}
@@ -69,15 +69,15 @@
 \end{definition}
 
 \begin{corollary}
-	特别地，$p_A(0) = a_n = \det(-A)$，由Viète定理：在复数域中计入全部$n$个根，并按代数重数重复计数，有
+	把$p_A$在复数域中的根记为$\lambda_1,\ldots,\lambda_n$，重根按重数计。比较常数项，$a_n = \det(-A) = (-1)^n\lambda_1\cdots\lambda_n$，故
 	\begin{equation}
 		\label{eqn:det lambda}
 		\det(A) = \prod_{i=1}^n\lambda_i.
 	\end{equation}
-	另一方面，通过对行列式进行Laplace展开，可得$a_1 = -\tr(A)$，由Viète定理：
+	再看$\lambda^{n-1}$项。要选出$n - 1$个$\lambda$，剩下的因子只能取自最后一个未选的对角元。因此$a_1 = -\tr(A)$，由Viète定理得
 	\begin{equation}
 		\label{eqn:trace lambda}
-		\tr(A) = \sum_{i=1}^n\lambda_i,
+		\tr(A) = \sum_{i=1}^n\lambda_i.
 	\end{equation}
 \end{corollary}
 
@@ -95,7 +95,8 @@
 \noindent
 \textit{完全错误的证明.}
 将特征多项式$p_A(\lambda) = \det(\lambda I - A)$中的$\lambda$替换为$A$，自然得到$p_A(A) = \det(AI - A) = 0$。
-错误在于：左侧把标量系数多项式作用到矩阵上，右侧却把行列式中的标量变量直接替换为矩阵；两种操作并不相同。正确证明应先展开伴随矩阵并比较多项式系数。
+
+问题出在代入的次序。定理中的$p_A^*(A)$要先算出多项式的标量系数，再代入矩阵$A$，常数项也要写成$a_nI$。上面的$\det(AI - A)$却只是零矩阵的行列式，算出来的是数$0$，没有证明所求的矩阵为零。
 
 % \begin{proof}
 % 	仅证明$A$的特征向量$x_1,\ldots,x_n$构成$\FF^n$的一组基的情形(即$A$可对角化)，
@@ -111,7 +112,7 @@
 % \end{remark}
 
 \begin{proof}
-	考察伴随矩阵$\adj(\lambda I - A)$，可以写成如下形式：
+	伴随矩阵的每个元素都是一个带符号的$(n - 1)$阶行列式，关于$\lambda$的次数至多为$n - 1$。按$\lambda$的幂次整理，得到
 	\[
 		\adj(\lambda I - A) = B_1\lambda^{n-1} + \cdots + B_{n-1}\lambda + B_n,
 	\]
@@ -123,7 +124,7 @@
 	两边展开可得
 	\begin{alignat*}{2}
 		\mathrm{LHS} &= B_1\lambda^n + (B_2 - AB_1)\lambda^{n-1} + \cdots + (B_n - AB_{n-1})\lambda - AB_n,\\
-		\mathrm{RHS} &= I\lambda^n + a_1I\lambda^{n-1} + \cdots + a_{n-1}\lambda + a_nI.
+		\mathrm{RHS} &= I\lambda^n + a_1I\lambda^{n-1} + \cdots + a_{n-1}I\lambda + a_nI.
 	\end{alignat*}
 	作为系数的矩阵均由$A$确定，与$\lambda$无关。由于上式$\forall\lambda$均成立，故对应系数相同：
 	\begin{equation}\label{eq:la-adjugate-coefficient-recurrence}
@@ -133,7 +134,7 @@
 			-AB_n &= a_nI.
 		\end{aligned}
 	\end{equation}
-	因而$p_A^*(A)$可以化为裂项和(telescoping sum)
+	用式\eqref{eq:la-adjugate-coefficient-recurrence}逐项替换$p_A^*(A)$中的$I,a_1I,\ldots,a_nI$，展开后相邻两项恰好抵消，得到裂项和(telescoping sum)
 	\[
 		p_A^*(A) = A^nB_1 + A^{n-1}(B_2 - AB_1) + \cdots + A(B_n - AB_{n-1}) - AB_n = O.
 		\qedhere
@@ -216,7 +217,7 @@
 \end{definition}
 
 \begin{corollary}
-	相似变换也是一种等价关系。
+	矩阵之间的相似关系是等价关系。恒等变换给出自反性，把$B$换成$B\inv$就能变回原矩阵，连续两次相似变换则可以合并为一次。
 \end{corollary}
 
 \begin{theorem}{相似变换与特征多项式}{}
@@ -230,18 +231,17 @@
 	\]
 \end{proof}
 
-由于对角矩阵有很多简单的性质，考虑相似变换$\Lambda = X\inv AX$，其中$\Lambda$为对角矩阵。
-这称为对角化(diagonalization)。
-显然，不是所有方阵都可以对角化。
+如果能选取可逆矩阵$X$使$\Lambda = X\inv AX$为对角矩阵，就称$A$可以对角化(diagonalization)。把等式改写成$AX = X\Lambda$，逐列比较就能看出，$X$的每一列都必须是$A$的特征向量。
 
 \begin{theorem}{可对角化判定}{}
 	$n$阶矩阵$A$可对角化$\iff A$有$n$个线性无关的特征向量$x_1,\ldots,x_n$。
 	\tcblower
-	此时$A = X\Lambda X\inv$，$X$由特征向量给出，对角矩阵$\Lambda$由对应特征值$\lambda_1,\ldots,\lambda_n$给出：
+	此时 $A = X\Lambda X\inv$。把特征向量按列排成 $X$，再按相同顺序把特征值放在 $\Lambda$ 的对角线上，
 	\begin{equation}
-		X = [x_1,\ldots,x_n]
-		\quad
-	\Lambda = \diag(\lambda_1,\ldots,\lambda_n).
+		\begin{aligned}
+			X &= \begin{bmatrix}x_1 & \cdots & x_n\end{bmatrix},\\
+			\Lambda &= \diag(\lambda_1,\ldots,\lambda_n).
+		\end{aligned}
 	\end{equation}
 \end{theorem}
 
@@ -263,13 +263,14 @@
 
 \paragraph{特征值的重数}
 
-两个线性无关的特征向量的特征值可能相同，或者说，一个特征值可能对应多个线性无关的特征向量，这在量子力学中称为简并(degeneracy)，意味着无法通过单个矩阵的特征值区分两个线性无关的特征向量。
-对于简并情形，需要引入特征值的重数(multiplicity)的概念。
+同一个特征值可能对应几个线性无关的特征向量。在量子力学中，这种情形称为简并(degeneracy)，仅凭测量所得的特征值无法区分这些特征态。
+
+	要判断矩阵能否对角化，须对每个特征值比较两个数。它在特征多项式中是几重根？它对应的特征子空间有几维？这就引出了两种重数(multiplicity)。
 
 \begin{definition}{几何重数和代数重数}{}
 	几何重数(geometric multiplicity, GM)：特征值$\lambda_i$对应的线性无关特征向量的最大个数，即特征子空间的维数$\dim\bigp{\nullsp(\lambda_iI - A)}$。
 
-	代数重数(algebraic multiplicity, AM)：特征值$\lambda_i$作为特征方程$\det(\lambda I - A) = 0$的根$\lambda = \lambda_i$的重复次数。
+	代数重数(algebraic multiplicity, AM)是$\lambda_i$作为特征多项式的根的重数，即因子$(\lambda - \lambda_i)$在下式中的指数$\AM_i$。
 	\begin{equation}\label{eq:la-characteristic-multiplicities}
 		\det(\lambda I - A) = \prod_{i=1}^r(\lambda - \lambda_i)^{\AM_i} = 0,
 	\end{equation}
@@ -306,16 +307,16 @@
 \end{corollary}
 
 \begin{corollary}
-	在特征多项式完全分裂的前提下，矩阵不可对角化当且仅当存在某个$\lambda_k$使$\det(\lambda_kI - D_k) = 0$，即行列式提供了新的$(\lambda - \lambda_k)$因子使得$\AM_k > \GM_k$。
+	若$\det(\lambda_k I - D_k) = 0$，则$\det(\lambda I - D_k)$也含有因子$(\lambda - \lambda_k)$。于是$\AM_k > \GM_k$，属于$\lambda_k$的线性无关特征向量就不够用。在特征多项式完全分裂的条件下，矩阵不可对角化当且仅当至少有一个特征值出现这种情况。
 \end{corollary}
 
 \begin{theorem}
 	{分块对角矩阵的对角化}{}
-	分块对角矩阵可对角化$\iff$所有块矩阵均可对角化。
+	分块对角矩阵可对角化，当且仅当每个对角块都可对角化。
 \end{theorem}
 
 \begin{proof}
-	考虑只有2个分块对角矩阵$A = \diag(A_1,A_2)$，因为对于$k$块对角矩阵，可令$A_2$是$k - 1$块的，通过数学归纳法证明即可。
+	只需证明有两个对角块的情形$A = \diag(A_1,A_2)$。若有更多对角块，就把第一块以外的所有块合并成$A_2$，再对$A_2$反复应用这个结论。
 
 	一方面，若$A_1,A_2$可对角化，即
 	\[
@@ -360,7 +361,7 @@
 	\[
 		(X\inv AX)(X\inv BX) = (X\inv BX)(X\inv AX),
 	\]
-	将$X\inv BX$按$X\inv AX$的形状分块，由上式可知$X\inv BX$应是分块对角的：
+	将$X\inv BX$按$X\inv AX$的分块方式分块，记第$(i,j)$块为$C_{ij}$。比较上式两边的相应块，得$\lambda_i C_{ij} = \lambda_j C_{ij}$。不同块对应的特征值互异，故$i \neq j$时$C_{ij} = 0$，即
 	\[
 		X\inv BX = \begin{bmatrix}
 			B_1\\ &\ddots\\ &&B_r
@@ -368,19 +369,19 @@
 	\]
 	由$B$可对角化知$B_i$可对角化，$Y_i\inv B_iY_i = \Lambda_i$。
 	令
-	\[
-		Y = \diag(Y_1,\ldots,Y_r),
-		\quad
-		\Lambda_B = \diag(\Lambda_1,\ldots,\Lambda_r),
-	\]
+	\begin{align*}
+		Y &= \diag(Y_1,\ldots,Y_r),\\
+		\Lambda_B &= \diag(\Lambda_1,\ldots,\Lambda_r),
+	\end{align*}
 	则$Y\inv X\inv BXY = \Lambda_B$。
 	由此$A,B$可以被$XY$同时对角化。
 \end{proof}
 
 \sectionstar{Jordan标准型}
 
-不是所有方阵都可以对角化，如果$n$阶矩阵$A$有$r < n$个线性独立的特征向量，怎么把$A$变成最接近对角矩阵的形式？
-在复数域上，任何方阵都可以通过相似变换变成Jordan标准型。更一般地，只要特征多项式在所选数域内完全分裂即可；实矩阵若有非实特征值，则需扩展到复数域，不能直接声称存在实Jordan标准型。
+若$n$阶矩阵$A$最多只有$r < n$个线性无关的特征向量，就凑不齐一组特征向量基。还可以怎样选基来简化矩阵？
+
+只要特征多项式在所选数域内能分解成一次因子的乘积，就可以把$A$化成下述分块对角矩阵，每块只在主对角线和紧挨着它的上方可能有非零元。在复数域上，这个条件总能满足。
 
 \begin{theorem}{Jordan标准型}{Jordan normal form}
 	设$n$阶矩阵$A$的特征多项式在数域$\FF$内完全分裂，且$r$是线性无关特征向量的最大个数。则可选取特征向量$v_1,\ldots,v_r$（特征值$\lambda_1,\ldots,\lambda_r$可重复），并存在$\FF$上的可逆矩阵$P$，使得
@@ -399,15 +400,11 @@
 			\end{bmatrix}
 		\end{align}
 	\end{subequations}
-	其中$J_i$称为Jordan块，其主对角线全为$\lambda_i$，主对角线上方的次对角线(若有)全为1，其余元素全为0。
-	$J = \diag(J_1,\ldots,J_r)$就是$A$的Jordan标准型(Jordan normal form)。
+	每个Jordan块$J_i$的对角元均为$\lambda_i$，紧邻上方的元素均为1，其余为0。
+	$J$称为$A$的Jordan标准型(Jordan normal form)。
 \end{theorem}
 
-其证明是线性代数的核心。其中一些概念需要等到\chapref{chap:linear mapping}线性映射才会提及。先给出几个概念证明引理。
-
-首先，矩阵$A$不可对角化的原因是存在一个特征值$\lambda_i$的$\AM_i > \GM_i = \dim\bigp{\nullsp(\lambda_iI - A)}$。
-也就是说，特征子空间$\nullsp(\lambda_iI - A)$还是太小了，不能提供足够多线性无关的特征向量。
-为此我们需要引入广义特征向量的概念。
+证明中要用到\chapref{chap:linear mapping}介绍的线性映射。在特征多项式完全分裂的条件下，若$A$不能对角化，至少有一个特征值$\lambda_i$的几何重数小于代数重数。为补足这组基，可以把条件$(A - \lambda_i I)x = 0$放宽为$(A - \lambda_i I)^k x = 0$。
 
 \begin{definition}{广义特征向量}{generalized eigenvector}
 	给定线性映射$T:V \to V$，若存在$\lambda \in \FF$、正整数$d \in \NN$和$v \in V$且$v \neq 0$，使得
@@ -528,10 +525,9 @@
 \end{proof} 
 
 \begin{corollary}
-	若$K_i \neq K_{i+1}$，由$K_i \subset K_{i+1}$可知$\exists v \in K_{i+1}$不能被$K_i$张成，故$\dim(K_i) < \dim(K_{i+1})$；
-	又由$\dim(K_i) \leq \dim(V)$有限，故$K_1 \subset K_2 \subset \cdots$最后会稳定$K_m = K_{m+1} = \cdots$，将最后稳定的空间记为$K$，显然$K$是$T$的不变子空间。
+	每当$K_i$严格包含于$K_{i+1}$时，维数就至少增加1。由于维数不超过$\dim V$，这样的增加只能发生有限次。因此，从某个$m$起，$K_m = K_{m+1} = \cdots$。记这个子空间为$K$。若$T^mv = 0$，就有$T^m(Tv) = 0$，所以$T(K) \subseteq K$。
 
-	类似地，$U_1 \supset U_2 \supset \cdots$最后也会稳定$U_{m'} = U_{m'+1} = \cdots =: U$，易证$U$也是$T$的不变子空间。
+	同理，像空间的维数也只能严格减少有限次。记$U_{m'} = U_{m'+1} = \cdots =: U$。因$T(U_i) = U_{i+1}$，故$T(U) = U$。
 \end{corollary}
 
 \begin{theorem}
@@ -586,12 +582,12 @@
 	若$S$是一个$n$阶实对称矩阵，则$S$至少有一个实特征值$\lambda$
 \end{theorem}
 \begin{proof}
-	由代数基本定理，对任何矩阵，$S$的特征方程至少会得到一个复特征值$\lambda$，其对应的特征向量为$z$ (一般也是复的)，则$\bar z\transp z > 0$。
+	在复数域中，$S$的特征方程至少有一个根。任取一个根$\lambda$及对应的特征向量$z$，则$\bar z\transp z > 0$。由于$S$的元素都是实数，第一式两边取共轭就得到第二式，
 	\begin{align*}
 		Sz &= \lambda z,\\
 		S\bar z &= \bar S\bar z = \overline{Sz} = \bar\lambda\bar z,
 	\end{align*}
-	由$S$的对称的性质，注意到
+	利用$S\transp = S$，可把$S$从一个向量移到另一个向量上，
 	\[
 		\bar z\transp Sz = \lambda\bar z\transp z = \lambda(\bar z\transp z)\transp = \lambda z\transp\bar z = (Sz)\transp\bar z = z\transp S\bar z = \bar\lambda z\transp\bar z.
 	\]
@@ -599,7 +595,7 @@
 \end{proof}
 
 \begin{corollary}
-	由代数基本定理的递归性，可推知$S$的所有特征值都是实数。
+	上面的论证适用于特征方程的每一个根，因此$S$的全部特征值都是实数。
 \end{corollary}
 
 \begin{theorem}{对称矩阵的性质·二}{characterist of symmetric matrix II}
@@ -633,15 +629,15 @@
 	实对称矩阵$S$总可以被一个实正交矩阵$Q$对角化。
 \end{theorem}
 \begin{proof}
-	由\thmref{thm:characterist of symmetric matrix I} 和推论可知$S$至少有一个实特征值$\lambda_1$和实特征向量$q_1$且$q_1\transp q_1 = 1$，$S$在$q_1$张成的一维线性空间上是稳定的。
-	
-	由\thmref{thm:characterist of symmetric matrix III} 可知$S$作用在$\colsp(q_1)^\perp$上也是稳定的，假设$\colsp(q_1)^\perp$上有一组正交归一基为$\{a_1,\ldots,a_{n-1}\}$，构造矩阵$X_1 = [q_1,a_1,\ldots,a_{n-1}]$，且$X_1$是正交的$X_1\transp X_1 = I$，
+	由\thmref{thm:characterist of symmetric matrix I}，$S$有实特征值$\lambda_1$。解实方程组$(S - \lambda_1 I)q = 0$，取一个非零解并归一化，记为$q_1$。
+
+	由\thmref{thm:characterist of symmetric matrix III}，$S$把$q_1$的正交补映入自身。在正交补中选一组正交归一基$a_1,\ldots,a_{n-1}$，和$q_1$一起组成正交矩阵$X_1 = [q_1,a_1,\ldots,a_{n-1}]$。在这组基下，
 	\[
-		X_1\transp SX_1 = X_1\transp[\lambda q_1,Sa_1,\ldots,Sa_{n-1}] = \begin{bmatrix}
+		X_1\transp SX_1 = X_1\transp[\lambda_1 q_1,Sa_1,\ldots,Sa_{n-1}] = \begin{bmatrix}
 			\lambda_1\\ &S_1
 		\end{bmatrix}.
 	\]
-	$S_1$是一个$(n - 1)$阶方阵，且$(S_1)_{ij} = a_i\transp Sa_j$的，显然它也是对称的。
+	右下角的$S_1$仍是实对称矩阵，因为$(S_1)_{ij} = a_i\transp Sa_j = a_j\transp Sa_i = (S_1)_{ji}$。
 	
 	重复上述步骤，直到用$S$的特征向量构造出$\RR^n$的一组正交归一基：
 	
@@ -662,7 +658,7 @@
 			\lambda_1\\ &\lambda_2\\ &&S_2
 		\end{bmatrix}.
 	\]
-	$Q_2 := X_1\diag(1, X_2)$也是正交的……最终有
+	$Q_2 := X_1\diag(1, X_2)$仍是正交矩阵。每次只对右下角的对称矩阵重复这一步，前面已求出的特征向量保持不变。最终有
 	\begin{equation}\label{eq:la-symmetric-spectral-decomposition}
 		Q_n\transp SQ_n = \begin{bmatrix}
 			\lambda_1\\ &\ddots\\ &&\lambda_n
@@ -672,10 +668,10 @@
 \end{proof}
 
 \begin{remark}
-	对角化对称矩阵$S$的正交矩阵$Q$可被构造：
+	实际求$Q$时，可以先求出各特征值，再分别选取特征向量。
 	\begin{compactitem}
 		\item 若$S$的特征值互不相同，对应的归一特征向量$q_i$两两正交，可选$Q = [q_1,\ldots,q_n]$；
-		\item 若$S$的特征值有重复，取$\{q_i\}$为相应特征子空间的正交归一基。
+		\item 对重特征值，在相应的特征子空间内选一组正交归一基。把各特征子空间的基向量合在一起，作为$Q$的各列。
 	\end{compactitem}
 \end{remark}
 

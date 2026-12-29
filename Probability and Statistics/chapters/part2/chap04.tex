@@ -1,14 +1,14 @@
 \chapter{随机抽样}
 \section{Monte Carlo方法}
-Monte Carlo方法是用随机数解决计算问题方法的统称。
+Monte Carlo方法把待算的量写成一个概率或期望，再用随机抽样得到的频率或平均值来估计它。
 \begin{method}{von Neumann舍选法}{}
 	\begin{enumerate}
-		\item 选取容易抽样的分布$h(x)$，使得曲线$Ch(x)$可以覆盖待抽样的分布$f(x)$；
+		\item 选一个便于抽样的密度$h(x)$，再选常数$C$使$Ch(x) \geqslant f(x)$对所有$x$成立，其中$f$是目标密度。
 		\item 从$h(x)$抽样得$x_i$；
 		\item 从$\UnifDist(0,1)$抽样得$r_i$；
 		\item 若$r_iCh(x_i) \leqslant f(x_i)$，则保留$x_i$，否则舍弃；
-		\item 被接受的$x_i$序列，服从以$f(x)$为概率密度的分布；
-		\item 使用$x_i$序列的算术平均，估算数学期望
+		\item 独立重复上述步骤。候选值在$x$附近出现的密度为$h(x)$，被保留的概率为$f(x)/(Ch(x))$，两者相乘得到$f(x)/C$。因此，把保留的样本归一化后，密度正好是$f(x)$。
+		\item 只对保留下来的$x_i$取平均，就可以估计目标分布的均值。
 	\end{enumerate}
 	\begin{notecaptionblock}
 		\includegraphics[width=0.6\linewidth]{figures/monte_carlo.pdf}
@@ -18,14 +18,14 @@ Monte Carlo方法是用随机数解决计算问题方法的统称。
 \end{method}
 
 \noindent
-舍选法也适用于仅知比例的目标密度，只要能给出覆盖该未归一化密度的包络。
+若只知道一个与目标密度成正比的函数，也可以照样抽样。只要让$Ch(x)$处处不低于这个函数，保留下来后归一化时，未知的比例因子就会消掉。
 
 \begin{method}{Markov链法}{}
 	设$f$与目标密度成正比。在当前点$x$按提议密度$q(y \mid x)$生成候选$y$，以概率
 	\begin{equation}\label{eq:ps-metropolis-hastings-acceptance}
 		\min\biggb{1,\frac{f(y)q(x \mid y)}{f(x)q(y \mid x)}}
 	\end{equation}
-	接受$y$，否则保留$x$。这个转移核对目标分布满足细致平衡。若提议对称，接受比简化为$f(y)/f(x)$。由任意起点抽样还需检查链的遍历性。
+	接受$y$，否则下一步仍记为$x$。若$q(y \mid x) = q(x \mid y)$，分式中的两项$q$约去，只剩$f(y)/f(x)$。这个规则使链在目标分布下从$x$到$y$和从$y$到$x$的概率流相等，称为细致平衡。若想从任意起点出发都能抽到目标分布，还需检查链的遍历性。
 \end{method}
 
 \section{Bootstrap自助法}
@@ -35,9 +35,9 @@ Monte Carlo方法是用随机数解决计算问题方法的统称。
 \end{quote}
 \begin{method}{bootstrap自助法}{}
 	\begin{compactenum}
-		\item 把样本看作总体的估计
-		\item 从样本抽样(可放回)，得到bootstrap样本
-		\item 计算bootstrap样本的统计量
+		\item 给原样本中的$n$次观测各分配$1/n$的概率。
+		\item 从这$n$次观测中等概率、有放回地抽$n$次，组成一份bootstrap样本。有些观测会出现多次，有些一次也没有抽到。
+		\item 每次重新抽样都计算同一个统计量。重复多次，就可以从这些统计量的分布估计原统计量的抽样波动。
 	\end{compactenum}
 	\begin{notecaptionblock}
 		\includegraphics[width=0.6\linewidth]{figures/bootstrap.pdf}
@@ -46,7 +46,7 @@ Monte Carlo方法是用随机数解决计算问题方法的统称。
 	\end{notecaptionblock}
 \end{method}
 \begin{definition}{经验分布函数}{}
-	$x_1,\ldots,x_n$是来自分布函数为$\CDF(x)$总体$X$的样本观察值。$X$的经验分布函数$\CDF_n(x)$定义为
+	设$x_1,\ldots,x_n$是从分布函数为$\CDF$的总体中抽到的样本值。样本中不超过$x$的观测值所占的比例，就是经验分布函数$\CDF_n$在$x$处的值，
 	\begin{equation}
 		\CDF_n(x) = \frac1n\sum_{i=1}^nI(x \geqslant x_i).
 	\end{equation}
@@ -54,7 +54,7 @@ Monte Carlo方法是用随机数解决计算问题方法的统称。
 \end{definition}
 从$\CDF_n$抽样可以看作是对样本$x_1,\ldots,x_n$进行可放回的重新抽样，称作bootstrap样本，记为$x_1^\ast,\ldots,$或$\bm x^\ast$。
 
-使用一系列$\bm x^\ast$，得到相应的$\hat\theta_b^\ast = \hat\theta(\bm x_b^\ast)$。定义
+独立地重抽$B$次，第$b$份样本记为$\bm x_b^\ast$，对应的统计量为$\hat\theta_b^\ast = \hat\theta(\bm x_b^\ast)$。记这$B$个统计量的平均值为
 \[
 	\avg\theta^\ast = \frac1B\sum_{b=1}^B\hat\theta_b^\ast.
 \]

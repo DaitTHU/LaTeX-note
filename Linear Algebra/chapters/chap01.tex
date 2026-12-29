@@ -24,7 +24,7 @@
 \end{example}
 
 \begin{remark}
-	直到\chapref{chap:complex linear space}复线性空间之前，均只考虑实数域$\FF = \RR$。
+	除非另有说明，以下先取实数域$\FF = \RR$。复线性空间将在\chapref{chap:complex linear space}中讨论。
 \end{remark}
 
 \begin{definition}{向量}{vector}
@@ -54,7 +54,7 @@
 
 \begin{definition}{向量的加法}{vector addition}
 	向量的加法(addition)即对应分量相加。
-	向量的减法定义为与其反向量相加。
+	从向量$u$减去$v$，就是把$v$的反向量$-v$加到$u$上。
 	%，只有分量数相同的向量之间才可以相加。
 	% \[
 	% 	v+u=\begin{bmatrix}
@@ -79,7 +79,7 @@
 \end{corollary}
 
 \begin{definition}{向量的数乘}{vector scalar product}
-	向量与标量的数乘(scalar product)即每个分量乘标量。
+	用一个标量乘向量时，把向量的每个分量都乘以这个标量。这种运算称为数乘(scalar multiplication)。
 	% \[
 	% 	cv=c\begin{bmatrix}
 	% 		v_1\\\vdots\\v_n
@@ -112,7 +112,7 @@
 \end{definition}
 
 \begin{remark}
-	线性组合是线性代数中最重要的概念之一。
+	例如，平面向量$(2,-1)\transp$可以用两个坐标轴方向上的单位向量表示为$2(1,0)\transp - (0,1)\transp$。
 \end{remark}
 
 \begin{definition}{(实)向量的内积}{vector inner product}
@@ -183,7 +183,7 @@
 	所有$m$行$n$列矩阵构成的集合记作$\FF^{m\times n}$。
 \end{definition}
 
-矩阵加法和数乘的运算规律与向量相同，是平凡的(trivial)。
+两个同型矩阵相加时，把对应位置的元素相加。用一个数乘矩阵时，把每个元素都乘以这个数。
 
 \subsection{矩阵的乘法}
 
@@ -196,7 +196,7 @@
 \end{definition}
 
 \begin{remark}
-	$Ax$可以看成$A$所有列的线性组合，或者说$A$的各行与$x$分别内积。这样线性方程组就可以等价地写成$Ax = b$的形式，即：
+	按行看，$Ax$的第$i$个分量是$A$的第$i$行与$x$的内积。因此，$m$个线性方程可以合写成一个矩阵方程$Ax = b$，
 	\begin{equation}\label{eq:la-linear-system-matrix-form}
 		\eqnset{\begin{aligned}
 	        A_{11}x_1 + \cdots + A_{1n}x_n &= b_1\\
@@ -215,7 +215,7 @@
 	        b_1\\\vdots\\b_m
 	    \end{bmatrix},
 	\end{equation}
-	这种思想有助于我们掌握线性代数的理念。
+	按列看，$Ax$是$A$各列的线性组合，第$j$列的系数为$x_j$。解方程组就是要找出一组系数，使这个线性组合恰好等于$b$。
 \end{remark}
 
 \begin{definition}{矩阵的乘法}{matrix product}
@@ -235,7 +235,7 @@
 
 \begin{corollary}
 	矩阵乘法的性质：%property of matrix product
-	$\forall A,B,C$可运算的，
+	设矩阵$A,B,C$的行数和列数满足下列运算的要求。
     \begin{itemize}
         \item 左分配律：$(A + B)C = AC + BC;$
         \item 右分配律：$A(B + C) = AB + AC.$
@@ -289,7 +289,7 @@
 \end{definition}
 
 \begin{remark}
-	对角矩阵有很多简单的性质，比如对角矩阵的乘法很简单
+	两个同阶对角矩阵相乘，只须把对应的对角元相乘，
 	\begin{align}
 		\diag(a_1,\ldots,a_n)\diag(b_1,\ldots,b_n) = \diag(a_1b_1,\ldots,a_nb_n).
 	\end{align}
@@ -345,7 +345,7 @@
 \end{definition}
 
 \begin{remark}
-	分块矩阵乘法：当两个矩阵的分块内尺寸相容时，将每个块当作元素，块之间使用矩阵乘法并保持因子的先后次序。
+	若左边矩阵的列分块与右边矩阵的行分块一一对应，且各组的列数和相应的行数相等，就可以按通常的矩阵乘法计算分块乘积。相乘的两个块本身也是矩阵，须保持它们的先后次序。
 \end{remark}
 
 \subsection{矩阵的转置}
@@ -358,7 +358,7 @@
 \end{definition}
 \begin{corollary}
 	矩阵转置的性质：%property of transpose
-	$\forall A,B$可运算的，
+	设矩阵$A,B$的行数和列数满足下列运算的要求。
 	\begin{itemize}
 		\item $(A\transp)\transp = A$；
 		\item $(A + B)\transp = A\transp + B\transp$，$(cA)\transp = cA\transp$；
@@ -405,7 +405,7 @@
 \end{proof}
 
 \begin{remark}
-	除此之外，迹还有一些重要性质，将在后面讲。
+	例如，若$P$可逆，把$P\inv A$看作一个矩阵，便有$\tr(P\inv AP) = \tr(PP\inv A) = \tr(A)$。
 \end{remark}
 
 \subsection{矩阵的逆}
@@ -547,7 +547,7 @@
 			1&1&\cdots&0
 		\end{bmatrix}
 	\]
-	设$v = [1\enspace\cdots\enspace 1]\transp$，不难看出$A = -I + vv\transp$，故
+	设$v = \begin{bmatrix}1 & \cdots & 1\end{bmatrix}\transp$，不难看出$A = -I + vv\transp$，故
 	\[
 		A\inv = -I - \frac{vv\transp}{1 - n} = \frac1{n - 1}\begin{bmatrix}
 			2 - n&1&\cdots&1\\
@@ -586,7 +586,7 @@
 		A\inv\\ &D\inv
 	\end{bmatrix}.
 \end{equation}
-下面介绍比较一般的情况，首先引入Schur补。
+若非对角块不为零，可以先做分块消元。例如，当$A$可逆时，用$CA\inv$左乘第一行块，再从第二行块中减去所得的乘积，就能消去$C$。此时右下角的$D$变成了$D - CA\inv B$。
 
 \begin{definition}
 	{Schur补}{Schur complement}
@@ -648,9 +648,8 @@
 \end{theorem}
 
 \begin{proof}
-	可以直接代入验证。下面介绍得到这一形式的思路：
-	由于分块对角矩阵的逆是易求的。
-	当$A$可逆时，可以利用Gauss--Jordan消元法(见\secref{sec:elimination})将$M$化为分块对角的，即LDU分解(见\thmref{thm:LDU decomposition})
+	分块对角矩阵的逆可以逐块求出。因此先把$M$化为分块对角矩阵，再把消元时用到的矩阵乘回去。
+	当$A$可逆时，以$A$为主元做分块消元（见\secref{sec:elimination}），得到下列LDU分解（见\thmref{thm:LDU decomposition}），
 	\begin{equation}\label{eq:la-schur-factorization-a}
 		\begin{bmatrix}
 			A&B\\C&D

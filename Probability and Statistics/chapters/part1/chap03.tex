@@ -21,14 +21,14 @@
 	\[
 		p_1 + \cdots + p_n = 1,
 	\]
-	独立试验$n$次，记$X_i = B_i$发生的次数，则$(X_1,\ldots,X_n)$服从多项分布(multinomial distribution)，记作$(X_1,\ldots,X_n) \sim \MultDist(n,p_1,\ldots,p_n)$，其联合PDF
+	独立重复试验$n$次，记$X_i$为事件$B_i$发生的次数。向量$(X_1,\ldots,X_n)$服从多项分布(multinomial distribution)，记作$(X_1,\ldots,X_n) \sim \MultDist(n,p_1,\ldots,p_n)$。当非负整数$k_1,\ldots,k_n$之和为$n$时，其联合分布列为
 	\begin{equation}
 		\P(X_1 = k_1,\ldots,X_n = k_n) = \binom{n}{k_1,\ldots,k_n}p_1^{k_1}\cdots p_n^{k_n}.
 	\end{equation}
 	其中多项式系数
 	\begin{equation}
 		\label{eqn:multinomial coefficient}
-		\binom{n}{k_1,\ldots,k_n} = \frac{n!}{k_1!\cdots k_n!},\quad k_1 + \cdots + k_n = n,\quad k_i \geqslant 0.
+		\binom{n}{k_1,\ldots,k_n} = \frac{n!}{k_1!\cdots k_n!}.
 	\end{equation}
 	\begin{notecaptionblock}
 		\includegraphics[width=.9\textwidth]{figures/pdf_bin3.pdf}
@@ -139,7 +139,7 @@
 	即$X_1 \sim \NormalDist(\mu_1,\sigma_1^2)$，同理$X_2 \sim \NormalDist(\mu_2,\sigma_2^2)$。
 \end{example}
 \begin{remark}
-	联合分布可确定边际分布，反之不行。
+	知道联合分布便能求出各个边际分布。反过来，若只给出边际分布，仍然不知道两个变量如何一起变化。下例中改变参数就能得到不同的联合分布，而两个边际分布保持不变。
 \end{remark}
 \begin{example}{Farlie--Gumbel--Morgenstern族}{Farlie-Gumbel-Morgenstern family}
 	随机变量$X,Y$的CDF分别为$\CDF_X(x),\CDF_Y(y)$，则$\forall\alpha \in [-1,1],$
@@ -160,18 +160,18 @@
 
 \begin{definition}
 	{条件分布}{}
-	以$n = 2$为例，离散型
+	先看离散型随机变量$X,Y$，记它们的联合分布列为
 	\[
 		\P(X = x_i,Y = y_j) =: p_{ij} \geqslant 0,\quad\sum_{i,j}p_{ij} = 1,
 	\]
-	当 $p_{\cdot j} > 0$ 时，有条件概率
+	已知$Y = y_j$时，只需保留联合分布表的第$j$列。若这一列的概率之和$p_{\cdot j} > 0$，将各项除以这个和，就得到条件概率
 	\begin{equation}
 		\P(X = x_i \mid Y = y_j) = \frac{\P(X = x_i,Y = y_j)}{\P(Y = y_j)} = \frac{p_{ij}}{\sum_kp_{kj}} =: \frac{p_{ij}}{p_{\cdot j}}.
 	\end{equation}
 	
-	连续型PDF为$f(x,y)$，
+	对连续型随机变量，$\P(Y = y) = 0$，不能直接用上面的比值。设联合密度为$f_{X,Y}(x,y)$，固定$y$后，把它看成$x$的函数。
 	%\P(X\leqslant x\mid y<Y\leqslant y+\d y)=\division{\int_{-\infty}^x\int_y^{y+\d y}f(\xi,\eta)\d\eta\nd\xi}{\int_y^{y+\d y}f(\xi,\eta)\d\eta}
-	可定义条件PDF
+	若$f_Y(y) > 0$，将这个函数除以它在全实轴上的积分$f_Y(y)$，就得到条件密度
 	\footnote{唐宏岩老师记作$f_X(x \mid y)$，好处是下标仍然是随机变量($X \mid Y$不是随机变量)，但没有在下标中体现$Y$。}
 	\begin{equation}
 		f_{X\mid Y}(x \mid y) = \frac{f_{X,Y}(x,y)}{f_Y(y)}.
@@ -256,7 +256,7 @@
 	{密度函数变换}{}
 	$(X,Y)$为二维连续型随机变量，其PDF为$f_{X,Y}(x,y)$。由此可导出随机变量$(U,V) = \bigp{u(X,Y),v(X,Y)}$，求其PDF $f_{U,V}(u,v)$。
 	
-	仅考虑$u,v$可微可逆：
+	先假设变换$(x,y) \mapsto (u,v)$一一对应，且变换及其逆变换都连续可微，
 	\[
 		\begin{cases}
 			u = u(x,y)\\
@@ -267,20 +267,20 @@
 			y = y(u,v)
 		\end{cases}
 	\]
-	则该变换的Jacobi行列式
+	记逆变换的Jacobi行列式为
 	\begin{equation}\label{eq:ps-change-of-variables-jacobian}
 		\det J = \biggabs{\pv{(x,y)}{(u,v)}} = \begin{vmatrix}
 			\p_u x&\p_u y\\\p_v x&\p_v y
 		\end{vmatrix} \neq 0
 	\end{equation}
-	则$U,V$的联合分布PDF为
+	在$(u,v)$平面中取一小块面积$\d u\d v$，它在$(x,y)$平面中对应的面积为$\abs{\det J}\d u\d v$。两块区域所含的概率相同，故$U,V$的联合密度为
 	\begin{equation}
 		\label{UVXY}
 		f_{U,V}(u,v) = f_{X,Y}\bigb{x(u,v),y(u,v)}\abs{\det J}.
 	\end{equation}
 \end{theorem}
 \begin{remark}
-	特别需要注意是否有“一对多”的情况，比如$(U,V) = (X^2 + Y^2,X/Y)$。
+	若同一个$(u,v)$对应多个原像，就要将各个分支给出的密度相加。例如$(U,V) = (X^2 + Y^2,X/Y)$中，$(x,y)$和$(-x,-y)$在$y \neq 0$时给出相同的$(u,v)$。
 \end{remark}
 \begin{example}{$X + Y$}{X+Y}
 	$(X,Y)$的和$Z = X + Y$的PDF为
@@ -318,14 +318,15 @@
 	\begin{subequations}
 		\label{eqn:min-max distribution}
 		\begin{align}
-			\CDF_{\max{}}(z) &= \CDF_X(x)\CDF_Y(y),\\
-			\CDF_{\min{}}(z) &= 1 - [1 - \CDF_X(x)][1 - \CDF_Y(y)].
+			\CDF_{\max{}}(z) &= \CDF_X(z)\CDF_Y(z),\\
+			\CDF_{\min{}}(z) &= 1 - [1 - \CDF_X(z)][1 - \CDF_Y(z)].
 		\end{align}
 	\end{subequations}
-	上式很容易推导：
+	最大值不超过$z$，等价于两个数都不超过$z$。利用独立性，
 	\[
-		\P(\max(X,Y) < z) = \P(X < z,Y < z) = \P(X < z)\P(Y < z),
+		\P(\max(X,Y) \leqslant z) = \P(X \leqslant z,Y \leqslant z) = \P(X \leqslant z)\P(Y \leqslant z).
 	\]
+	最小值大于$z$，等价于两个数都大于$z$。算出这个事件的概率后再取补集，就得到第二式。
 \end{example}
 \begin{example}{离散分布的和}{sum of discrete distribution}
 	$X_i \sim \BinDist(n_i,p)$独立，则$X_1 + X_2 \sim \BinDist(n_1 + n_2,p)$
@@ -343,7 +344,7 @@
 	\end{align*}
 \end{example}
 \begin{remark}
-	在学习到矩母函数和特征函数后，由\thmref{thm:the distribution of the sum of the independent random variable}，这个结论就是显然的。
+	后面还可以用\thmref{thm:the distribution of the sum of the independent random variable}计算这两种和的分布。把各个独立随机变量的矩母函数相乘，就得到它们的和的矩母函数。
 \end{remark}
 \begin{example}{正态分布的和}{sum of continuous distribution}
 	$(X_1,X_2) \sim \NormalDist(\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho)$，则$X_1 + X_2 \sim \NormalDist(\mu_1 + \mu_2,\sigma_1^2 + \sigma_2^2 + 2\rho\sigma_1\sigma_2).$
@@ -456,8 +457,8 @@
 	F分布的期望和方差
 	\begin{subequations}
 		\begin{align}
-			\E(X) &= \frac{n_2}{n_2 - 2},\quad n_2 > 2,\\
-			\Var(X) &= \frac{2n_2^2(n_1 + n_2 - 2)}{n_1(n_2 - 2)^2(n_2 - 4)},\quad n_2 > 4.
+			\E(X) &= \frac{n_2}{n_2 - 2}, & n_2 &> 2,\\
+			\Var(X) &= \frac{2n_2^2(n_1 + n_2 - 2)}{n_1(n_2 - 2)^2(n_2 - 4)}, & n_2 &> 4.
 		\end{align}
 	\end{subequations}
 \end{corollary}
@@ -471,14 +472,14 @@
 % \end{corollary}
 
 \begin{theorem}{正态总体统计量的分布}{the distribution of normal statistic}
-	$X_1\ldots,X_n$ iid $\sim \NormalDist(\mu,\sigma^2)$，定义
+	设$X_1,\ldots,X_n$独立同分布于$\NormalDist(\mu,\sigma^2)$，定义
 	\begin{subequations}
 		\begin{align}
 			\avg X &:= \frac1n\sum_{i=1}^nX_i;\\
 			S^2 &:= \frac1{n - 1}\sum_{i=1}^n(X_i - \avg X)^2.
 		\end{align}
 	\end{subequations}
-	有
+	样本均值$\avg X$和样本方差$S^2$相互独立，且有下列分布关系。最后一式还用到另一组独立的正态样本，样本量、总体方差和样本方差分别记为$n',\sigma'^2,S'^2$。两组样本量都至少为2。
 	\begin{subequations}
 		\begin{align}
 			\label{sample-N}
@@ -493,19 +494,19 @@
 	\end{subequations}
 \end{theorem}
 \begin{proof}
-	式\eqref{sample-N}是trivial的，因为$\avg X \sim \NormalDist(\mu,\sigma^2/n).$
+	独立正态变量的和仍服从正态分布，故$\avg X \sim \NormalDist(\mu,\sigma^2/n)$。将$\avg X$标准化就得到式\eqref{sample-N}。
 	
-	式\eqref{sample-t}可由式\eqref{sample-chi2}, \eqref{sample-N}结合t分布的定义推导出来
+	若能证明式\eqref{sample-chi2}及$\avg X$与$S^2$的独立性，则由$t$分布的定义得到式\eqref{sample-t}，
 	\[
 		\frac{\avg X - \mu}{S/\sqrt n} = \Biggdivision{\frac{\avg X - \mu}{\sigma/\sqrt n}}{\sqrt{\frac{(n - 1)S^2/\sigma^2}{n - 1}}} \sim \TDist(n - 1),
 	\]
-	式\eqref{2sample-F}也可由式\eqref{sample-chi2}结合F分布的定义推导而来，因此只需证明式\eqref{sample-chi2}即可。
+	对两组独立样本分别使用式\eqref{sample-chi2}，由$F$分布的定义便得到式\eqref{2sample-F}。下面来证明样本方差的分布和所需的独立性。
 
 	$(X_1,\ldots,X_n)$的PDF为
 	\[
 		f(x_1,\ldots,x_n) = \frac1{(\sqrt{2\pi}\sigma)^n}\exp\biggb{-\frac1{2\sigma^2}\biggp{\sum_{i=1}^nx_i^2 - 2\mu\sum_{i=1}^nx_i + n\mu^2}}.
 	\]
-	我们希望构造另一个独立随机向量$(Y_1,\ldots,Y_n)$，使$Y_1$与$Y_2^2 + \cdots + Y_n^2$的关系类似$\avg X$与$S^2$。为满足独立性，可以要求变换
+	样本均值只取决于各分量之和，样本方差则只取决于各分量相对于均值的偏差。为了把这两部分分开，沿$(1,\ldots,1)$的方向取第一根坐标轴，作正交变换
 	\[
 		\begin{bmatrix}
 			Y_1\\\vdots\\Y_n
@@ -513,27 +514,28 @@
 			X_1\\\vdots\\X_n
 		\end{bmatrix}.
 	\]
-	是正交的，我们还可以额外要求正交方阵$A$的第一行各元均为$1/\sqrt n$，由于$A$的各行相当于$\RR^n$中的一组正交归一基，因此这总可以通过Gram--Schmidt过程满足。
+	矩阵$A$的第一行取为$(1,\ldots,1)/\sqrt n$，再用Gram--Schmidt法把它扩充成一组正交归一基，作为$A$的各行。
 	由此
 	\begin{align*}
 		\sum_{i=1}^nY_i^2 &= \sum_{i=1}^nX_i^2,\\
 		Y_1 &= \frac1{\sqrt n}\sum_{i=1}^nX_i \equiv \sqrt n\,\avg X.
 	\end{align*}
-	从而，$(Y_1,\ldots,Y_n)$的PDF
+	正交变换的Jacobi行列式的绝对值为1。把这两个关系代入原密度，得到$(Y_1,\ldots,Y_n)$的联合密度
 	\begin{align*}
 		f(y_1,\ldots,y_n) &= \frac1{(\sqrt{2\pi}\sigma)^n}\exp\biggb{-\frac1{2\sigma^2}\biggp{\sum_{i=1}^ny_i^2 - 2\mu\sqrt ny_1 + n\mu^2}}\\
 		&= \frac1{\sqrt{2\pi}\sigma}\e^{-(y_1-\sqrt n\mu)^2/2\sigma^2} \cdot \frac1{\sqrt{2\pi}\sigma}\e^{-y_2^2/2\sigma^2}\cdots\frac1{\sqrt{2\pi}\sigma}\e^{-y_n^2/2\sigma^2}.
 	\end{align*}
 	故$Y_1,\ldots,Y_n$独立，且
-	\[
-		Y_1 \sim \NormalDist(\sqrt n\mu,\sigma^2),\quad Y_i \sim \NormalDist(0,\sigma^2),\enspace i = 2,\ldots,n.
-	\]
+	\begin{align*}
+		Y_1 &\sim \NormalDist(\sqrt n\mu,\sigma^2),\\
+		Y_i &\sim \NormalDist(0,\sigma^2),\quad i = 2,\ldots,n.
+	\end{align*}
 	% 从而$Y_1$与$Y_2^2+\cdots+Y_n^2$独立，又
 	% \[
 	% 	\sum_{i=2}^nY_i^2=\sum_{i=1}^nY_i^2-Y_1^2=\sum_{i=1}^nX_i^2-n\avg X^2=\sum_{i=1}^n(X_i-\avg X)^2=(n-1)S^2.
 	% \]
 	% 故$\avg X$与$S^2$独立，且
-	从而
+	其中$\avg X$只由$Y_1$决定，而下式表明$S^2$只由其余$n - 1$个分量决定。因此二者独立，且
 	\[
 		\frac{(n - 1)S^2}{\sigma^2}
 		= \frac1{\sigma^2}\biggp{\sum_{i=1}^nX_i^2 - n\avg X^2}

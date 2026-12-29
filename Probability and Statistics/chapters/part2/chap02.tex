@@ -1,18 +1,13 @@
 \chapter{假设检验}
 \begin{example}{零件检测}{component test}
-	一大批电子元件寿命$X$，样本$X_1,\ldots,X_n$
-	\begin{compactenum}
-		\item 若假设$X \sim \ExpDist(\lambda)$，那么$\lambda = \,?$
+	从一批电子元件中随机抽取$n$个，测得寿命$X_1,\ldots,X_n$，单位为小时。若元件寿命$X$服从指数分布，怎样估计参数$\lambda$？若合格标准是平均寿命至少为5000小时，怎样判断这批元件是否达标？
 
-		回答：参数估计
-		\item 若合格标准为$\E(X) \geqslant 5000$，那么如何判断这一批是否合格？
-		
-		尝试回答：建立执行标准，比如样本$\avg X > \ell$，那么$\ell = \,?$
+	\begin{solution}
+	第一个问题可以用上章的矩估计。由$\E(X) = 1/\lambda$，得到$\hat\lambda = 1/\avg X$。
 
-		%样本多大程度上支持假设？
-	\end{compactenum}
+	第二个问题要考虑抽样波动。即使总体平均寿命正好是5000小时，样本均值也有可能略低于5000小时。要低到什么程度，才有充分理由判定这批元件不合格？这就是假设检验要解决的问题。
+	\end{solution}
 \end{example}
-参数估计是对参数一无所知；假设检验是对参数有所了解，但有怀疑猜测需要证实。
 \section{基本概念}
 \begin{definition}{统计假设}{hypothesis}
 	假设(hypothesis)是对一个或多个总体的某种推断或猜测。
@@ -20,38 +15,38 @@
 		\item 原假设(null hypothesis) $H_0$：被检验的假设；
 		\item 备择假设(alternative \textasciitilde) $H_1$：拒绝$H_0$后可供选择的假设。
 	\end{compactitem}
-	简单假设：只对应一个总体；复合假设：对应多个总体
+	若假设唯一确定了总体分布，就称为简单假设。若仍有多种可能的分布，就称为复合假设。
 \end{definition}
 若假设可表示为参数形式，则
 \begin{equation}\label{eq:ps-hypothesis-pair}
 	H_0:\theta \in \varTheta_0,\quad H_1:\theta \in \varTheta_1
 \end{equation}
-其中$\varTheta_0 \cap \varTheta_1 = \varnothing,\enspace\varTheta_0 \cup \varTheta_1 = \{\theta\,\text{的所有可能取值（应用角度）\}}$。
+其中$\varTheta_0$和$\varTheta_1$互不相交，两者合起来包含所考虑的全部参数值。
 \begin{example}{}{}
-	接\exmref{exm:component test}，
+	在\exmref{exm:component test}中，记总体平均寿命为$\mu$，合格标准为$\mu_0 = 5000$小时。把合格作为原假设，
 	\[
 		H_0:\mu \geqslant \mu_0,\quad H_1:\mu < \mu_0,
 	\]
-	$H_0$是复合假设，单侧检验(看$H_1$)。
+	这里$H_0$允许许多不同的平均寿命，是复合假设。只有寿命偏短才支持$H_1$，所以做单侧检验。
 	\tcblower
 	$X \sim \NormalDist(\mu,\sigma_0^2)$，
 	\[
 		H_0:\mu = \mu_0,\quad H_1:\mu \neq \mu_0,
 	\]
-	$H_0$是简单假设($\sigma_0^2$已知的情况下)，双侧检验(看$H_1$)。
+	若方差$\sigma_0^2$已知，则给定$\mu_0$就唯一确定了正态分布，$H_0$是简单假设。均值偏大或偏小都支持$H_1$，所以做双侧检验。
 \end{example}
 
-$H_0$往往是受保护的，无充分证据不能拒绝；$H_1$往往是真正感兴趣的。
+在元件检测中，我们希望把合格品误判为不合格品的概率限制在一个事先给定的水平之下。为此，要先算出在合格的前提下，出现这么短的样本平均寿命有多大可能。
 \begin{theorem}{小概率原理}{}
-	在$H_0$成立时，若预先指定的检验统计量取到当前观测值或更极端值的尾概率很小，则可按预定显著性水平拒绝$H_0$。连续型样本恰好取到某一组数值的概率为零，不能以此作为拒绝依据。
+	先根据备择假设确定哪些观测结果更不利于$H_0$。若在$H_0$成立时，得到当前结果或更极端结果的概率足够小，就拒绝$H_0$。连续型样本恰好取到某个指定值的概率总是零，所以要把更极端的结果也算进去。
 	%概率很小的事件在一次试验中是不会发生的；在一次试验中小概率事件如果发生了，我们就有理由认为提出的$H_0$是不对的。
 \end{theorem}
 %小概率由研究者事先确定，一般取\qty{1}{\percent}, \qty{5}{\percent}或\qty{10}{\percent}。小概率的取值不同，假设检验的结果可能不同。
-\textbf{显著性水平}$\alpha$是检验前指定的I类错误率上限；它与由观测数据计算的$p$值不同。检验的目标是控制错误率并评估证据，统计显著性也不等同于效应在物理上的重要性。
+事先规定的误拒概率上限称为\textbf{显著性水平}$\alpha$。后面要计算的$P$值则取决于实际观测到的数据。
 \begin{definition}{假设检验}{hypothesis test}
-	检验（准则）：做出决策的一个具体法则。
+	假设检验规定哪些样本会使我们拒绝$H_0$。
 
-	$R$：临界域（或拒绝域，critical region），形式上可抽象为
+	这些样本组成拒绝域（或临界域，critical region） $R$。例如，若检验统计量$T$越大越不利于$H_0$，可以取
 	\begin{equation}\label{eq:ps-rejection-region}
 		R = \set{(X_1,\ldots,X_n)}{T(X_1,\ldots,X_n) \geqslant c}.
 	\end{equation}
@@ -70,7 +65,7 @@ $H_0$往往是受保护的，无充分证据不能拒绝；$H_1$往往是真正�
 		\end{equation}
 	\end{compactenum}
 \end{definition}
-依据样本决策，错误不可避免。对给定检验族，收紧拒绝域通常会降低I类错误率而提高II类错误率；这不是对任意两种检验的普遍不可能性定理。
+假如把判为不合格的门槛从4800小时降到4500小时，原来有些会被判为不合格的批次就会通过。这样既减少了错判合格品的机会，也增加了漏掉不合格品的机会。一般地，样本量不变时，缩小拒绝域使I类错误率不增，II类错误率不减。
 \begin{notecaptionblock}
 	\tikzfigure{type-error}
 	\captionof{figure}{I类错误和II类错误示意图}
@@ -92,21 +87,19 @@ $H_0$往往是受保护的，无充分证据不能拒绝；$H_1$往往是真正�
 	\end{equation}
 	再在这个限制下使$\beta(R)$尽可能小。
 \end{theorem}
-$\alpha$固定时，使$\beta(R)$最小的检验称为水平$\alpha$下的\textbf{一致最优检验}（不一定存在，即使存在一般也不易求）
+若同一个水平$\alpha$的检验对每一个备择参数值都能使$\beta(R)$最小，就称它为\textbf{一致最优检验}。不同备择参数值可能需要不同的拒绝域，所以这样的检验未必存在。
 
 
 \section{临界值检验法}
 \begin{method}{临界值检验法}{}
 	\begin{compactenum}
-		\item 提出假设$H_0,H_1$
-		\item 给定$\alpha > 0$
-		\item 选择检验统计量，确定拒绝域形状（由$H_1$决定）
-		\item 构建检验：$\alpha(R) \leqslant \alpha\rightsquigarrow R$
-		\item 采样，计算检验统计量的值
-		\item 代入检验准则，进行决策
+		\item 写出原假设$H_0$和备择假设$H_1$，选定显著性水平$\alpha$。
+		\item 选择检验统计量，按$H_1$确定是看左尾、右尾还是两尾。
+		\item 按$H_0$下统计量的分布选临界值，使误拒$H_0$的概率不超过$\alpha$。
+		\item 抽样并计算检验统计量。若观测值落入拒绝域，就拒绝$H_0$。
 	\end{compactenum}
 \end{method}
-这个过程缺少对于功效$1 - \beta(R)$的讨论。
+按这个步骤选出的临界值保证了I类错误率的上限。若想知道平均寿命只有4500小时的元件有多大机会被检出，还要把这个平均寿命代入功效函数。
 \begin{example}{$Z$检验法和$t$检验法}{Z test & t test}
 	$X \sim \NormalDist(\mu,\sigma^2)$，$\sigma^2$已知，
 	\[
@@ -145,25 +138,10 @@ $\alpha$固定时，使$\beta(R)$最小的检验称为水平$\alpha$下的\textb
 		\bottomrule
 	\end{tabular}
 \end{notecaptionblock}
-当$H_0$形如$\mu \geqslant \mu_0$时，进行单侧检验。
-\paragraph{Review}
-\begin{compactenum}
-	\item $H_0$ v.s. $H_1$，二者天然不对等
-	
-	若认可某一组样本，则用它来证实或证伪某理论（推测）；
-	\item 决策：拒绝$H_0$或不拒绝$H_0$
-	
-	检验（准则） =决策准则，拒绝域$R$的划分
-	\item 统计学中没有绝对的证实或证伪，
-	
-	$\alpha,\beta$属于检验程序的属性，而非样本的属性。
-	
-	$\alpha(R) \leqslant \alpha,\beta(R) \leqslant \beta$预先指定的可接受的长期错误率。
-	\item 功效函数v.s.功效，
-	
-	不拒绝$H_0$不等于证实$H_0$。功效依赖于具体备择参数；应报告效应量、置信区间及对有物理意义的备择的检出能力。若要支持“差异小于允许范围”，应事先规定等效界限并使用相应的等效检验。
-	\item 临界值检验法。缺少对功效的讨论
-\end{compactenum}
+\paragraph{不拒绝原假设意味着什么}
+在元件检测中，不拒绝$H_0$只说明数据还不足以判定平均寿命低于标准。也许元件确实合格，也许抽取的元件太少，即使平均寿命偏低也很难检出。
+
+若要说明两批元件的平均寿命相差不超过某个允许值，应在抽样前规定这个范围，再作等效性检验。只检验两批平均寿命是否相等并得到不显著的结果，还回答不了这个问题。
 \section{临界值检验与置信区间的对偶关系}
 \begin{example}{正态分布的临界值检验与置信区间}{}
 	$X \sim \NormalDist(\mu,\sigma^2)$，$\sigma^2$已知，$\alpha \in (0,1)$给定，$X_1,\ldots,X_n$ iid
@@ -185,14 +163,10 @@ $\alpha$固定时，使$\beta(R)$最小的检验称为水平$\alpha$下的\textb
 	\]
 \end{example}
 \begin{theorem}{临界值检验与置信区间的对偶关系}{}
-	\begin{center}
-		置信区间包含$\mu_0$\\
-		$\Updownarrow$\\
-		用$\avg X$做检验统计量，建设检验$H_0:\mu = \mu_0\enspace H_1:\mu \neq \mu_0$不拒绝$H_0$
-	\end{center}
+	在上例中，$\mu_0$落在置信水平为$1 - \alpha$的双侧区间内，当且仅当水平为$\alpha$的双侧$Z$检验不拒绝$H_0:\mu = \mu_0$。
 \end{theorem}
 \begin{remark}
-	区间估计的信息更丰富，可作为证据强弱的体现。
+	固定同一组观测值，让待检验的$\mu_0$变化。把所有未被拒绝的$\mu_0$收集起来，恰好得到上面的置信区间。
 \end{remark}
 \section{\textit{P}值检验法}
 \begin{example}{}{}
@@ -220,7 +194,7 @@ $\alpha$固定时，使$\beta(R)$最小的检验称为水平$\alpha$下的\textb
 	\end{notecaptionblock}
 \end{example}
 \begin{definition}{检验$P$值}{}
-	定义当$H_0$为真时，检验统计量的观测值以及更极端的观测出现的概率称为检验的$P$值。
+	假定$H_0$成立，检验统计量取到与实际观测值一样极端或更极端的值的概率，称为检验的$P$值。
 \end{definition}
 当$P$值$\leqslant \alpha$时拒绝$H_0$，也称为观测值显著。
 \begin{compactenum}
@@ -229,12 +203,10 @@ $\alpha$固定时，使$\beta(R)$最小的检验称为水平$\alpha$下的\textb
 \end{compactenum}
 \begin{method}{$P$值检验法}{}
 	\begin{compactenum}
-		\item 提出假设$H_0,H_1$
-		\item 给定$\alpha > 0$
-		\item 选择检验统计量，确定“极端”的形式（由$H_1$决定）
-		\item 采样，计算检验统计量的值
-		\item 计算$P$值
-		\item 比较$P$值与$\alpha$，进行决策
+		\item 写出$H_0,H_1$，在抽样前给定显著性水平$\alpha$。
+		\item 根据$H_1$，确定检验统计量偏大、偏小还是向两侧偏离时更不利于$H_0$。
+		\item 抽样并计算检验统计量，再按$H_0$下的分布求相应的尾概率，即$P$值。
+		\item 若$P$值不超过$\alpha$就拒绝$H_0$，否则不拒绝$H_0$。
 	\end{compactenum}
 \end{method}
 \begin{example}{选举问题}{}
@@ -267,7 +239,7 @@ $\alpha$固定时，使$\beta(R)$最小的检验称为水平$\alpha$下的\textb
 		H_0:p \leqslant p_0,\quad H_1:p > p_0.
 	\]
 	二项分布的上尾概率随 $p$ 单调增加。对固定的观测比例 $p_n$，原假设中的上尾概率在 $p = p_0$ 处最大。
-	若拒绝$H_0:\theta \in \varTheta_0 \iff T(X_1,\ldots,X_n) \geqslant c$，则
+	一般地，若原假设允许多个参数值，就要逐一考虑这些参数值下的尾概率，取其中的上确界。对拒绝域为$T \geqslant c$的检验，有
 	\begin{equation}\label{eq:ps-composite-p-value}
 		\text{检验的}~P~\text{值} := \sup_{\theta\in\varTheta_0}\P_{\theta}\Bigb{T(X_1,\ldots,X_n) \geqslant T(x_1,\ldots,x_n)}
 	\end{equation}
@@ -279,25 +251,21 @@ $\alpha$固定时，使$\beta(R)$最小的检验称为水平$\alpha$下的\textb
 \end{example}
 \section{Bayes假设检验}
 \begin{example}{}{Bayes test}
-	掷10次硬币，观测到正面朝上$x$次
+	独立抛一枚硬币10次，观测到$x$次正面。设正面朝上的概率为$p$，只考虑两种可能，
 	\[
 		H_0:p = 0.5,\quad H_1:p = 0.7,
 	\]
-	则
+	若两类误判的代价相同，就选后验概率较大的假设。由Bayes公式，当
 	\begin{equation}
 		\label{eqn:Bayes test}
 		\frac{\P(H_0 \mid x)}{\P(H_1 \mid x)} = \frac{\P(H_0)\P(x \mid H_0)}{\P(H_1)\P(x \mid H_1)} < 1\enspace(\text{或} \ll 1)
 	\end{equation}
-	时拒绝$H_0$
+	时拒绝$H_0$。若误拒$H_0$的代价更高，还可以把上式的阈值取得更小。
 \end{example}
-若$H_0:\theta = \theta_0$，$\varTheta$连续，则$\P(H_0 \mid x) = \P(\varTheta = \theta_0 \mid x) \equiv 0$，此时需要技术性处理，可参考陈5.2.8
-\paragraph{Review}
-\begin{compactenum}
-	\item Neyman--Pearson假设检验：临界值、$P$值检验法
-		Bayes假设检验，主观解释概率，引入随机变量认知参数
-	\item 临界值：拒绝域形状；$P$值：更极端形式
-	%\item Pearson-$\chi^2$检验是一个多项分布的检验
-\end{compactenum}
+若要比较$H_0:\theta = \theta_0$和$H_1:\theta \neq \theta_0$，就要给$\theta_0$单独分配正的先验概率。若只用连续的先验密度，单点$\theta_0$的先验概率为零，通常的似然更新后它仍为零。
+
+\paragraph{三种判断怎样联系起来}
+临界值法先定好拒绝域，再看观测结果是否落在里面。$P$值法先算在原假设下得到这么极端或更极端结果的概率，再与$\alpha$比较。对应同一统计量和同一种尾部取法时，两种方法给出相同的判断。Bayes检验还要指定各个假设的先验概率，才能像式\eqref{eqn:Bayes test}那样比较后验概率。
 \section{拟合优度检验}
 \begin{theorem}[lines before break=6]{$\chi^2$检验法}{chi2 test}
 	设总体$X$的分布未知，检验假设
@@ -333,20 +301,20 @@ $\alpha$固定时，使$\beta(R)$最小的检验称为水平$\alpha$下的\textb
 	\]
 	检验$P$值$= \P_{H_0}(\ChiSqDist(5) \geqslant \chi^2) = 0.014$
 \end{example}
-连续情况，划分区间，分别计算参数$\theta$的MLE $\theta^\ast$，卡方统计量分布近似$\ChiSqDist(k - 1 - r)$，其中$r = \dim(\theta)$。但分别计算MLE非常麻烦。
+检验连续分布时，若还要从数据中估计$r$个参数，须说明估计时用了哪些数据。先固定$k$个区间，再用各区间的频数作极大似然估计，在通常的正则条件下，拟合后的卡方统计量近似服从$\ChiSqDist(k - 1 - r)$。
 
-实践中先计算$\theta$的MLE $\theta^\ast$，再划分区间，计算$p_i$，卡方统计量分布不是近似$\ChiSqDist(k - 1 - r)$，但是检验$P$值介于分布$\ChiSqDist(k - 1 - r)$和$\ChiSqDist(k - 1)$算得的$P$值之间。
+若直接用未分组的原始观测值估计参数，再计算各区间的期望频数，便不能照搬上面的自由度。在固定分组及通常的正则条件下，可用$\ChiSqDist(k - 1 - r)$和$\ChiSqDist(k - 1)$的上尾概率给出渐近$P$值的下界和上界。
 
-事实：独立的卡方统计量可以合并，自由度相应的相加。
+若各组试验相互独立，可以把各组的卡方统计量相加，相应的自由度也相加。
 \begin{example}{Mendel豌豆试验}{}
-	Mendel的试验全部独立（不同作物组），Fisher计算其每个卡方统计量并且合并，得到的卡方统计量$\chi^2 = 41.6056$，自由度为84，$P$值
+	把Mendel豌豆试验的不同组别看作独立试验。Fisher将各组的卡方统计量相加，得到$\chi^2 = 41.6056$，总自由度为84。相应的上尾概率为
 	\[
 		\P(\ChiSqDist(84) \geqslant \chi^2) = 0.99993
 	\]
-	\textit{were far too perfect}，Fisher对这个extraordinary result没有发表任何评论，只是指出\textit{the bias seems to pervade the whole of the data.}
+	这个$P$值接近1，说明观测频数与理论频数符合得异乎寻常。按模型重复试验，卡方统计量比这次还小的概率只有约$0.00007$。这正是Fisher对这批数据产生疑问的原因。
 \end{example}
 \section{列联表检验}
-列联表(conttingency table)是一种按两个属性作双向分类的表。
+列联表(contingency table)把每个观测按两个属性分类，在相应的行和列交叉处填入频数。
 \begin{notecaptionblock}
 	\captionof{table}{$a \times b$列联表}
 	\begin{tabular}{c|ccc|c}
@@ -382,7 +350,7 @@ $\alpha$固定时，使$\beta(R)$最小的检验称为水平$\alpha$下的\textb
 	\end{equation}
 \end{example}
 \begin{example}{齐性检验}{}
-	Jane Austen作家，仿写\footnote{A: Sense and Sensibility. B: Emma. C: Sadition (unfinished). c: Sadition (imitation)}
+	只看六个常用词出现的相对频率，能否看出Jane Austen本人的作品与仿写作品之间的差别？先比较她本人的三部作品，再把它们合起来与仿写部分比较。
 	\begin{notecaptionblock}
 		\captionof{table}{Jane Austen作品单词频数}
 		\begin{tabular}{c|ccc|c|c}
@@ -399,8 +367,10 @@ $\alpha$固定时，使$\beta(R)$最小的检验称为水平$\alpha$下的\textb
 			total&375&440&202&1017&196\\
 			\bottomrule
 		\end{tabular}
+		\par\smallskip
+		\footnotesize A为\textit{Sense and Sensibility}，B为\textit{Emma}，C为未完成的\textit{Sanditon}，c为仿写部分。
 	\end{notecaptionblock}
-	(1)检验Austen不同作品中单词用法的一致性
+	(1) 先检验六个词在A、B、C中的频率分布是否相同。对每个词$i$，原假设要求
 	\[
 		H_0:~\text{具有一致性}~(p_{i1} = p_{i2} = p_{i3})
 	\]
@@ -410,25 +380,26 @@ $\alpha$固定时，使$\beta(R)$最小的检验称为水平$\alpha$下的\textb
 	\]
 	自由度为10，$P$值$\sim 0.3$，故不拒绝$H_0$。
 
-	(2)检验仿写者与Austen不同单词的用法的一致性
+	(2) 再把A、B、C的频数按词相加。检验仿写部分c中各词的比例是否与合并后的比例一致，
 	\[
 		H_0:~\text{具有一致性}~(p_{i\cdot} = p_{i\mathrm c})
 	\]
 	可得$\chi^2 = 32.81$，自由度5，$P$值$< 10^{-3}$，拒绝$H_0$。
 \end{example}
 \section{似然比检验}
-\begin{example}{}{}
-	接\exmref{exm:Bayes test}，式\eqref{eqn:Bayes test}中，考虑
+若两个假设都给出了确定的分布，就可以比较它们给同一组观测值的似然。似然比越小，这组数据对原假设就越不利。
+\begin{example}{抛硬币的似然比}{}
+	回到\exmref{exm:Bayes test}的硬币问题。把式\eqref{eqn:Bayes test}中的后验概率比拆成两个因子，当
 	\[
 		\underset{\text{后验比}}{\frac{\P(H_0 \mid x)}{\P(H_1 \mid x)}} = \underset{\text{先验比}}{\frac{\P(H_0)}{\P(H_1)}}\underset{\text{似然比}}{\frac{\P(x \mid H_0)}{\P(x \mid H_1)}} < 1\enspace(\text{或} \ll 1)
 	\]
-	时拒绝$H_0$；似然比检验就是当
+	时拒绝$H_0$。先验概率比给定后，这就相当于把似然比与某个常数$c$比较，当
 	\begin{equation}\label{eq:ps-likelihood-ratio-test}
 		\frac{\P(x \mid H_0)}{\P(x \mid H_1)} \leqslant c
 	\end{equation}
 	时拒绝$H_0$。
 \end{example}
-可以证明，当$H_0,H_1$均为简单假设时，似然比检验是最优的。
+根据Neyman--Pearson引理，当$H_0,H_1$都是简单假设时，在给定的检验水平下，似然比检验能达到最大的功效（必要时在临界点随机化）。
 
 当$H_0,H_1$不是简单假设时，
 \[
@@ -438,11 +409,11 @@ $\alpha$固定时，使$\beta(R)$最小的检验称为水平$\alpha$下的\textb
 \begin{equation}\label{eq:ps-generalized-likelihood-ratio}
 	\Lambda^\ast := \frac{\sup_{\theta\in\varTheta_0}L(\theta)}{\sup_{\theta\in\varTheta_1}L(\theta)}.
 \end{equation}
-基于技术原因，检验统计量为
+也可以把分母改成在整个参数空间内得到的最大似然值。这样就能直接比较加上$H_0$的限制前后，似然最多能达到多大。记
 \begin{equation}
 	\Lambda := \frac{\sup_{\theta\in\varTheta_0}L(\theta)}{\sup_{\theta\in\varTheta_0\cup\varTheta_1}L(\theta)} \equiv \frac{\sup_{\theta\in\varTheta_0}L(\theta)}{L(\theta^\ast)}.
 \end{equation}
-易得，当$\theta^\ast \in \varTheta_0$时，$\Lambda = 1 > \Lambda^\ast$，当$\theta^\ast \in \varTheta_1 - \varTheta_0$时，$\Lambda = \Lambda^\ast$，即
+若不加限制的极大似然估计$\theta^\ast$也满足$H_0$，则分子和分母相等，$\Lambda = 1$。若最大值只在备择假设下取得，则$\Lambda = \Lambda^\ast$。合起来就是
 \[
 	\Lambda%(X_1,\ldots,X_n)
 	= \min(\Lambda^\ast,1).
@@ -481,46 +452,45 @@ $\Lambda$越小则样本越不支持$H_0$。
 	$\dim(\varTheta_0) = 0,\enspace\dim(\varTheta_0 \cup \varTheta_1) = k - 1$
 \end{example}
 \section{两总体的比较}
-两独立总体$X,Y$比较，均值方差分别为$\mu_1,\mu_2,\sigma_1^2,\sigma_2^2$
+两个独立样本的发病比例相差多少，才算超出了抽样波动的范围？
 
-\begin{example}{比较成功率}{}
-	阿司匹林对于降低心脏病发病率的有效性（历时5年），样本信息：
+\begin{example}{比较两组的心肌梗死发生率}{}
+	一项随机双盲试验将参加者分为安慰剂组和阿司匹林组，随访约5年。根据表中数据，能否认为试验中阿司匹林组发生心肌梗死的比例较低？
 	\begin{notecaptionblock}
-		\captionof{table}{阿司匹林}
+		\captionof{table}{随访期间首次心肌梗死的例数和比例，见\href{https://people.stat.sc.edu/Tebbs/stat110/phs.pdf\#page=3}{原试验报告表1}。}
 		\begin{tabular}{c|cccc}
 			\toprule
-			&心脏病发作&未发作&合计&发作率\\
+			组别&发生心肌梗死&未发生&合计&发生比例\\
 			\midrule
 			安慰剂&239&10795&11034&0.0217\\
-			阿司匹林&129&10898&11037&0.0126\\
+			阿司匹林&139&10898&11037&0.0126\\
 			\bottomrule
 		\end{tabular}
 	\end{notecaptionblock}
-	安慰剂和阿司匹林组的发作率为$p_1,p_2$，假设检验 
+	\begin{solution}
+	记两组的发病概率依次为$p_1,p_2$。要判断$p_2$是否较低，作单侧检验
 	\[
-		H_0:p_1 = p_2\,(\text{无效}),\quad H_1:p_1 > p_2\,(\text{有效})
+		H_0\colon p_1 = p_2,\qquad H_1\colon p_1 > p_2.
 	\]
-	故
+	设第$i$组有$n_i$人，其中$k_i$人发生心肌梗死，样本比例为$P_i = k_i/n_i$。将两组人数固定，按两个独立的二项分布计算，得
 	\begin{align*}
 		\E(P_1 - P_2) &= p_1 - p_2,\\
 		\Var(P_1 - P_2) &= \frac{p_1(1 - p_1)}{n_1} + \frac{p_2(1 - p_2)}{n_2}.
 	\end{align*}
-	且
-	\[
-		\frac{(P_1 - P_2) - (p_1 - p_2)}{\hat{se}} \dotsim \NormalDist(0,1),
-	\]
-	在$H_0$为真的前提下，$p_1 = p_2 =: p$，
+	在$H_0$下，两组有相同的发病概率$p$，可以合并样本估计$p$，再求比例差的标准误
 	\begin{align*}
 		p^\ast &= \frac{k_1 + k_2}{n_1 + n_2},\\
-		\hat{se} &= \sqrt{p^\ast(1 - p^\ast)\biggp{\frac1{n_1} + \frac1{n_2}}} = 0.00175
+		\hat{se} &= \sqrt{p^\ast(1 - p^\ast)\biggp{\frac1{n_1} + \frac1{n_2}}} \simeq 0.00175.
 	\end{align*}
-	检验$P$值$= \P(Z \geqslant 5.20) \ll 10^{-3}$，拒绝$H_0$。
+	两组发生和未发生心肌梗死的人数都足够多，可以用正态近似。在$H_0$下，
+	\[
+		Z = \frac{P_1 - P_2}{\hat{se}} \dotsim \NormalDist(0,1).
+	\]
+	表中两组的发病比例相差约$0.91$个百分点，相当于$5.19$个标准误。单侧检验的$P$值远小于$10^{-3}$，故拒绝$H_0$。在这项试验中，阿司匹林组的发病比例显著低于安慰剂组。
+	\end{solution}
 \end{example}
-\begin{remark}
-	随机分组，双盲试验，$n$充分大。
-\end{remark}
 
-\section{显著性思考}
-假设检验不能解释原因，不能检验试验设计，试验者需要对样本负责。
+\section{统计显著性与实际意义}
+回到元件寿命的例子。如果两批元件的平均寿命相差一小时，样本量足够大时也可能检出这个差异。至于一小时的差别是否值得更换生产工艺，还要看元件的使用要求。因此除了$P$值，还应给出平均寿命相差多少以及相应的置信区间。
 
-统计显著$\neq$实际显著（陈P236）
+若两批元件的测试温度不同，即使测得的差异很显著，仅凭检验结果也分不清差异来自生产工艺还是温度。（陈P236）

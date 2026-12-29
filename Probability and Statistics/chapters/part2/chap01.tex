@@ -1,7 +1,7 @@
 \chapter{参数估计}
 
 \begin{definition}{总体}{population}
-	总体(population)是指与所研究的问题有关的对象（个体）的全体的某个数值特征$X$的概率分布。
+	例如要研究一批灯泡的寿命，可以从中随机取一只，记它的寿命为$X$。在数理统计中，常把所研究的随机变量$X$的概率分布称为总体(population)。
 \end{definition}
 总体分为有限总体和无限总体。
 \begin{definition}{统计模型}{model}
@@ -11,19 +11,19 @@
 \begin{definition}{样本}{sample}
 	样本(sample)是随机变量序列$X_1,X_2,\ldots,X_n$，$X_i$取自总体，$n$称为样本容量。
 \end{definition}
-样本的获取方式：试验、观测。
+实际试验或观测得到的数值记为$x_1,\ldots,x_n$。
 \begin{definition}{简单随机抽样}{simple random sampling}
-	简单随机抽样(simple random sampling)总体个数$N$有限，无放回，任意容量相同的样本都有相同的发生概率。
+	从$N$个个体中不放回地抽出$n$个。若每一组$n$个个体被抽中的概率都相同，就称为简单随机抽样(simple random sampling)。每一组被抽中的概率为
 	\[
 		p = \biggdivision{1}{\binom Nn}.
 	\]
 \end{definition}
 \begin{definition}{随机样本}{random sample}
-	$X_1,\ldots,X_n$ iid，比如有放回抽样
+	若$X_1,\ldots,X_n$独立同分布（iid），就称它们为随机样本。例如每次等概率抽取一个个体，放回后再独立地抽下一次。
 \end{definition}
-不当抽样。
+若只从容易取到的那一部分个体中抽样，样本就可能系统地偏离总体。例如，只试验已经点亮过的灯泡，会漏掉开箱就坏的灯泡。
 \begin{definition}{统计量}{statistic}
-	统计量(statistic)是完全由样本决定的量，比如样本期望$\avg X$和样本方差$S^2$
+	统计量(statistic)是完全由样本决定的量，比如样本均值$\avg X$和样本方差$S^2$，
 	\begin{align*}
 		\avg X &:= \frac1n\sum_{i=1}^nX_i,\\
 		S^2 &:= \frac1{n - 1}\sum_{i=1}^n(X_i - \avg X)^2.
@@ -31,7 +31,7 @@
 \end{definition}
 总体决定样本，用样本来推断总体，这就是统计推断。
 \section{矩估计}
-随机样本$X_1,X_2,\ldots$ iid
+设$X_1,X_2,\ldots$独立同分布，$\mu = \E(X)$，以下假设所用的矩均存在。
 \begin{definition}{样本矩}{}
 	样本$k$阶原点矩
 	\begin{equation}\label{eq:ps-raw-sample-moment}
@@ -42,37 +42,37 @@
 		m_k := \frac1n\sum_{i=1}^n(X_i - \avg X)^k \pto \E\bigb{(X - \mu)^k},
 	\end{equation}
 \end{definition}
-矩估计就是认为总体矩$\doteq$样本矩，从而得到参数的估计。
-\begin{example}{正态分布和Poisson分布的矩估计}{}
-	iid $X_i \sim \NormalDist(\mu,\sigma^2)$用样本均值$\avg X$和样本2阶中心矩$m_2$估计
+先把总体矩写成未知参数的函数，再用相应的样本矩替代总体矩，解方程求出参数的估计值。这就是矩估计。
+\begin{example}{正态分布和指数分布的矩估计}{}
+	若$X_i \sim \NormalDist(\mu,\sigma^2)$，均值和方差恰好就是两个待估参数。用样本均值和样本二阶中心矩替代它们，得到
 	\[
 		\begin{cases}
-			\mu = \avg X,\\
-			\sigma^2 = m_2
+			\hat\mu = \avg X,\\
+			\widehat{\sigma^2} = m_2.
 		\end{cases}
 	\]
 	\tcblower
-	iid $X_i \sim \ExpDist(\lambda)$的参数$\lambda$有不止一种估计方法
+	若$X_i \sim \ExpDist(\lambda)$，由$\E(X_i) = 1/\lambda$或$\Var(X_i) = 1/\lambda^2$都能解出$\lambda$，对应的矩估计分别为
 	\[
-		\lambda = \frac1{\avg X}\enspace\text{or}\enspace\lambda = \frac1{\sqrt{m_2}}.
+		\hat\lambda_1 = \frac1{\avg X},\qquad \hat\lambda_2 = \frac1{\sqrt{m_2}}.
 	\]
-	但是我们采用低阶矩$\avg X$，因为其受噪声的影响更小。
+	通常用第一种。第二种要把每个偏差平方，个别很大的观测值对结果的影响更明显。
 \end{example}
 \section{极大似然估计}
-假设$X_1,\ldots,X_n$的联合分布为 
+给定参数$\theta$，样本的联合概率质量函数或联合概率密度记为
 \[
 	f(x_1,\ldots,x_n;\theta),
 \]
 其中$\theta$可为标量，也可为向量。
 \begin{definition}{似然函数}{likelihood function}
-	对于观测$(X_1,\ldots,X_n)$的似然函数(likelihood function)
+	观测结束后，样本值已经确定。把这些值固定下来，让参数$\theta$变化，同一个式子就给出了似然函数(likelihood function)
 	\begin{equation}
 		L(\theta) := f(X_1,\ldots,X_n;\theta).
 	\end{equation}
 \end{definition}
 
 \begin{remark}
-	观测数据通常记为$x_1,\ldots,x_n$，称为随机变量$X_1,\ldots,X_n$的一个实现。
+	例如，抛硬币$n$次，记录到$k$次正面。若每次正面朝上的概率为$\theta$，且各次独立，那么这串结果的似然就是$\theta^k(1 - \theta)^{n-k}$。比较两个$\theta$的似然时，$n$和$k$都不变。
 	% 离散情形，$L(\theta)$即为实现$X_1,\ldots,X_n$的概率。
 \end{remark}
 
@@ -90,11 +90,11 @@
 	\end{equation}
 \end{definition}
 \begin{example}{正态分布的MLE}{MLE of Normal distribution}
-	iid $X_i \sim \NormalDist(\mu,\sigma^2)$，$\mu,\sigma^2$未知，则其似然函数为
+	设$X_1,\ldots,X_n$独立同分布于$\NormalDist(\mu,\sigma^2)$，$\mu,\sigma^2$都未知。似然函数为
 	\[
 		L(\mu,\sigma^2) = \prod_{i=1}^n\biggb{\frac1{\sqrt{2\pi}\sigma}\exp\Bigp{-\frac{(X_i - \mu)^2}{2\sigma^2}}}
 	\]
-	要求$L$的最大值点，可对$L$求导，然而更方便的做法是求对数似然：
+	对数函数严格递增，取对数不会改变最大值点，却能把连乘化为求和。于是
 	\[
 		\ln L(\mu,\sigma^2) = -\frac n2\ln2\pi - n\ln\sigma - \frac1{2\sigma^2}\sum_{i=1}^n(X_i - \mu)^2.
 	\]
@@ -109,7 +109,7 @@
 			(\sigma^2)^\ast = m_2 = \frac1n\sum_{i=1}^n(X_i - \avg X)^2.
 		\end{cases}
 	\end{equation}
-	经验证，$\mu^\ast,(\sigma^2)^\ast$为所求MLE。
+	固定$\sigma^2$时，平方和在$\mu = \avg X$处最小。代回后，若$m_2 > 0$，对数似然随$\sigma^2$先增后减，在$\sigma^2 = m_2$处达到最大值。若所有观测都相同，则令$\mu$等于该值，$\sigma$趋于零时似然无界。
 \end{example}
 \begin{remark}
 	MLE具有不变性：
@@ -118,48 +118,38 @@
 	\end{equation}
 \end{remark}
 \begin{example}{均匀分布的MLE}{MLE of Uniform distribution}
-	iid $X_i \sim \UnifDist(0,\theta)$，$\theta$未知
+	设$X_1,\ldots,X_n$独立同分布于$\UnifDist(0,\theta)$。求未知上端点$\theta$的极大似然估计。
 	\[
 		L(\theta) = \begin{cases}
 			\frac1{\theta^n},&0 < X_i \leqslant \theta\\
 			0,&\text{elsewhere}
 		\end{cases}
 	\]
-	$\theta^\ast = \max(X_1,\ldots,X_n)$
+	若$\theta$比样本最大值还小，似然为零。从样本最大值起，$1/\theta^n$随$\theta$递减，所以$\theta^\ast = \max(X_1,\ldots,X_n)$。
 \end{example}
 \begin{example}{Cauchy分布的估计}{estimation of Cauchy distribution}
 	估计Cauchy分布的参数$\theta$
 	\[
 		f(x;\theta) = \frac1\pi\frac1{1 + (x - \theta)^2},\quad x \in \RR
 	\]
-	期望不存在，无矩。
-	
-	似然方程
+	这个分布的均值不存在，用样本均值匹配总体均值的办法行不通。若用极大似然法，就要解方程
 	\[
 		\dv{\ln L}\theta = 0 \implies \sum_{i=1}^n\frac{X_i - \theta}{1 + (X_i - \theta)^2} = 0.
 	\]
-	当$n > 2$时很难解。回到参数的意义，$\theta$可用样本中位数估计。
+	这个方程一般要用数值方法求解。若只想得到一个简单的估计，注意到密度曲线关于$\theta$对称，左右两边的概率各为一半。因此$\theta$是总体中位数，可以用样本中位数来估计。
 \end{example}
-估计方法不唯一，即使MLE也不一定唯一，MLE需要$f$ (分布的参数形式)，算法。
+求似然方程的根只是找到了候选点。还要比较这些点和参数范围边界处的似然值。若有几个点都达到同一个最大值，极大似然估计就不唯一。
 
 \section{Bayes估计}
 
 \begin{definition}
 	{Bayes估计}{Bayes estimation}
-	矩估计和MLE都是点估计，将参数$\theta$被视为未知的数(组)。
-	若对参数$\theta$有先验知识，可用随机变量$\varTheta$的概率分布来刻画，称之为先验分布(priori distribution)
-	\[
-		f_\varTheta(\theta)
-	\]
-	$\theta$是$\varTheta$的实现值；$X$是试验(观测)结果，样本分布为
-	\[
-		f_{X\mid\varTheta}(x \mid \theta)
-	\]
-	由Bayes公式，后验分布(posterior distribution)为
+	用矩估计和极大似然估计时，我们把$\theta$看成固定但未知的参数。
+	在Bayes估计中，用随机变量$\varTheta$的分布描述观测前对参数的了解，称为先验分布(prior distribution)，其密度记为$f_\varTheta(\theta)$。给定$\varTheta = \theta$，样本$X$的条件密度或概率质量函数记为$f_{X\mid\varTheta}(x \mid \theta)$。观测到$X = x$后，用Bayes公式求得后验密度(posterior density)
 	\begin{equation}
-		f_{\varTheta\mid X}(\theta \mid X) = \frac{f_\varTheta(\theta)f_{X\mid\varTheta}(x \mid \theta)}{f_X(x)} = \frac{f_\varTheta(\theta)f_{X\mid\varTheta}(x \mid \theta)}{\textstyle\int f_\varTheta(\theta)f_{X\mid\varTheta}(x \mid \theta)\d\theta}.
+		f_{\varTheta\mid X}(\theta \mid x) = \frac{f_\varTheta(\theta)f_{X\mid\varTheta}(x \mid \theta)}{f_X(x)} = \frac{f_\varTheta(\theta)f_{X\mid\varTheta}(x \mid \theta)}{\textstyle\int f_\varTheta(\theta)f_{X\mid\varTheta}(x \mid \theta)\d\theta}.
 	\end{equation}
-	若$\varTheta \sim \UnifDist$为均匀分布，称为Bayes法则，也叫同等无知原则。
+	若参数范围是有限区间，一种选择是在这个区间上取均匀先验，即给等长区间赋予相同的先验概率。
 \end{definition}
 
 \begin{example}{二项分布的Bayes估计}{}
@@ -168,7 +158,7 @@
 	\[
 		f_{X\mid\varTheta}(x \mid \theta) = \binom nx\theta^x(1 - \theta)^{n-x},\quad x = 0,1,\ldots,n.
 	\]
-	采用Bayes法则，先验分布$\theta \sim \UnifDist(0,1)$，则$(X,\varTheta)$的联合分布PDF为
+	取均匀先验$\varTheta \sim \UnifDist(0,1)$，把条件概率乘以先验密度，得到
 	\[
 		f_{X,\varTheta}(x,\theta) = f_{\varTheta}(\theta)f_{X\mid\varTheta}(x \mid \theta) = \binom nx\theta^x(1 - \theta)^{n-x},\quad\theta \in (0,1).
 	\]
@@ -176,25 +166,25 @@
 	\[
 		f_X(x) = \binom nx\int_0^1\theta^x(1 - \theta)^{n-x}\d\theta = \binom nx\Beta(x + 1,n - x + 1) = \frac1{n + 1}.
 	\]
-	故后验概率
+	用前面的联合密度除以这个边际概率，得到后验密度
 	\begin{equation}\label{eq:ps-beta-binomial-posterior}
 		f_{\varTheta\mid X}(\theta \mid x) = \frac{(n + 1)!}{x!(n - x)!}\theta^x(1 - \theta)^{n-x}.
 	\end{equation}
-	故$\theta \sim \BetaDist(x + 1,n - x + 1)$，
+	所以给定$X = x$时，$\varTheta$服从$\BetaDist(x + 1,n - x + 1)$。若取后验均值作估计，得到
 	
 	\begin{equation}\label{eq:ps-posterior-mean-uniform-prior}
 		\hat\theta = \E(\varTheta \mid x) = \frac{x + 1}{n + 2}.
 	\end{equation}
-	或
+	若取后验众数作估计，则当$0 < x < n$时有
 	\[
 		\theta^\ast = \argmax f_{\varTheta\mid X}(\theta \mid x) = \frac xn.
 	\]
 	\tcblower
-	Bayes法则的先验分布为$\UnifDist(0,1) = \BetaDist(1,1)$，若先验分布取为$\BetaDist(a,b)$，则后验分布为$\BetaDist(a + x,b + n - x)$
+	均匀先验$\UnifDist(0,1)$就是$\BetaDist(1,1)$。更一般地，若取先验$\BetaDist(a,b)$，则每观测到一次成功就给第一个参数加1，每观测到一次失败就给第二个参数加1。最后得到后验分布$\BetaDist(a + x,b + n - x)$。
 \end{example}
 
 \begin{remark}
-	先验分布并不是唯一指定的。
+	上例的后验均值把$n$次试验中的$x$次成功改成了$n + 2$次中的$x + 1$次成功。就这个估计而言，均匀先验相当于预先加了一次成功和一次失败。
 \end{remark}
 
 \section{无偏性}
@@ -214,9 +204,9 @@ $\hat g(X_1,\ldots,X_n)$是$g(\theta)$的无偏估计当
 \begin{equation}\label{eq:ps-unbiased-estimator}
 	\E(\hat g) = g(\theta),\quad\forall\theta.
 \end{equation}
-若无偏，由LLN
+把样本容量$n$固定，独立地重复抽样$N$次。若估计量无偏，则由大数定律，$N$次估计值的平均数趋于真值，
 \[
-	\frac1{N}\sum_{n=1}^N\hat g(X_1^{(n)},\ldots,X_n^{(n)}) \asto \E(\hat g) = g(\theta).
+	\frac1N\sum_{j=1}^N\hat g(X_1^{(j)},\ldots,X_n^{(j)}) \asto \E(\hat g) = g(\theta).
 \]
 \begin{example}{样本期望、方差的无偏性}{unbiasedness sample expectation and variance}
 	样本均值$\avg X$的期望和方差
@@ -257,8 +247,7 @@ $\hat g(X_1,\ldots,X_n)$是$g(\theta)$的无偏估计当
 	\begin{equation}\label{eq:ps-uniform-endpoint-mle}
 		\theta^\ast = \max(X_1,\ldots,X_n).
 	\end{equation}
-	这种估计是有偏的，($\E(\theta^\ast) = n\theta/(n + 1)$)。而
-	以下四种估计都是无偏的：
+	样本最大值总不超过$\theta$，其期望$\E(\theta^\ast) = n\theta/(n + 1)$小于$\theta$。将它乘以$(n + 1)/n$就能消除偏差。下面列出的四种估计都无偏，
 	\begin{subequations}
 		\begin{align}
 			\hat\theta_1 &:= \frac{n + 1}n\max(X_1,\ldots,X_n).\\
@@ -267,7 +256,7 @@ $\hat g(X_1,\ldots,X_n)$是$g(\theta)$的无偏估计当
 			\hat\theta_4 &:= (n + 1)\min(X_1,\ldots,X_n).
 		\end{align}
 	\end{subequations}
-	但其精确度越来越差：$\Var(\hat\theta_1) \leqslant \Var(\hat\theta_2) \leqslant \Var(\hat\theta_3) \leqslant \Var(\hat\theta_4)$，具体而言，
+	若反复抽样，这四种估计值的波动却各不相同。按上面的顺序，它们的方差从小到大依次为
 	\begin{subequations}
 		\begin{align}
 			\Var(\hat\theta_1) &= \frac{\theta^2}{n(n + 2)},\\
@@ -277,7 +266,7 @@ $\hat g(X_1,\ldots,X_n)$是$g(\theta)$的无偏估计当
 		\end{align}
 	\end{subequations}
 	\tcblower
-	下面推导这四个估计的方差。首先是最平凡的，
+	先算$\hat\theta_3$的方差。它是样本均值的两倍，方差便是样本均值方差的四倍，
 	\[
 		\Var(\hat\theta_3) = 4\Var(\avg X) = \frac4n\Var(X_i) = \frac4n \cdot \frac{\theta^2}{12} = \frac{\theta^2}{3n}.
 	\]
@@ -327,7 +316,7 @@ $\hat g(X_1,\ldots,X_n)$是$g(\theta)$的无偏估计当
 	\begin{equation}
 		\E\bigb{(\hat\theta - \theta)^2} = \Var(\hat\theta) + \E^2(\hat\theta - \theta).
 	\end{equation}
-	由两部分构成，$\Var(\hat\theta)$称为精确度(precision)，$\E^2(\hat\theta - \theta)$代表准确度(accuracy)。后者在无偏估计中为0。
+	右边第一项是方差，衡量重复抽样时估计值有多分散。第二项是偏差的平方，衡量估计值的平均数偏离真值有多远。对无偏估计，第二项为零。
 \end{definition}
 %由定义可以看出，
 \begin{definition}{有效性}{}
@@ -335,19 +324,19 @@ $\hat g(X_1,\ldots,X_n)$是$g(\theta)$的无偏估计当
 	\begin{equation}\label{eq:ps-estimator-efficiency}
 		\Var(\hat\theta_1) \leqslant \Var(\hat\theta_2),\quad\forall\theta
 	\end{equation}
-	且存在一个分布(i.e.一个$\theta$值)使得$<$成立，则称在MSE意义下，$\hat\theta_1$比$\hat\theta_2$更有效。
+	且至少有一个$\theta$使严格不等号成立，就称前一个估计量比后一个更有效。
 	
-	如果所有无偏估计中存在最小的方差，则称为一致最小方差无偏估计(uniformly minimum variance unbiased estimator, UMVUE)。
+	若某个无偏估计量在所有无偏估计量中方差最小，且对每个$\theta$都如此，就称它为一致最小方差无偏估计(uniformly minimum variance unbiased estimator, UMVUE)。
 \end{definition}
 \begin{theorem}{Cramér--Rao下限}{}
-	任何$\theta$的无偏估计量满足
+	对标量参数$\theta$，若分布的支撑集不随$\theta$改变，可将期望的求导移入积分号内，且$0 < I_n(\theta) < \infty$，则任意方差有限的无偏估计量满足
 	\begin{equation}
 		\Var(\hat\theta) \geqslant \frac1{I_n(\theta)}.
 	\end{equation}
 	其中$I_n(\theta)$是Fisher信息量，见\dfnref{dfn:Fisher information}
 \end{theorem}
-\begin{example}{低偏倚换方差}{}
-	总体$X \sim \NormalDist(\mu,\sigma^2)$，样本方差$S^2$是无偏的，而样本二阶矩$m_2$是有偏的，
+\begin{example}{有偏估计的均方误差可以更小}{}
+	总体$X \sim \NormalDist(\mu,\sigma^2)$，样本方差$S^2$是无偏的，而样本二阶中心矩$m_2$是有偏的，
 	但MSE
 	\[
 		\E\bigb{(m_2 - \sigma^2)^2} < \E\bigb{(S^2 - \sigma^2)^2}.
@@ -377,28 +366,28 @@ $\hat g(X_1,\ldots,X_n)$是$g(\theta)$的无偏估计当
 
 \section{大样本性质}
 
-$\hat\theta = \hat\theta(X_1,\ldots,X_n)$当样本容量$n \to \infty$时的性质，
+估计量$\hat\theta = \hat\theta(X_1,\ldots,X_n)$随样本量$n$而变。当$n$不断增大时，估计值能否越来越接近真值？这里要区分估计量的期望和估计量本身。
 
-\begin{definition}{渐进无偏性}{}
-	$n \to \infty$时，
+\begin{definition}{渐近无偏性}{}
+	若估计量的期望随样本量增大而趋于真值，就称它渐近无偏，即当$n \to \infty$时，
 	\begin{equation}
 		\E(\hat\theta) \to \theta.
 	\end{equation}
 \end{definition}
 \begin{definition}{相合性}{consistent}
-	称$\hat\theta$为$\theta$的(弱)相合估计(consistent estimate)当
+	若估计量本身依概率收敛到真值，就称$\hat\theta$是$\theta$的（弱）相合估计(consistent estimate)，即
 	\begin{equation}
 		\hat\theta \pto \theta.
 	\end{equation}
 \end{definition}
-WLLN指出，$\avg X$为$\mu$的一个相合估计。相合性为良好点估计的自然要求。
+例如，由弱大数定律，样本均值$\avg X$是总体均值$\mu$的相合估计。若每次都只用第一个观测值$X_1$估计$\mu$，估计虽然无偏，误差却不会随样本量增大而减小。
 \begin{example}{二阶中心矩}{}
 	二阶中心矩$m_2$是总体方差$\sigma^2$的相合估计。
 	\[
 		m_2 = \frac1n\sum_{i=1}^n(X_i - \avg X)^2 = \frac1n\sum_{i=1}^n(X_i - \mu)^2 - (\avg X - \mu)^2 \pto \sigma^2 + 0.
 	\]
 \end{example}
-\begin{definition}{渐进正态性}{}
+\begin{definition}{渐近正态性}{}
 	若存在一列$\sigma_n > 0$满足
 	\begin{equation}\label{eq:ps-asymptotic-normality}
 	    \begin{aligned}
@@ -411,7 +400,7 @@ WLLN指出，$\avg X$为$\mu$的一个相合估计。相合性为良好点估计
 \begin{compactenum}
 	\item 有时，取$\sigma_n^2 = \Var(\hat\theta)$，比如用$\avg X$估计$\mu$；
 	\item $n \gg 1$时，$\hat\theta \dotsim \NormalDist(\theta,\sigma_n^2).$；
-	\item 原始分布（即$X_i$的分布） $f$满足光滑性条件，则$\exists\sigma_n > 0$使得
+	\item 若极大似然估计$\theta^\ast$相合，真值位于参数空间内部，且模型满足下面讨论的正则条件，则存在$\sigma_n > 0$使得
 	\begin{equation}
 		\label{MLE-dto-N01}
 		\frac{\theta^\ast - \theta}{\sigma_n} \dto \NormalDist(0,1).
@@ -426,23 +415,23 @@ WLLN指出，$\avg X$为$\mu$的一个相合估计。相合性为良好点估计
 	\begin{equation}
 		I_n(\theta) := \E(\ell'(\theta)^2).
 	\end{equation}
-	Fisher信息量是衡量观测所得的随机变量$X$携带的关于未知参数$\theta$的信息量，其中$X$的概率分布依赖于参数$\theta$。
+	对数似然的导数描述参数稍有变化时，对数似然变得有多快。把这个导数平方再取平均，就能衡量样本分布对参数变化的敏感程度。
 \end{definition}
 
-$\ell(\theta)$导数的期望
+以下设分布的支撑集不随$\theta$改变，且求导与积分可以交换。对归一化条件求导，有
 \[
 	\E(\ell'(\theta)) = \int\frac1f\pv f\theta \cdot f\d x = \pp\theta\int f\d x \equiv 0.
 \]
-二阶导期望
+再对归一化条件求一次导数，得到对数似然的二阶导数的期望，
 \begin{equation}\label{eq:ps-fisher-negative-hessian}
 	\E(\ell''(\theta)) = \E\biggl[\frac1f\pv[2]f\theta - \biggl(\frac1f\pv f\theta\biggr)^2\biggr] = 0 - \E(\ell'(\theta)^2) = -\Var(\ell'(\theta)).
 \end{equation}
-Fisher信息量与样本容量有关：
+各次观测相互独立，且每一项对数似然的导数均值为零，所以平方展开后各交叉项的期望为零。于是$n$个观测提供的Fisher信息量为
 \begin{equation}\label{eq:ps-fisher-additivity}
 	I_n(\theta) = \sum_{i=1}^n\E\biggl[\biggl(\pp\theta\ln f(X_i;\theta)\biggr)^2\biggr] = nI_1(\theta) =: nI(\theta).
 \end{equation}
-\begin{example}{Fisher信息量证明式\eqref{MLE-dto-N01}}{}
-	由MLE的性质，$\ell'(\theta^\ast) = 0$，做Taylor展开，
+\begin{example}{用Fisher信息量估计极大似然估计量的标准误}{}
+	下面说明式\eqref{MLE-dto-N01}的推导思路。设$\theta^\ast$是参数空间内部的极大值点，则$\ell'(\theta^\ast) = 0$。在真值$\theta$处作Taylor展开，
 	\[
 		0 = \ell'(\theta^\ast) = \ell'(\theta) + (\theta^\ast - \theta)\ell''(\theta) + \cdots
 	\]
@@ -455,66 +444,48 @@ Fisher信息量与样本容量有关：
 		\E(Y_i) &= 0,\\
 		\Var(Y_i) &= I(\theta).
 	\end{align*}
-	CLT说明，$\avg Y$是渐进正态的，故分子
+	为求$\sqrt n(\theta^\ast - \theta)$的极限分布，把分子除以$\sqrt n$，分母除以$n$。由中心极限定理，
 	\[
 		\frac1{\sqrt n}\ell'(\theta) = \sqrt n\,\avg Y \dto \NormalDist\bigp{0,I(\theta)}.
 	\]
-	分母
+	对分母用大数定律，结合式\eqref{eq:ps-fisher-negative-hessian}，得
 	\[
 		\frac1n\ell''(\theta) \pto -I(\theta).
 	\]
 
-	故$\theta^\ast - \theta$是渐进正态的：
+	若$I(\theta) > 0$，并且在上述缩放下Taylor余项依概率趋于零，就得到
 	\begin{equation}\label{eq:ps-mle-asymptotic-variance}
 		\sqrt n(\theta^\ast - \theta) \dto \NormalDist\Bigp{0,\frac1{I(\theta)}}.
 	\end{equation}
-	式\eqref{MLE-dto-N01}中的 
+	因此，式\eqref{MLE-dto-N01}中的标准误可以用单次观测的Fisher信息量计算。若$I$在真值处连续，还可用相合估计$\theta^\ast$代替未知的$\theta$，即取
 	\[
 		\sigma_n = \frac1{\sqrt{nI(\theta)}}~\text{或}~\frac1{\sqrt{nI(\theta^\ast)}}
 	\]
 \end{example}
-\paragraph{Review}
-\begin{compactenum}
-	\item 参数估计：样本$X_1,\ldots,X_n$，通常假设iid
-	
-	样本分布$f(x_1,\ldots,x_n;\theta)$即$X_1,\ldots,X_n$的联合分布
+\paragraph{怎样比较点估计}
+给定样本，估计量$\hat\theta$给出一个数。若重新抽样，这个数也会变化。用标准误差$\sqrt{\Var(\hat\theta)}$描述这种波动的大小，实际计算时通常还要用样本估计标准误差。
 
-	估计$\hat\theta = \hat\theta(X_1,\ldots,X_n)$是统计量，样本的函数
+固定样本量时，我们关心估计有没有偏差、方差有多大。让样本量不断增加，还可以问偏差是否趋于零、估计量是否相合、标准化以后能否用正态分布近似。
 
-	标准误差的估计
-	% \[
-	% 	se(\hat\theta):=\sqrt{\Var(\hat\theta)}.
-	% \]
-	$\hat{\mathrm{se}} = \hat{\mathrm{se}}(\hat\theta)$
-	\item 经典估计的优良性：
-	
-	$n$固定：无偏性、有效性；
+采用Bayes估计时，先验密度乘以似然，再归一化就得到后验密度。若先验密度在整个参数范围内为常数，后验众数与极大似然估计重合。换用其他先验，最大值点就可能改变。
 
-	$n \to \infty$：渐进无偏性、相合性、渐进正态性。
-
-	\item Bayes估计：将$\theta$理解成一个随机变量$\varTheta$的实现值。$\varTheta$刻画了对$\theta$的认知
-	\[
-		f_\varTheta(\theta)\enspace \to \enspace f_{\varTheta\mid X}(\theta \mid x),
-	\]
-	后验众数v.s. MLE。Bayes假设二者相等。
-\end{compactenum}
 \section{区间估计}
 \begin{definition}{置信区间}{}
-	给定$\alpha \in (0,1)$，$\forall\theta$可能值，有$\hat\theta_1,\hat\theta_2$使得
+	给定$\alpha \in (0,1)$，用同一组样本算出两个端点$\hat\theta_1,\hat\theta_2$。若对参数$\theta$的每个可能取值都有
 	\begin{equation}
 		\P(\hat\theta_1 < \theta < \hat\theta_2) \geqslant 1 - \alpha.
 	\end{equation}
-	这里$\hat\theta_i = \hat\theta_i(X_1,\ldots,X_n)$，则称$(\hat\theta_1,\hat\theta_2)$为$\theta$的$(1 - \alpha)$置信的区间估计。
+	就称$(\hat\theta_1,\hat\theta_2)$为参数$\theta$的置信区间，置信水平为$1 - \alpha$。
 \end{definition}
-$\alpha$通常取0.05, 0.01, 0.1，可靠性优先。
+例如取$\alpha = 0.05$。若反复抽样，每次都按同一规则构造区间，长期来看至少有\qty{95}{\percent}的区间会包含固定的真值。
 \begin{definition}{枢轴变量}{}
-	仅含一个待估参数的样本的连续函数，且分布不依赖于未知参数。
+	由样本和待估参数构成的量，若其概率分布已知且不依赖于未知参数，就称为枢轴变量。
 \end{definition}
 \begin{method}{枢轴变量法}{}
 	\begin{compactenum}
 		\item 确定$\hat\theta$；
-		\item 找到枢轴变量$H(\hat\theta,\theta)$的分布可用；
-		\item 确定$(\hat\theta_1,\hat\theta_2)$
+		\item 构造枢轴变量$H(\hat\theta,\theta)$，从它的分布中选取覆盖概率为$1 - \alpha$的两个分位点；
+		\item 将$H$介于两分位点之间的不等式对$\theta$求解，得到区间$(\hat\theta_1,\hat\theta_2)$。
 	\end{compactenum}
 \end{method}
 \begin{example}{正态分布的区间估计}{}
@@ -595,7 +566,7 @@ $\alpha$通常取0.05, 0.01, 0.1，可靠性优先。
 	\end{equation}
 \end{example}
 \paragraph{大样本方法}
-渐近置信区间
+若找不到分布已知的枢轴量，可以先求统计量的极限分布，再用极限分布的分位数构造近似置信区间。
 \begin{example}{选举问题的置信区间估计}{}
 	真实支持率$p$未知，$n = 1200$，观测比例
 	\[
@@ -603,7 +574,7 @@ $\alpha$通常取0.05, 0.01, 0.1，可靠性优先。
 	\]
 	给出$p$的一个\qty{95}{\percent} 置信区间。
 
-	近似有放回：$X_i \sim \BernDist(p)$ iid，$P_n = \avg X$，故
+	若抽样比例很小，可以把各次抽取近似看成独立的Bernoulli试验。记$X_i \sim \BernDist(p)$，样本支持率$P_n = \avg X$，故
 	\[
 		\E(P_n) = p,\quad\Var(P_n) = \frac{p(1 - p)}n
 	\]
@@ -662,22 +633,22 @@ $\alpha$通常取0.05, 0.01, 0.1，可靠性优先。
 	\]
 \end{example}
 \begin{example}{两个正态总体的相合估计}{}
-	$X \sim \NormalDist(\mu_1,\sigma_1^2),Y \sim \NormalDist(\mu_2,\sigma_2^2)$独立，自然
+	从两个正态总体$\NormalDist(\mu_1,\sigma_1^2)$和$\NormalDist(\mu_2,\sigma_2^2)$分别独立抽取$n_1,n_2$个样本。样本均值之差仍服从正态分布，将它标准化后，
 	\[
 		\frac{\avg X - \mu_1 - (\avg Y - \mu_2)}{\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}} \sim \NormalDist(0,1).
 	\]
-	可估计
+	若两组样本量都足够大，用相应的样本方差代替未知的总体方差，得到
 	\[
 		\frac{\avg X - \mu_1 - (\avg Y - \mu_2)}{\sqrt{\frac{S_1^2}{n_1} + \frac{S_2^2}{n_2}}} \dotsim \NormalDist(0,1).
 	\]
 \end{example}
 \section{Bayes区间估计}
-有了$\varTheta$的后验分布$f_{\varTheta\mid X}(\theta \mid x)$
+观测到$x$后，选取一个区间$(a,b)$，使它包含$1 - \alpha$的后验概率，即
 \begin{equation}\label{eq:ps-credible-interval}
 	\P(a < \varTheta < b \mid x) = 1 - \alpha.
 \end{equation}
 
-最大后验区间满足
+这样的区间称为可信区间。若后验密度连续且单峰，最高后验密度区间的两端都在支撑集内部时，端点处的密度相同，即
 \[
 	f_{\varTheta\mid X}(a \mid x) = f_{\varTheta\mid X}(b \mid x).
 \]
@@ -685,18 +656,8 @@ $\alpha$通常取0.05, 0.01, 0.1，可靠性优先。
 \begin{equation}\label{eq:ps-equal-tailed-credible-interval}
 	\P(\varTheta < a \mid x) = \P(\varTheta > b \mid x) = \frac\alpha{2}.
 \end{equation}
-\paragraph{Review}
+\paragraph{两类区间怎样解释}
 \begin{compactenum}
-	\item 不管是连续还是离散分布，它们的参数都是连续的。
-	\item 置信区间 v.s. Bayes区间（可信区间）
-	设$\hat\theta_i = \hat\theta_i(X_1,\ldots,X_n)$为统计量。随机区间$(\hat\theta_1,\hat\theta_2)$满足
-	\[
-		\P(\hat\theta_1 < \theta < \hat\theta_2) \geqslant 1 - \alpha.
-	\]
-	代入具体观测值$(x_1,\ldots,x_n)$便得到一个具体区间。
-	\[
-		\P(a < \varTheta < b \mid x) = 1 - \alpha.
-	\]
-	后验分布
-	\item 小样本方法v.s.大样本方法：精确分布v.s.近似分布
+	\item 置信区间的端点随样本而变。置信水平描述反复抽样时区间覆盖真值的比例。若用了大样本近似，这一比例也只是近似值。
+	\item 可信区间以观测值$x$为条件。式\eqref{eq:ps-credible-interval}给出参数落在这个区间中的后验概率。
 \end{compactenum}

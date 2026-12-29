@@ -2,18 +2,12 @@
 
 \section{方差分析}
 
-方差分析(Analysis of Variance, AoV or ANOVA)由著名英国统计学家R. A. Fisher在1923年提出，又称F检验，用于两个及两个以上样本均数差别的显著性检验。
+例如，把同一批灯泡随机分成几组，在不同电压下测量寿命。各组的平均寿命即使有差别，怎样判断这种差别能否用同一电压下灯泡之间的波动来解释？Fisher提出的方差分析(analysis of variance, ANOVA)用$F$检验比较两个或多个总体的均值。
 
 \begin{definition}{}{}
-	试验指标：要考察的指标；
+	试验中要观测的量称为试验指标，可能影响这个量的条件称为因素。上例中，灯泡寿命是试验指标，电压是因素。试验选用的几个电压值就是这个因素的几个水平。
 
-	因素：影响试验指标的条件；
-
-	因素的水平：因素所处的状态；
-	
-	单因素试验：在一项试验中只有一个因素在改变，
-
-	多因素试验：多于一个因素在改变。
+	只改变电压，其他条件保持一致，是单因素试验。若同时考察不同的电压和环境温度，就成了多因素试验。
 \end{definition}
 
 基本假设：
@@ -24,10 +18,10 @@
 
 \paragraph{变差分解}
 
-组数$s$，总例数$N = \textstyle\sum_{j=1}^sn_j$
+设共有$s$组，第$j$组有$n_j$个观测值，总数为$N = \textstyle\sum_{j=1}^sn_j$。
 
 \begin{definition}{总变差}{total sum of square}
-	总变差的大小可用总偏差平方和表示，这反映了所有观测值之间总的变差程度。
+	先忽略分组，计算每个观测值与全部观测值的平均数之差。把这些差的平方加起来，就得到总偏差平方和。
 	\begin{subequations}
 		\begin{align}
 			S_{\mathrm T} := {}&\sum_{j=1}^s\sum_{i=1}^{n_j}(X_{ij} - \avg X)^2\\\notag
@@ -37,10 +31,10 @@
 	总自由度$\nu_{\mathrm T} = N - 1$，总均方$\mathrm{MS}_{\mathrm T} = S_{\mathrm T}/\nu_{\mathrm T}.$
 \end{definition}
 
-变异程度除与偏差平方和$S$有关外，还与其自由度$\nu$有关，由于各部分自由度不相等，因此各部分偏差平方和不能直接比较，须将各部分偏差平方和除以相应自由度，其比值称为均方差 ，简称均方(mean square, MS)。
+即使每个观测值的波动程度相同，观测越多，偏差平方和通常也越大。要比较自由度不同的各部分变差，先把各自的平方和除以相应的自由度。所得的比值称为均方(mean square, MS)。
 
 \begin{definition}{组间变差}{error sum of square}
-	各处理组的样本均值大小不等, 这种变差称为组间变差%，其大小可用各组均值$X_{\cdot j}$与总均值$X$的离均差平方和表示。记作$S_{\mathrm A}$
+	再看各组均值偏离总平均数的程度。第$j$组有$n_j$个观测值，所以该组均值与总平均数之差的平方要乘以$n_j$，
 	\begin{subequations}
 		\begin{align}
 			S_{\mathrm A} := {}&\sum_{j=1}^sn_j(\avg X_{\cdot j} - \avg X)^2\\\notag
@@ -88,25 +82,24 @@
 设因素 $\mathrm A$ 有 $r$ 个水平 $\mathrm A_1,\ldots,\mathrm A_r$，因素 $\mathrm B$ 有 $s$ 个水平 $\mathrm B_1,\ldots,\mathrm B_s$。对每个水平组合 $(\mathrm A_i,\mathrm B_j)$ 都做 $t$ 次试验，称为等重复试验。
 
 设$X_{ijk} \sim \NormalDist(\mu_{ij},\sigma^2)$，$i, j, k $分别为因素 $\mathrm A,\mathrm B$ 的水平编号和重复试验的编号。
-则
-总平均
+把全部$rs$个组合的总体均值取平均，得到总平均
 \[
 	\mu := \frac1{rs}\sum_{i,j}\mu_{ij},
 \]
-水平 $\mathrm A_i,\mathrm B_j$ 的效应分别为
+将第$i$行和第$j$列的均值分别记为$\mu_{i\cdot}$和$\mu_{\cdot j}$。它们与总平均之差就是水平$\mathrm A_i,\mathrm B_j$各自的主效应，
 \begin{equation}\label{eq:ps-main-effects}
 	\alpha_i = \mu_{i\cdot} - \mu,\quad\beta_j = \mu_{\cdot j} - \mu,
 \end{equation}
-交互效应
+若两个因素的影响简单相加，组合$(\mathrm A_i,\mathrm B_j)$的均值就应是$\mu + \alpha_i + \beta_j$。实际的$\mu_{ij}$与这个值之差称为交互效应，
 \begin{equation}\label{eq:ps-interaction-effect}
 	\gamma_{ij} = \mu_{ij} - \mu_{\cdot j} - \mu_{i\cdot} + \mu.
 \end{equation}
-可见
-\[
-	\sum_{i=1}^r\alpha_i = \sum_{j=1}^s\beta_j = 0,
-	\qquad \sum_{i=1}^r\gamma_{ij} = 0\ (\forall j),
-	\qquad \sum_{j=1}^s\gamma_{ij} = 0\ (\forall i).
-\]
+由均值的定义，两个主效应各自求和为零。交互效应按行或按列求和也都为零，
+\begin{align*}
+	\sum_{i=1}^r\alpha_i &= \sum_{j=1}^s\beta_j = 0,\\
+	\sum_{i=1}^r\gamma_{ij} &= 0,\quad j = 1,\ldots,s,\\
+	\sum_{j=1}^s\gamma_{ij} &= 0,\quad i = 1,\ldots,r.
+\end{align*}
 \begin{compactitem}
 	\item $S_{\mathrm T}$为总变差，自由度$rst - 1$
 	\item $S_{\mathrm E}$误差平方和，自由度$rs(t - 1)$
@@ -143,16 +136,16 @@
 \[
 	Q := \E\bigb{(Y - g(X))^2}.
 \]
-最小二乘法所求的是均方误差意义下的最优线性预测
+前面已经知道，允许任取$g$时，条件期望$\E(Y \mid X)$使均方误差最小。若只准用一条直线$g(X) = a + bX$来预测，就要选取截距和斜率，使
 \begin{equation}\label{eq:ps-least-squares-predictor}
 	(\alpha,\beta) = \argmin_{a,b}\E\bigb{(Y - (a + bX))^2}
 \end{equation}
-实际上就是求二元函数
+把平方展开，得到关于$a,b$的二次函数
 \begin{align*}
 	f(a,b) :=&{}\E\bigb{(Y - (a + bX))^2}\\
 	=&{}\E(X^2)b^2 + 2\E(X)ab + a^2 - 2\E(XY)b - 2\E(Y)a + \E(Y^2).
 \end{align*}
-的最小值点，则在最小值点处有
+在最小值点，两个偏导数都为零，
 \[
 	\pv fa = 0,\enspace\pv fb = 0.
 \]
@@ -172,13 +165,13 @@
 	\bigb{1 - \Corr^2(X,Y)}\Var(Y).
 \end{align*}
 \paragraph{相关性检验}
-对任意两个变量的一组观察值$ {(x_i, y_i)} $都可以用最小二乘法形式上求得$ y$对$ x $的回归方程，如果$ y $与$ x $没有线性相关关系, 这种形式的回归方程就没有意义。因此需要考察$ y $与$ x $间是否确有线性相关关系，这就是回归效果的检验问题。
+即使总体的回归直线是水平的，受抽样波动影响，从样本拟合出的直线通常也会有一点倾斜。观察到多大的斜率，才足以认为这种倾斜很难用抽样波动来解释？
 
 固定$n > 2$个不全相同的自变量值，设各观测误差独立、同方差。正态一元线性回归模型为
 \begin{equation}\label{eq:ps-simple-linear-regression}
 	y = a + bx + \epsilon,\enspace\epsilon \sim \NormalDist(0,\sigma^2).
 \end{equation}
-因随机因素引起的误差称为残差平方和
+记第$i$个观测值为$y_i$，用拟合直线算出的预测值为$\hat y_i$。两者之差称为残差。将各个残差平方后相加，得到残差平方和
 \begin{equation}\label{eq:ps-residual-sum-squares}
 	Q_{\mathrm e} = \sum_{i=1}^n(y_i - \hat y_i)^2
 \end{equation}
@@ -208,9 +201,9 @@ $\hat b$满足
 \end{equation}
 拒绝域$\abs t \geqslant t_{\alpha/2}(n - 2).$
 \paragraph{线性化回归}
-在许多实际问题中，两个变量之间并不一定是线性关系，而是某种曲线关系，应该用曲线来拟合。可以进行适当的变量代换，把它线性化，这样就把一个非线性回归问题化为线性回归问题而得以解决。
+例如，若$y$的均值随$x$按$a + bx^2$变化，令$z = x^2$，就可以对$z$作直线回归。这里换的是自变量，观测误差仍加在$y$上。若对$y$取对数，误差也随之改变，要重新检查方差是否相同。
 \paragraph{多线性回归}
-随机变量$ Y $往往与多个变量$ x1, x2, \ldots , xp $有关。对自变量$ x1, x2, \ldots, xp $的一组确定的值，$Y $有它的分布
+若要同时考察几个因素对$Y$的影响，可以用$x_1,\ldots,x_p$的线性组合加上常数项来预测$Y$。给定这些自变量的值，正态多元线性回归模型为
 \begin{equation}\label{eq:ps-multiple-linear-regression}
 	Y = b_0 + \sum_{i=1}^pb_ix_i + \epsilon,\enspace\epsilon \sim \NormalDist(0,\sigma^2).
 \end{equation}

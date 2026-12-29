@@ -11,7 +11,7 @@
 \end{theorem}
 
 \begin{proof}
-	引入示性函数(characteristic function)
+	引入示性函数(indicator function)
 	\begin{equation}
 		1(X \in A) := \begin{cases}
 			1,&X \in A\\
@@ -51,7 +51,7 @@
 	\]
 \end{proof}
 \begin{remark}
-	即使$X$矩母函数不存在，不等式也成立。
+	只需所选的$t > 0$使$\E(\e^{tX})$有限，无须矩母函数在零点的整个邻域内存在。
 \end{remark}
 
 \begin{example}{正态分布的尾概率估计}{}
@@ -63,7 +63,7 @@
 			\inf_{t>0}2\e^{t^2/2-3t} = 2\e^{-9/2} \doteq 0.022.&\text{(Chernoff)}
 		\end{cases}
 	\]
-	比较而言，Markov仅用到了均值的信息，Chebyshev用到了方差的信息，Chernoff用到了各阶矩的信息。而结果也是越来越好的。
+	前两行分别把Markov不等式用在$\abs X$和$X^2$上。第三行利用正态分布的对称性，只算右尾再乘以2。指数$t^2/2 - 3t$在$t = 3$时最小，因此在这个例子里，Chernoff不等式给出的上界最小。
 \end{example}
 
 \begin{theorem}
@@ -81,7 +81,7 @@
 		\E(X) &= \E\bigb{X1\bigp{X \leqslant \lambda\E(X)}} + \E\bigb{X1\bigp{X > \lambda\E(X)}}\\
 		&\leqslant \lambda\E(X) + \sqrt{\E(X^2)\P\bigp{X > \lambda\E(X)}}
 	\end{align*}
-	前者是自然的，后者是Cauchy--Schwarz不等式。移项即得。
+	第一项中$X$至多为$\lambda\E(X)$。第二项对$X$和示性函数用Cauchy--Schwarz不等式，示性函数的平方仍是它本身。最后移项并平方，即得所需的下界。
 \end{proof}
 
 \section{大数定律}
@@ -106,15 +106,15 @@
 
 \begin{corollary}
 	% Khinchin LLN指出：
-	数学期望可以由$n$个iid的随机变量的算术平均值近似。
+	当样本量足够大时，可以用独立同分布样本的算术平均值估计共同的期望。
 \end{corollary}
 
 \begin{remark}
-	最初形式为Bernoulli LLN，应用于$X_i \sim \BernDist(p)$中用频率$\avg X$估计$p$。
+	例如，在独立重复的Bernoulli试验中，成功时记$X_i = 1$，失败时记$X_i = 0$。于是$\avg X$恰好是成功的频率，它依概率收敛到成功概率$p$。这就是Bernoulli大数定律。
 \end{remark}
 
-\begin{example}{用Chebyshev不等式证明Khinchin大数定律}{}
-	若方差$\Var(X_i) = \sigma^2$存在\footnote{事实上Khinchin LLN并没有要求$\Var(X_i)$存在。}，则
+\begin{example}{方差有限时的弱大数定律}{}
+	Khinchin弱大数定律只要求一阶绝对矩有限。若再假设方差$\Var(X_i) = \sigma^2$有限，就可以直接用Chebyshev不等式证明。由独立性，
 	\begin{subequations}
 		\begin{align}
 			\E(\avg X_n) &= \frac1n\sum_{i=1}^n\E(X_i) = \mu,\\
@@ -149,18 +149,20 @@
 \end{corollary}
 
 \begin{example}{以概率1收敛强于依概率收敛}{}
-	$\Omega = [0,1]$上的均匀分布，从而有$(\Omega,\eventspace,\P)$，定义
-	\begin{align*}
-		&Y_1(\omega) = I_{[0,1]}(\omega),\quad\omega \in [0,1]\\
-		&Y_2(\omega) = I_{[0,1/2]}(\omega),\enspace Y_3(\omega) = I_{[1/2,1]}(\omega),\\
-		&Y_4(\omega) = I_{[0,1/3]}(\omega),\enspace Y_5(\omega) = I_{[1/3,2/3]}(\omega),\enspace Y_6(\omega) = I_{[2/3,1]}(\omega),\\
-		&\cdots
-	\end{align*}
-	显然，$Y_n$依概率收敛到0：
+	从$[0,1]$中均匀抽取一点$\omega$。第$k$行把区间分成$k$等份，依次写下各小区间的示性函数。将各行首尾相接，得到序列
+	\[
+		\begin{array}{lll}
+			Y_1(\omega) = I_{[0,1]}(\omega),\\
+			Y_2(\omega) = I_{[0,1/2]}(\omega), & Y_3(\omega) = I_{[1/2,1]}(\omega),\\
+			Y_4(\omega) = I_{[0,1/3]}(\omega), & Y_5(\omega) = I_{[1/3,2/3]}(\omega), & Y_6(\omega) = I_{[2/3,1]}(\omega),\\
+			\vdots & \vdots & \vdots
+		\end{array}
+	\]
+	第$k$行每个函数取1的概率都是$1/k$，所以对任意$\varepsilon > 0$都有
 	\[
 		\lim_{n\to\infty}\P(\abs{Y_n} \geqslant \varepsilon) = 0.
 	\]
-	但$\textstyle\lim_{n\to\infty}Y_n$不存在（总有破坏的区间），也就不存在以概率1收敛。
+	可见$Y_n$依概率收敛到0。可是固定任意一个$\omega$，每一行总有小区间包含它，从第三行起也总有小区间不包含它。于是$Y_n(\omega)$会无穷多次取1，也会无穷多次取0，根本没有极限。
 \end{example}
 
 \begin{theorem}{Kolmogorov强大数定律}{Kolmogorov SLLN}
@@ -172,12 +174,12 @@
 \end{theorem}
 
 \begin{remark}
-	可见Kolmogorov SLLN和Khinchin WLLN条件相同且SLLN给出了更强的结论。
-	但是这并不代表WLLN无用，在其他条件下，还会有其他形式的WLLN。
+	对独立同分布且期望有限的随机变量，Kolmogorov强大数定律和Khinchin弱大数定律的假设相同。前者还告诉我们，沿着同一次试验序列不断增加样本量，除去概率为零的例外，样本均值确实有极限。
+	放宽独立同分布这一假设后，可以另找条件证明弱大数定律，例如前面两两不相关且方差一致有界的情形。
 \end{remark}
 
 \begin{corollary}
-	概率的频率解释是合理的。这也是Monte Carlo积分原理的基础。
+	把强大数定律用在事件的示性函数上，便知频率以概率1收敛到事件的概率。若改为在区间上独立均匀抽点，函数值的平均数就趋于函数在该区间上的平均值。再乘以区间长度，便能估计积分，这就是Monte Carlo积分的基本思路。
 \end{corollary}
 
 \section{中心极限定理}
@@ -197,13 +199,13 @@
 \begin{theorem}{Lindeberg--Lévy中心极限定理}{Lindberg-Levi CLT}
 	随机变量序列$X_1, X_2,\ldots$ iid，且期望为$\mu$，方差满足$0 < \sigma^2 < \infty$。$\avg X$的标准化变量$Z_n$依分布收敛于标准正态分布$\NormalDist(0,1)$：
 	\begin{equation}
-		Z_n := \frac{\avg X - \mu}{\sigma/\!\sqrt n}%\equiv\sum_{i=1}^n\frac{X_i-\mu}{\sqrt n\sigma}
+		Z_n := \frac{\avg X - \mu}{\sigma/\sqrt n}%\equiv\sum_{i=1}^n\frac{X_i-\mu}{\sqrt n\sigma}
 		\dto Z \sim \NormalDist(0,1).
 	\end{equation}
 	称为Lindeberg--Lévy中心极限定理(central limit theorem, CLT)。\index{CLT, 中心极限定理}
 \end{theorem}
 \begin{proof}
-	标准正态分布的CF $\CF(t) = \e^{-t^2/2}$，%不失一般性(without loss of generality, WLOG)，
+	标准正态分布的特征函数是$\CF(t) = \e^{-t^2/2}$。由特征函数的连续性定理，只需证明$\CF_{Z_n}(t)$逐点收敛到它。利用独立性把和的特征函数写成乘积，再在原点展开。由于$X_i - \mu$均值为零、方差为$\sigma^2$，它的特征函数在原点的一阶导数是0，二阶导数是$-\sigma^2$。于是
 	\begin{align*}
 		\CF_{Z_n}(t) &= \biggb{\CF_{X_i-\mu}\biggp{\frac{t}{\sqrt n\sigma}}}^n\\
 		&= \biggp{1 + 0 + \frac12\CF''_{X_i-\mu}(0) \cdot \biggp{\frac{t}{\sqrt n\sigma}}^2 + o\biggp{\frac{t^2}n}}^n\\
@@ -213,7 +215,7 @@
 \end{proof}
 
 \begin{corollary}
-	我们可以近似的认为$\avg X \dotsim \NormalDist(\mu,\sigma^2/n)$。
+	当$n$足够大时，样本均值的分布可以用正态分布近似，即$\avg X \dotsim \NormalDist(\mu,\sigma^2/n)$。
 \end{corollary}
 
 \begin{example}{de Moivre--Laplace中心极限定理}{DeMoivre-Laplace CLT}
@@ -233,7 +235,10 @@
 	这称为de Moivre--Laplace CLT。
 \end{example}
 \begin{example}{选举问题}{}
-	为统计选民支持度$p$ （未知），随机调查$n$个人，支持比例$P_n = \avg X$，$N \gg n$近似的，可视为有放回$X_i \sim \BernDist(p)$，且
+	要把支持率的估计误差控制在三个百分点以内，大约需要调查多少人？
+
+	\begin{solution}
+	设选民总数为$N$，真实支持率为$p$。随机抽取$n$人，用$X_i$表示第$i$人是否支持，样本支持率为$P_n = \avg X$。当$N \gg n$时，可近似地把各次抽取看成独立的Bernoulli试验。由中心极限定理，
 	\[
 		\frac{P_n - p}{\sqrt{p(1 - p)/n}} \dotsim \NormalDist(0,1)
 	\]
@@ -241,12 +246,12 @@
 	\[
 		\P(\abs{P_n - p} \geqslant \varepsilon) \doteq 2\biggb{1 - \Phi\biggp{\frac\varepsilon{\sqrt{p(1 - p)/n}}}} \leqslant \alpha
 	\]
-	当$p = 1/2$时$n_{\min}$最大：
+	调查之前还不知道$p$。由于$p(1 - p)$在$p = 1/2$时最大，按这种情形估算所需人数，得到
 	\begin{equation}\label{eq:ps-polling-sample-size}
 		n_{\min} = \left\lceil\biggp{\frac{\Phi^{-1}(1 - \alpha/2)}{2\varepsilon}}^2\right\rceil = 1068.
 	\end{equation}%1.96
-	与$N$无关。
-	这说明只需要调查一千多人，就可以以\qty{95}{\percent}的置信度估计选民支持度$p$在$P_n \pm 0.03$的范围内。
+	总人数$N$没有出现在这个估计中，是因为我们已经假定抽样比例很小。约1068人是按随机抽样和正态近似算出的，若抽样本身有偏，多访问一些人也未必能消除偏差。
+	\end{solution}
 \end{example}
 \begin{theorem}{Lyapunov中心极限定理}{Lyapunov CLT}
 	设$X_1,X_2,\ldots$为相互独立的随机变量，均值为$\mu_k = \E(X_k)$，方差为$\sigma_k^2 = \Var(X_k)$。记
@@ -263,7 +268,7 @@
 		Z_n := \frac1{B_n}\sum_{k=1}^n(X_k - \mu_k) \dto Z \sim \NormalDist(0,1).
 	\end{equation}
 \end{theorem}
-这说明，当$N$很大时，
+因此，即使各项分布不同，只要满足上述条件，$n$充分大时也可以用正态分布近似它们的和，
 \begin{equation}
 	\sum_{i=1}^nX_i \dotsim \NormalDist\biggp{\sum_{i=1}^n\mu_i,\sum_{i=1}^n\sigma_i^2}.
 \end{equation}
@@ -281,15 +286,12 @@
 \end{theorem}
 
 \begin{remark}
-	总结：
-	\begin{compactenum}
-		\item 尾部概率控制；
-		\item LLN, CLT；
-		\item CLT给出样本均值与样本和的正态近似
-		\begin{align*}
-			\avg X &\dotsim \NormalDist(\mu,\sigma^2/n),\\
-			\sum_{i=1}^nX_i &\dotsim \NormalDist(n\mu,n\sigma^2).
-		\end{align*}
-		\item 三种收敛：$\asto, \pto, \dto$。
-	\end{compactenum}
+	样本均值会不会偏离真值？概率不等式给出偏差超过某个限度的概率上界。大数定律说明样本增多时均值怎样趋近真值。中心极限定理则进一步告诉我们，均值在真值附近如何波动。
+
+	例如，若各次观测独立同分布，均值为$\mu$，方差为$\sigma^2 \in (0,\infty)$，则样本量够大时，
+	\begin{align*}
+		\avg X &\dotsim \NormalDist(\mu,\sigma^2/n),\\
+		\sum_{i=1}^nX_i &\dotsim \NormalDist(n\mu,n\sigma^2).
+	\end{align*}
+	注意三种收敛的区别。几乎处处收敛$\asto$考察固定样本点时序列的极限，依概率收敛$\pto$考察偏差超过给定限度的概率，依分布收敛$\dto$只比较分布。
 \end{remark}

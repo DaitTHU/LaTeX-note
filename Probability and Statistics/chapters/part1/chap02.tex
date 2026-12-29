@@ -1,21 +1,20 @@
 \chapter{随机变量及其分布}
 
 \begin{definition}{（一维）随机变量}{random variable}
-	定义随机变量(random variable)~$X:\Omega \to \RR$是样本空间上的实值函数。有
+	随机变量(random variable)是样本空间上的实值函数$X:\Omega \to \RR$。要求对每个实数$x$，满足$X(\omega) \leqslant x$的样本点都组成一个事件。按分布的不同，常见的随机变量有以下两类。
 	\begin{compactitem}
-		\item 离散型(discrete)：值域为有限集或可数集(countable set)；
-		\item 连续型(continuous)：值域为不可数集(uncountable set)；
-		\item 其他
+		\item 离散型(discrete)的取值集中在有限个或可数个点上。
+		\item 连续型(continuous)的概率可以通过对密度函数积分来求。
 	\end{compactitem}
 \end{definition}
 
 \begin{remark}
-	随机变量$X$的随机要素来自样本点$\omega \in \Omega$的随机选择。
+	比如连抛三次硬币，用$X$记录正面出现的次数。试验前不知道会得到哪一串正反面，一旦结果$\omega$确定，$X(\omega)$就是一个确定的数。也有随机变量兼有离散和连续两部分，例如一天的降水量既可能恰为零，也可能在某个正数区间内连续取值。
 \end{remark}
 
 \begin{definition}
 	{随机变量的概率}{}
-	$\forall I \subset \RR$可测，记原像集$X\inv(I) \in \eventspace$，定义\footnote{这种定义属于好看的鱼(形式简洁)，而不属于好吃的鱼(实用)。}
+	要求$X$落在集合$I$中的概率，就回到样本空间中找出所有满足$X(\omega) \in I$的结果。这些结果组成的事件记为$X\inv(I)$，称为$I$的原像。于是
 	\begin{equation}\label{eq:ps-pushforward-law}
 		\P_X(X \in I) := \P(X\inv(I)),\quad\forall I \subset \RR~\text{可测}
 	\end{equation}
@@ -54,7 +53,7 @@
 \section{离散分布}
 
 \begin{definition}{离散分布}{discrete distribution}
-	离散分布可由分布列(probability distribution)表示概率在样本空间中的分布
+	对离散型随机变量$X$，列出每个可能取值$x_i$及其概率，就得到$X$的分布列(probability mass function, PMF)，
 	\begin{center}
 		\begin{tabular}{cccccc}
 			\toprule
@@ -136,15 +135,15 @@
 	\end{subequations}
 \end{corollary}
 
-我们考虑一个时间段内的事件次数$X \sim \BinDist(n,p)$，其中$n$是时间段的切片份数。
-保持其期望$\E(X) = np =: \lambda$不变，令$n \to \infty$，即事件可能发生在任一时刻，则
+怎样从二项分布得到一段时间内的事件次数分布？先把这段时间等分为$n$个小区间。假设各区间内事件的发生相互独立，每个区间里至多发生一次事件，发生的概率都是$p$。这样总次数$X \sim \BinDist(n,p)$。
+把时间分得越来越细，同时令$p = \lambda/n$，使平均次数$\E(X) = np = \lambda$保持不变。对固定的非负整数$k$，有
 \[
 	\lim_{n\to\infty}\binom nk\biggp{\frac\lambda{n}}^k\biggp{1 - \frac\lambda{n}}^{n-k} = \lim_{n\to\infty}\frac{\lambda^k}{k!}\biggp{1 - \frac\lambda{n}}^n\cancel{\frac{n!}{n^k(n - k)!}}\cancel{\biggp{1 - \frac\lambda{n}}^{-k}} = \frac{\lambda^k}{k!}\e^{-\lambda}.
 \]
 % 我们便得到了一个新的分布，称为Poisson分布。
 
 \begin{definition}{Poisson分布}{Poisson distribution}
-	小概率事件在一段时间内发生的次数$X$服从Poisson分布，记作$X \sim \PoisDist(\lambda)$，
+	若随机变量$X$的分布列如下，就称它服从参数为$\lambda > 0$的Poisson分布，记作$X \sim \PoisDist(\lambda)$。
 	\begin{equation}\label{eq:ps-poisson-mass}
 		\P(X = k) = \frac{\lambda^k}{k!}\e^{-\lambda},\quad k = 0,1,2,\ldots
 	\end{equation}
@@ -164,24 +163,24 @@
 \end{corollary}
 
 \begin{theorem}{Poisson分布近似二项分布}{}
-	用$\PoisDist(np)$近似$\BinDist(n,p)$的误差最多为$\min(p,np^2)$。
+	用$\PoisDist(np)$近似$\BinDist(n,p)$时，对任意一组可能的成功次数，两种分布给出的概率之差的绝对值都不超过$\min(p,np^2)$。
 \end{theorem}
 
 \begin{remark}
-	若试验不独立，但满足弱相依条件下，Poisson分布仍为较好近似。
+	某些试验之间虽然有联系，但当试验次数增加时，这种联系会减弱。下面的配对问题就是一例，也可以用Poisson分布近似。
 \end{remark}
 
 \begin{example}{弱相依条件举例：配对问题}{weak dependence condition}
-	在\exmref{exm:derangement} 中，尽管$A_i$和$A_j$并不独立，但弱相依
+	在\exmref{exm:derangement}中，若已知第$j$个人拿到了自己的帽子，剩下$n - 1$顶帽子随机分给其余的人。对$i \neq j$，这一条件使第$i$个人拿到自己帽子的概率略有增大，
 	\[
 		\P(A_i) = \frac1n \approx \P(A_i \mid A_j) = \frac1{n - 1}.
 	\]
-	记$X =$拿到自己帽子的人数，当$n \to \infty$时，$X \sim \PoisDist(1)$
+	记$X$为拿到自己帽子的人数。当$n \to \infty$时，$X$的分布趋于$\PoisDist(1)$。因此$n$很大时，可用下式近似，
 	\[
-		\P(X = k) = \frac{\e^{-1}}{k!},\quad k = 0,1,2,\ldots
+		\P(X = k) \approx \frac{\e^{-1}}{k!},\quad k = 0,1,2,\ldots
 	\]
 	\tcblower
-	下面用常规做法检验：指定$k$个人，记
+	要验证这个极限，先指定$k$个人，记
 	\begin{itemize}
 		\item $E =$这$k$个人都拿到自己的帽子；
 		\item $F =$余下$n - k$个人都未拿到自己的帽子。
@@ -225,7 +224,7 @@
 			\begin{equation}
 				\CDF'(x) = f(x).
 			\end{equation}
-			若$\CDF(x)$严格递增，则$\CDF^{-1}(y)$存在；但若其不严格递增，也可well define
+			若$\CDF$在某段区间上保持不变，同一个概率值就对应了多个$x$。对$0 < y < 1$，我们取$\CDF(x)$首次达到或超过$y$的位置，称为广义逆，
 			\begin{equation}
 				\label{eqn:CDF-1}
 				\CDF^{-1}(y) := \inf\set x{\CDF(x) \geqslant y}.
@@ -308,19 +307,19 @@
 \end{corollary}
 
 \begin{corollary}
-	指数分布的尾概率与Poisson分布有关：
+	从时刻0开始计时，记$T$为第一次事件发生前的等待时间，$N$为$(0,\tau]$内的事件数。等了$\tau$还未等到第一次事件，恰好就是这段时间内事件数为零。在强度为$\lambda$的时齐Poisson过程中，
 	\begin{equation}\label{eq:ps-poisson-waiting-time}
 		\P_{\ExpDist(\lambda)}(T > \tau) = \e^{-\lambda\tau} = \P_{\PoisDist(\lambda\tau)}(N = 0).
 	\end{equation}
-	这说明：如果时间$(0,\tau)$内事件的发生次数$N \sim \PoisDist(\lambda\tau)$，则相邻事件的时间间隔$\Delta T \sim \ExpDist(\lambda)$。
+	因此$T$服从指数分布。每次事件发生后重新计时，下一次的等待时间也服从同一分布，即$\D T \sim \ExpDist(\lambda)$。这一点将在随机过程一章证明。
 \end{corollary}
 
 \begin{example}{指数分布的导出}{}
-	产品在$(t,t + \d t)$时间内的失效率为
+	设$T$是产品的寿命。已知产品用到$t$时仍正常工作，求它在随后很短的时间$\d t$内失效的条件概率。只保留$\d t$的一阶项，得
 	\[
 		\P(t < T < t + \d t \mid T > t) = \frac{\P(t < T < t + \d t)}{\P(T > t)} = \frac{\CDF(t + \d t) - \CDF(t)}{1 - \CDF(t)} = \frac{\CDF'(t)}{1 - \CDF(t)}\d t,
 	\]
-	令失效率为$\lambda(t)\d t$
+	把单位时间内的失效率记为$\lambda(t)$，则上面的条件概率为$\lambda(t)\d t$。利用初值$\CDF(0) = 0$解下列微分方程，得
 	\begin{equation}\label{eq:ps-hazard-survival}
 		\frac{\CDF'(t)}{1 - \CDF(t)} = \lambda(t) \implies \CDF(t) = 1 - \exp\biggb{-\int_0^t\lambda(\tau)\d\tau}.
 	\end{equation}
@@ -329,14 +328,14 @@
 		\CDF(t) = 1 - \e^{-\lambda t},\quad t > 0,
 	\end{equation}
 
-	这体现出指数分布的无记忆性：$\forall t_0 > 0$
+	无论产品已经使用了多长时间$t_0$，它再正常工作至少$t$的概率与全新产品相同。这就是指数分布的无记忆性，
 	\begin{equation}\label{eq:ps-exponential-memoryless}
 		\P(T > t + t_0 \mid T > t_0) = \frac{\e^{-\lambda(t+t_0)}}{\e^{-\lambda t_0}} = \e^{-\lambda t} = \P(T > t).
 	\end{equation}
 
 	\tcblower
 	
-	改进$\lambda(x) = \alpha x^{\alpha+1}/\beta^\alpha$，得到Weibull分布
+	若失效率随使用时间按幂律变化，取$\lambda(x) = \alpha x^{\alpha-1}/\beta^\alpha$，其中$\alpha,\beta > 0$。由\eqref{eq:ps-hazard-survival}，从0到$x$的累计失效率为$(x/\beta)^\alpha$，得到Weibull分布
 	\begin{equation}
 		\label{eqn:Weibull CDF}
 		\CDF(x) = 1 - \e^{-(x/\beta)^\alpha},\quad x > 0.
@@ -357,7 +356,7 @@
 	\begin{equation}
 		f_Y(y) = f_X\bigp{g^{-1}(y)}\Bigabs{\bigb{g^{-1}(y)}'}.
 	\end{equation}
-	其本质是
+	这是因为$g$递增时，$g(X) \leqslant y$等价于$X \leqslant g^{-1}(y)$，递减时不等号反向。故
 	\begin{equation}
 		\CDF_Y(y) = \begin{cases}\CDF_X(g^{-1}(y)),&g\text{递增},\\1 - \CDF_X(g^{-1}(y)),&g\text{递减}.\end{cases}
 	\end{equation}
@@ -368,10 +367,10 @@
 		Y = \CDF\inv(X).
 	\end{equation}
 \end{example}
-\section*{Review}
+\section*{分布与变量变换小结}
 \begin{compactenum}
-	\item PMF/PDF, CDF
-	\item 期望$\mu$、标准差$\sigma$；标准化$(X - \mu)/\sigma$
-	\item 参数的意义：位置、尺度、形状
-	\item $Y = g(X)$
+	\item 离散型随机变量在各点的概率由分布列给出，连续型随机变量在区间内的概率由密度积分给出。两者都可用分布函数$\CDF$描述。
+	\item 若均值为$\mu$、标准差为$\sigma > 0$，标准化后的变量$(X - \mu)/\sigma$均值为0，标准差为1。
+	\item 正态分布的$\mu$决定位置，$\sigma$决定尺度。Weibull分布的$\alpha$还会改变密度曲线的形状。
+	\item 求$Y = g(X)$的分布时，先把事件$g(X) \leqslant y$写成对$X$的限制。若$g$不单调，可能要分几个区间计算。
 \end{compactenum}

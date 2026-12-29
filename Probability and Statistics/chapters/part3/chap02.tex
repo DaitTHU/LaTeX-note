@@ -1,31 +1,27 @@
 \chapter{测量不确定度}
 \begin{definition}{测量的术语}{terminology of measurement}
 	\begin{compactitem}
-		\item 误差(error) =测量值$-$参考值
-		\item 不确定度(uncertainty)：根据所用到的信息，表征赋予被测量量值分散性的非负参数。
-		\item 系统误差(systematic error)：在重复测量中保持不变或按可预见方式变化的测量误差的分量。
-		
-		参考值是(约定)真值，
-		\item 随机误差(random error)：在重复测量中按不可预见方式变化的测量误差的分量。
-		
-		系统误差=误差$-$随机误差
-		\item A类评定(type A evaluation)：对在规定测量条件下测得的量值用统计分析的方法进行测量不确定度分量的评定。
-		\item B类评定：用不同于测量不确定度 A 类评定的方法对测量不确定度分量的评定。
-		\item 合成标准不确定度：由在一个测量模型中各输入量的标准测量不确定度获得输出量的标准测量不确	定度。
+		\item 测量误差(error)是测量值减去参考值所得的差。
+		\item 测量不确定度(uncertainty)描述被测量的可能取值有多分散，用非负数表示。即使不知道误差的大小和正负，仍能评估不确定度。
+		\item 重复测量时，误差中保持不变或按可预见方式变化的部分称为系统误差(systematic error)。例如天平的零点偏高，每次读数都会偏大。
+		\item 误差中随重复测量而不可预见地变化的部分称为随机误差(random error)。
+		\item A类评定(type A evaluation)用重复观测数据的统计分析来评定不确定度，例如用样本标准差估计单次读数的波动。
+		\item B类评定使用其他信息，例如仪器的校准证书或分辨力。A类和B类区分的是评定方法，与系统误差和随机误差的分类没有一一对应关系。
+		\item 当结果由多个输入量算出时，把各个输入量的标准不确定度和它们之间的相关性一起考虑，得到结果的合成标准不确定度。
 	\end{compactitem}
 \end{definition}
 \paragraph{不确定度的传递}
-一个被测量$ y $可能是通过对一些输入变量$x_1,\ldots,x_n$的测量而间接得到的。如果被测量$ y $和输入变量之间满足关系式
+例如，用距离除以时间求平均速度，测距和计时的误差都会影响结果。一般地，设测量结果由$n$个输入量算出，
 \[
-	y = f(x_1,\ldots,x_n)
+	y = f(x_1,\ldots,x_n).
 \]
-则$ y $的标准不确定度$ u(y) $可以由输入变量的标准不确定度$u(x_1),\ldots,u(x_n)$在输入估计值处作一阶Taylor展开。输入量互不相关时，近似式为
+在各输入量的估计值处将$f$作一阶Taylor展开。偏导数$\p f/\p x_i$表示只改变$x_i$时，$y$随之变化的快慢。若各输入量互不相关，就把各项对方差的贡献相加，得到
 \begin{equation}
 	u^2(y) \simeq \sum_{i=1}^n\biggp{\pv y{x_i}}^2u^2(x_i)
 \end{equation}
-线性模型中此式精确。输入变量的标准不确定度可以是A类，也可以是B类。
+对线性模型，此式精确。各项标准不确定度都可用A类或B类方法评定。
 
-若具有相关性，$\rho(x_i,x_j) \neq 0$
+若输入量之间存在相关性，还要计入交叉项。记$\rho(x_i,x_j)$为相关系数，则
 \begin{equation}
 	u^2(y) \simeq \sum_{i,j}\rho(x_i,x_j)\pv y{x_i}\pv y{x_j}u(x_i)u(x_j).
 \end{equation}
@@ -35,38 +31,37 @@
 	\avg x \pm t_{\alpha/2}(n - 1)\frac{s}{\sqrt n}.
 \]
 这里$t_{\alpha/2}(n - 1)$是上尾概率为$\alpha/2$的$t$分位数。在这个模型中，区间半宽等于均值的扩展不确定度$U = k u(\avg x)$，其中$u(\avg x) = s/\sqrt n$、$k = t_{\alpha/2}(n - 1)$。一般测量模型中的覆盖因子还取决于输出分布及目标覆盖概率。
-\paragraph{不确定度的不确定度}
+\paragraph{标准差的估计有多精确}
 对独立、同方差的正态观测作满秩线性最小二乘拟合，残差方差估计为
 \begin{equation}\label{eq:ps-residual-variance}
 	s^2 = \frac1\nu\sum_{i=1}^n\epsilon_i^2
 \end{equation}
 其中$\nu$为自由度，$\epsilon_i$为残差。
 
-$s^2$常用作不确定度的A类估计，它自身的不确定度由$\chi^2$分布估计
-\begin{equation}
+换一组数据拟合，残差方差$s^2$也会变化。设单次观测的误差方差为$\sigma^2$，利用$\chi^2$分布可求出$s^2$的方差，
+\begin{equation*}
 	\label{eqn:uncertainty of uncertainty}
 	\frac\nu{\sigma^2}s^2 \sim \ChiSqDist(\nu) \implies u^2(s^2) = \frac{2\sigma^4}\nu.\tag{$\ast$}
-\end{equation}
-如果$ s $表示测量值的标准不确定度，那么$ s $自身的不确定度$ u(s) $为
+\end{equation*}
+若用$s$估计单次测量的标准不确定度，还要问换一组观测时$s$本身会波动多少。对$s = \sqrt{s^2}$用一阶不确定度传递公式，得到
 \[
 	u^2(s) \simeq \frac1{(2s)^2}u^2(s^2) \implies u(s) = \frac1{\sqrt{2\nu}}\frac{\sigma^2}s \doteq \frac s{\sqrt{2\nu}}.
 \]
-自由度$\nu$等于测量值的个数$ n $减去用这些测量值所决定的特征量的
-个数。$s $的相对不确定度表示为
+这里的自由度$\nu$等于观测值的个数减去拟合中独立确定的参数个数。把$u(s)$除以$s$，得到相对不确定度
 \begin{equation}\label{eq:ps-uncertainty-relative}
 	\frac{u(s)}s \sim \frac1{\sqrt{2\nu}}.
 \end{equation}
-如果$\nu < 4$，那么$ s $的相对不确定度高达\qty{35}{\percent}；而如果$\nu > 50$，那么$ s $的相对不确定度会降到$< \qty{10}{\percent}$。
+例如，$\nu = 4$时，相对不确定度约为\qty{35}{\percent}。要把它降到\qty{10}{\percent}以下，按上式估计需要$\nu > 50$。
 \begin{theorem}{Welch--Satterthwaite公式}{}
 	设两个输入量互不相关，各自的方差估计独立。记$c_i = \p f/\p x_i$为一阶灵敏度系数，在该线性化模型中有
 	\[
 		u^2(y) = c_1^2u^2(x_1) + c_2^2u^2(x_2),
 	\]
-	$y $对应的不确定度的不确定度为
+	若重新估计输入方差，$u^2(y)$也会随之波动。由两个方差估计相互独立，可将它们对$u^2(y)$的方差的贡献直接相加，
 	\[
 		u^2\bigp{u^2(y)} = c_1^4u^2\bigp{u^2(x_1)} + c_2^4u^2\bigp{u^2(x_2)},
 	\]
-	由$\chi^2$分布，利用“不确定度的不确定度”和自由度$\nu$的关系式\eqref{eqn:uncertainty of uncertainty}
+	若两个方差估计分别服从按比例缩放的$\chi^2$分布，自由度为$\nu_1,\nu_2$，就可用式\eqref{eqn:uncertainty of uncertainty}估算右边两项。再用一个等效自由度$\nu_\eff$使左边的方差与之相等，得到
 	\[
 		\frac{2u^4(y)}{\nu_\eff} = \frac{2c_1^4u^4(x_1)}{\nu_1} + \frac{2c_2^4u^4(x_2)}{\nu_2}.
 	\]

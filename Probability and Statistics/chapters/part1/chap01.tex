@@ -33,22 +33,20 @@
 \end{definition}
 
 \begin{definition}{事件}{event}
-    事件(event)是样本空间的子集(well-defined select)。试验的单一结果称为基本事件。
+    事件(event)是样本空间中满足某个条件的结果组成的集合。只含一个试验结果的事件称为基本事件。
 
     特别地，$\Omega$是必然事件(certain event)，$\varnothing$是不可能事件(impossible event)。
 \end{definition}
 
 \begin{definition}
 	{事件的运算}{operations on events}
-	借助集合语言以及Venn\figref{fig:venn}，
-	可定义事件的运算：
-	\footnote{概率论教材习惯记$A + B \equiv A \cup B,\,AB \equiv A \cap B$。}
+	把事件 $A,B$ 画成集合，就能用Venn图（见\figref{fig:venn}）表示下列运算。
 	\begin{compactitem}
-		\item 并(union)事件
+		\item 并(union)事件，在概率论教材中也常记作 $A + B$
 		\begin{equation}
 			A \cup B := \set x{x \in A \lor x \in B};
 		\end{equation}
-		\item 交(intersection)事件
+		\item 交(intersection)事件，也常记作 $AB$
 		\begin{equation}
 			A \cap B := \set x{x \in A \land x \in B};
 		\end{equation}
@@ -74,12 +72,12 @@
 	\end{equation}
 \end{theorem}
 
-\paragraph{概率的解释}古典解释，等可能性，Bertrand悖论；频率解释，主观解释。
+\paragraph{概率的解释}在有限个结果等可能的试验中，事件的概率等于有利结果数除以总结果数，这是古典解释。若说在圆中随机画一条弦，却不说明如何抽取，得到长弦的概率就会因抽取方法而异，这就是Bertrand悖论。频率解释从重复试验中事件出现的频率来理解概率，主观解释则把概率看成根据已有信息对事件发生的确信程度。
 
 \section{概率}
 \label{sec:probability}
 
-概率函数$\P$应给出事件(及其运算)的概率。因此，$\P$作为一个映射的定义域(称为事件空间$\eventspace$)除了应包括样本空间$\Omega$和其若干子集外，还应满足事件运算的封闭性。
+若能讨论事件$A$的概率，也应能讨论它不发生的概率。给出一列事件后，还常要问其中至少一个发生的概率是多少。因此，概率函数$\P$的定义域（即事件空间$\eventspace$）要包含$\Omega$，并且对取补集和取可数并封闭。
 
 \begin{definition}
 	{幂集}{power set}
@@ -91,7 +89,7 @@
 	\begin{compactenum}
 		\item $\Omega \in \Sigma;$
 		\item $\forall A \in \Sigma, A\eventcomp \in \Sigma;$
-		\item 特别地，若$\forall i \in I$均有$A_i \in \Sigma$，则
+		\item 若指标集$I$有限或可数，且每个$A_i$都属于$\Sigma$，则
 		$\textstyle\bigcup_{i\in I} A_i \in \Sigma.$
 	\end{compactenum}
 	则称$\Sigma$是$\Omega$的$\sigma$-代数($\sigma$-algebra)。
@@ -114,7 +112,7 @@
 	\begin{compactenum}
 		\item $\forall A \in \eventspace,\P(A) \geqslant 0;$
 		\item $\P (\Omega) = 1;$
-		\item 加法公理：若$\forall i,j \in I\,(i \neq j)$均有$A_i,A_j \in \eventspace$且$A_i \cup A_j = \varnothing$，则
+		\item 可数可加性。若有限或可数个事件$A_i$两两互斥，即$i \neq j$时$A_i \cap A_j = \varnothing$，则
 		\begin{equation}
 			\P\Bigp{\bigcup\nolimits_{i\in I} A_i} = \sum\nolimits_{i\in I}\P(A_i).
 		\end{equation}
@@ -133,11 +131,11 @@
 		% \]
 		特别地，$\P(A) + \P(A\eventcomp) = 1;$
 		\item $\forall A \subset B,\P(A) \leqslant \P(B);$
-		\item $\P(A \cup B) = \P(A) + \P(B) - \P(A \cap B).$推广之，得到
+		\item $\P(A \cup B) = \P(A) + \P(B) - \P(A \cap B).$
 	\end{compactenum}
 \end{corollary}
 \begin{theorem}{容斥恒等式}{inclusion and exclusion identities}
-	容斥恒等式(inclusion and exclusion identities)
+	计算多个事件的并的概率时，先把各个事件的概率相加，再减去两两相交的概率。这样一来，同时属于三个事件的部分又少算了，须把三重交集的概率加回来。依次交替加减，就得到容斥恒等式(inclusion and exclusion identities)。
 	\begin{align}\notag
 		\P\Bigp{\bigcup\nolimits_{i=1}^nA_i} &= \sum_{i=1}^n\P(A_i) - \sum_{i<j}^n\P(A_i \cap A_j) + \cdots + \P\Bigp{\bigcap\nolimits_{i=1}^nA_i}\\
 		&= \sum_{r=1}^n(-)^{r+1}\sum_{i_1<\cdots<i_r}\P\Bigp{\bigcap\nolimits_{k=1}^rA_{i_k}}.
@@ -166,10 +164,14 @@
 		\label{eqn:subfactorial}
 		!n = n!\biggp{1 - 1 + \frac1{2!} - \frac1{3!} + \cdots + (-)^n\frac1{n!}} = \biggb{\frac{n!}{\e}} = \biggfloor{\frac{n!}{\e} + 1/2}.
 	\end{equation}
-	其中$[x]$表示最接近$x$的整数，$\floor x$表示向下取整。前几个乱序数见 \href{https://oeis.org/A000166}{OEIS.A000166}
+	其中 $[x]$ 表示最接近 $x$ 的整数，$\floor x$ 表示向下取整。前几个乱序数见 \href{https://oeis.org/A000166}{OEIS A000166}。
 	\[
-		!0 = 1,\quad !1 = 0,\quad !2 = 1,\quad !3 = 2,\quad !4 = 9,\quad !5 = 44,\quad !6 = 265.%\quad !7=1854,\quad !8=14833,\quad !9=133496.
-	\]	
+		\begin{array}{c|rrrrrrr}
+			n & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+			\hline
+			!n & 1 & 0 & 1 & 2 & 9 & 44 & 265 % !7 = 1854, !8 = 14833, !9 = 133496
+		\end{array}
+	\]
 \end{example}
 
 \section{条件概率}
@@ -187,7 +189,7 @@
 \end{corollary}
 
 \begin{corollary}
-	已观测到事件$A \iff \P(A \mid A) \equiv 1$，绝非$\P(A) = 1$。
+	若$\P(A) > 0$，已知$A$发生时，$\P(A \mid A) = 1$。这并不意味着试验前就有$\P(A) = 1$。例如，看到硬币正面朝上之后，我们就知道这次的结果，但公平硬币出现正面的概率仍是$1/2$。
 \end{corollary}
 
 \begin{remark}
@@ -206,8 +208,7 @@
 \end{theorem}
 
 \begin{remark}
-	条件概率可用于缩小样本空间。
-	加上限制条件以后，算概率可能会变简单。
+	例如，掷一枚均匀骰子，已知点数是偶数，求点数大于3的概率。只需在$2,4,6$这三个等可能的结果中计数，符合要求的有$4,6$，所以条件概率是$2/3$。
 \end{remark}
 
 \section{独立事件}
@@ -247,7 +248,7 @@
 
 
 \begin{definition}{条件独立}{conditional independent}
-	若
+	设$\P(E) > 0$。若
 	\begin{equation}\label{eq:ps-conditional-independence}
 		\P(A \cap B \mid E) = \P(A \mid E)\P(B \mid E),
 	\end{equation}
@@ -255,7 +256,7 @@
 \end{definition}
 
 \begin{remark}
-	$A,B$关于$E$条件独立$\xcancel{\iff}A,B$独立。(既不充分也不必要)
+	$A,B$原来独立，加上条件$E$后未必还独立。例如独立抛两次公平硬币，若已知恰有一次正面，第一次的结果就决定了第二次的结果。反过来，给定$E$后独立，也不能推出原来独立。
 \end{remark}
 
 \section{Bayes公式}
@@ -298,7 +299,7 @@
 \end{corollary}
 
 \begin{example}{赌徒}{gambler}
-	两个人赌博。假设甲的本金为$i$元，乙的本金为$n - i$。甲赢的概率为$p$，乙赢的概率为$q = 1 - p$。
+	甲有$i$元，乙有$n - i$元。各局相互独立，每局甲赢的概率为$p$，乙赢的概率为$q = 1 - p$。
 	每赌一局输家给赢家1元，其中一人输光则游戏结束。求甲成为最终赢家的概率$Q_i$。
 
 	$A =$甲最终赢，$B =$甲本局赢，由全概率公式
@@ -324,11 +325,11 @@
 \end{example}
 
 \begin{theorem}{Bayes公式}{Beyas formula}
-	Bayes公式即
+	设$\{B_i\}_{i\in I}$是上面的分割，且$\P(A) > 0$。已知每种情形$B_i$下出现结果$A$的概率，观测到$A$后，怎样反推各种情形的概率？将乘法法则和全概率公式合起来，得到
 	\begin{equation}
 		\P(B_i \mid A) = \frac{\P(B_i)\P(A \mid B_i)}{\P(A)} = \frac{\P(B_i)\P(A \mid B_i)}{\sum_{j\in I}\P(B_j)\P(A \mid B_j)}
 	\end{equation}
-	称$\P(B_i)$为\textbf{先验概率}(priori probability)，$\P(B_i \mid A)$为\textbf{后验概率}(posterior probability)。
+	观察到$A$之前，$\P(B_i)$称为\textbf{先验概率}(prior probability)。把$A$也作为已知条件后，$\P(B_i \mid A)$称为\textbf{后验概率}(posterior probability)。
 \end{theorem}
 
 % \begin{remark}
@@ -336,19 +337,14 @@
 % \end{remark}
 
 \begin{example}{假阳性悖论}{false positive paradox}
-	假设有一种疾病，10000人中约有一人发病，患病者检测出阳性(真阳性)的概率为\qty{99}{\percent}，未患病者检测出阳性(假阳性)的概率为\qty{0.1}{\percent}。求检测出阳性的人患病的概率。
-
-	$B =$患病，$A =$阳性，题中对应的概率为
+	某病每万人中约有一人患病。患病者的检测阳性率为 \qty{99}{\percent}，未患病者的假阳性率为 \qty{0.1}{\percent}。求检测结果为阳性的人患病的概率。
+	\begin{solution}
+	记 $B$ 为患病，$A$ 为检测结果阳性。已知 $\P(B) = 10^{-4}$，$\P(A \mid B) = 0.99$。
+	未患病者也可能测出阳性，$\P(A \mid B\eventcomp) = 10^{-3}$。由 Bayes 公式，阳性者中患者的比例为
 	\[
-		\P(B) = 10^{-4},\enspace
-		\P(A \mid B) = 0.99,\enspace
-		\P(A \mid B\eventcomp) = 10^{-3},
+		\P(B \mid A) = \frac{\P(A \cap B)}{\P(A)} = \frac{\P(B)\P(A \mid B)}{\P(B)\P(A \mid B) + \P(B\eventcomp)\P(A \mid B\eventcomp)} \doteq \qty{9}{\percent}.
 	\]
-	故检测出阳性的人患病的概率为
-	\[
-		\P(B \mid A) = \frac{\P(A \cap B)}{\P(A)} = \frac{\P(B)\P(A \mid B)}{\P(B)\P(A \mid B) + \P(B\eventcomp)\P(A \mid B\eventcomp)} \doteq \qty{9}{\percent}
-	\]
-	并不高。其原因在于：发病率$\P(B) <$假阳性的概率$\P(A \mid B\eventcomp)$。
+	每检测一万人，平均约有一例真阳性和十例假阳性。
 
 	若两次检测在给定患病状态后条件独立，且两次检测的灵敏度与假阳性率相同，则连续两次阳性后的患病概率为
 	\[
@@ -356,8 +352,5 @@
 		= \frac{10^{-4}(0.99)^2}{10^{-4}(0.99)^2 + (1 - 10^{-4})(10^{-3})^2}
 		\doteq \qty{99}{\percent}.
 	\]
+	\end{solution}
 \end{example}
-
-\begin{remark}
-	计算正确的概率、正确计算概率、正确使用概率。
-\end{remark}

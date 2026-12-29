@@ -4,14 +4,14 @@
 
 \paragraph{二项分布}
 
-$\BinDist(n,p)$：进行$n$次独立Bernoulli试验中，共成功了$X$次
+独立进行$n$次成功概率为$p$的Bernoulli试验。成功次数$X$服从$\BinDist(n,p)$。
 \begin{equation}
 	\P(X = k) = \binom nk p^k(1 - p)^{n-k},\quad k = 0,\ldots,n
 \end{equation}
 
 \paragraph{Pascal分布}
 
-$\PascalDist(r,p)$：进行$X$次独立Bernoulli试验，直到成功了$r$次
+独立重复成功概率为$p$的Bernoulli试验，直到第$r$次成功。所需的试验总次数$X$服从$\PascalDist(r,p)$。
 \begin{equation}
 	\P(X = k) = \binom{k - 1}{r - 1}p^r(1 - p)^{k-r},\quad k = r,r + 1,\ldots
 \end{equation}
@@ -22,9 +22,9 @@ $\GeomDist(p) = \PascalDist(1,p)$。
 
 \paragraph{负二项分布}
 
-$\NegBinDist(r,p)$：进行独立Bernoulli试验，直到成功了$r$次。之前共失败了$X$次
+仍在第$r$次成功时停止试验。这次只数失败的次数，所得的$X$服从$\NegBinDist(r,p)$。
 \footnote{
-	显然，Pascal分布和负二项分布只是平移的区别：$\P_{\PascalDist}(X = k + r) = \P_{\NegBinDist}(X = k)$。负二项分布名称中负的来源是
+	因为停止时恰好成功了$r$次，试验总次数比失败次数多$r$，所以$\P_{\PascalDist}(X = k + r) = \P_{\NegBinDist}(X = k)$。名称中的“负”来自下式的负整数上标，
 	\begin{equation}
 		\binom{k + r - 1}{r - 1} = (-)^k\binom{-r}{k}.
 	\end{equation}
@@ -42,15 +42,14 @@ $\HypergeomDist(n,N,M)$：$N$个球中有$M$个有标记，从中不放回地随
 
 \paragraph{负超几何分布}
 
-$\NegHypergeomDist(r,N,M)$：$N$个球中有$M$个有标记，从中不放回地随机抽取$X$个，
-直到取到$r$个有标记的球
+从$N$个球中不放回地随机抽取，其中$M$个球有标记。抽到第$r$个有标记的球时停止，抽球总次数$X$服从$\NegHypergeomDist(r,N,M)$。
 \begin{equation}
 	\P(X = k) = \frac{\binom{k - 1}{r - 1}\binom{N - k}{M - r}}{\binom N M},\quad k = r,\ldots,r + N - M.
 \end{equation}
 
 \paragraph{Poisson分布}
 
-$\PoisDist(\lambda)$：$\BinDist(n,\lambda/n)$当$n \to \infty$的极限
+固定$\lambda$，令$n \to \infty$，二项分布$\BinDist(n,\lambda/n)$就趋于Poisson分布$\PoisDist(\lambda)$。
 \begin{equation}
 	\P(X = k) = \frac{\lambda^k}{k!}\e^{-\lambda},\quad k = 0,1,2,\ldots
 \end{equation}
@@ -110,7 +109,7 @@ $X \sim \BinDist(n,p)$可以视作$X_1,\ldots,X_n$ iid $\sim \BernDist(p)$的和
 
 % \paragraph{Poisson分布}
 
-\subsection{MGF和CF}
+\subsection{矩母函数与特征函数}
 
 下表记$q = 1 - p$。负二项分布取失败次数，其MGF要求$q\e^t < 1$。
 

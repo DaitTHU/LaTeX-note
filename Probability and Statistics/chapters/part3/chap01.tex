@@ -1,7 +1,5 @@
 \chapter{随机过程}
-随机过程的研究对象是随时间演变的随机现象。
-
-不能用随机变量或多维随机变量来合理表达，而需要用一族 (无限多个) 随机变量来描述。
+用探测器记录粒子，十秒内的总计数是一个随机变量。若想知道计数怎样随时间累积，就要同时考虑每个时刻$t$的计数$N(t)$。这些随机变量合在一起，就是一个随机过程。
 \begin{definition}{随机过程}{stochastic process}
 	随机过程(stochastic process)是一族随机变量$\set{X(t)}{t \in T}$，其中$t$是参数，$T$称为参数集。
 \end{definition}
@@ -12,7 +10,7 @@
 	\set{X(\omega,t)}{\omega \in \Omega,t \in T}
 \]
 的形式，其中$\omega,\Omega$分别是随机试验的样本点和样本空间。
-\paragraph{统计学描述}~
+\paragraph{统计学描述} 固定一个时刻，考察多次重复试验在此时的取值，就得到这个时刻的分布。
 \begin{definition}{一维分布函数}{}
 	对随机过程$\set{X(t)}{t \in T}$，对每个固定的$t$
 	\begin{equation}
@@ -20,19 +18,19 @@
 	\end{equation}
 	称为随机过程的一维分布函数，$\set{\CDF_X(x,t)}{t \in T}$称为一维分布函数族。
 \end{definition}
-类似地，可以推广定义$n$维分布函数（族）。有限维分布函数可以完全确定随机过程的统计特性。
+若关心两个时刻的取值有何联系，就要考察两者的联合分布。同样，对任意有限多个时刻都可定义联合分布，这些分布合称为过程的有限维分布。
 \begin{definition}{随机过程的数字特征}{}
-	均值函数$\mu_X(t) := \E\bigp{X(t)}$，
-	均方值函数$\Psi^2_X(t) := \E\bigp{X^2(t)}$
+	均值函数 $\mu_X(t) := \E\bigp{X(t)}$，
+	均方值函数 $\Psi^2_X(t) := \E\bigp{X^2(t)}$。
 
-	方差函数$\sigma_X^2(t) := \Var\bigp{X(t)}$，
-	标准差函数$\sigma_X(t) := \sqrt{\sigma^2_X(t)}$
+	方差函数 $\sigma_X^2(t) := \Var\bigp{X(t)}$，
+	标准差函数 $\sigma_X(t) := [\sigma_X^2(t)]^{1/2}$。
 
-	相关函数$R_X(s,t) := \E\bigp{X(s)X(t)}$
+	在各时刻的均方值有限时，相关函数$R_X(s,t) := \E\bigp{X(s)X(t)} = \inp{X(s)}{X(t)}_{\P}$，其中内积按式\eqref{eq:ps-random-variable-inner-product}计算。
 
 	协方差函数$C_X(s,t) := \Cov\bigp{X(s),X(t)}$
 \end{definition}
-不难得到
+展开方差和协方差的定义，得到
 \begin{equation}\label{eq:ps-covariance-correlation}
     \begin{aligned}
 		\sigma_X^2(t) &= R_X(t,t) - \mu_X^2(t),\\
@@ -61,11 +59,11 @@
 	计数过程$\set{N(t)}{t \geqslant 0}$称为强度$\lambda > 0$的时齐Poisson过程(homogeneous Poisson process)，若满足：
 	\begin{compactenum}
 		\item $N(0) = 0$
-		\item $\set{N(t)}{t \geqslant 0}$是时齐的独立增量过程
-		\item $\forall t > 0,\Delta t > 0$有
+		\item 互不重叠的时间段内的计数增量相互独立。每段内计数的分布只与这段时间的长度有关，与起始时刻无关。
+		\item $\forall t > 0,\D t > 0$有
 		\begin{compactitem}
-			\item $\P\bigp{N(t + \Delta t) - N(t) = 1} = \lambda\Delta t + o(\Delta t)$
-			\item $\P\bigp{N(t + \Delta t) - N(t) \geqslant 2} = o(\Delta t)$
+			\item $\P\bigp{N(t + \D t) - N(t) = 1} = \lambda\D t + o(\D t)$
+			\item $\P\bigp{N(t + \D t) - N(t) \geqslant 2} = o(\D t)$
 		\end{compactitem}
 	\end{compactenum}
 \end{definition}
@@ -76,29 +74,30 @@ Poisson过程中任意长度为$ t $的区间中事件个数$\sim \PoisDist(\lam
 	    \begin{aligned}
 			N(t) &\sim \PoisDist(\lambda t),\\
 			\mu_N(t) &= \sigma^2_N(t) = \lambda t,\\
-			R_N(s,t) &= \lambda\min(s,t).
+			C_N(s,t) &= \lambda\min(s,t),\\
+            R_N(s,t) &= \lambda\min(s,t) + \lambda^2st.
 	    \end{aligned}
 	\end{equation}
 \end{theorem}
-\paragraph{二项分布视角}
-将区间$ [0, t] $分为$ k $份，
-当$k \to \infty$时，$N(t) \sim \BinDist(k,p)$
+《核辐射物理及探测学》中的计数实验就是一个例子。若粒子相互独立地到达，源强和探测效率近似不变，探测器的死时间又可忽略，就可以用时齐Poisson过程描述计数。若已知初始有多少个同种母核，且观测期间母核数明显减少，就不能再把源强当作常数。每个母核至多衰变一次，因此可把独立衰变的母核数看作二项随机变量。
+\paragraph{二项分布的稀有事件极限}
+把$[0,t]$等分成$k$个小区间，记其中至少发生一次事件的区间数为$B_k$。由平稳独立增量性，
+$B_k \sim \BinDist(k,p_k)$，其中$p_k = \lambda t/k + o(t/k)$。至少有一个小区间发生两次或更多事件的概率至多为$k\,o(t/k)$，对固定的$t$，它随$k \to \infty$趋于零。因此$B_k$和总事件数$N(t)$具有相同的极限分布。由于 $kp_k \to \lambda t$，由二项分布的 Poisson 极限得到
 \[
-	\mu_N(t) = \lim_{k\to\infty}kp = \lim_{k\to\infty}k\biggb{\frac{\lambda t}k + o\biggp{\frac tk}} = \lambda t + o(t).
+    N(t) \sim \PoisDist(\lambda t).
 \]
 \paragraph{指数分布视角}
-将Poisson过程第$ n $个事件发生时刻记为$ T_n$。记$\Delta T_n = T_n - T_{n-1} $为第$ n $个事件的等待时间，特别地$\Delta T_1 = T_1$。
+将Poisson过程第$ n $个事件发生时刻记为$ T_n$。记$\D T_n = T_n - T_{n-1} $为第$ n $个事件的等待时间，特别地$\D T_1 = T_1$。
 \begin{theorem}{Poisson过程的指数间隔}{}
-	$\Delta T_1,\Delta T_2,\ldots$ iid $\sim \ExpDist(\lambda)$
+	$\D T_1,\D T_2,\ldots$ iid $\sim \ExpDist(\lambda)$
 	\begin{align*}
-		\P(\Delta T_1 > t) &= \P\bigp{N(t) = 0} = \e^{-\lambda t};\\
-		\P(\Delta T_2 > t \mid T_1 = s) &= \P\bigp{N(s + t) - N(s) = 0 \mid T_1 = s} = \e^{-\lambda t}.
+		\P(\D T_1 > t) &= \P\bigp{N(t) = 0} = \e^{-\lambda t};\\
+		\P(\D T_2 > t \mid T_1 = s) &= \P\bigp{N(s + t) - N(s) = 0 \mid T_1 = s} = \e^{-\lambda t}.
 	\end{align*}
-	这里用到了Poisson过程在到达时刻$T_1$的强Markov性。由全概率公式，$\P(\Delta T_2 > t) = \E_{T_1}\bigb{\P(\Delta T_2 > t \mid T_1)} = \e^{-\lambda t}.$
+	这里用到了Poisson过程在到达时刻$T_1$的强Markov性。由全概率公式，$\P(\D T_2 > t) = \E_{T_1}\bigb{\P(\D T_2 > t \mid T_1)} = \e^{-\lambda t}.$
 \end{theorem}
 \begin{theorem}{Poisson过程判定}{}
-	给定iid随机变量列$\{\Delta T_i \sim \ExpDist(\lambda)\}$。称第$ n $个事件在时间$T_n = \Delta T_1 + \cdots + \Delta T_n $发生，得到$\set{N(t) = \max(n)}{t \geqslant T_n}$
-	是强度为$\lambda$的时齐Poisson过程。
+	反过来，设各次等待时间$\D T_i$相互独立，都服从$\ExpDist(\lambda)$。令$T_0 = 0$，$T_n = \D T_1 + \cdots + \D T_n$。到时刻$t$为止发生的事件数就是满足$T_n \leqslant t$的最大整数$n$，记作$N(t)$。这样得到的计数过程是强度为$\lambda$的时齐Poisson过程。
 \end{theorem}
 \begin{definition}{Wiener过程}{Wiener process}
 	满足以下条件的随机过程$\set{W(t)}{t \geqslant 0}$称为Wiener过程。
@@ -112,7 +111,7 @@ Poisson过程中任意长度为$ t $的区间中事件个数$\sim \PoisDist(\lam
 		若$\sigma = 1$，则称为 标准Wiener过程。
 	\end{compactitem}
 \end{definition}
-Brown运动是Wiener过程。
+在扩散近似下，设粒子沿一条轴的位移方差为 $2Dt$，则对应的 Wiener 过程有 $\sigma^2 = 2D$。《统计力学》从速度关联讨论该近似何时成立，《数学物理方法》的热核给出同一位移的概率密度。
 \begin{theorem}{Wiener过程的性质}{}
 	\begin{equation}\label{eq:ps-wiener-moments}
 	    \begin{aligned}
@@ -144,22 +143,22 @@ Brown运动是Wiener过程。
 		\int_a^bf(t)\d W(t) = \lim_{n\to\infty}\sum_{i=1}^n f(t_{i-1})\bigp{W(t_i) - W(t_{i-1})},
 	\end{equation}
 	其中$a = t_0 < t_1 < \cdots < t_n = b$，在最大步长趋于零时取均方极限。%类似分部积分，
-	有
+	将每一项中的增量展开，合并同一时刻的$W(t_i)$的系数，再取极限，就得到分部积分公式
 	\begin{equation}\label{eq:ps-wiener-integration-by-parts}
 		\int_a^bf(t)\d W(t) = f(b)W(b) - f(a)W(a) - \int_a^bW(t)\d f(t).
 	\end{equation}
-	$\set{\d W(t)}{t \geqslant 0}$称为白噪声，即一个时变函数$f$在白噪声的介质中传播导致输出$\textstyle\int f(t)\d W(t).$
+	形式上把标准Wiener过程对时间的导数称为白噪声。由于样本轨道通常不可导，不能把白噪声当作普通函数逐点求值。上面的随机积分给出了按$f(t)$加权后，在$[a,b]$上累积的噪声。
 \end{example}
 \section{Markov过程}
 \begin{definition}{Markov过程}{}
-	随机过程$\set{X(t)}{t \in T}$为Markov过程若%其状态空间为$I$，$\forall n\geqslant 3,t_1,t_2,\ldots,t_$
+	若已知当前状态后，再知道过去各时刻的状态也不会改变未来的条件分布，就称$\set{X(t)}{t \in T}$为Markov过程。也就是说，对$t_1 < \cdots < t_n$，有
 	\begin{equation}\label{eq:ps-markov-property}
 	    \begin{aligned}
 			&\P\bigp{X(t_n) \leqslant x_n \mid X(t_1) = x_1,\ldots,X(t_{n-1}) = x_{n-1}}\\
 			= {}&\P\bigp{X(t_n) \leqslant x_n \mid X(t_{n-1}) = x_{n-1}}
 	    \end{aligned}
 	\end{equation}
-	时间和状态都离散Markov过程称为Markov链，记为：
+	时间和状态都离散的Markov过程称为Markov链，记为
 	\[
 		\set{X_n = X(n)}{n = 0,1,2,\ldots}.
 	\]
@@ -226,11 +225,11 @@ $n$步转移概率矩阵为
 \end{theorem}
 满足上述条件的Markov链的极限分布是该链的平稳分布，即若将$\pi$作为初始分布，那么每一时刻该链的分布都是$\pi$。
 \begin{example}{雨伞问题}{}
-	我有2把雨伞用于往返于家和办公室之间。若我离开时正在下雨且有伞，就带一把去目的地。从家去学校同理。假定我出发时下雨的概率是$ p$ （不依赖于过去）。
+	我每天往返于家和办公室之间，两地共有两把伞。每次出发时，若正在下雨，且手边有伞，我就带一把过去。其余情形都不带伞。假定每次出发时下雨的概率都是$p$，且各次相互独立。长期来看，我有多大可能在路上淋雨？
 
-	令$ X(t) $为我所在地雨伞的数量，状态空间为$\{0, 1, 2\}$。
+	记第$t$次出发前手边的伞数为$X(t)$，它可以取$0,1,2$。若手边有$i$把，对面就有$2 - i$把。不带伞时，下次出发前手边有$2 - i$把。带一把过去时，就有$3 - i$把。
 	
-	一步转移概率矩阵
+	因此，按$0,1,2$排列各状态，一步转移概率矩阵为
 	\[
 		P = \begin{bmatrix}
 			0&0&1\\
@@ -242,13 +241,13 @@ $n$步转移概率矩阵为
 	\[
 		\biggb{\frac{1 - p}{3 - p},\frac1{3 - p},\frac1{3 - p}}
 	\]
-	我被淋湿这件事等价于“处于状态0并且下雨”，即
+	要淋雨，须出发时手边没有伞，而且正在下雨。下雨与此前伞的分布独立，因此长期淋雨的概率为
 	\[
 		p \cdot \frac{1 - p}{3 - p}
 	\]
 \end{example}
 \begin{example}{赌徒(续)}{gambler 2}
-	在\exmref{exm:gambler} 中，我们用全概率公式解决了赌徒问题，下面我们用Markov链解决，我们可以写出一步转移矩阵
+	回到\exmref{exm:gambler}。把甲每局结束后的本金作为状态，按$0,1,\ldots,n$排列。赢一局加一元，输一局减一元。到达$0$或$n$后游戏结束，状态不再改变。因此一步转移矩阵为
 	\[
 		\begin{bmatrix}
 			1&0&\cdots\\
@@ -260,19 +259,12 @@ $n$步转移概率矩阵为
 			&&&&\cdots&0&1
 		\end{bmatrix}
 	\]
-	解得$P_i$，显然现实中$p$均$< 1/2$，则当$N \to \infty$时，$P_i \equiv 0$，因此若不收手，终将破产。
+	从状态$i$先到达$n$而未到达$0$的概率就是原来的$Q_i$。按第一步转移分类，仍得到式\eqref{eq:ps-ruin-recurrence}。若$0 < p < 1/2$，则$q/p > 1$。固定初始本金$i$，让目标$n$不断提高，由式\eqref{eq:ps-ruin-probability}可见，甲在破产前达到目标的概率趋于零。
 \end{example}
 \section{平稳随机过程}
-随机过程作为“随机的函数”太一般了，太难了。如果给它加一些限制，可以使它更有用。迄今有三类限制在随机过程的研究中取得了突破，加深了我们对随机过程的理解
-\begin{compactitem}
-	\item Markov过程
-	\item 鞅(martingales)
-	
-	未来给现有已知状态的增量期望为0。与stochastic calculus联系紧密，在博弈论和金融中使用。
-	\item 平稳随机过程（stationary stochastic process）
-	
-	变量一般指时间，当变量为空间时为homogeneous stochastic process。
-\end{compactitem}
+将一段观测从上午移到下午，结果的统计规律会变化吗？若只平移观测的起始时刻，保持各次观测之间的时间间隔不变，所得的联合分布也不变，就称这个过程严平稳。
+
+Markov性则关心另一个问题。知道当前状态后，更早的历史还能否帮助预测未来？若答案是否定的，过程就具有Markov性。另一种常见的条件是鞅性，即给定到当前为止的全部信息，未来增量的条件期望为零。
 \begin{definition}{严平稳过程}{}
 	若任意有限组时刻的联合分布在整体平移后相同，即对所有阈值$x_1,\ldots,x_n$，
 	\begin{equation}\label{eq:ps-strict-stationarity}
@@ -280,9 +272,8 @@ $n$步转移概率矩阵为
 	\end{equation}
 	称为严平稳随机过程，简称严平稳过程。
 \end{definition}
-一个平稳的Gauss过程同时也是严平稳的，因为Gauss过程的有限分布函数由一二阶矩完全确定。
 \begin{definition}{平稳过程}{}
-	一二阶矩不随机时间变化的随机过程，即
+	若只关心均值和相关函数，就可以放宽要求。设每个时刻的二阶矩有限，均值与时间无关，两时刻的相关函数只取决于时间差$\tau$，即
 	\begin{subequations}
 		\begin{align}
 			\mu_X(t) &= \mu_X,\\
@@ -291,25 +282,20 @@ $n$步转移概率矩阵为
 	\end{subequations}
 	那么该随机过程称为宽平稳过程(weak stationary stochastic process)，广义平稳过程或平稳过程。
 \end{definition}
-独立增量过程与平稳过程无关，至少从二阶矩的角度，
-\[
-	R_X(t,t + \tau) = \sigma^2_X(t) + \mu_X(t)\mu_X(t + \tau)
-\]
-与$t$相关。易证，
-Poisson过程和Wiener过程都不是平稳过程。
+对Gauss过程，均值和协方差完全确定任意有限组时刻的联合分布，所以宽平稳也就保证了严平稳。
 
-但是它们的均值与自方差函数对时间平移的导数都是常数，
-可以通过微分或差分转化成平稳随机过程，称为广义（差分）平稳随机过程。
+Poisson过程和Wiener过程都有平稳增量，但它们自身并不平稳。例如，$N(t)$的均值$\lambda t$和$W(t)$的方差$\sigma^2t$都随时间增长。若改为每隔固定时间$h$记录一次增量，得到的序列却是独立同分布的，因而平稳。
 \paragraph{相关函数}
-平稳过程的均值函数为常数，因此相关函数$R_X(\tau)$包含了平稳过程的主要信息。但相关函数$R_X(\tau)$并不能完整刻画随机过程的所有统计学性质。
+宽平稳过程的均值为常数。知道这个常数和$R_X(\tau)$，由式\eqref{eq:ps-covariance-correlation}便能求出任意两时刻的协方差。一般还不能由这两者确定联合分布。
 \begin{theorem}{平稳随机过程的性质}{}
 	\begin{compactitem}
 		\item $R_X(\tau)$是偶函数，且在0处取最大值
 		\item 若$R_X(\tau) = \pm R_X(0)$且$\tau \ne 0$，则对每个固定$t$，$X(t + \tau) = \pm X(t)$以概率1成立；取负号时均方周期为$2\abs\tau$
 		\item 若$R_X(\tau)$在0处连续，则处处连续
-		\item $R_X(\tau)$非负定，即$\forall t_i \in T,g(t)$
+		\item $R_X(\tau)$非负定。取任意时刻$t_1,\ldots,t_n$和实系数$g(t_1),\ldots,g(t_n)$，由内积的双线性可得
 		\begin{equation}\label{eq:ps-positive-semidefinite-correlation}
-			\sum_{i,j=1}^nR_X(t_i - t_j)g(t_i)g(t_j) \geqslant 0.
+			\sum_{i,j=1}^n R_X(t_i - t_j)g(t_i)g(t_j)
+			= \biggnorm{\sum_{i=1}^n g(t_i)X(t_i)}_{L^2(\P)}^2 \geqslant 0 .
 		\end{equation}
 		任意连续的非负定函数都是某平稳过程的自相关函数。
 	\end{compactitem}
@@ -332,100 +318,95 @@ Poisson过程和Wiener过程都不是平稳过程。
 \end{compactitem}
 
 \paragraph{遍历性与估计}
-均值函数
+设想重复做同一个试验，得到许多条样本轨道。在每条轨道上都读出时刻$t$的值，再对这些值取平均，估计的就是
 \[
 	\mu_X(t) := \E\bigp{X(t)}
 \]
-定义为随机过程的期望，称为系综平均。
-\begin{compactitem}
-	\item 对平稳遍历过程，正概率事件在单条典型轨迹上的长期出现频率等于其系综概率。
-	\item 系综平均$\mu_X(t)$指在假想的多个随机过程的样本轨迹下，$t $时刻观测值的平均。
-	\item 对于平稳过程，如果观测足够长时间，是否可以与多个样本轨迹等价？即平稳过程相距较大的观测值$ X(t) $与$ X(t + \tau) $之间，是否可看作不相关？
-\end{compactitem}
+这个期望称为系综平均。实际测量时，往往只有一条长时间记录。若过程平稳，各时刻的均值相同，能否沿着这条记录作时间平均来估计它？
+
+仅有平稳性还不够。例如，试验开始时抛一次公平硬币，正面就一直记录1，反面就一直记录0。这个过程平稳，系综平均为$1/2$，但无论观察多久，单条记录的平均值始终是0或1。
 \begin{definition}{时间均值}{}
-	记$x_1 := x(t_1)$，定义时间均值为
+	每隔一个单位时间记录一次，记第$i$次的读数为$x_i = x(t_i)$。前$n$个读数的时间平均为
 	\begin{equation}\label{eq:ps-time-average}
 		\hat m_n := \frac{x_1 + \cdots + x_n}n
 	\end{equation}
 \end{definition}
-若
+一个充分条件是自协方差绝对可和。若
 \[
 	\sum_{\tau=0}^\infty \abs{C_X(\tau)} < \infty
 \]
-那么
+则时间平均的方差随$n$增大而趋于零。由Chebyshev不等式，
 \begin{equation}\label{eq:ps-mean-ergodicity}
 	\hat m_n \pto \mu_X.
 \end{equation}
-此时称过程$ X(t) $的均值具有各态历经
-性(ergodicity)或遍历性。
+这时称过程$X(t)$的均值具有遍历性，也称各态历经性(ergodicity)。
 \begin{compactitem}
 	\item $\hat m_n$是$\mu_X$的无偏相合估计量。
-	\item 估计量的方差\begin{equation}\label{eq:ps-time-average-variance}
+	\item 将$n$个观测值之和的方差展开，把时间间隔相同的协方差合并。间隔为$\tau$的每一项有$n - \abs{\tau}$对观测值相应，因此
+	\begin{equation}\label{eq:ps-time-average-variance}
 		\lim_{n\to\infty}n\Var(\hat m_n) = \sum_{\tau=-\infty}^{+\infty}C_X(\tau)
 	\end{equation}
 \end{compactitem}
-区间估计：如果相关性较弱，适用CLT，可使用正态近似给出区间估计。
+如果各时刻的观测之间相关性足够弱，满足中心极限定理的条件，就可以用正态近似求均值的置信区间。
 
-自协方差函数的估计
+要估计滞后$\tau$步的自协方差，把相隔$\tau$步的观测配成对，用样本均值$\hat m$代替总体均值，得到
 \begin{equation}\label{eq:ps-sample-autocovariance}
 	\hat C_n(\tau) = \frac1n\sum_{t=1}^{n-\tau}(x_t - \hat m)(x_{t+\tau} - \hat m).
 \end{equation}
 \section{时间序列}
 时间序列是在离散时刻观测得到的过程。下面讨论其平稳情形。
 \begin{definition}{平稳时间序列}{}
-	若时间序列$\{X_t\}$是平稳过程，称之为平稳时间序列。
+	如果均值不随时间改变，两个时刻的观测值的乘积期望只取决于时间间隔，即
 	\begin{align*}
 		\E(X_t) &= \mu,\\
 		\E(X_tX_{t+\tau}) &= f(\tau).
 	\end{align*}
-	定义
+	就称$\{X_t\}$为宽平稳时间序列。相隔$k$步的两个观测值的自协方差为
 	\begin{equation}\label{eq:ps-time-series-autocovariance}
-		\gamma_k := \E\bigb{(X_t - \mu)(X_{t+k} - \mu)} = f(k) - \mu^2
+		\gamma_k := \E\bigb{(X_t - \mu)(X_{t+k} - \mu)} = f(k) - \mu^2.
 	\end{equation}
-	是平稳过程的协方差函数$C_X(\tau)$的离散版本。
+	这里的$\gamma_k$就是离散时间下的$C_X(k)$。
 \end{definition}
-与$R_X(\tau)$性质类似，$\gamma_k$偶函数、非负定、$\gamma_0$最大，定义自相关函数
+和$R_X(\tau)$一样，$\gamma_k$是偶函数，具有非负定性，在$k = 0$处取最大值。若方差$\gamma_0 > 0$，用它将自协方差归一化，得到自相关函数
 \begin{equation}\label{eq:ps-time-series-autocorrelation}
 	\rho_k := \frac{\gamma_k}{\gamma_0}.
 \end{equation}
 \begin{definition}{偏相关函数}{}
-	先从各观测中减去均值。用$X_t$的前$k$个时刻的值$X_{t-1},\ldots,X_{t-k}$对$ X_t $做最小二乘估计，即
+	将序列减去均值后，用过去$k$个观测值线性预测$X_t$，取使均方误差最小的系数
 	\begin{equation}\label{eq:ps-partial-autocorrelation}
 		a_{k1},\ldots,a_{kk} = \argmin\E\biggb{\biggp{X_t - \sum_{i=1}^ka_{ki}X_{t-i}}^2}
 	\end{equation}
-	其中$a_{kk}$称作$X_t$的偏相关函数。
+	其中$X_{t-k}$的系数$a_{kk}$称为滞后$k$步的偏相关系数。
 \end{definition}
-各滞后阶的偏相关取决于过程的模型。
 \subsubsection{AR(\textit{p})模型}
 \begin{definition}{白噪声序列}{}
-	时间序列$\{\epsilon_t\}$是白噪声序列若
+	若各时刻的噪声均值为零、方差相同，且不同时刻的噪声互不相关，即
 	\begin{equation}\label{eq:ps-white-noise}
 	    \begin{aligned}
 			\E(\epsilon_t) &= 0,\\
 			\E(\epsilon_s\epsilon_t) &= \sigma^2\delta_{st}.
 	    \end{aligned}
 	\end{equation}
-	$\gamma_k = \sigma^2\delta_k$
+	就称$\{\epsilon_t\}$为白噪声序列。它的自协方差只有在$k = 0$时才非零。
 \end{definition}
-若任意有限组的噪声联合服从正态分布，则称为Gauss白噪声；各时刻的噪声此时相互独立。
+若白噪声中任意有限个变量联合服从正态分布，就称为Gauss白噪声。此时各项相互独立。
 \begin{definition}{AR($p$)过程}{}
-	平稳过程$\{X_t\}$被叫作p阶自回归(auto-regression)过程，简记为AR($p$)过程，如果
+	设平稳序列$\{X_t\}$满足
 	\begin{equation}
 		X_t - \varphi_1X_{t-1} - \cdots - \varphi_pX_{t-p} = \epsilon_t.
 	\end{equation}
-	白噪声$\epsilon_t$是AR过程的创新(innovation)。
+	若$\{\epsilon_t\}$是白噪声，且$\epsilon_t$与过去的观测不相关，就称$\{X_t\}$为$p$阶自回归过程，简记为AR($p$)。用过去$p$个观测值线性预测$X_t$时，预测误差$\epsilon_t$称为创新(innovation)。
 \end{definition}
-在Gauss过程中，创新也是Gauss的。取名innovation代表给随机过程带来新的熵。
+若$\{X_t\}$是Gauss过程，创新是几个Gauss变量的线性组合，也服从正态分布。
 \begin{definition}{生成多项式}{}
-	记延迟算子$ B $为
+	延迟算子$B$把时间下标往前移一步，
 	\begin{equation}\label{eq:ps-backshift}
-		BX_t = X_{t-1}
+		BX_t = X_{t-1}.
 	\end{equation}
-	则AR($p$)过程的条件可记为$\Phi(B)X_t = \epsilon_t$，其中
+	于是自回归方程可写成$\Phi(B)X_t = \epsilon_t$，其中生成多项式为
 	\begin{equation}
-		\Phi(B) = 1 - \varphi_1B - \cdots - \varphi_pB^p
+		\Phi(B) = 1 - \varphi_1B - \cdots - \varphi_pB^p.
 	\end{equation}
-	称为AR($p$)过程的生成多项式。
 \end{definition}
 对因果平稳解，将生成多项式的倒数展开为在单位圆内及边界收敛的幂级数，用其系数表示$X_s$，得到
 \begin{equation}\label{eq:ps-causal-ar-representation}
@@ -434,14 +415,13 @@ Poisson过程和Wiener过程都不是平稳过程。
 		X_s &= \sum_{j\geq0}\psi_j\epsilon_{s-j}.
     \end{aligned}
 \end{equation}
-因此
+令 $z = 0$ 得 $\psi_0 = 1$。利用不同时刻的创新互不相关，得到
 \[
 	\Cov(\epsilon_t,X_s) =
 	\begin{cases}
 		0,&s < t,\\
-		\sigma^2\psi_{s-t},&s \geqslant t,
+		\sigma^2\psi_{s-t},&s \geqslant t.
 	\end{cases}
-	\qquad\psi_0 = 1 .
 \]
 \begin{theorem}{AR($p$)的性质}{}
 	\begin{compactitem}
@@ -449,23 +429,24 @@ Poisson过程和Wiener过程都不是平稳过程。
 		\begin{equation}\label{eq:ps-ar-spectrum}
 			S_X(\omega) = \frac{\sigma^2}{\abs{\Phi(\e^{-\i\omega})}^2}.
 		\end{equation}
-		因此它的自相关函数$\gamma_k$作为$ S_X(\omega) $的Fourier变换，有无穷多非零项，称为拖尾的。
-		\item 由AR($p$)的定义知，当$ k > p $时，它们偏相关函数$ a_{kk} = 0$，称为截尾的。
+		对真正的$p$阶模型（$p \geq 1$，$\varphi_p \ne 0$），自协方差$\gamma_k$有无穷多个非零项，因而自相关函数$\rho_k$也有无穷多个非零项，称为拖尾。
+		\item 已经用上最近$p$个观测值后，再加入更早的观测值也不能减小线性预测的均方误差。因此$k > p$时，偏相关系数$a_{kk} = 0$，称为截尾。
 	\end{compactitem}
 \end{theorem}
 在因果模型中创新与过去观测不相关，可以用线性最小二乘估计系数。若进一步假设创新独立且服从正态分布，模型可写成
-\[
-	X_t = \varphi_1X_{t-1} + \cdots + \varphi_pX_{t-p} + \epsilon_t,\enspace\epsilon_t \sim \NormalDist(0,\sigma^2).
-\]
+\begin{align*}
+	X_t &= \varphi_1X_{t-1} + \cdots + \varphi_pX_{t-p} + \epsilon_t,\\
+	\epsilon_t &\sim \NormalDist(0,\sigma^2).
+\end{align*}
 \subsubsection{ARMA(\textit{p, q})}
 \begin{definition}{滑动平均与ARMA过程}{}
-	随机过程
+	将当前和过去$q$个时刻的白噪声作线性组合，得到$q$阶滑动平均过程（moving average），简记为MA($q$)，
 	\begin{equation}\label{eq:ps-moving-average}
-		X_t = \epsilon_t - \theta_1\epsilon_{t-1} - \cdots - \theta_q\epsilon_{t-q}
+		X_t = \epsilon_t - \theta_1\epsilon_{t-1} - \cdots - \theta_q\epsilon_{t-q}.
 	\end{equation}
-	是有创新$\{\epsilon_t\}$和生成多项式
+	用延迟算子写成$X_t = \Theta(B)\epsilon_t$，其中生成多项式为
 	\begin{equation}
-		\Theta(B) = 1 - \theta_1B - \cdots - \theta_qB^q
+		\Theta(B) = 1 - \theta_1B - \cdots - \theta_qB^q.
 	\end{equation}
-	的滑动平均(moving-average)过程MA($q$)。若同时含有自回归项，则一般的ARMA($p,q$)满足$\Phi(B)X_t = \Theta(B)\epsilon_t$。
+	再加入$p$阶自回归项，就得到ARMA($p,q$)模型$\Phi(B)X_t = \Theta(B)\epsilon_t$。
 \end{definition}
