@@ -64,7 +64,7 @@ for tile = 1:4
             values = alpha * 1e-6;
             ylim(ax, [0 1.4])
             yticks(ax, 0:0.4:1.2)
-            ylabel(ax, "$\alpha/(\mu\mathrm{m})^{-1}$", Interpreter="latex")
+            yl = ylabel(ax, "$\alpha/(\mu\mathrm{m})^{-1}$", Interpreter="latex");
         end
         plot(ax, freq, values, "-o", Color=color, LineWidth=1.2, ...
             MarkerSize=3.2, MarkerFaceColor="white")
@@ -73,8 +73,7 @@ for tile = 1:4
         xticklabels(ax, [])
     end
 end
-exportgraphics(layout, "../water_dispersion.pdf", ...
-    ContentType="vector", BackgroundColor="white")
+export_micrometre_plot("../water_dispersion.pdf", yl, "white")
 
 function band(ax, limits, color)
 y = ylim(ax);

@@ -1,10 +1,10 @@
 \chapter{多极辐射}
 \label{chap:multipole radiation}
-在\chapref{chap:plane wave}和\chapref{chap:waveguide}中，讨论了电磁波的性质，以及电磁波在有界的和无界的区域内的传播情况。但是，很少谈到如何产生这些电磁波的问题。本章就转入这个问题，并讨论定域振荡电荷和电流密度系统辐射的电磁波，我们的论述是直截了当的，而不去精心推敲数学形式。%当然，这样做只限于比较简单的辐射系统，我们把求系统辐射的渐近法(用任意$l$的矢量多极场)推迟到第十六章里论述。本章只讨论电偶极子、磁偶极子和电器极子，以及导体上电流的一些简单位形。也论述波导中一个源的简单多极子展开和孔的有效多极矩。
+\chapref{chap:plane wave}和\chapref{chap:waveguide}讨论了电磁波怎样传播。现在从一根通有交变电流的天线出发，问两个问题。离天线很远时，哪个方向收到的信号最强？天线的尺寸与波长之比改变时，辐射的方向分布会怎样变化？
 
 %本章后半部，用较大篇幅讨论散射和衍射。首先解释长波长情形下的散射，包括 Rayleigh 对蓝天的解释和有关的论题，然后讨论标量衍射理论和矢量衍射理论，并举了一些例子。最后讨论短波长情形下的散射和重要的光学定理。
 \section{局域振荡源}
-对于随时间变化的电荷和电流系统，我们都可以将随时间变化的量作Fourier分析，并分别处理各个Fourier分量。因此，不失一般性，我们只考虑随时间作正弦变化的局域电荷和电流系统所产生的势、场和辐射，设
+电荷和电流都局限在一小块区域内，称为局域源。把它们随时间的变化作Fourier分解，各频率分量产生的场可以分别求出，最后再叠加。先看角频率为$\omega$的一个分量，设
 \begin{align*}
     \rho(\bm r,t) &= \Re\bigb{\rho(\bm r)\e^{-\i\omega t}},\\
     \bm J(\bm r,t) &= \Re\bigb{\bm J(\bm r)\e^{-\i\omega t}},
@@ -19,12 +19,16 @@
     \bm H &= \frac1{\mu_0}\curl\bm A,\\
     \bm E &= \i\frac{Z_0}k\curl\bm H\quad(\text{源区之外}).
 \end{align*}
-给定电流分布$\bm J(\bm r')$以后，至少在原则上可以通过计算\eqref{eqn:A-Jeiwt}的积分来定出场的分布。%9.4节将讨论一两个直接计算源积分的实例.
-但是，现在我们先确立在电流源被局限于小区域内(与波长相比，确实很小)的极限情形下，场所具有的某些简单而普遍的性质。如果源的线度为$d$，波长为$\lambda = 2\pi c/\omega$，并且$kd \ll 1$，则在源区之外有三个空间区域：近区、中间区、远区。
+给定$\bm J(\bm r')$后，式\eqref{eqn:A-Jeiwt}中的积分决定了源外的场。设源的尺寸为$d$，波长为$\lambda = 2\pi c/\omega$。当$kd \ll 1$时，源内各点到同一观察点的光程差远小于波长。至于从源传播到观察点积累的相位能否忽略，还要看$kr$的大小。按这个量的大小，可把源外分为近区、中间区和远区。
 
-近区：$d \ll r$且$kr \ll 1$，\eqref{eqn:A-Jeiwt}中的指数可以用1代替，并用球谐函数\eqref{eqn:1/|r-r'|=YY}展开，
+在固定半径$r'$上，按式\eqref{eq:ed-angular-inner-product}把电流密度的每个直角坐标分量投影到球谐函数上，得到矢量$\bm J_{\ell m}(r')$。它的分量为
+\begin{equation}
+    J_{\ell m,\alpha}(r') = \inp{Y_{\ell m}}{J_\alpha(r',\cdot)}_{S^2},
+    \qquad \alpha = x,y,z .
+\end{equation}
+近区内$d \ll r$且$kr \ll 1$，式\eqref{eqn:A-Jeiwt}中的指数可以用1代替。再用球谐展开式\eqref{eqn:1/|r-r'|=YY}，得到
 \[
-    \lim_{kr\to0}\bm A(\bm r) = \frac{\mu_0}{4\pi}\sum_{\ell=0}^\infty\sum_{m=-\ell}^\ell\frac{4\pi}{2\ell + 1}\frac{Y_{\ell m}(\theta,\phi)}{r^{\ell+1}}\int\bm J(\bm r')r'^\ell Y\conj_{\ell m}(\theta',\phi')\d V'.
+    \lim_{kr\to0}\bm A(\bm r) = \frac{\mu_0}{4\pi}\sum_{\ell=0}^\infty\sum_{m=-\ell}^\ell\frac{4\pi}{2\ell + 1}\frac{Y_{\ell m}(\theta,\phi)}{r^{\ell+1}}\int_0^\infty r'^{\ell+2}\bm J_{\ell m}(r')\d r' .
 \]
 上式表明，近场是准静态的，除了按$\e^{-\i\omega t}$方式作简谐振荡外，其它性质都是静态的。
 
@@ -35,24 +39,24 @@
 \end{equation}
 这里$\bm k = k\uvec n$。上式用到了$\abs{\bm r - \bm r'} = r - \uvec n \cdot \bm r' + \bigo(d^2/r)$。只要$r \gg d$、$kr \gg 1$且$kd^2/r \ll 1$，远区积分对任意$kd$都成立。若还有$kd \ll 1$，便可将被积函数中的相位逐项展开，得到多极辐射。
 
-中间区，$d \ll r$且$kr \sim 1$，近似失效，引入
-球Bessel函数和Hankel函数
+在中间区，$d \ll r$而$kr \sim 1$。此时既不能忽略传播相位，也不能只保留远处衰减最慢的场。为保留完整的径向变化，引入球Bessel函数和球Hankel函数
 \begin{align}
     j_\ell(x) &:= \sqrt{\frac\pi{2x}}J_{\ell+1/2}(x),\\
     y_\ell(x) &:= \sqrt{\frac\pi{2x}}Y_{\ell+1/2}(x),\\
     h^\pm_\ell(x) &:= j_\ell(x) \pm \i y_\ell(x).
 \end{align}
-则
+把向外传播的球面波按球谐函数展开，源点和观察点的径向因子就分开了，得到
 \[
-    \bm A(\bm r) = \i\mu_0k\sum_{\ell,m}h_\ell^+(kr)Y_{\ell m}(\theta,\phi)\int\bm J(\bm r')j_\ell(kr')Y\conj_{\ell m}(\theta',\phi')\d V',
+    \bm A(\bm r) = \i\mu_0k\sum_{\ell,m}h_\ell^+(kr)Y_{\ell m}(\theta,\phi)
+        \int_0^\infty j_\ell(kr')\bm J_{\ell m}(r')r'^2\d r',
 \]
-推导和后面的略。
+这里$h_\ell^+(kr)$描述向外传播的波，$j_\ell(kr')$在源点趋近原点时保持有限。
 
-标量势与矢量势形式相同，我们考虑电单极的情况
+多极展开中，电单极项能否产生辐射？标量势的这一项为
 \[
     \Phi(\bm r,t) = \frac1{4\pi\varepsilon_0r}q\Bigp{t - \frac rc},
 \]
-式中$q(t)$是源的总电荷。因为电荷是守恒的，且根据定义，局域源是一个没有电荷流入或流出的源，所以总电荷$q$与时间无关。于是，一个定域源的势(和场)的电单极部分必然是静态的。%具有谐和时间依赖关系e-'(w≠0)的场没有单极子项。
+其中$q(t)$是源的总电荷。取一个包住整个源的闭合面，面上没有电流穿过。由电荷守恒，$q$不随时间改变，所以上式只是静电势。局域源没有电单极辐射。
 
 %现在讨论w≠0时最低阶多极场。因为这些场可以由矢势通过(9.4)和(9.5)算出，所以我们在下面的论述中不再明显提及标势。
 \section{电偶极辐射}
@@ -123,22 +127,22 @@
         \bm E &= -\frac{Z_0}{4\pi}k^2(\uvec n \times \bm m)\frac{\e^{\i kr}}r\Bigp{1 + \i\frac1{ kr}}.
     \end{align}
 \end{subequations}
-与电偶极子形式高度相似。
+比较电偶极场可见，磁偶极子近区的$1/r^3$项出现在磁场中，电偶极子的则出现在电场中。两者在远处都有按$1/r$衰减的横向辐射场。
 \paragraph{电四极子}
 电四极子对矢量势的贡献
 \[
     \bm A = -\frac{\mu_0ck^2}{8\pi}\frac{\e^{\i kr}}r\Bigp{1 + \i\frac1{kr}}\int\bm r'(\uvec n \cdot \bm r')\rho(\bm r')\d V'.
 \]
-磁场
+求旋度时只保留远区的$1/r$项，用前面定义的电四极矩张量$Q$表示，得到辐射磁场
 \[
     \bm H = -\i\frac{ck^3}{24\pi}\frac{\e^{\i kr}}r\uvec n \times (Q \cdot \uvec n).
 \]
-辐射功率 
+由远区电场和磁场的关系求出平均能流，再乘以$r^2$，便得到单位立体角内的辐射功率
 \begin{equation}
     \label{eq:ed-quadrupole-angular-power}
     \dv P\Omega = \frac{c^2Z_0}{1152\pi^2}k^6\Bigabs{\bigb{\uvec n \times (Q \cdot \uvec n)} \times \uvec n}^2
 \end{equation}
-从而 
+对所有观察方向积分，得到总辐射功率
 \begin{equation}
     \label{eq:ed-quadrupole-total-power}
     P = \frac{c^2Z_0k^6}{1440\pi}\sum_{\alpha,\beta}\abs{Q_{\alpha\beta}}^2 \sim \omega^6.
@@ -182,7 +186,7 @@
 \section{Rayleigh散射与光学定理}
 \label{sec:Rayleigh cross sections}
 
-当平面波照射介质小球时，球内的极化电荷受迫振荡，向各方向辐射。设入射波沿$\uvec s$传播，电场为$\bm E_\incident(\bm r) = E_0\bm e\,\e^{\i k\uvec s\cdot\bm r}$，其中$\bm e \cdot \uvec s = 0$，$\bm e\conj \cdot \bm e = 1$。对给定的入射偏振，用下式定义具有长度量纲的矢量散射振幅$\bm f$，
+当平面波照射介质小球时，球内的极化电荷受迫振荡，向各方向辐射。设入射波沿$\uvec s$传播，电场为$\bm E_\incident(\bm r) = E_0\bm e \e^{\i k\uvec s\cdot\bm r}$，其中$\bm e \cdot \uvec s = 0$，$\bm e\conj \cdot \bm e = 1$。对给定的入射偏振，用下式定义具有长度量纲的矢量散射振幅$\bm f$，
 \begin{equation}
     \label{eq:ed-far-field-scattering-amplitude}
     \bm E_\mathrm{sca}(\bm r) \simeq E_0\frac{\e^{\i kr}}r\bm f(\uvec n),
@@ -241,7 +245,7 @@
     \bm f(\uvec n) = \frac{\i kZ_0}{4\pi E_0}
     \bigb{\bm J_{\uvec n} - \uvec n(\uvec n \cdot \bm J_{\uvec n})}.
 \]
-另一方面，功积分选出的正是$\bm J_{\uvec s}$。将$P_\mathrm{ext}$除以$I_\incident$，利用$\bm e\conj \cdot \uvec s = 0$，得到光学定理(optical theorem)
+入射平面波沿$\uvec s$传播，计算它对电流做功时，其复共轭中的相位因子恰好选出$\bm J_{\uvec s}$。这也正是计算前向散射振幅所需的电流积分。将$P_\mathrm{ext}$除以$I_\incident$，利用$\bm e\conj \cdot \uvec s = 0$，得到光学定理(optical theorem)
 \begin{equation}
     \sigma_\mathrm{ext} = \frac{4\pi}k\Im\bigb{\bm e\conj \cdot \bm f(\uvec s)}.
 \end{equation}
@@ -305,14 +309,14 @@
     \sigma_\mathrm{ext} &= \frac{2\pi}{k^2}\sum_{\ell=1}^\infty(2\ell + 1)
         \Re(a_\ell + b_\ell).
 \end{align}
-若$m = 1$，两个分子逐阶为零。若$m$为实数，每个分母均由相应的实分子加上一个纯虚数构成，故$\Re a_\ell = \abs{a_\ell}^2$、$\Re b_\ell = \abs{b_\ell}^2$。无损球的散射与消光逐阶相等。
+若$m = 1$，球内外的光学性质相同，$a_\ell$和$b_\ell$的分子都为零，没有散射。若$m$为实数，两个系数的分母都等于各自的分子加上一个纯虚数，故$\Re a_\ell = \abs{a_\ell}^2$、$\Re b_\ell = \abs{b_\ell}^2$。这说明对无损球而言，每一阶多极波的散射截面都等于该阶的消光截面。
 
 \paragraph{从Mie解回到Rayleigh极限}
 当$x \ll 1$且$\abs m x \ll 1$，取$m$固定并远离材料共振，利用$\psi_1(y) = y^2/3 + \bigo(y^4)$、$\xi_1(y) \sim -\i/y$得到
-\[
-    a_1 = -\frac{2\i}{3}\frac{m^2 - 1}{m^2 + 2}\,x^3 + \bigo(x^5),
-    \qquad b_1,\ a_2 = \bigo(x^5).
-\]
+\begin{align*}
+    a_1 &= -\frac{2\i}{3}\frac{m^2 - 1}{m^2 + 2}\,x^3 + \bigo(x^5),\\
+    b_1,\ a_2 &= \bigo(x^5).
+\end{align*}
 将$a_1$的领先项代入\eqref{eqn:Mie cross section}，即得$\sigma_\mathrm{sca} \simeq (8\pi/3)k^4a^6\abs{(m^2 - 1)/(m^2 + 2)}^2$。这与前节由静电球的极化率得到的截面相同。
 
 \begin{notecaptionblock}
@@ -331,15 +335,15 @@
     \label{fig:circular-aperture-geometry}
 \end{notecaptionblock}
 
-记观察距离为$r$、孔面上的位置为$\bm r'$。路程展开为$r - \uvec n \cdot \bm r' + \bigo(a^2/r)$。在$ka^2/(2r) \ll 1$时，二次项引起的相位变化很小，这就是Fraunhofer衍射条件。把孔面上的$x$轴取在观察方向的投影上，则$\uvec n \cdot \bm r' = \rho\sin\theta\cos\phi$。略去对各面积元相同的传播因子，远场相对于轴上场的复振幅为
+记观察距离为$r$、孔面上的位置为$\bm r'$。路程展开为$r - \uvec n \cdot \bm r' + \bigo(a^2/r)$。在$ka^2/(2r) \ll 1$时，二次项引起的相位变化很小，这就是Fraunhofer衍射条件。把孔面上的$x$轴取在观察方向的投影上，则$\uvec n \cdot \bm r' = \rho\sin\theta\cos\phi$。记 $x = ka\sin\theta$。略去对各面积元相同的传播因子，远场相对于轴上场的复振幅为
 \begin{equation}
     \label{eq:ed-circular-aperture-amplitude}
     \begin{aligned}
         \frac{E(\theta)}{E(0)}
-        &= \frac1{\pi a^2}\int_0^a \rho\,\d\rho\int_0^{2\pi}
+        &= \frac1{\pi a^2}\int_0^a \rho \d\rho\int_0^{2\pi}
             \e^{-\i k\rho\sin\theta\cos\phi}\d\phi\\
-        &= \frac{2}{a^2}\int_0^a J_0(k\rho\sin\theta)\rho\,\d\rho
-         = \frac{2J_1(x)}{x},\qquad x = ka\sin\theta .
+        &= \frac{2}{a^2}\int_0^a J_0(k\rho\sin\theta)\rho \d\rho
+         = \frac{2J_1(x)}{x}.
     \end{aligned}
 \end{equation}
 角积分给出零阶Bessel函数，径向积分用到了$(xJ_1(x))' = xJ_0(x)$。由于$J_1(x) \simeq x/2$，上式在轴上趋于1。强度正比于复振幅的模方，

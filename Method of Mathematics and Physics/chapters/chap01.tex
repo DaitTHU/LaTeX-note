@@ -1,492 +1,205 @@
-\chapter{偏微分方程的定解问题}
-% 我们先从$\bcancel{\text{三}}$两个具体问题出发推导典型方程。
-\begin{example}{弦振动}{string vibration}
-	线密度为$\rho$的弦在自身张力$T$的作用下平衡位置在$x$轴，横向位移$u = u(x,t)$，取长度 $\Delta x = x_2 - x_1$ 的小段进行受力分析
-	\begin{align*}
-		T_2\cos\theta_2 - T_1\cos\theta_1 &= 0,\\
-		T_2\sin\theta_2 - T_1\sin\theta_1 &= \rho\Delta x \cdot \pv[2]ut.
-	\end{align*}
-	%其中$T$为弦内张力，为弦的线密度。
-	记 $\Delta\theta = \theta_2 - \theta_1$。当 $\abs\theta \ll 1$ 时，有$\cos\theta \doteq 1,\,\sin\theta \doteq \theta,$
-	\begin{align*}
-		T_1 &= T_2 =: T,\\
-		T\Delta\theta &= \rho\Delta x \cdot \pv[2]ut.
-	\end{align*}
-	又$\tan\theta = \p u/\p x \simeq \theta$，得到波动方程
-	% \nomenclature{$u_t$}{The number of angels per unit area\nomrefeq}
-	%$\rho$ - 线密度，$T$ - 张力，$g$ - 外力\\
-	\begin{equation}
-		\pv[2]ut = a^2\pv[2]ux,
-	\end{equation}
-	其中$a^2 = T/\rho$。
-\end{example}
-\begin{example}{热传导}{heat conduction}
-	假设介质均匀、各向同性，$k,c,\rho$为常数，无体热源且无宏观流动。由Fourier热传导定律，一段时间内流入物体$\Omega$的热量为
-	\[
-		Q = \int_{t_1}^{t_2}\oint_{\p\Omega}k\pv un\d S\d t = \int_{t_1}^{t_2}\int_\Omega k\laplacian u\d V\d t,
-	\]
-	其中$k$为介质的热传导系数，$u = u(x,y,z,t)$为各点温度。
-	
-	另一方面，从比热容$c$的角度看，
-	\[
-		Q = \int_{t_1}^{t_2}\int_\Omega c\rho\pv ut\d V\d t.
-	\]
-	其中$\rho$为物体的体密度。
-	
-	因为上式对任意$\Omega \times (t_1,t_2)$均成立，得到热传导方程
-	%$c$ - 比热，$\rho$ - 密度，$k$ - 热传导系数\\
-	\begin{equation}
-		\pv ut = a^2\laplacian u,
-	\end{equation}
-	其中$a^2 = k/(c\rho)$。
-\end{example}
-\iffalse
-	\begin{example}{Maxwell方程组}{}
-		电动力学中
-		\begin{align*}
-			\div\bm D  & =\rho,              \\
-			\div\bm B  & =0,                 \\
-			\curl\bm E & =-\pv{\bm B}t,      \\
-			\curl\bm H & =\bm J+\pv{\bm D}t.
-		\end{align*}
-	\end{example}
-\fi
-\section{定解问题及适定性}
-$V \subseteq \RR^n$内$m$阶PDE形如
+\chapter{弦波、热流与定解条件}
+\label{chap:mmp-physical-pde}
+
+拨动一根长弦，在离拨弦处一段已知距离的地方记录横向位移 $y(x,t)$。用这段距离除以扰动传到测点所用的时间，就得到波速。若在细杆的一小段上加热，测出不同时刻的温度分布 $T(x,t)$，还可以从热斑变宽的快慢求出热扩散率。要算出这两种随时间变化的分布，除了运动方程和热传导方程，还需要哪些条件？
+
+\section{一小段弦的受力与一小块材料的热量收支}
+
+\begin{example}{拨弦扰动的传播速度}{string vibration}
+一根均匀柔弦的平衡张力为 $F_{\mathrm T}$，线密度为 $\mu$。取竖直向上为正，记横向位移为 $y(x,t)$，单位长度所受的横向外力为 $f_\perp(x,t)$。弦的斜率很小时，求横向运动方程和波速。若张力增至四倍，同一扰动传到弦另一端所需的时间怎样变化？
+
+\begin{solution}
+在小斜率近似下，张力水平分量为 $F_{\mathrm T}$，弦段右端的张力沿竖直方向的分量为 $F_{\mathrm T}\partial_x y$。区间 $[x_1,x_2]$ 的横向动量平衡给出
 \[
-	F\biggp{x,u,\pv u{x_1},\ldots,\pv u{x_n},\ldots,\frac{\p^mu}{\p x_1^{m_1}\cdots\p x_n^{m_n}}} = 0,
+    \int_{x_1}^{x_2}\mu\,\partial_t^2 y\d x
+    = F_{\mathrm T}\partial_x y(x_2,t) - F_{\mathrm T}\partial_x y(x_1,t)
+      + \int_{x_1}^{x_2} f_\perp\d x .
 \]
-其中$m = m_1 + m_2 + \cdots + m_n$。在本笔记中，偏微分$\p u/\p x$可以简记为$u_x$。
-\begin{definition}{定解条件}{Definite Condition}
-	定解条件包括初始条件和边界条件。以下列出三类空间边界条件，其中 $\uvec{n}$ 为单位外法向，$\p_n u = \p u/\p n = \grad u \cdot \uvec{n}$。在半轴$x > 0$的左端点有$\p_n = -\p_x$。
-	\begin{equation}
-		\label{eq:mmp-boundary-types}
-		\begin{array}{lcc}
-			\text{类型} & \text{半轴左端点 }x = 0 & \text{一般边界 }\p V \\[2pt]
-			\text{I. Dirichlet} & \eval u_{x=0} = f & \eval u_{\p V} = f \\
-			\text{II. Neumann} & \eval{-u_x}_{x=0} = f & \bigeval{\pv un}_{\p V} = f \\
-			\text{III. Robin} & (-u_x + \sigma u)_{x=0} = f & \biggp{\pv un + \sigma u}_{\p V} = f
-		\end{array}
-	\end{equation}
-\end{definition}
-\begin{definition}{解相关的术语}{}
-	古典解：符合方程且各阶偏导数连续；
-
-	通解：含任意函数或常数的一族解；一般PDE不能仅凭阶数断言其通解含多少个任意函数；
-
-	特解：不包含任何任意函数或任意常数的解；
-
-	适定问题：在明确的函数空间和范数下，解存在、唯一且连续依赖于初始与边界数据。
-\end{definition}
-\section{一阶线性方程的通解法}
-\begin{method}{常数变易法}{constant variation method}
-	对于$u(x,y)$的方程
-	\[
-		u_x + Au = B.
-	\]
-	有解
-	\begin{equation}
-		\label{eq:mmp-integrating-factor}
-		\begin{cases}
-			\varphi = \exp\biggp{-\int A\d x},  \\
-			\psi = \int B\varphi^{-1}\d x
-		\end{cases}
-		\implies u = \varphi\bigp{\psi + g(y)}.
-	\end{equation}
-	其中$g \in \cont$。
-\end{method}
-\begin{method}{变量代换}
-	对$u = u(x,y)$的方程
-	\[
-		au_x + bu_y + cu = f,
-	\]
-	作变量代换
-	\begin{align*}
-		\begin{cases}
-			\xi = \xi(x,y)  \\
-			\eta = \eta(x,y)
-		\end{cases}
-		\implies
-		\begin{cases}
-			u_x = u_\xi\xi_x + u_\eta\eta_x \\
-			u_y = u_\xi\xi_y + u_\eta\eta_y
-		\end{cases}
-	\end{align*}
-	变成$u = u(\xi,\eta)$的方程
-	\[
-		(a\xi_x + b\xi_y)u_\xi + (a\eta_x + b\eta_y)u_\eta + cu = f.
-	\]
-	使$a\xi_x + b\xi_y = 0$，得到\textbf{特征方程}和\textbf{特征曲线}
-	\begin{align}
-		\frac{\d x}a = \frac{\d y}b \implies \xi(x,y) = \const.
-	\end{align}
-	剩下
-	\[
-		(a\eta_x + b\eta_y)u_\eta + cu = f.
-	\]
-	对$\eta$积分便可求出通解。注意：要$a\eta_x + b\eta_y \neq 0$，应有Jacobi行列式不为0
-	\begin{align*}
-		\biggabs{\frac{\p(\xi,\eta)}{\p(x,y)}} =
-		\begin{vmatrix}
-			\xi_x  & \xi_y  \\
-			\eta_x & \eta_y
-		\end{vmatrix} \neq 0.
-	\end{align*}
-\end{method}
-
-\section{波动方程的行波解和d'Alembert公式}
-
-\begin{example}
-	{行波解}{}
-	一维波动方程
-	\[
-		\pv[2]ut = a^2\pv[2]ux,\quad a > 0.
-	\]
-	可分解为
-	\[
-		\Bigp{\pp t + a\pp x}\Bigp{\pp t - a\pp x}u = 0.
-	\]
-	定义
-	\[
-		\begin{cases}
-			\xi = x - at, \\
-			\eta = x + at.
-		\end{cases}
-	\]
-	方程化为
-	\[
-		\pw u\eta\xi = 0 \implies u = f(\xi) + g(\eta).
-	\]
-	即\textbf{行波解}
-	\begin{align}
-		u(x,t) = f(x - at) + g(x + at),\quad f,g \in \cont^2.
-	\end{align}
-\end{example}
-\begin{theorem}{d'Alembert公式}{d'Alembert formula}
-	无限长弦自由振动
-	\begin{equation}
-		\label{eq:mmp-cauchy-wave-data}
-		\begin{cases}
-			u_{tt} = a^2u_{xx},&t > 0,\;x \in \RR. \\
-			u|_{t=0} = \varphi(x),\quad u_t|_{t=0} = \psi(x).
-		\end{cases}
-	\end{equation}
-	将初值问题带入通解
-	\begin{align*}
-		u|_{t=0} & = f(x) + g(x) = \varphi(x),   \\
-		u_t|_{t=0} & = -af'(x) + ag'(x) = \psi(x).
-	\end{align*}
-	因此
-	\begin{align}
-		u(x,t) = \frac12\bigb{\varphi(x - at) + \varphi(x + at)} + \frac1{2a}\int_{x-at}^{x+at}\psi(\xi)\d\xi.
-	\end{align}
-	对于$\varphi \in \cont^2,\psi \in \cont^1$，上式给出古典解；由公式可直接核对初值及波动方程。
-\end{theorem}
-
-非无限情况，可以延拓至无限。
-\begin{example}{延拓}{}
-	端点固定的半无限边界条件：
-	\begin{align*}
-		\begin{cases}
-			u_{tt} = a^2u_{xx},\\
-			u(0,t) = 0,\\
-			u(x,0) = \varphi(x),\quad u_t(x,0) = \psi(x).
-		\end{cases}
-	\end{align*}
-	对$\varphi,\psi$进行奇延拓
-	\begin{align*}
-		\varphi_\odd(x) =
-		\begin{cases}
-			\varphi(x),   & x \geqslant 0, \\
-			-\varphi(-x), & x < 0.
-		\end{cases}
-		% \quad
-		% \psi_\odd(x)=
-		% \begin{cases}
-		% 	\psi(x),   & x\geqslant 0, \\
-		% 	-\psi(-x), & x<0.
-		% \end{cases}
-	\end{align*}
-	问题便适用d'Alembert公式，解
-	\begin{align*}
-		u(x,t) & = \frac12\bigb{\varphi_\odd(x - at) + \varphi_\odd(x + at)} + \frac1{2a}\int_{x-at}^{x+at}\psi_\odd(\xi)\d\xi \\
-			   & = 
-		\begin{cases}
-			\frac12\bigb{\varphi(x - at) + \varphi(x + at)} + \frac1{2a}\int_{x-at}^{x+at}\psi(\xi)\d\xi, & x \geqslant at, \\
-			\frac12\bigb{\varphi(x + at) - \varphi(at - x)} + \frac1{2a}\int_{at-x}^{x+at}\psi(\xi)\d\xi, & x < at.
-		\end{cases}
-	\end{align*}
-	\tcblower
-	端点自由半无限弦($u_x(0,t) = 0$)采用偶延拓；
-	
-	有界弦：两端均延拓。
-\end{example}
-\begin{example}{中心对称球面波}{}
-	中心对称的球面波$u = u(r,t)$，采用球坐标
-	\[
-		\laplacian = \frac1{r^2}\pp r\Bigp{r^2\pp r} + \frac1{r^2\sin\theta}\pp \theta\Bigp{\sin\theta\pp \theta} + \frac1{r^2\sin^2\theta}\pp[2]\phi.
-	\]
-	波动方程变为
-	\[
-		u_{tt} = a^2\biggp{u_{rr} + \frac2ru_r} = \frac{a^2}r(ru)_{rr}.
-	\]
-	设$v = ru$，则可解得
-	\begin{equation}
-		\label{eq:mmp-spherical-waves}
-		u(r,t) = \frac1r\bigb{f(r - at) + g(r + at)}.
-	\end{equation}
-	代入初始条件$u(r,0) = \varphi(r),u_t(r,0) = \psi(r)$后，对$r\varphi(r),r\psi(r)$作奇延拓，以满足原点正则性条件$v(0,t) = 0$。
-\end{example}
-\begin{example}{三维波动方程与球面平均法}{}
-	一般的三维波动方程
-	\begin{align*}
-		\begin{cases}
-			u_{tt} = a^2(u_{xx} + u_{yy} + u_{zz}),                     \\
-			u|_{t=0} = \varphi(x,y,z),\quad u_t|_{t=0} = \psi(x,y,z).
-		\end{cases}
-	\end{align*}
-	采用球面平均法，定义$u$在以$M$为球心、$r$为半径的球面$S_r(M)$上的平均
-	\begin{equation}
-		\label{eq:mmp-spherical-mean}
-		\overline u(r,t;M) = \frac1{4\pi r^2}\oint_{S_r(M)}u(x,y,z,t)\d S,
-	\end{equation}
-	
-	略去证明过程，问题转化为中心对称球面波问题
-	\begin{align*}
-		\begin{cases}
-			\overline u_{tt} = \frac{a^2}r(r\overline u)_{rr},                                \\
-			(r\overline u)_{r=0} = 0,                                                        \\
-			\overline u(r,0) = \overline\varphi(r),\quad\overline u_t(r,0) = \overline\psi(r).
-		\end{cases}
-	\end{align*}
-	奇延拓解，注意：$(r\varphi)_\odd = r\varphi_\even,$
-	\begin{align*}
-		r\overline u(r,t) = & \frac12\bigb{(r - at)\overline\varphi_\even(r - at) + (r + at)\overline\varphi_\even(r + at)} + \frac1{2a}\int_{r-at}^{r+at}\rho\overline\psi_\even(\rho)\d\rho.
-	\end{align*}
-	为得到$u(x,y,z,t),$取极限
-	\begin{equation}
-		\label{eq:mmp-kirchhoff-mean-formula}
-		u(M,t) = \lim_{r\to 0^+}\overline u(r,t)
-		= \dd t\bigp{t\overline\varphi(at)} + t\overline\psi(at),
-	\end{equation}
-	上式称为Poisson公式。
-	\tcblower
-	求解三维波动方程的关键在于计算球面平均
-	\begin{align}
-		\label{3D-Wave}
-		&u(M,t) = \pp t\Bigp{\frac1{4\pi a^2t}\oint_{S_{at}}\varphi\d S} + \frac1{4\pi a^2t}\oint_{S_{at}}\psi\d S\\\notag
-		& = \pp t\Bigp{\frac1{4\pi}\int_0^{2\pi}\int_0^\pi t\varphi\sin\theta\d\theta\nd\phi} + \frac1{4\pi}\int_0^{2\pi}\int_0^\pi t\psi\sin\theta\d\theta\nd\phi,
-	\end{align}
-	%其中采用球坐标。
-\end{example}
-
-\iffalse
-\begin{align*}
-	\varphi\begin{pmatrix}
-		\xi \\\eta\\\zeta
-	\end{pmatrix}=\varphi\begin{pmatrix}
-		x+at\sin\theta\cos\phi \\
-		y+at\sin\theta\sin\phi \\
-		z+at\cos\theta
-	\end{pmatrix}.
-\end{align*}
-\fi
-\begin{example}{二维波动方程与升维法}{}
-	二维波动方程
-	\begin{align*}
-		\begin{cases}
-			u_{tt} = a^2(u_{xx} + u_{yy}), \\
-			u|_{t=0} = \varphi(x,y),\quad u_t|_{t=0} = \psi(x,y).
-		\end{cases}
-	\end{align*}
-	采用升维法
-	\begin{gather*}
-		U(x,y,z,t) = u(x,y,t),\quad\varPhi(x,y,z) = \varphi(x,y),\\
-		U(x,y,z,t) = \pp t\Bigp{\frac1{4\pi a^2t}\oint_{S_{at}}\varPhi\d S} + \frac1{4\pi a^2t}\oint_{S_{at}}\varPsi\d S
-	\end{gather*}
-	由于$U,\varPhi,\varPsi$取值与$z$无关，故积分区域可投影到$xy$平面上。
-	记$D_r$是以$(x,y)$为圆心，$r$为半径的圆内区域，在$D_r$上
-	\[
-		\d S = \sqrt{1 + \Bigp{\pv\zeta\xi}^2 + \Bigp{\pv\zeta\eta}^2}\d A = \frac{r\d A}{\sqrt{r^2 - (\xi - x)^2 - (\eta - y)^2}}.
-	\]
-	故
-	\begin{align}\label{2D-Wave}
-		\begin{aligned}
-			u(x,y,t) &= \frac1{2\pi a}\pp t\int_{D_{at}}\frac{\varphi(\xi,\eta)\d\xi\nd\eta}{\sqrt{a^2t^2 - (\xi - x)^2 - (\eta - y)^2}} \\
-			&\qquad +\frac1{2\pi a}\int_{D_{at}}\frac{\psi(\xi,\eta)\d\xi\nd\eta}{\sqrt{a^2t^2 - (\xi - x)^2 - (\eta - y)^2}}.
-		\end{aligned}
-	\end{align}
-\end{example}
-\begin{remark}
-	\eqref{3D-Wave}是在球面上积分，而\eqref{2D-Wave}是在圆域上积分。对这里的自由空间常系数波动方程，三维的扰动传播满足强Huygens原理：紧支撑初始扰动的波前通过后不留下尾波；二维解还依赖于波前内部的数据，因此可有尾波。这并不意味着二维波不能传播信号，而是脉冲响应和信号恢复方式不同。
-\end{remark}
-\begin{example}{一维波动方程}{}
-	对一维弦振动方程，也可升二维，再将积分投影到$\bigb{x - at,x + at}$上。
-	记$C_r$是以$(x,y)$为圆心，$r$为半径的圆，在$C_r$上
-	\begin{gather*}
-		\d\ell = \sqrt{1 + \Bigp{\dv\eta\xi}^2}\d\xi = \frac{r\d\xi}{\sqrt{r^2 - (\xi - x)^2}}.
-	\end{gather*}
-	故
-	\begin{align*}
-		\int_{D_{at}}&\frac{\varPhi(\xi,\eta)\d\xi\nd\eta}{\sqrt{a^2t^2 - (\xi - x)^2 - (\eta - y)^2}} = \int_0^{at}\oint_{C_r}\frac{\varphi(\xi)}{\sqrt{a^2t^2 - r^2}}\d\ell\d r\\
-		&= 2\int_0^{at}\int_{x-r}^{x+r}\frac{\varphi(\xi)}{\sqrt{a^2t^2 - r^2}}\frac{r\d\xi}{\sqrt{r^2 - (\xi - x)^2}}\d r\\%\tag{交换次序}
-		&= \biggp{\int_x^{x+at}\int_{\xi-x}^{at} + \int_{x-at}^x\int_{x-\xi}^{at}}\frac{\varphi(\xi)}{\sqrt{a^2t^2 - r^2}}\frac{2r\d r}{\sqrt{r^2 - (\xi - x)^2}}\d\xi
-	\end{align*}
-	推出d'Alembert公式：
-	\[
-		u(x,t) = \pp t\Bigp{\frac1{2a}\int_{x-at}^{x+at}\varphi(\xi)\d\xi} + \frac1{2a}\int_{x-at}^{x+at}\psi(\xi)\d\xi.
-	\]
-\end{example}
-\section{二阶线性偏微分方程及标准型}
-两个自变量的二阶齐次线性偏微分方程
-\[
-	a_{11}u_{xx} + 2a_{12}u_{xy} + a_{22}u_{yy} + b_1u_x + b_2u_y + cu = 0.
-\]
-进行变量代换
-\begin{align*}
-	\begin{cases}
-		\xi = \xi(x,y) \\
-		\eta = \eta(x,y)
-	\end{cases}
-	\quad\text{其中}~
-	\det J(\xi,\eta) \neq 0.
-\end{align*}
-变成
-\[
-	A_{11}u_{\xi\xi} + 2A_{12}u_{\xi\eta} + A_{22}u_{\eta\eta} + B_1u_\xi + B_2u_\eta + cu = 0.
-\]
-其中
-\begin{align*}
-	A_{11} & = a_{11}\xi_x^2 + 2a_{12}\xi_x\xi_y + a_{22}\xi_y^2,                          \\
-	A_{12} & = a_{11}\xi_x\eta_x + a_{12}(\xi_x\eta_y + \xi_y\eta_x) + a_{22}\xi_y\eta_y, \\
-	A_{22} & = a_{11}\eta_x^2 + 2 a_{12}\eta_x\eta_y + a_{22}\eta_y^2;                     \\
-	B_1 & = a_{11}\xi_{xx} + 2a_{12}\xi_{xy} + a_{22}\xi_{yy} + b_1\xi_x + b_2\xi_y,        \\
-	B_2 & = a_{11}\eta_{xx} + 2a_{12}\eta_{xy} + a_{22}\eta_{yy} + b_1\eta_x + b_2\eta_y,
-\end{align*}
-用矩阵表达即
-\begin{align*}
-	\begin{bmatrix}
-		A_{11} & A_{12} \\
-		A_{12} & A_{22}
-	\end{bmatrix} = \begin{bmatrix}
-		\xi_x  & \xi_y  \\
-		\eta_x & \eta_y
-	\end{bmatrix}\begin{bmatrix}
-		a_{11} & a_{12} \\
-		a_{12} & a_{22}
-	\end{bmatrix}\begin{bmatrix}
-		\xi_x  & \xi_y  \\
-		\eta_x & \eta_y
-	\end{bmatrix}\transp.
-\end{align*}
-
-考虑使$A_{11} = 0$或$A_{22} = 0$则有
+把两端张力之差写成 $F_{\mathrm T}\partial_x^2 y$ 在这段弦上的积分。上式对任意一段弦都成立，若被积函数连续，则两边的被积函数处处相等，得到
 \begin{equation}
-	\label{eq:mmp-second-order-characteristics}
-	a_{11}\Bigp{\dv yx}^2 - 2a_{12}\dv yx + a_{22} = 0.
+    \label{eq:mmp-string-local-balance}
+    \begin{aligned}
+        \partial_t^2 y - c^2\partial_x^2 y &= \frac{f_\perp}{\mu},\\
+        c &= \sqrt{F_{\mathrm T}/\mu}.
+    \end{aligned}
 \end{equation}
-其判别式
+右端是外力 $f_\perp$ 对横向加速度的贡献。《经典力学》卷由质点链的连续极限得到同一方程，其中的弦张力 $\mathcal T$ 和线密度 $\rho$ 分别对应这里的 $F_{\mathrm T}$ 和 $\mu$。把张力增至四倍而保持线密度不变，波速 $c$ 加倍，传播相同距离所需的时间减半。斜率较大时须由实际切线方向算张力，线性叠加就不一定成立。
+\end{solution}
+\end{example}
+
+\begin{example}{由热量收支求温度}{heat conduction}
+设静止固体单位体积升高一度所需的热量为 $C_{\mathrm{vol}}$，单位体积的产热功率为 $\dot q_{\mathrm{vol}}$。材料各向同性，热导率为 $\kappa$。忽略形变做功，求温度满足的方程。若材料均匀、热物性参数不随温度变化，撤去热源后，波数为 $k$ 的正弦温度起伏怎样衰减？
+
+\begin{solution}
+由 Fourier 定律，热流密度 $\bm j_Q = -\kappa\grad T$ 从高温处指向低温处。对外法向为 $\uvec n$ 的任意体积 $V$，由能量守恒得
+\[
+    \int_V C_{\mathrm{vol}}\partial_t T\d V
+    = -\oint_{\partial V}\bm j_Q \cdot \uvec n\d A + \int_V \dot q_{\mathrm{vol}}\d V .
+\]
+将通量化为体积分，得到 $C_{\mathrm{vol}}\partial_t T = \div(\kappa\grad T) + \dot q_{\mathrm{vol}}$。若 $\kappa$ 和 $C_{\mathrm{vol}}$ 在空间中均匀、与温度无关，则
 \begin{equation}
-	\label{eq:mmp-pde-discriminant}
-	\Delta = a_{12}^2 - a_{11}a_{22}.
+    \label{eq:mmp-heat-local-balance}
+    \begin{aligned}
+        \partial_t T &= D\laplacian T + \frac{\dot q_{\mathrm{vol}}}{C_{\mathrm{vol}}},\\
+        D &= \frac{\kappa}{C_{\mathrm{vol}}}.
+    \end{aligned}
 \end{equation}
-\paragraph{$\Delta > 0$，双曲型}不妨设$a_{11} \neq 0$。
-\begin{align}
-	\dv yx = \frac{a_{12} \pm \sqrt\Delta}{a_{11}} \implies
-	\begin{cases}
-		\xi(x,y) = \const \\
-		\eta(x,y) = \const'
-	\end{cases}
-\end{align}
-继而$A_{11} = A_{22} = 0,$
-\begin{gather}\notag
-	A_{12} = -\frac{2\Delta}{a_{11}}\xi_y\eta_y \neq 0,\\
-	u_{\xi\eta} + \frac1{2A_{12}}(B_1u_\xi + B_2u_\eta + cu) = 0.
-\end{gather}
-上式就是\textbf{双曲型方程的标准型}。
+热扩散率 $D$ 的量纲为长度平方除以时间。撤去热源后，波数 $k$ 的正弦温度起伏按 $\exp(-Dk^2t)$ 衰减。因此波数越大，温度起伏衰减得越快。局部加热形成的热斑在时间 $t$ 内向外扩散的距离约为 $\sqrt{Dt}$。
+\end{solution}
+\end{example}
 
-若再作变量替换$p = (\xi + \eta)/2,\;q = (\xi - \eta)/2,$方程可化为
-\begin{align}
-	u_{pp} - u_{qq} + \frac1{A_{12}}\bigb{(B_1 + B_2)u_q + (B_1 - B_2)u_p + cu} = 0.
-\end{align}
-\paragraph{$\Delta = 0$，抛物型}只有一个线性ODE，不妨设$a_{11} \neq 0$。
-\begin{align}
-	\dv yx = \frac{a_{12}}{a_{11}} \implies \xi(x,y) = \const.
-\end{align}
-任取$\eta(x,y)$，可得$A_{11} = A_{12} = 0$
-\begin{align}
-	u_{\eta\eta} + \frac1{A_{22}}(B_1u_\xi + B_2u_\eta + cu) = 0.
-\end{align}
-\paragraph{$\Delta < 0$，椭圆型}ODE解为复函数，不妨设$a_{11} \neq 0,$
-\begin{align}
-	\dv yx = \frac{a_{12} \pm \i\sqrt{-\Delta}}{a_{11}} \implies \xi(x,y) \pm \i\eta(x,y) = \const.
-\end{align}
-其中$\xi,\eta$为实函数，$A_{12} = 0,A_{11} = A_{22} \neq 0,$
-\begin{align}
-	u_{\xi\xi} + u_{\eta\eta} + \frac1{A_{11}}(B_1u_\xi + B_2u_\eta + cu) = 0.
-\end{align}
-\section{叠加原理和齐次化原理}
-定义算子为从函数类到函数类的映射$\mathcal T$。
-%一般地，二阶线性PDE中
-%\[\PDEop\equiv\sum_{i,j=1}^na_{ij}(X)\pw{}{x_i}{x_j}+\sum_{i=1}^nb_i(X)\pp{x_i}+c(X).\]
-%是$\cont^2\to\cont$的线性算子。
-\begin{theorem}{叠加原理}{Superposition Principle}
-	%所谓叠加原理，即
-	线性算子$\mathcal T$可与$\textstyle\lim,\sum,\int$等运算符交换。% 在课程范围内，这是适当的。
+\section{初始状态与边界测量}
+
+拍下一张弦的照片只能确定初位移 $y_0(x) = y(x,0)$；同样形状的弦既可向上也可向下运动，因此还需初速度 $v_0(x) = \partial_t y(x,0)$。热方程对时间是一阶，给定初始温度 $T_0(x)$ 后，已知热源及材料参数就确定了内部当时的温度变化率。演化过程中，边界与装置如何交换动量或热量还须另行给定。
+
+\begin{definition}{标量场的线性边界条件}{Definite Condition}
+设标量场 $\varphi$ 定义在区域 $\Omega$ 内。在边界的一个光滑部分 $\Gamma \subseteq \partial\Omega$ 上取朝区域外的单位法向 $\uvec n$，记 $\partial_n \varphi = \uvec n \cdot \grad \varphi$。给定场值、法向导数或两者的线性组合，便在 $\Gamma$ 上分别得到三类常用的边界条件：
+\begin{subequations}
+    \label{eq:mmp-boundary-types}
+    \begin{align}
+        \varphi &= g_{\mathrm D} && \text{（Dirichlet）},\label{eq:mmp-bc-dirichlet}\\
+        \partial_n \varphi &= g_{\mathrm N} && \text{（Neumann）},\label{eq:mmp-bc-neumann}\\
+        \alpha \varphi + \beta\partial_n \varphi &= g_{\mathrm R} && \text{（Robin）}.\label{eq:mmp-bc-robin}
+    \end{align}
+\end{subequations}
+数据在相应边界上给定，可随位置和时间而变。$g_{\mathrm D}$ 与场值同量纲，$g_{\mathrm N}$ 的量纲为场值除以长度。Robin 条件的系数可随边界点而变，且不同时为零；两项必须各自与 $g_{\mathrm R}$ 同量纲。取 $\beta = 0$ 给出 Dirichlet 条件，取 $\alpha = 0$ 给出 Neumann 条件。若把边界分成若干部分，在不同部分指定不同类型的条件，就得到混合边界条件。
+\end{definition}
+
+若方程由守恒律给出，仪器常直接测得外流通量。例如 $\bm j = -\bm K\grad \varphi$ 时，$j_n = \bm j \cdot \uvec n$。此时 Neumann 条件自然写成给定 $j_n$，Robin 条件则给定场值和通量的线性组合。对各向同性的标量系数 $K$，有 $j_n = -K\partial_n \varphi$；对各向异性材料，$\uvec n \cdot \bm K\grad \varphi$ 是带系数的法向导数（共法向导数），一般还会含有场的切向导数。
+
+恒温槽直接指定 $T$。给定向外热流密度时用 $-\kappa\partial_n T = j_{Q,n}$。若流量由与环境的温差决定，设环境温度 $T_{\mathrm{amb}}$、换热系数 $h$，则
+\[
+    -\kappa\partial_n T = h(T - T_{\mathrm{amb}}).
+\]
+当 $T > T_{\mathrm{amb}}$ 时，右边为正，表示热量向外流。要把这个条件写在杆的两端，须注意外法向相反。在 $[0,L]$ 上，左端 $\partial_n = -\partial_x$，右端 $\partial_n = \partial_x$。
+
+弦的两个端点也有同样的符号问题。用外法向导数，外部装置对弦端的横向力就可以统一写成 $F_{\mathrm T}\partial_n y$。固定端的位移为零，自由端的横向力为零，分别给出 $y = 0$ 和 $\partial_n y = 0$。若端点连着一根质量可忽略、劲度为 $k_{\mathrm s}$ 的横向弹簧，弹簧的回复力为 $-k_{\mathrm s}y$，所以 $F_{\mathrm T}\partial_n y + k_{\mathrm s}y = 0$。
+
+两种材料的热导率可以不同，要在界面两侧分别写出热传导方程。若界面没有热阻，且既不产热也不蓄热，则两侧的温度相等，沿同一法向计算的热流密度也相等。
+
+若要求温度在初始时刻处处连续，初始条件和边界条件就必须在端点给出相同的温度。例如，一根初温为 $T_{\mathrm i}$ 的杆在 $t = 0$ 时右端突然接触温度为 $T_{\mathrm b}$ 的恒温槽。若 $T_{\mathrm b} \ne T_{\mathrm i}$，在 $(L,0)$ 处就不可能连续。仍可求出 $t > 0$ 时的温度分布，对杆内任一点取 $t \to 0^+$，温度都趋于 $T_{\mathrm i}$。
+
+能否根据现在测得的温度反推初温？设杆的两端始终保持在 $T_{\mathrm{ref}}$，记温差为 $\vartheta(x,t) = T(x,t) - T_{\mathrm{ref}}$。比较两种初温分布，一种处处等于 $T_{\mathrm{ref}}$，另一种有起伏 $\vartheta(x,0) = \D T\sin(n\pi x/L)$。两者起初最多相差 $\abs{\D T}$，到 $t_* > 0$ 时最多只相差 $\abs{\D T}\exp[-D(n\pi/L)^2t_*]$。只要 $n$ 足够大，这个差别就会小于给定的测量误差，而初温之差并没有变小。因此，若用最大温差衡量误差，从测得的温度分布到初温分布的映射就不连续。一个问题称为\textbf{适定}，是指在指定的数据空间和误差度量下，解存在、唯一且连续依赖于数据。
+
+\section{特征线与信号传播}
+
+设一股水以恒定速度 $v$ 沿 $x$ 轴流动，水中溶质的浓度为 $C(x,t)$。忽略扩散。每单位时间，化学反应使浓度减少 $\gamma(x,t)C$，沿途流入的溶质使浓度增加 $s(x,t)$。于是 $\partial_t C + v\partial_x C + \gamma C = s$。
+
+跟着一小团水从 $x_0$ 出发，它在时刻 $t$ 到达 $x(t) = x_0 + vt$。沿途测到的浓度变化率恰好是 $\partial_t C + v\partial_x C$，所以只需解一个常微分方程。记 $\gamma_{\mathrm{tr}}(t) = \gamma(x(t),t)$、$s_{\mathrm{tr}}(t) = s(x(t),t)$，积分得
+\begin{equation}
+    \label{eq:mmp-integrating-factor}
+    C(x(t),t) = C(x_0,0)\exp\bigg[-\int_0^t \gamma_{\mathrm{tr}}(\tau)\d\tau\bigg]
+    + \int_0^t s_{\mathrm{tr}}(\tau)\exp\bigg[-\int_\tau^t \gamma_{\mathrm{tr}}(t')\d t'\bigg]\d\tau .
+\end{equation}
+第一项是出发时已有的溶质到时刻 $t$ 还剩多少，第二项是沿途补充的各份溶质到这时还剩多少。流速若随位置和时间变化，只要输运方程仍取上述形式，就改沿 $\dot x = v(x,t)$ 确定的轨迹积分。这样的轨迹称为特征线。
+
+要确定每条轨迹上的浓度，通常把初值给在一条与每条特征线相交一次的曲线上。若顺着水流只测同一团水，又能知道多少？设流速恒定、无源也无反应。在 $x = vt$ 上始终测到 $C = 0$，只能说明 $C_0(0) = 0$，其余各点的初始浓度仍可任意选择。若在这条线上指定的浓度随时间变化，又会与浓度沿轨迹不变的方程矛盾。
+
+弦波算子的两个一阶因子为 $\partial_t + c\partial_x$ 和 $\partial_t - c\partial_x$。令 $\xi = x - ct$、$\eta = x + ct$，齐次方程化为 $\partial_\xi\partial_\eta y = 0$。其解 $Y_{\mathrm R}(\xi) + Y_{\mathrm L}(\eta)$ 代表向右和向左传播的两列波。代入弦的初值，
+\begin{equation}
+    \label{eq:mmp-cauchy-wave-data}
+    \begin{aligned}
+        Y_{\mathrm R}(x) + Y_{\mathrm L}(x) &= y_0(x),\\
+        c[Y_{\mathrm L}'(x) - Y_{\mathrm R}'(x)] &= v_0(x).
+    \end{aligned}
+\end{equation}
+消去两个未知波形，得到
+\begin{theorem}{无限弦的位移响应}{d'Alembert formula}
+\begin{equation}
+    \label{eq:mmp-dalembert-response}
+    y(x,t) = \frac{y_0(x - ct) + y_0(x + ct)}2
+      + \frac1{2c}\int_{x-ct}^{x+ct}v_0(\xi)\d\xi .
+\end{equation}
+$y_0$ 二次连续可微、$v_0$ 一次连续可微时，逐次求导可验证方程和初值。积分区间外的初速度扰动对此时空点均无贡献。
 \end{theorem}
 
-齐次化原理也称冲量原理，源于求解有外力的弦振动方程
-\begin{align*}
-	\begin{cases}
-		u_{tt} = a^2u_{xx} + f(x,t),\\
-		u(x,0) = \varphi(x),\quad u_t(x,0) = \psi(x).
-	\end{cases}
-\end{align*}
-利用叠加原理，解$u = u_0 + w$；其中$u_0$表示$f \equiv 0$的齐次化解；$w$表示$\varphi,\psi \equiv 0$的解，即纯受迫振动。
+在半无限弦的固定端，入射位移和反射位移必须抵消。将 $y_0,v_0$ 分别作奇延拓后用式\eqref{eq:mmp-dalembert-response}，便在整个运动中保持 $y(0,t) = 0$。若 $0 < x < ct$，初速度项的积分区间折回到 $[ct - x,x + ct]$，位移项变为 $[y_0(x + ct) - y_0(ct - x)]/2$。自由端要求斜率为零，应改作偶延拓。有限弦则在两个端点依次反射。取模态求和时，这些反射将表现为离散的固有频率。
 
-在时间元 $\d\tau$ 内，外力给出的单位质量冲量为 $f(x,\tau)\d\tau$。记它对位移 $w(x,t)$ 的贡献为 $v(x,t;\tau)\d\tau$，则
-\begin{align*}
-	%w(x,t)=\int_0^tv(x,t;\tau)\d\tau,\quad
-	\begin{cases}
-			v_{tt} = a^2v_{xx},\\
-			v|_{t=\tau} = 0\quad v_t|_{t=\tau} = f(x,\tau).
-	\end{cases} \implies v(x,t;\tau) = \frac1{2a}\int_{x-a(t-\tau)}^{x+a(t-\tau)}f(\xi,\tau)\d\xi.
-\end{align*}
-%因此
-%\[=\frac1{2a}\int_0^t\bs3\int_{x-a(t-\tau)}^{t+a(t-\tau)}f(\xi,\tau)\d\xi\nd\tau.\]
-叠加得
+为何热传导和静电势无法照搬行波解？在两个独立变量 $(x_1,x_2)$ 中，将标量方程作用于场 $\varphi$ 的二阶项写成 $A\partial_1^2 \varphi + 2B\partial_1\partial_2 \varphi + C\partial_2^2 \varphi$。若 $\xi$ 标记一族特征线，换元后 $\partial_\xi^2 \varphi$ 的系数应为零。沿 $\xi$ 为常数的切线，条件化为
+\begin{equation}
+    \label{eq:mmp-second-order-characteristics}
+    A(\d x_2)^2 - 2B\d x_1\d x_2 + C(\d x_1)^2 = 0 .
+\end{equation}
+实特征方向的数目取决于
+\begin{equation}
+    \label{eq:mmp-pde-discriminant}
+    \Delta = B^2 - AC .
+\end{equation}
+光滑可逆的坐标变换只会使判别式乘上Jacobian行列式的平方，不能改变它的符号。波动方程有两族实特征线（双曲型），用它们作坐标，二阶项就只剩混合导数。热方程只有空间二阶导数，两族特征线重合为 $t$ 等于常数的直线（抛物型）。静电势满足的 Laplace 方程中，两个二阶导数同号，没有实特征线（椭圆型）。因此后两种方程都不能像弦波那样分解成沿两个方向传播的行波。
+
+\section{波前、球面平均与余波}
+
+在均匀流体中，记声压 $p(\bm r,t)$ 为相对于静压的微小扰动，声速为 $c$。球对称时 $\partial_t^2 p = c^2\partial_r^2(rp)/r$，故 $rp$ 服从一维波动方程。在 $r > 0$ 有
+\begin{equation}
+    \label{eq:mmp-spherical-waves}
+    p(r,t) = \frac{P_{\mathrm{out}}(r - ct) + P_{\mathrm{in}}(r + ct)}r .
+\end{equation}
+若球心没有点源，声压在球心应保持有限，因而 $r \to 0$ 时 $rp \to 0$。记初始声压及其时间变化率为 $p_0,\dot p_0$，将 $rp_0$、$r\dot p_0$ 作奇延拓，便能满足这个条件。若只保留向外传播的那一项，分母中的 $r$ 通常会使声压在球心发散。
+
+若声源无球对称性，仍可计算传声器所在点 $M$ 的读数。定义绕该点的球面平均
+\begin{equation}
+    \label{eq:mmp-spherical-mean}
+    \overline p(r,t;M) = \frac1{4\pi r^2}\oint_{S_r(M)} p \d A .
+\end{equation}
+对平均声压求径向导数，$4\pi r^2\partial_r\overline p$ 等于球面上的梯度通量，也等于球内 $\laplacian p$ 的积分。再对半径求导，得 $\partial_r(r^2\partial_r\overline p) = r^2\overline{\laplacian p}$。于是 $r\overline p$ 也服从一维波动方程。利用奇延拓的行波解并取 $r \to 0$，得到
 \begin{align}
-	\begin{aligned}
-		u(x,t) = {}&\frac12\bigb{\varphi(x - at) + \varphi(x + at)} + \frac1{2a}\int_{x-at}^{x+at}\psi(\xi)\d\xi + \frac1{2a}\int_0^t\int_{x-a(t-\tau)}^{x+a(t-\tau)}f(\xi,\tau)\d\xi\nd\tau.
-	\end{aligned}
+    p(M,t) &= \dd t\bigl[t\overline{p_0}(ct;M)\bigr] + t\overline{\dot p_0}(ct;M),\label{eq:mmp-kirchhoff-mean-formula}\\
+    &= \dd t\bigg[\frac1{4\pi c^2t}\oint_{S_{ct}(M)}p_0\d A\bigg]
+     + \frac1{4\pi c^2t}\oint_{S_{ct}(M)}\dot p_0\d A .\label{3D-Wave}
 \end{align}
-\begin{theorem}{齐次化原理}{Homogeneity Principle}
-	定解问题
-	\begin{equation}
-		\label{eq:mmp-duhamel-forced-data}
-		\begin{cases}
-			\frac{\p^mu}{\p t^m} = \PDEop u + f(\bm x,t),&\bm x \in \RR^n,\\
-			\eval u_{t=0} = \biggeval{\pv ut}_{t=0} = \cdots = \biggeval{\frac{\p^{m-1}u}{\p t^{m-1}}}_{t=0} = 0.
-		\end{cases}
-	\end{equation}
-	其中$\PDEop$为常系数线性偏微分算子，有解
-	\begin{equation}
-		\label{eq:mmp-duhamel-principle}
-		u(\bm x,t) = \int_0^tv(\bm x,t;\tau)\d\tau,
-	\end{equation}
-	$v$满足
-	\begin{equation}
-		\label{eq:mmp-duhamel-impulse-data}
-		\begin{cases}
-			\pv[m]vt = \PDEop v,&\bm x \in \RR^n,\\
-			\eval v_{t=\tau} = \biggeval{\pv v{t}}_{t=\tau} = \cdots = \Biggeval{\pv[m - 2]vt}_{t=\tau} = 0, \\
-			\Biggeval{\pv[m - 1]vt}_{t=\tau} = f(\bm x,\tau).
-		\end{cases}
-	\end{equation}
+例如，初始声压为零，只有一个小球内的声压变化率不为零。传声器在时刻 $t$ 测得的声压只取决于半径 $ct$ 的球面上的初值。这个球面与小球相交时，传声器能收到脉冲。球面一旦越过小球，读数就回到零。这就是三维自由空间中波的强 Huygens 原理。
 
-	当$\bm x \in V \subsetneq \RR^n$时，还应加上其次边界条件
-	\[
-		\eval{\PDEop u}_{\p V} = 0,\quad\eval{\PDEop v}_{\p V} = 0.
-	\]
+再看一张均匀张紧的薄膜。用 $z(\bm r,t)$ 表示膜上各点垂直于膜面的位移，横波沿膜面传播的速度为 $c$。将初位移 $z_0$ 和初速度 $v_0$ 沿第三个方向作常值延拓，再在三维公式中把上下半球投影到同一圆盘。对于探头位置 $\bm r$、初始位置 $\bm r'$，投影的面积权重含有 $[c^2t^2 - \abs{\bm r - \bm r'}^2]^{-1/2}$。记 $D_{ct}$ 为以探头为圆心、半径为 $ct$ 的圆盘，则
+\begin{equation}
+    \label{2D-Wave}
+    \begin{aligned}
+      z(\bm r,t) = {}& \frac1{2\pi c}\dd t
+        \int_{D_{ct}}\frac{z_0(\bm r')\d A'}{\sqrt{c^2t^2 - \abs{\bm r - \bm r'}^2}}\\
+       &+ \frac1{2\pi c}\int_{D_{ct}}\frac{v_0(\bm r')\d A'}{\sqrt{c^2t^2 - \abs{\bm r - \bm r'}^2}} .
+    \end{aligned}
+\end{equation}
+设薄膜起初没有位移，只有一小块区域的初速度为正，其余各处静止。随着 $t$ 增大，圆盘边缘扫过这块区域后，它仍在积分范围内，所以波前过后测点仍有位移。若初值再与一个面内坐标无关，沿圆盘平行于该轴的弦积分时，权重积分恰为 $\pi$，式\eqref{2D-Wave}就还原为式\eqref{eq:mmp-dalembert-response}。
+
+\section{连续驱动与冲量的叠加}
+
+音叉持续推弦时，各时刻的横向力都可能影响当前位移。以零初值开始，把时刻 $\tau$ 的单位质量冲量 $f_\perp(\xi,\tau)\d\tau/\mu$ 当作新增的初速度，代入式\eqref{eq:mmp-dalembert-response}并叠加各时刻的贡献，得到
+\begin{equation}
+    y_{\mathrm{drive}}(x,t) = \frac1{2\mu c}\int_0^t
+        \int_{x-c(t-\tau)}^{x+c(t-\tau)} f_\perp(\xi,\tau)\d\xi\d\tau .
+\end{equation}
+若初位移或初速度非零，还要加上弦的自由振动。上式的积分限说明，时刻 $\tau$ 施加的力只有在距测点不超过 $c(t - \tau)$ 时，才来得及影响时刻 $t$ 的位移。
+
+\begin{theorem}{Duhamel 冲量叠加公式}{Homogeneity Principle}
+设 $\varphi$ 为所求的场，$\PDEop = \partial_t^m - \mathsf B$ 为演化算子，其中 $\mathsf B$ 只对空间坐标作用，线性且不显含时间。取齐次空间边界条件和零初值，设驱动为 $s(\bm r,t)$，即
+\begin{equation}
+    \label{eq:mmp-duhamel-forced-data}
+    \begin{gathered}
+        \PDEop \varphi = s,\\
+        \partial_t^j \varphi(\bm r,0) = 0\quad (0 \le j < m).
+    \end{gathered}
+\end{equation}
+把驱动分成许多短脉冲。记从 $\tau$ 到 $\tau + \d\tau$ 的驱动在时刻 $t$ 引起的场为 $R(\bm r,t;\tau)\d\tau$。对 $t > \tau$，$R$ 满足同一边界条件及齐次演化方程，初值为
+\begin{equation}
+    \label{eq:mmp-duhamel-impulse-data}
+    \begin{aligned}
+        \partial_t^{m-1} R(\bm r,\tau;\tau) &= s(\bm r,\tau),\\
+        \partial_t^j R(\bm r,\tau;\tau) &= 0\quad (0 \le j < m-1).
+    \end{aligned}
+\end{equation}
+允许在积分内逐次求导时，
+\begin{equation}
+    \label{eq:mmp-duhamel-principle}
+    \varphi(\bm r,t) = \int_0^t R(\bm r,t;\tau)\d\tau .
+\end{equation}
+热传导中 $m = 1$，热冲量立即改变温度。弦振动中 $m = 2$，机械冲量先改变速度。
 \end{theorem}
 
+\begin{proof}
+对式\eqref{eq:mmp-duhamel-principle}求一次时间导数，要对被积函数求导，还要加上积分上限移动产生的端点项 $R(\bm r,t;t)$。按式\eqref{eq:mmp-duhamel-impulse-data}，前 $m - 1$ 次求导产生的端点项都为零。因此这些阶数的导数在 $t = 0$ 时也都为零。第 $m$ 次求导时，端点项恰好等于当时的驱动，
+\[
+    \partial_t^m\varphi(\bm r,t)
+    = s(\bm r,t) + \int_0^t \partial_t^m R(\bm r,t;\tau)\d\tau
+    = s(\bm r,t) + \mathsf B\varphi(\bm r,t).
+\]
+最后一步用到了脉冲过后 $R$ 满足的齐次方程。各个脉冲的响应都满足同一组齐次边界条件，叠加后的场也满足这些条件。
+\end{proof}

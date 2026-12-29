@@ -1,7 +1,7 @@
 \chapter{运动电荷的辐射}
 \label{chap:raidiation by moving charge}
 
-\chapref{chap:multipole radiation}从给定的电流分布求辐射场。现在设真空中只有一个点电荷$q$，已知它的轨迹$\bm r_q(t')$。电荷经过轨迹上不同位置时发出的信号，到达同一场点所用的时间也不同。先求出发射时刻与接收时刻的关系，便可以从一个推迟势同时求得电荷附近的场和远处的辐射。
+\chapref{chap:multipole radiation}讨论了怎样从给定的电流分布求辐射场。现在只看一个点电荷$q$，设已知它在真空中的轨迹$\bm r_q(t')$。若电荷迎着探测器运动，后发出的信号要走的路就短一些。两次信号到达的时间间隔因此小于发射时的间隔。这个差别既影响探测器测到的场，也影响我们由接收功率反推电荷的辐射功率。
 
 \section{Li\'enard--Wiechert势}
 
@@ -14,9 +14,9 @@
     t = t_\ret + R(t_\ret)/c.
     \label{eqn:moving charge retardation}
 \end{equation}
-记$\bm v = \d\bm r_q/\nd t'$，$\bm\beta = \bm v/c$，$\gamma = (1 - \beta^2)^{-1/2}$。图\ref{fig:moving-charge-retardation}中，粒子前进$\bm v\d t'$时，第二次发射的路程改变了$\d R = -\uvec n \cdot \bm v\d t'$，相应的接收时间间隔为
+记$\bm v = \d\bm r_q/\nd t'$，$\bm\beta = \bm v/c$，$\gamma = (1 - \beta^2)^{-1/2}$。图\ref{fig:moving-charge-retardation}中，粒子前进$\bm v\d t'$时，第二次发射的路程改变了$\d R = -\uvec n \cdot \bm v\d t'$，记 $\kappa = 1 - \uvec n \cdot \bm\beta$，则接收时间间隔为
 \begin{equation}
-    \d t = \kappa\d t',\qquad \kappa := 1 - \uvec n \cdot \bm\beta.
+    \d t = (1 - \uvec n \cdot \bm\beta)\d t' = \kappa\d t'.
     \label{eqn:moving charge time intervals}
 \end{equation}
 粒子迎着观测者运动时，接收时间间隔缩短。由于有质量粒子满足$v < c$，$t' + R(t')/c$随$t'$严格递增。
@@ -51,10 +51,10 @@
     \grad t_\ret = -\frac{\uvec n}{c\kappa}.
 \end{equation}
 例如，令$D = \kappa R = R - \bm R \cdot \bm\beta$。在发射时刻固定时，$\grad D = \uvec n - \bm\beta$。在场点固定时，沿轨迹求导给出
-\begin{gather*}
-    \dv{D}{t'} = c\bigp{\beta^2 - \uvec n \cdot \bm\beta} - R\uvec n \cdot \dotbm\beta,\\
-    \dotbm\beta = \frac{\bm a}c,\quad \bm a = \dv{\bm v}{t'}.
-\end{gather*}
+\begin{align*}
+    \dotbm\beta &= \frac{\bm a}c = \frac1c\dv{\bm v}{t'},\\
+    \dv{D}{t'} &= c\bigp{\beta^2 - \uvec n \cdot \bm\beta} - R\uvec n \cdot \dotbm\beta.
+\end{align*}
 因此在求$\grad[D]_\ret$时，还要加上$(\d D/\nd t')\grad t_\ret$。将这些导数代入$\bm E = -\grad\Phi - \p\bm A/\p t$、$\bm B = \curl\bm A$，整理得
 \begin{align}
     \bm E &= \frac{q}{4\pi\varepsilon_0}
@@ -120,7 +120,7 @@
 
 \section{辐射频谱与同步辐射}
 
-同一轨迹上各点向同一方向发出的场到达探测器时有相位差。为求一次有限加速过程的辐射能谱，取远区$\uvec n \simeq \bm r/r$，在幅度的分母取$R \simeq r$，在Fourier相位中保留$R \simeq r - \uvec n \cdot \bm r_q(t')$。设
+要从探测器记录的电场求一次加速过程的辐射能谱，先看各段轨迹发出的波到达探测器时相位差多少。探测器离轨迹很远时，可以把观测方向都取为$\uvec n \simeq \bm r/r$，计算场强的$1/R$因子时也可以取$R \simeq r$。但是路程差即使远小于$r$，仍可能有好几个波长，所以在相位中要保留$R \simeq r - \uvec n \cdot \bm r_q(t')$。记接收电场的Fourier变换为
 \[
     \tilde{\bm E}(\omega) = \intR\bm E_\mathrm{rad}(t)\e^{\i\omega t}\d t.
 \]
@@ -133,7 +133,7 @@
     \frac{\d^2 W}{\nd\omega\nd\Omega}
     = \frac{q^2}{16\pi^3\varepsilon_0c}\left|
         \intR\frac{\uvec n \times \bigb{(\uvec n - \bm\beta) \times \dotbm\beta}}{(1 - \uvec n \cdot \bm\beta)^2}
-        \,\e^{\i\omega(t'-\uvec n\cdot\bm r_q(t')/c)}\d t'
+        \e^{\i\omega(t'-\uvec n\cdot\bm r_q(t')/c)}\d t'
     \right|^2.
     \label{eqn:moving charge spectrum}
 \end{equation}
@@ -141,14 +141,14 @@
 
 \subsection{圆轨道上的辐射}
 
-设粒子沿半径$\rho$的圆轨道匀速运动，$a_\perp = v^2/\rho$、$a_\parallel = 0$。把式\eqref{eqn:moving charge Lienard}乘以周期$2\pi\rho/v$，可得辐射功率和每周辐射能量
+设粒子沿半径$\rho$的圆轨道匀速运动，$a_\perp = v^2/\rho$、$a_\parallel = 0$。代入式\eqref{eqn:moving charge Lienard}求出辐射功率，再乘以周期$2\pi\rho/v$，就得到粒子每绕一周辐射的能量。
 \begin{subequations}
     \begin{align}
         P &= \frac{q^2c}{6\pi\varepsilon_0}\frac{\gamma^4\beta^4}{\rho^2},\\
         U &= \frac{q^2}{3\varepsilon_0}\frac{\gamma^4\beta^3}{\rho}.
     \end{align}
 \end{subequations}
-当$\gamma \gg 1$时，若观察方向与瞬时速度夹角为$\theta \ll 1$，则$\kappa = 1 - \beta\cos\theta \simeq (\gamma^{-2} + \theta^2)/2$。主要辐射集中在速度方向附近约$1/\gamma$的角度内。速度方向扫过观测者所需的发射时间为$\Delta t' \sim \rho/(\gamma c)$。这时$\kappa$为$1/\gamma^2$量级，所以探测器所见脉宽进一步缩短为$\Delta t \sim \rho/(\gamma^3c)$。
+当$\gamma \gg 1$时，若观察方向与瞬时速度夹角为$\theta \ll 1$，则$\kappa = 1 - \beta\cos\theta \simeq (\gamma^{-2} + \theta^2)/2$。主要辐射集中在速度方向附近约$1/\gamma$的角度内。速度方向扫过观测者所需的发射时间为$\D t' \sim \rho/(\gamma c)$。这时$\kappa$为$1/\gamma^2$量级，所以探测器所见脉宽进一步缩短为$\D t \sim \rho/(\gamma^3c)$。
 
 这个时间尺度解释了同步辐射包含远高于回旋频率$\omega_0 = v/\rho$的谐波。对超相对论圆轨道，将密集的高次谐波按频率平滑后，式\eqref{eqn:moving charge spectrum}对角度积分给出
 \begin{subequations}
@@ -170,16 +170,16 @@
 \subsection{周期磁场中的辐射}
 
 设电子沿$z$方向进入周期为$\lambda_{\mathrm{u}}$的平面磁结构，磁场为$B_y = B_0\cos(k_{\mathrm{u}}z)$，其中$k_{\mathrm{u}} = 2\pi/\lambda_{\mathrm{u}}$。磁力使动量横向振荡，由$\d p_x/\nd z = eB_y$，选取平均横向动量为零的轨道，得到
-\[
-    \frac{p_x}{m_\electron c} = K\sin(k_{\mathrm{u}}z),
-    \qquad K := \frac{eB_0}{m_\electron c k_{\mathrm{u}}}.
-\]
+\begin{align*}
+    K &:= \frac{eB_0}{m_\electron c k_{\mathrm{u}}},\\
+    \frac{p_x}{m_\electron c} &= K\sin(k_{\mathrm{u}}z).
+\end{align*}
 当$\gamma \gg 1$且$K/\gamma \ll 1$时，电子的最大偏转角约为$K/\gamma$。令$T_{\mathrm{u}}$为电子前进一个磁周期所用的时间，利用$\beta_z^2 = 1 - \gamma^{-2} - \beta_x^2$和$\beta_x = (K/\gamma)\sin(k_{\mathrm{u}}z)$可得
 \[
     cT_{\mathrm{u}} = \int_0^{\lambda_{\mathrm{u}}}\frac{\d z}{\beta_z}
     \simeq \lambda_{\mathrm{u}}\biggp{1 + \frac{1 + K^2/2}{2\gamma^2}}.
 \]
-在与轴成小角$\theta$的远处观察，相邻周期对应点的接收时间差为$T_{\mathrm{u}} - \lambda_{\mathrm{u}}\cos\theta/c$。由相长干涉条件，第$h$次谐波波长为
+远处探测器的观测方向与轴线成小角$\theta$。电子每过一个磁周期，下一次发射就晚了$T_{\mathrm{u}}$，但信号少走了$\lambda_{\mathrm{u}}\cos\theta$的路程。因此探测器接收两次信号的时间差为$T_{\mathrm{u}} - \lambda_{\mathrm{u}}\cos\theta/c$。若这段时间恰好等于$h$个光学周期，两次信号便相长干涉。第$h$次谐波的波长为
 \begin{equation}
     \label{eq:ed-undulator-resonance}
     \lambda_h = \frac{cT_{\mathrm{u}} - \lambda_{\mathrm{u}}\cos\theta}{h}
@@ -191,23 +191,23 @@
 \section{介质中匀速电荷的辐射}
 \label{sec:moving charge in matter}
 
-电荷在真空中匀速运动时只产生速度场。在介质中，还要考虑轨迹上不同位置激起的极化场传播到探测器时的相位。均匀介质可以让整段轨迹在某个方向同相辐射，介质界面则可以使随电荷移动的场与传播波发生转换。
+电荷在真空中匀速运动时只产生速度场。进入介质后，电荷会使沿途的分子极化。即使电荷的速度不变，也可能观测到辐射。下面分别看两种情形。一种是电荷在均匀介质中前进，沿途各处发出的波恰好在某个方向同相叠加。另一种是电荷穿过两种介质的交界面。
 
 \subsection{Cherenkov角与Frank--Tamm公式}
 设均匀介质各向同性，在所考察的频带透明且$\mu = \mu_0$。记$n(\omega) > 0$、$k = n(\omega)\omega/c$。电荷$q$以恒定速度$v$沿$z$轴前进，取长$L$的一段轨迹。位置$z'$、时刻$t' = z'/v$的电流在与轨迹成角$\theta$的远处带来相位$\omega z'/v - kz'\cos\theta$。沿轨迹的振幅叠加因子为
 \begin{equation}
     \label{eq:ed-finite-track-interference}
-    \mathcal I_L = \int_0^L\e^{\i\Delta k z'}\d z'
-        = L\e^{\i\Delta kL/2}\sinc(\Delta kL/2).
+    \mathcal I_L = \int_0^L\e^{\i\D k z'}\d z'
+        = L\e^{\i\D kL/2}\sinc(\D kL/2).
 \end{equation}
-其中$\Delta k = \omega/v - k\cos\theta$，$\sinc u = \sin u/u$。当$n(\omega)\beta > 1$（$\beta = v/c$）时，存在一个方向使所有位置的相位相同，
+其中$\D k = \omega/v - k\cos\theta$，$\sinc u = \sin u/u$。当$n(\omega)\beta > 1$（$\beta = v/c$）时，存在一个方向使所有位置的相位相同，
 \begin{equation}
     \cos\theta_\mathrm{C} = \frac{1}{\beta n(\omega)} .
     \label{eqn:Cherenkov angle}
 \end{equation}
 这一条件比较的是粒子速度与该频率下的相速度。例如$\beta \simeq 1$、$n = 1.33$时，辐射锥的半角约为$\ang{41.2}$。
 
-用本章的Fourier变换约定，将电流代入均匀介质的出射Green函数。远区矢量势为$\mu_0q\,\e^{\i kr}\mathcal I_L\uvec z/(4\pi r)$，电场为矢量势横向投影的$\i\omega$倍。介质中的横波阻抗为$Z_0/n$。对通过大球面的Poynting通量作时间积分并用Parseval等式，正频率的能谱为
+用本章的Fourier变换约定，将电流代入均匀介质的出射Green函数。远区矢量势为$\mu_0q \e^{\i kr}\mathcal I_L\uvec z/(4\pi r)$，电场为矢量势横向投影的$\i\omega$倍。介质中的横波阻抗为$Z_0/n$。对通过大球面的Poynting通量作时间积分并用Parseval等式，正频率的能谱为
 \[
     \frac{\d^2W}{\nd\omega\nd\Omega}
     = \frac{\mu_0 q^2 n\omega^2}{16\pi^3c}
@@ -215,7 +215,7 @@
 \]
 有限轨道还含端点辐射。为取出正比于轨道长度的部分，先将能谱除以$L$，再取长轨道极限
 \[
-    \lim_{L\to\infty}\frac{\abs{\mathcal I_L}^2}{L} = 2\pi\delta(\Delta k).
+    \lim_{L\to\infty}\frac{\abs{\mathcal I_L}^2}{L} = 2\pi\delta(\D k).
 \]
 对方位角和$\cos\theta$积分，$\delta$函数给出$1/k$的因子。每单位路程、单位角频率的辐射能量为
 \begin{equation}
@@ -227,38 +227,44 @@
 阈值以下，这个体辐射项为零。若要求某一波段的辐射能量，应在透明且达到阈值的频段内用实际的$n(\omega)$积分。\footnote{M. Fowler，\href{https://galileoandeinstein.phys.virginia.edu/Elec_Mag/2022_Lectures/EM_70_Cherenkov_Radiation.html}{\textit{Cherenkov Radiation}}。}
 
 \subsection{单个平面界面的过渡辐射}
-电荷以速度$v\uvec z$从介质1（$z < 0$）垂直穿入介质2（$z > 0$），令$t = 0$为穿越时刻。两侧均匀、非磁，绝对介电常数分别为$\varepsilon_j(\omega)$。先取两侧均透明且低于Cherenkov阈值的频带，以便单独计算界面产生的过渡辐射(transition radiation)。粒子两侧的随行场不同，在界面上须另加出射波才能满足切向场匹配。
+电荷以速度$v\uvec z$从介质1（$z < 0$）垂直穿入介质2（$z > 0$），令$t = 0$为穿越时刻。两侧介质均匀、非磁，绝对介电常数分别为$\varepsilon_j(\omega)$。选取两侧介质都透明、粒子在两侧又都达不到Cherenkov阈值的频带。即使粒子一直匀速运动，穿过界面时仍会辐射，为什么？
+
+设想先把整个空间都填满介质1，算出随粒子一起运动的场，再换成介质2重算一次。若把这两组场直接拼在界面上，电场和磁场的切向分量一般不能同时连续。两侧还须各加一列离开界面的波，才能满足边界条件。这就是过渡辐射(transition radiation)的由来。
 
 由于界面具有平移对称性，可分别匹配各个横向波矢$\bm h$。在已对时间作Fourier变换的场中取横向展开
 \[
     \tilde{\bm E}(\bm r,\omega) =
-       \int\frac{\d^2 h}{(2\pi)^2}\,\bm E(\bm h,z,\omega)\,
+       \int\frac{\d^2 h}{(2\pi)^2}\,\bm E(\bm h,z,\omega)
        \e^{\i\bm h\cdot\bm r_\perp}.
 \]
 在无限介质$j$中，源电流的$z$分量为$q\e^{\i s z}$，其中$s = \omega/v$。将波矢$\bm K = \bm h + s\uvec z$代入频域波动方程
 $[(K^2 - k_j^2)\bm 1 - \bm K\bm K] \cdot \bm E = \i\omega\mu_0\bm J$，其中$k_j^2 = \mu_0\varepsilon_j\omega^2$。由此得到$z = 0$处随行场的两个切向分量
-\begin{gather*}
-    E_j^q = -\frac{\i q h}{\varepsilon_j v D_j},\qquad
-    H_j^q = -\frac{\i qh}{D_j},\\
-    D_j = h^2 + s^2 - k_j^2 .
-\end{gather*}
-这里$h = \abs{\bm h}$，$E_j^q$沿$\bm h$，$H_j^q$沿$\uvec z \times \bm h$。出射的横磁波在两侧分别向$-z$和$+z$传播，令其切向电场振幅为$B_1,B_2$，记$k_{zj} = \sqrt{k_j^2 - h^2}$、$Y_j = \omega\varepsilon_j/k_{zj}$。平方根取出射支，倏逝波取$\Im k_{zj} > 0$。在界面匹配切向电、磁场得到
+\begin{align*}
+    D_j &= h^2 + s^2 - k_j^2,\\
+    E_j^q &= -\frac{\i qh}{\varepsilon_j v D_j},\\
+    H_j^q &= -\frac{\i qh}{D_j}.
+\end{align*}
+这里$h = \abs{\bm h}$，$E_j^q$沿$\bm h$，$H_j^q$沿$\uvec z \times \bm h$。在介质1中加一列向$-z$传播的横磁波，在介质2中加一列向$+z$传播的横磁波。分别用$B_1,B_2$表示它们的切向\emph{电场}振幅。
+
+记$k_{zj} = \sqrt{k_j^2 - h^2}$、$Y_j = \omega\varepsilon_j/k_{zj}$。对传播波取正实根，对倏逝波取$\Im k_{zj} > 0$，使振幅随离开界面的距离增大而减小。两列波的传播方向相反，因而切向磁场分别为$-Y_1B_1$和$Y_2B_2$。令界面两侧的切向电、磁场各自连续，得
 \begin{align*}
     E_1^q + B_1 &= E_2^q + B_2,\\
     H_1^q - Y_1B_1 &= H_2^q + Y_2B_2 .
 \end{align*}
-两个简单方程便给出后向和前向的辐射振幅
+联立这两个方程，得后向和前向的辐射振幅
 \begin{align*}
     B_1 &= \frac{H_1^q - H_2^q + Y_2(E_2^q - E_1^q)}{Y_1 + Y_2},\\
     B_2 &= B_1 + E_1^q - E_2^q .
 \end{align*}
-当$\varepsilon_1 = \varepsilon_2$时，两侧随行场相同，两个辐射振幅都为零。对平面上向外的能流作时间和横向面积积分，Parseval等式给出每个传播分量的能谱$\d W_j/(\nd\omega\,\d^2 h) = Y_j\abs{B_j}^2/(4\pi^3)$。记$\theta_j$为相对于本侧出射法线的夹角，用$h = k_j\sin\theta_j$即得
+当$\varepsilon_1 = \varepsilon_2$时，两侧随行场相同，两个辐射振幅都为零。
+
+对穿过平面的能流沿时间和整个平面积分，利用Parseval等式，得到每个传播分量的能谱$\d W_j/(\nd\omega \d^2 h) = Y_j\abs{B_j}^2/(4\pi^3)$。实验常按方向测量辐射。设$\theta_j$是波矢与本侧出射法线的夹角，方位角为$\phi$。由$h = k_j\sin\theta_j$，有$\d^2 h = h\d h\d\phi = k_j^2\cos\theta_j\d\Omega_j$。因此
 \begin{equation}
     \frac{\d^2 W_j}{\nd\omega\nd\Omega_j}
        = \frac{k_j^2\cos\theta_j}{4\pi^3}\,Y_j\abs{B_j}^2 .
     \label{eqn:single interface TR}
 \end{equation}
-这是一次穿越一个界面的能量。它由两侧的响应差决定，粒子在穿越前后可以保持同一速度。
+上式给出粒子穿过一次界面后，向第$j$侧每单位角频率、每单位立体角辐射的能量。
 
 \begin{example}{真空与理想导体界面的后向辐射}{backward transition radiation}
     取介质1为真空，在考察频段内把介质2的表面近似为理想导体。真空侧满足$E_1^q + B_1 = 0$。记$\theta$为相对于$-z$的夹角，代入$h = (\omega/c)\sin\theta$及\eqref{eqn:single interface TR}得到Ginzburg--Frank角谱
@@ -283,10 +289,10 @@ $[(K^2 - k_j^2)\bm 1 - \bm K\bm K] \cdot \bm E = \i\omega\mu_0\bm J$，其中$k_
 
 前面从给定轨迹求辐射。反过来，电荷向远处辐射能量时，它的运动和近区的电磁场也会改变。
 以下只考虑真空中速度远小于$c$的经典粒子，$m$表示已计入电磁惯性贡献的观测质量，点号表示对粒子运动时间求导。由Larmor公式\eqref{eqn:moving charge Larmor}，可将辐射功率写为
-\[
-    P_{\mathrm{rad}} = m\tau_q a^2,\qquad
-    \tau_q = \frac{q^2}{6\pi\varepsilon_0mc^3}.
-\]
+\begin{align*}
+    \tau_q &= \frac{q^2}{6\pi\varepsilon_0mc^3},\\
+    P_{\mathrm{rad}} &= m\tau_q a^2.
+\end{align*}
 为看出这个功率怎样进入运动方程，将$a^2$写为
 $\d(\bm a \cdot \bm v)/\nd t - \dotbm a \cdot \bm v$。
 在非相对论点电荷模型中，辐射自力的最低阶项为Abraham--Lorentz力，
@@ -309,7 +315,7 @@ $E_{\mathrm S}$称为Schott能，是随运动改变的束缚场能量项。取�
 \paragraph{失控解与降阶}
 式\eqref{eqn:moving charge radiation force}含有位置的三阶导数。撤去外力后，它还允许
 $\bm a(t) = \bm a(0)\e^{t/\tau_q}$。这样的自由粒子在$\tau_q$的尺度上自行加速，称为失控解(runaway solution)。
-在辐射反作用是微扰的情形，外力沿轨迹的变化时间$T$满足$\tau_q/T \ll 1$。在已经带有$\tau_q$的一项中，用零阶运动$m\bm a = \bm F_{\mathrm{ext}}$计算$\dotbm a$，只保留$\tau_q$的一阶修正，得到
+当外力沿轨迹发生明显变化所需的时间$T$远大于$\tau_q$时，可以把辐射反作用看成小修正。由于$\dotbm a$前面已经乘了$\tau_q$，用零阶方程$m\bm a = \bm F_{\mathrm{ext}}$来算$\dotbm a$，误差只影响二阶及更高阶项。保留到$\tau_q$的一阶，得到
 \begin{equation}
     \label{eq:ed-reduced-order-radiation-reaction}
     m\bm a \simeq \bm F_{\mathrm{ext}} +
@@ -318,10 +324,9 @@ $\bm a(t) = \bm a(0)\e^{t/\tau_q}$。这样的自由粒子在$\tau_q$的尺度�
 若外力依赖位置和速度，此处应取沿轨迹的全导数。降阶后的方程只需指定初始位置和初始速度，且自由粒子保持匀速运动。
 
 \paragraph{振子的辐射线宽}
-考虑沿$x$方向运动的电荷，回复力为$-m\omega_0^2x$，驱动力为$qE(t)$，忽略其他耗散。对这两个力一同降阶，得
+考虑沿$x$方向运动的电荷，回复力为$-m\omega_0^2x$，驱动力为$qE(t)$，忽略其他耗散。记 $\Gamma = \tau_q\omega_0^2$，对这两个力一同降阶，得
 \[
-    \ddot x + \Gamma\dot x + \omega_0^2x = \frac qm\bigp{E + \tau_q\dot E},
-    \qquad \Gamma = \tau_q\omega_0^2.
+    \ddot x + \Gamma\dot x + \omega_0^2x = \frac qm\bigp{E + \tau_q\dot E}.
 \]
 若$\omega_0\tau_q \ll 1$，自由振荡的振幅包络按$\e^{-\Gamma t/2}$衰减，周期平均能量按$\e^{-\Gamma t}$衰减。
 取$E(t) = \Re(E_0\e^{-\i\omega t})$，则稳态位移的复振幅为
@@ -334,4 +339,4 @@ $\bm a(t) = \bm a(0)\e^{t/\tau_q}$。这样的自由粒子在$\tau_q$的尺度�
     \ave{P_{\mathrm{rad}}} \propto
     \frac{1}{(\omega - \omega_0)^2 + (\Gamma/2)^2}.
 \end{equation}
-半功率点位于$\omega_0 \pm \Gamma/2$附近，故辐射线宽（角频率的半高全宽）为$\Delta\omega \simeq \Gamma$，相应的品质因子为$Q \simeq \omega_0/\Gamma$。
+半功率点位于$\omega_0 \pm \Gamma/2$附近，故辐射线宽（角频率的半高全宽）为$\D\omega \simeq \Gamma$，相应的品质因子为$Q \simeq \omega_0/\Gamma$。

@@ -1,0 +1,352 @@
+\chapter{导体边界与静电响应}
+\label{chap:mmp-electrostatic-boundaries}
+
+在一组接地电极之间放一个点电荷 $q$。我们常常既想知道某一点的电势，又想知道某块电极上总共感应出多少电荷。把这块电极单独接上电源，再拿走点电荷，原来放电荷的位置又会有多高的电势？先从接地平面算起，看看这几个问题之间有什么关系。
+
+\section{平面电极的诱导电荷与电压响应}
+\label{sec:method of images}
+
+在 $z = 0$ 的无限大接地平面上方，高度为 $d$ 处放入点电荷 $q$，整个上半空间充满均匀介质，介电常数为 $\varepsilon$。取真实源 $\bm r' = (0,0,d)$，反射点为 $\bar{\bm r}' = (0,0,-d)$。平面上各点到两点等距，故可用
+\begin{equation}
+    \label{eq:mmp-half-space-dirichlet-green}
+    \begin{aligned}
+        G_D(\bm r,\bm r') &= \frac1{4\pi}\bigg[\frac1{|\bm r - \bm r'|} -\frac1{|\bm r - \bar{\bm r}'|}\bigg],\\
+        \Phi(\bm r) &= \frac q{\varepsilon}G_D(\bm r,\bm r').
+    \end{aligned}
+\end{equation}
+像电荷必须放在求解区域外。否则，取一个只包住像电荷的小球，穿出球面的电通量就不为零，相当于在本来没有电荷的地方又添了一个源。
+\begin{notecaptionblock}
+    \includegraphics[width=10cm]{figures/image_charge_plane.pdf}
+    \captionof{figure}{接地平面外的电场线。白点是真电荷$q > 0$，灰点是关于电极面反射得到的像电荷$-q$。导体内电场为零。}
+    \label{fig:method of images, plane}
+\end{notecaptionblock}
+
+从导体指向介质的法向为 $+\uvec z$，故面电荷密度为 $\sigma = -\varepsilon\partial_z\Phi|_{0^+}$。从上半空间向外看，边界的外法向却是 $-\uvec z$。记场点为 $\bm r = (x,y,z)$，对 $G_D$ 的第二个位置变量沿此外法向求导，在电极面元 $(\xi,\eta,0)$ 处取值，定义
+\begin{equation}
+    P_D(\bm r;\xi,\eta) = -\partial_{n'}G_D
+        = \frac{z}{2\pi[(x - \xi)^2 + (y - \eta)^2 + z^2]^{3/2}} .
+\end{equation}
+对高度 $d$ 的点电荷，面电荷密度为 $-qP_D((0,0,d);\xi,\eta)$。对整个电极以极坐标积分，每一圆环面积是 $2\pi\rho \d\rho$，所得总感应电荷为 $-q$。以点电荷在平面上的投影为圆心，半径 $b$ 内的感应电荷为 $-q[1 - d/\sqrt{d^2 + b^2}]$。点电荷离平面越远，感应电荷分布得越分散，落在这个圆内的比例就越小。
+
+反过来，拿掉点电荷，把平面上各处的电极保持在电压 $V(\xi,\eta)$，并给定相应的远处条件。上半空间电势也由同一权重给出，
+\begin{equation}
+    \label{eq:mmp-half-space-poisson-integral}
+    \Phi(x,y,z) = \int_{\RR^2}P_D(\bm r;\xi,\eta)V(\xi,\eta)\d\xi\nd\eta .
+\end{equation}
+$G_D$ 的量纲是长度的倒数，$P_D$ 的量纲是面积的倒数。若只把半径 $b$ 的圆形电极接到电压 $V_0$，其余部分接地，轴线上高度 $z$ 处的电势就是 $V_0[1 - z/\sqrt{z^2 + b^2}]$。取 $z = d$，便会发现这里的电势与 $V_0$ 之比，恰等于上面算出的圆内感应电荷与 $-q$ 之比。下一节将说明，这个相等关系源于 Green 函数的互易性。
+
+若电荷分布和边界条件沿一个方向都不变，在垂直于该方向的截面上求解即可。取 $y = 0$ 为接地边界，求解区域为 $y > 0$。将单位线电荷与镜像的对数势相加，再求法向导数，得
+\begin{subequations}
+    \label{eq:mmp-half-plane-dirichlet-green}
+    \begin{align}
+       G_D(x,y;\xi,\eta)&= \frac1{4\pi}
+       \ln\frac{(x - \xi)^2 + (y + \eta)^2}{(x - \xi)^2 + (y - \eta)^2},\\
+       \Phi(x,y)&= \int_{\RR}\frac{y\,V(\xi)}{\pi[(x - \xi)^2 + y^2]}\d\xi .
+    \end{align}
+\end{subequations}
+二维问题沿边界的线元积分，权重的量纲应为长度的倒数。若直接沿用三维点电荷的 $1/r$ 势，求导后的权重就成了长度平方的倒数，乘上线元后还多出一个长度的倒数。
+
+\section{电极边界条件与 Green 积分表示}
+\label{ssec:Green solve Poisson}
+
+在连通的均匀介质中，$-\laplacian\Phi = \rho/\varepsilon$，其中 $\rho$ 为已知的体电荷密度。记源点在区域 $\mathcal V$ 边界的外法向为 $\uvec n'$。将 $\div(u\grad v)$ 对体积积分，再交换 $u,v$ 并相减，有
+\begin{subequations}
+    \begin{align}
+        \int_{\mathcal V}(\grad u \cdot \grad v + u\laplacian v)\d V
+          &= \oint_{\partial\mathcal V}u\,\partial_n v\d A,
+            \label{Green's 1st formula}\\
+        \int_{\mathcal V}(u\laplacian v - v\laplacian u)\d V
+          &= \oint_{\partial\mathcal V}(u\,\partial_n v - v\,\partial_n u)\d A .
+            \label{Green's 2nd formula}
+    \end{align}
+\end{subequations}
+有点源时先挖去一个小球，再让其半径趋零；小球上的通量就是式\eqref{eq:mmp-unit-green-source}规定的一单位。取 $u = \Phi$，$v = G$ 且 $-\nabla'^2G = \delta^{(3)}(\bm r - \bm r')$，得
+\begin{equation}
+    \label{eqn:Phi-rho with boundary}
+    \Phi(\bm r) = \int_{\mathcal V}G\frac{\rho}{\varepsilon}\d V'
+       +\oint_{\partial\mathcal V}(G\,\partial_{n'}\Phi - \Phi\,\partial_{n'}G)\d A'.
+\end{equation}
+若用自由空间核，两项表面积分形式上相当于面电荷层和法向偶极层，系数分别为 $\varepsilon\partial_{n'}\Phi$ 与 $-\varepsilon\Phi$。实际上通常只测得边界电势或通量之一。选取 $G$ 的边界条件，是要让未知的那项自动消失。
+
+\subsection{固定电压、互易性与电极权重}
+给定电极电势 $V$ 时，由式\eqref{eq:mmp-bc-dirichlet}可知场在边界的值。要使式\eqref{eqn:Phi-rho with boundary}中未知的法向场消去，取
+\begin{equation}
+    \label{eqn:Dirichlet Green condition}
+    G_D(\bm r,\bm r') = 0\qquad (\bm r' \in \partial\mathcal V).
+\end{equation}
+于是
+\begin{equation}
+    \label{eqn:Dirichlet Green}
+    \Phi(\bm r) = \int_{\mathcal V}G_D(\bm r,\bm r')\frac{\rho(\bm r')}{\varepsilon}\d V'
+                +\oint_{\partial\mathcal V}V(\bm r')[-\partial_{n'}G_D(\bm r,\bm r')]\d A'.
+\end{equation}
+对两个不同点源的核应用式\eqref{Green's 2nd formula}，边界上两者都为零，故
+\begin{equation}
+    \label{eq:ed-dirichlet-green-symmetry}
+    G_D(\bm r,\bm r') = G_D(\bm r',\bm r).
+\end{equation}
+因此，交换点电荷与场点的位置，单位点电荷产生的电势不变。在由电极围成的有界区域，选定电极 $S_j$，令 $\textstyle w_j(\bm r) = \int_{S_j}(-\partial_{n'}G_D)\d A'$。只给这块电极加电压 $V_0$，其余电极接地，则无源时 $\bm r$ 处的电势为 $V_0 w_j(\bm r)$。若改为所有电极接地，在 $\bm r$ 处放入点电荷 $q$，这块电极上的感应电荷就是 $-qw_j(\bm r)$。当所有电极都置为同一电压时，常量就是无源解，故 $\textstyle \sum_j w_j = 1$。《电动力学》平板电离室的 $w = z/d$ 正是这一辅助边值问题。
+
+\subsection{指定电通量与常数零模}
+若整个封闭边界测得的是向外的电位移 $D_n = -\varepsilon\partial_n\Phi$，式\eqref{eq:mmp-bc-neumann}给出 Neumann 数据。体内的自由电荷须与实测通量相容。将场方程对区域积分即得
+\begin{equation}
+    \label{eq:ed-neumann-compatibility}
+    \oint_{\partial\mathcal V}D_n\d A = \int_{\mathcal V}\rho\d V .
+\end{equation}
+例如，若区域内的净电荷为正，边界上的法向场就不可能处处为零。即使满足相容条件，给 $\Phi$ 加上常数也不会改变法向场。对于两个满足相同数据的解，其差 $U$ 调和，式\eqref{Green's 1st formula}给出 $\textstyle \int|\grad U|^2 = \oint U\partial_n U = 0$。所以 $U$ 是常数。若另有一块面积非零的电极给定了电势，这个常数也就确定了。
+
+构造 Green 函数时也要满足相容条件。若 $-\nabla'^2G = \delta^{(3)}$，则 $-\partial_{n'}G$ 在整个边界上的积分为 $1$，不可能处处为零。设边界总面积为 $S$，可以让这一通量均匀分布，即
+\begin{equation}
+    \label{eqn:Neumann Green condition}
+    \partial_{n'}G_N = -1/S.
+\end{equation}
+把它代入式\eqref{eqn:Phi-rho with boundary}，便得到相对于边界平均电势 $\overline\Phi_{\partial\mathcal V}$ 的解：
+\begin{equation}
+    \label{eqn:Neumann Green}
+    \Phi(\bm r) - \overline\Phi_{\partial\mathcal V}
+        = \int_{\mathcal V}G_N\rho/\varepsilon \d V'
+       -\oint_{\partial\mathcal V}G_N\frac{D_n}{\varepsilon} \d A' .
+\end{equation}
+对每个固定的场点 $\bm r$，令 $G_N(\bm r,\bm r')$ 关于 $\bm r'$ 的边界平均值为零，就能定出任意常数。这样选取的 $G_N$ 也满足互易关系。另一种等价的做法是在体积 $|\mathcal V|$ 内加均匀补偿源，再令核的体积均值为零：
+\begin{equation}
+    \label{eq:mmp-normalized-neumann-kernels}
+    \begin{aligned}
+        -\nabla'^2\widetilde G_N &= \delta^{(3)}(\bm r - \bm r') - 1/|\mathcal V|,\\
+        \partial_{n'}\widetilde G_N &= 0.
+    \end{aligned}
+\end{equation}
+此时解相对于体积平均值给出。上式右端作用于常数为零，正是从谱展开中去掉常数模的结果。
+
+\subsection{Robin 边界与解的唯一性}
+现在设边界上给定的是式\eqref{eq:mmp-bc-robin}中的线性组合 $\alpha\Phi + \beta\partial_n\Phi = g_{\rm R}$。当 $\beta \ne 0$ 时，可用它表示 $\partial_n\Phi$。为了让边界积分中含 $\Phi$ 的项相消，要求 Green 函数满足
+\begin{equation}
+    \label{eq:mmp-robin-green-problem}
+    \alpha G + \beta\partial_{n'}G = 0 .
+\end{equation}
+表面积分只留下 $Gg_{\rm R}/\beta$。热传导中冷却到热浴的边界就是这种形式。若整个有界区域的壁面均满足 $\alpha/\beta > 0$，齐次问题的能量恒等式使解唯一。相反，在半径为 $a$ 的球内，匀强场的电势 $\Phi_{\rm h} = -E_0 z$ 调和，且在球面 $\partial_n\Phi_{\rm h} = \Phi_{\rm h}/a$。若取 $\alpha/\beta = -1/a$，任意 $E_0$ 都满足零边界数据，同一组电极条件无法确定场强。
+
+\section{球形导体与电荷的分配}
+\label{ssec:method of images, sphere}
+设导体球半径为 $a$，源点和场点到球心的距离分别为 $r',r$。平面上各点到真电荷和像电荷的距离相等。对于球面，两个距离的比值是常数。反演点 $\bm r'' = (a/r')^2\bm r'$ 满足 $|\bm s - \bm r''| = (a/r')|\bm s - \bm r'|$，其中 $|\bm s| = a$。故取
+\begin{equation}
+    \label{eqn:sphere Green function}
+    G_D(\bm r,\bm r') = \frac1{4\pi}\bigg[
+      \frac1{|\bm r - \bm r'|} - \frac{a/r'}{|\bm r - \bm r''|}\bigg].
+\end{equation}
+若 $r' = d > a$，像电荷和像点距离分别为
+\begin{equation}
+    \label{eqn:image charge of sphere}
+    q' = -aq/d,\qquad d' = a^2/d .
+\end{equation}
+\begin{notecaptionblock}
+    \includegraphics[width=10cm]{figures/image_charge_sphere.pdf}
+    \captionof{figure}{接地球外的电场线。取$d = 2a$，真电荷$q > 0$位于白点，反演像$q' = -q/2$位于灰点。抵达球面的场线沿局部法向。}
+    \label{fig:method of images, sphere conductor grounded}
+\end{notecaptionblock}
+球面上的感应密度及外电荷所受径向力为
+\begin{subequations}
+    \begin{align}
+        \sigma(\theta)&= -\frac q{4\pi a}\frac{d^2 - a^2}
+             {(d^2 + a^2 - 2ad\cos\theta)^{3/2}},\label{eqn:grounded sphere conductor-point, sigma}\\
+        F_r&= -\frac{q^2}{4\pi\varepsilon}\frac{ad}{(d^2 - a^2)^2}.
+             \label{eqn:grounded sphere conductor-point, F}
+    \end{align}
+\end{subequations}
+对电势沿球面法向求导，就能算出面电荷密度。求点电荷所受的力时，要去掉它自己的场，因此只需计算像电荷在真电荷处产生的场。把面电荷密度在整个球面上积分，得 $Q_{\mathrm{ind}} = -aq/d$。无限大接地平面上感应出的总电荷始终为 $-q$，接地球上的感应电荷量却随距离增大而减小。以 $q > 0$ 为例，点电荷越远，从它出发而终止在球面上的电场线所占的比例就越小。
+
+\subsection{导体球的电势与总电荷}
+接地时球面电势为零。若要把它提高到 $V_0$，可以在球心再放一个像电荷 $q_c$。它在整个球面上增加同样的电势 $q_c/(4\pi\varepsilon a)$，所以取 $q_c = 4\pi\varepsilon aV_0$ 即可。
+
+若断开电源，把球放在绝缘支架上，保持不变的是球的总电荷 $Q$。在球外紧贴球面取一个高斯面，由 $q'+q_c = Q$ 得 $q_c = Q - q'$。移动外面的点电荷时，$q'$ 随 $d$ 改变，球面电势也随之改变。两种接法下，球心像电荷给外电荷增加的径向力都是 $q q_c/(4\pi\varepsilon d^2)$。
+
+即使孤立导体球的总电荷 $Q$ 与点电荷 $q$ 同号，两者靠得很近时也可能相吸。
+设 $Q/q \gg 1$，当 $d$ 逐渐减小到接近 $a$ 时，反演像电荷 $q'$ 的吸引力增长得比球心像电荷的斥力快。
+令两者大小相等，得到 $d - a \simeq (a/2)\sqrt{q/Q}$。
+从这里稍向外移动，斥力就占上风，因而平衡不稳定。
+
+若点电荷放在球形空腔内，像点就应取在腔外。在导体内部取包围空腔的高斯面，面上电场为零，所以腔壁上的总感应电荷必为 $-q$。
+
+还可以用镜像法求匀强场中导体球的极化。沿 $z$ 轴在 $-R$ 处放电荷 $+Q$，在 $+R$ 处放电荷 $-Q$。让 $R$ 增大，同时保持 $2Q/(4\pi\varepsilon R^2) = E_0$ 不变。球附近的外加势便趋于 $-E_0r\cos\theta$，两个像电荷的电势合起来给出感应偶极势。
+\begin{notecaptionblock}
+    \tikzfigure{uniform-e-approx-pm-q}
+    \captionof{figure}{一对远电荷在导体球附近产生近似匀强的外场。}
+    \label{fig:uniform E approx pm q}
+\end{notecaptionblock}
+对两源的势保留首个反对称项，得到球外 $\Phi = -E_0(r - a^3/r^2)\cos\theta$。这也可由 $\ell = 1$ 模态在 $r = a$ 处抵消外加势直接得到；$\sigma = 3\varepsilon E_0\cos\theta$，积分为零。此例的净感应电荷为零，接地球与电中性的孤立球恰好给出同一解。
+
+\subsection{已知球面电势时的法向权重}
+\label{ssec:Green function, sphere}
+令 $\gamma$ 为从球心看到的测量方向与电极方向的夹角，记场点到球面面元的距离为 $R$，则 $R^2 = r^2 + a^2 - 2ar\cos\gamma$。由式\eqref{eqn:sphere Green function}对源坐标求导。球内问题在球壁取 $\partial_{n'} = \partial_{r'}$，球外问题则取 $\partial_{n'} = -\partial_{r'}$。对面积元的权重均为正：
+\begin{subequations}
+    \begin{align}
+      P_{\mathrm{in}} = -\partial_{n'}G_D &= \frac{a^2 - r^2}{4\pi a R^3}, & r &< a,
+          \label{eq:mmp-ball-poisson-kernel}\\
+      P_{\mathrm{out}} = -\partial_{n'}G_D &= \frac{r^2 - a^2}{4\pi a R^3}, & r &> a.
+          \label{eqn:sphere dGreen function}
+    \end{align}
+\end{subequations}
+给定球面电压 $V(\Omega')$，无体源的势分别为
+\begin{subequations}
+    \begin{align}
+      \Phi_{\mathrm{in}}(\bm r)&= a^2\int_{S^2}P_{\mathrm{in}}V(\Omega')\d\Omega',
+          \label{eq:mmp-ball-poisson-integral}\\
+      \Phi_{\mathrm{out}}(\bm r)&= a^2\int_{S^2}P_{\mathrm{out}}V(\Omega')\d\Omega',
+          \qquad \Phi_{\mathrm{out}}(\infty) = 0.\label{eqn:sphere Laplace solution}
+    \end{align}
+\end{subequations}
+令整球保持电势 $V_0$ 作检验，内域得到 $V_0$，外域得到 $V_0a/r$。球外的权重积分只有 $a/r$，小于 $1$，因为球外电势还必须在无穷远处趋于零。将点电荷引入后，$-qP_{\mathrm{out}}$ 的积分与前面 $-aq/d$ 的结果相合。
+
+\begin{example}{两半球电极轴线上的电势}{2 hemisphere conductor at different potentials}
+沿赤道绝缘的上、下电极分别接 $+V,-V$，求球外 $z > a$ 处的轴向电势。
+\begin{notecaptionblock}
+    \tikzfigure{2-hemisphere}
+    \captionof{figure}{球面上的电压反对称，两半球的法向权重需要相减。}
+    \label{fig:2 hemisphere}
+\end{notecaptionblock}
+\begin{solution}
+对轴上场点取 $x = \cos\theta'$，则 $\cos\gamma = x$。方位角积分给出 $2\pi$，余下两段的贡献为
+\[
+   \Phi(z) = \frac{Va(z^2 - a^2)}{2}
+     \bigg(\int_0^1 - \int_{-1}^0\bigg)
+     \frac{\d x}{(z^2 + a^2 - 2azx)^{3/2}}
+        = V\bigg[1 - \frac{z^2 - a^2}{z\sqrt{z^2 + a^2}}\bigg].
+\]
+在 $z \downarrow a$ 时轴上电势趋于 $V$。远处展开为
+$V[3a^2/(2z^2) - 7a^4/(8z^4) + \cdots]$，与\exmref{exm:2 hemisphere conductor at different potentials II}中用 Legendre 展开算出的前两项一致。轴线外，把每一径向幂乘回对应的 $P_\ell(\cos\theta)$ 即得同一多极场。
+\end{solution}
+\end{example}
+
+\section{点源 Green 函数的模态展开}
+\label{sec:Green expansion solve Poisson}
+\subsection{同心接地球面的径向匹配}
+\label{ssec:Green expansion in spherical coordinate}
+
+半径分别为 $a,b$ 的两个同心球面均接地，点电荷位于两球面之间。若只对内球取一次镜像，内球面上的电势虽为零，外球面上却一般不为零。改用前章的球谐函数展开，就能对每个角向模态同时施加两个球面上的边界条件。
+\begin{notecaptionblock}
+    \tikzfigure{concentric-spheres-boundary}
+    \captionof{figure}{同心接地球面之间，在点源半径两侧分别求径向解。}
+    \label{fig:concentric spheres boundary}
+\end{notecaptionblock}
+以 $Y_{\ell m}(\Omega)Y_{\ell m}^*(\Omega')$ 为基展开 $G_D$，径向系数记作 $g_\ell(r,r')$。因为 $\d V = r^2\d r\nd\Omega$，单位源满足
+\begin{equation}
+    \label{eq:ed-spherical-delta-density}
+    \delta^{(3)}(\bm r - \bm r') = \frac{\delta(r - r')}{r^2}
+       \sum_{\ell,m}Y_{\ell m}(\Omega)Y_{\ell m}^*(\Omega').
+\end{equation}
+在 $r \ne r'$ 处 $g_\ell$ 是 $r^\ell,r^{-\ell - 1}$ 的线性组合。积分跨过源点，恰有
+\begin{equation}
+    \label{eq:ed-spherical-green-derivative-jump}
+    [r^2\partial_rg_\ell]_{r'^-}^{r'^+} = -1 .
+\end{equation}
+$g_\ell$ 本身必须连续，否则二阶导数中会出现 $\delta'$，而源项中只有 $\delta$。在 $r < r'$ 一侧选取在 $a$ 处为零的解，在 $r > r'$ 一侧选取在 $b$ 处为零的解。由连续性和式\eqref{eq:ed-spherical-green-derivative-jump}得
+\begin{equation}
+    \label{eq:mmp-concentric-spheres-green}
+   g_\ell(r,r') =
+    \frac{(r_<^\ell - a^{2\ell + 1}/r_<^{\ell+1})
+          (r_>^{-\ell - 1} - r_>^\ell/b^{2\ell + 1})}
+         {(2\ell + 1)[1 - (a/b)^{2\ell + 1}]} .
+\end{equation}
+先令 $b \to \infty$ 恢复单一接地球的外部核，其径向项为
+\begin{equation}
+    \label{eqn:Green YY}
+    g_\ell^{\mathrm{out}} =
+      \frac{r_<^\ell - a^{2\ell + 1}/r_<^{\ell+1}}{(2\ell + 1)r_>^{\ell+1}} .
+\end{equation}
+再令 $a \to 0$，由式\eqref{eqn:1/|r-r'|=YY}得到 $1/(4\pi|\bm r - \bm r'|)$。
+
+\paragraph{球内的带电圆环}
+在式\eqref{eq:mmp-concentric-spheres-green}中保持 $b$ 不变，令 $a \to 0$，得到半径为 $b$ 的接地球形空腔的 Green 函数。
+在赤道面放置半径 $s < b$ 的同心细环，总电荷 $Q$ 沿环均匀分布。
+体电荷密度为 $\rho_e = Q\,\delta(r' - s)\delta(\cos\theta')/(2\pi s^2)$，对体积积分得到 $Q$。
+轴对称性使 $m = 0$，赤道反射对称性只留下偶数 $\ell$。
+取 $r_<,r_>$ 分别为 $r,s$ 的较小与较大者，得到
+\[
+    \Phi(r,\theta) = \frac Q{4\pi\varepsilon}
+       \sum_{\ell\ \mathrm{even}}
+       \bigg(\frac{r_<^\ell}{r_>^{\ell+1}} - \frac{r^\ell s^\ell}{b^{2\ell + 1}}\bigg)
+       P_\ell(0)P_\ell(\cos\theta).
+\]
+\begin{notecaptionblock}
+    \tikzfigure[width=.34\linewidth]{charged-ring-in-grounded-sphere}
+    \captionof{figure}{半径为 $s$ 的圆环位于接地球壳的赤道面上，球心处只有零阶模态贡献电势。}
+    \label{fig:mmp-ring-in-grounded-sphere}
+\end{notecaptionblock}
+在 $r = b$ 处，每个模态的电势都为零。在球心只有常数项，电势为 $Q(1/s - 1/b)/(4\pi\varepsilon)$。第二项正是接地壳改变的电势。
+
+\subsection{柱面点源与导数跳跃}
+\label{ssec: Green expansion in cylindrical coordinate}
+对于沿 $z$ 方向无限延伸的均匀圆管，可先沿轴向作 Fourier 变换，再求径向解。把
+\[
+    G = \frac{1}{(2\pi)^2}\sum_{m \in \mathbb Z}\int_{\RR}
+        \e^{\i m(\phi - \phi') + \i k(z - z')} g_m(k;\rho,\rho')\d k
+\]
+代入 $-\laplacian G = \delta^{(3)}$，得到
+\begin{equation}
+    \label{eqn:cylinder green}
+    \partial_\rho(\rho\,\partial_\rho g_m)
+       -(k^2\rho + m^2/\rho)g_m = -\delta(\rho - \rho').
+\end{equation}
+从小到大跨过 $\rho'$ 时，$\rho\,\partial_\rho g_m$ 减少 $1$。先考虑没有管壁的情形。以 $\rho_<,\rho_>$ 分别表示 $\rho,\rho'$ 中较小和较大的一个。对 $k \ne 0$，内侧的解在轴上有界，取 $I_{|m|}(|k|\rho_<)$，外侧的解在远处衰减，取 $K_{|m|}(|k|\rho_>)$。两者的乘积恰好满足上述跳跃条件，因为
+\begin{equation}
+    \label{eq:ed-modified-bessel-wronskian}
+    I_m(x)K'_m(x) - I'_m(x)K_m(x) = -1/x .
+\end{equation}
+Wronskian 的 $1/x$ 来自径向方程的系数；常数由小 $x$ 渐近式确定，亦见 \href{https://dlmf.nist.gov/10.28}{DLMF §10.28}。若加半径 $b$ 的接地外壁，则将第二因子换成
+$K_p(|k|\rho_>) - I_p(|k|\rho_>)K_p(|k|b)/I_p(|k|b)$，其中 $p = |m|$。在 $\rho = b$ 处，两项恰好相消。新增的一项与内侧的解都正比于 $I_p$，两者的 Wronskian 为零，所以它不改变源点处导数的跳跃。对 $k = 0$ 的模态，可直接求径向方程的幂函数或对数解，也可以取 $k \to 0$ 的极限。
+
+\subsection{矩形截面的模态求和}
+\label{ssec:eigenfunction expansions for Green functions}
+换成截面为 $(0,L)\times(0,M)$ 的长直管，四壁接地。若线电荷平行于管轴且线密度均匀，问题就化为求矩形截面内的二维点源响应。归一的横向模式和本征值为
+\begin{align*}
+    X_{mn} &= \frac2{\sqrt{LM}}\sin(m\pi x/L)\sin(n\pi y/M),\\
+    \lambda_{mn} &= (m\pi/L)^2 + (n\pi/M)^2.
+\end{align*}
+把源投影到各个 $X_{mn}$，再除以对应的 $\lambda_{mn}$，得到
+\begin{equation}
+    \label{eq:mmp-rectangle-dirichlet-green}
+    G_D(x,y;\xi,\eta) = \sum_{m,n \ge 1}
+       \frac{X_{mn}(x,y)X_{mn}(\xi,\eta)}{\lambda_{mn}} .
+\end{equation}
+更一般地，对具有离散谱的自伴空间算子 $\SLop$，取按体积测度正交归一的本征函数 $X_j$。由\secref{sec:mmp-sturm-liouville}的投影公式，$(\SLop - \lambda)G = \delta$ 在 $\lambda$ 不属于谱时有核
+\begin{equation}
+    G(\bm r,\bm r';\lambda)
+        = \sum_j \frac{X_j(\bm r)X_j^*(\bm r')}{\lambda_j - \lambda}.
+\end{equation}
+若 $\lambda$ 等于某个 $\lambda_j$，该模态的分母就会变成零。此时要先检查源在这个模态上的投影是否为零。如果投影不为零，方程无解。即使投影为零，解中这一模态的系数也无法由原方程确定。
+
+在无界自由空间中，平面波取代了离散模态。算子 $-\laplacian$ 作用于平面波相当于乘以 $|\bm k|^2$，所以自由空间核可以写成三维 Fourier 积分，
+\[
+    G_0(\bm r,\bm r') = \frac1{(2\pi)^3}\int_{\RR^3}
+       \frac{\e^{\i\bm k \cdot (\bm r - \bm r')}}{|\bm k|^2}\d^3 k .
+\]
+在源点处，这个积分要按分布理解。对照《量子力学》中的 $(E - \hat H)^{-1}$，分母写成 $E - E_j$，是因为那里从能量参数中减去算符，这里用的却是 $\SLop - \lambda$。
+
+再考虑半无限长条区域 $x > 0$、$0 < y < a$。设 $x = 0$ 接地，在下、上壁给定光滑且远处衰减的电势 $V_0(x),V_a(x)$。将式\eqref{eq:mmp-sine-cosine-transforms}的正弦变换作用于这两组壁面电压，所得波数分量分别记为 $\widehat{V_0}_{\sine},\widehat{V_a}_{\sine}$。对每个波数，沿 $y$ 方向求解常微分方程，并用两壁的电势确定积分常数，再按式\eqref{eq:mmp-inverse-half-range-transforms}反演，得到
+\[
+    \Phi = \frac2\pi\int_0^\infty\sin(kx)
+       \frac{\widehat{V_0}_{\sine}(k)\sinh[k(a - y)] + \widehat{V_a}_{\sine}(k)\sinh(ky)}{\sinh(ka)}\d k .
+\]
+令 $y$ 分别趋于 $0$ 和 $a$，就得到给定的壁面电势。与有限矩形相比，$x$ 方向不再有另一面端壁来限制波数，所以对离散波数的求和变成了积分。
+
+\section{带孔屏蔽板的漏场}
+\label{sec:mixed boundary condition}
+
+电极有孔或有开口时，即使大部分几何形状是平面也不能照搬整块接地平面的镜像核。设无限大接地薄板位于 $z = 0$，中心有半径 $a$ 的圆孔。远离板时上方场为 $-E_0\uvec z$，下方场趋于零。要估计屏蔽层背面轴线上的漏场，可以先封住圆孔：上方电势为 $E_0z$，下方为零。打开圆孔后的修正在上下两侧的边界值相同，远处都衰减。由唯一性，两侧修正互为镜像，记为 $\D\Phi(\rho,s)$，$s = |z|$。
+
+此时金属上 $\D\Phi = 0$；孔内没有电荷层，法向场必须连续，由 $E_0 + \partial_s\D\Phi = -\partial_s\D\Phi$ 得
+\begin{equation}
+  \begin{aligned}
+      \partial_s\D\Phi(\rho,0) &= -E_0/2, && \rho < a,\\
+      \D\Phi(\rho,0) &= 0, && \rho > a.
+  \end{aligned}
+\end{equation}
+因此在同一平面的孔内与金属上，分别使用式\eqref{eq:mmp-bc-neumann}和式\eqref{eq:mmp-bc-dirichlet}。取扁球坐标 $\xi \ge 0$、$0 \le \eta \le 1$，使这两个区域分别落在两条坐标面上，
+\[
+    \rho = a\sqrt{(1 + \xi^2)(1 - \eta^2)},\qquad s = a\xi\eta.
+\]
+孔面为 $\xi = 0$，金属面为 $\eta = 0$。试取 $\D\Phi = \eta f(\xi)$，代入轴对称 Laplace 方程得到 $[(1 + \xi^2)f']' - 2f = 0$。一个解为 $\xi$，降阶给出衰减的第二支 $f = C[1 - \xi\arctan(1/\xi)]$。在孔内保持 $\rho$ 并改变 $s$，于 $\xi = 0$ 有 $\partial_s\D\Phi = f'(0)/a = -\pi C/(2a)$，所以 $C = aE_0/\pi$。孔中电势与屏蔽板下方的轴向电势为
+\begin{align}
+    \Phi(\rho,0) &= \frac{E_0}{\pi}\sqrt{a^2 - \rho^2}, & \rho &< a,\\
+    \Phi(0,-s) &= \frac{E_0}{\pi}\bigg[a - s\arctan(a/s)\bigg], & s &> 0.
+\end{align}
+在 $s \gg a$ 处，电势的首项为 $E_0a^3/(3\pi s^2)$，因此漏到板后的电场按 $1/s^3$ 衰减。若把圆孔处的电势也设成零，就会误以为板后完全没有电场。孔缘若进一步偏离圆形，寻找可分离的坐标就更困难；下一章用变分法和离散网格处理这类实际边界。

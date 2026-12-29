@@ -1,0 +1,235 @@
+% ref: https://tikz.net/disk-to-plane/
+% author: Janosh Riebesell
+
+\documentclass[tikz,svgnames]{standalone}
+
+\input{../../mathdef.tex}
+
+\usetikzlibrary{angles,calc,decorations.markings,patterns,quotes}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    thick, font = \scriptsize,
+    circ/.style ={circle, fill = gray, draw = gray, inner sep = 1pt},
+    > = latex
+  ]
+  \label{disk-to-upper-half-plane}
+
+  \def\yaxis{2}
+  \draw [->] (-2, 0) -- (2, 0) node (from)[anchor = west]{$x$};
+  \draw [->] (0, -\yaxis) -- (0, \yaxis) node [anchor = south]{$y$};
+  \draw [->] (from) (2.75,0) --++(0:1.5) node [anchor = south, midway]{$z = \dfrac{w + \i}{\i w + 1}$};
+
+  \node (CI) at (0, 0) [circ, fill = gray, opacity = 0.1, minimum size = \yaxis cm]{};
+
+  \begin{scope}[decoration={
+          markings,
+          mark=at position 0.25 with {\arrow{>}},
+          mark=at position 0.75 with {\arrow{>}}}
+    ]
+    \draw[DarkBlue,postaction={decorate}] (0,-1) arc (-90:90:1);
+    \draw[DarkRed,postaction={decorate}] (0,-1) arc (270:90:1);
+  \end{scope}
+
+  \node [pin={[pin distance=30,inner sep=1pt]20:$w_0 = 0$}] {};
+  \node at (CI.east) [anchor = north] {$w_1 = 1$};
+  \node at (CI.south) [anchor = north west] {$w_2 = -\i$};
+  \node at (CI.west) [anchor = north] {$w_3 = -1$};
+  \node at (CI.north) [anchor = south west] {$w_4 = \i$};
+  \node at (CI.110) [anchor = north east, below = 2pt]{$\mathbb{D}^2$};
+
+  \foreach \x in {west, center, east, south, north}{
+      \node [circ] at (CI.\x) {};
+    }
+
+  \begin{scope}[xshift = 7cm]
+    \draw [->] (-\yaxis, 0) -- (\yaxis, 0) node [anchor = west,text = black]{$u$};
+    \draw [->] (0, -\yaxis) -- (0, \yaxis) node [anchor = south] {$v$};
+
+    \begin{scope}[decoration={
+            markings,
+            mark=at position 0.3 with {\arrow{>}},
+            mark=at position 0.8 with {\arrow{>}}}
+      ]
+      \draw[DarkRed,postaction={decorate}] (0,0) -- (-2,0);
+      \draw[DarkBlue,postaction={decorate}] (0,0) -- (2,0);
+    \end{scope}
+
+    \node at (0,1) [anchor = west]{$z_0 = \i$};
+    \node at (1,0) [anchor = north]{$z_1 = 1$};
+    \node [pin={[pin distance=15,inner sep=0pt]130:$z_2 = 0$}] {};
+    \node at (-1,0) [anchor = north]{$z_3 = -1$};
+    \node at (0,2) [anchor = west]{$z_4 = \infty$};
+    \node at (0, 1) [circ]{};
+    \foreach \x in {-1, 0, 1}{
+        \node at (\x, 0) [circ]{};
+      }
+
+    \fill [fill = gray, opacity = 0.1] (-2, 0) rectangle (2, 2);
+    \node at (-2, 2) [anchor = north west]{$\mathbb{H}$};
+  \end{scope}
+\end{tikzpicture}
+
+\tikzset{>=latex}
+
+\begin{tikzpicture}[scale=1.2]
+    \draw[gray!40, thin] (-2.5, -2.5) grid (2.5, 2.5);
+    \foreach \i in {-2, -1, 0, 1, 2} {
+        \foreach \j in {-2, -1, 0, 1, 2} {
+            \fill[gray!30] (\i,\j) circle (2pt);
+        }
+    }
+    \coordinate (O) at (0, 0) node [above] {$(i, j)$} circle (2.2pt) [fill=black];
+    \draw[thick] (O)--(-1, 0) node [above] {$(i-1,j)$} circle (2pt) [fill=black];
+    \draw[thick] (O)--(1, 0) node [above] {$(i+1,j)$} circle (2pt) [fill=black];
+    \draw[thick] (O)--(0, 1) node [above] {$(i,j+1)$} circle (2pt) [fill=black];
+    \draw[thick] (O)--(0, -1) node [above] {$(i,j-1)$} circle (2pt) [fill=black];
+    \draw[<->, thick, gray!60] (-2, -1.3) -- (-1, -1.3) node [midway, below] {$h$};
+    \label{finite-difference-method}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+    \draw[loosely dash dot](-5, 0)--(5, 0);
+    \fill[black](4, 0)circle(.05)node[above]{$-Q$}node[below]{$+R$};
+    \fill[black](-4, 0)circle(.05)node[above]{$+Q$}node[below]{$-R$};
+    \draw[dashed](-4, 0)--(0, .8)--(4, 0);
+    %\draw[thick, <->](1, 1)--(0, .8)--(1, .6);
+    \draw[thick, ->](0, .8)--(2, .8)node[above]{$\bm E_0$};
+    \label{uniform-e-approx-pm-q}
+\end{tikzpicture}
+
+\begin{tikzpicture}[scale=.6]
+    \draw[thick](0, 0)circle(2.5);
+    \draw[dashed](2.5, 0)arc(0:180:2.5 and 1);
+    \draw(-2.5, 0)arc(-180:0:2.5 and 1);
+    \node at(2.5, 2){$+V$};
+    \node at(2.5, -2){$-V$};
+    \label{2-hemisphere}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+    \draw[thick](0, 0)node[left]{$a$}rectangle(3, 2);
+    \draw[thick](0, 2)--(1, 3)node[left]{$c$}--(4, 3)--(3, 2);
+    \draw[thick](4, 3)--(4, 1)node[below]{$b$}--(3, 0);
+    \draw[<->](5, 1)node[right]{$y$}--(1, 1)node[left]{$O$}--(-.7, -.7)node[left]{$x$};
+    \draw[->](1, 1)--(1, 4)node[left]{$z$};
+    \draw[->](2, 3.3)node[above]{$V(x,y)$}--(2, 2.5);
+    \label{3d-rectangular-box}
+\end{tikzpicture}
+
+\begin{tikzpicture}[even odd rule]
+    \coordinate (O) at (0, 0);
+    \fill[pattern=north east lines](-.5, -.5)rectangle(2.5, 3)(O)rectangle(2, 3);
+    \draw[<->](3, 0)node[right]{$x$}--(O)node[left]{$O$}--(0, 3.5)node[left]{$y$};
+    \draw[thick](0, 3)--(O)--(2, 0)node[below]{$a$}--(2, 3);
+    \draw[<-](1, 0)--(1, 0.5)node[above]{$V(x)$};
+    \label{2d-rectangular-hole}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+    \coordinate (o) at (0, 0);
+    \coordinate (p) at (4, 1);
+    \coordinate (a) at (5, 0);
+    \coordinate (b) at (3, 4);
+    \fill[pattern=north east lines](2.3, 4)--(b)--(o)--(a)--(5, -.4)--(-.8, -.4);
+    \draw[thick](b)--(o)node[left]{$O$}--(a);
+    \draw[dashed](o)--(p)node[right]{$P$}node[midway, above, sloped]{$\rho$};
+    \fill(p)circle(.05);
+    \pic[draw, angle radius=20, angle eccentricity=1.5, "$\beta$"]{angle=a--o--b};
+    \pic[draw, angle radius=40, angle eccentricity=1.25, "$\phi$"]{angle=a--o--p};
+    \label{2d-angular-boundary}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+    \coordinate (o) at (0, 0);
+    \coordinate (z) at (0, 5);
+    \coordinate (a) at (3, 5);
+    \coordinate (b) at (-3, 5);
+    \coordinate (p) at (1, 4);
+    \fill[pattern=north east lines](b)--(o)--(a)--(3, 4.5)--(0, -.5)--(-3, 4.5);
+    \draw[thick](a)--(o)--(b);
+    \draw[dashed](z)--(o)--(p);
+    \draw[dashed](0, 3)ellipse(1.75 and .5);
+    \fill(p)circle(.05)node[right]{$P$};
+    \pic[draw, angle radius=30, angle eccentricity=1.25, "$\beta$"]{angle=z--o--b};
+    \pic[draw, angle radius=50, angle eccentricity=1.25, "$\theta$"]{angle=p--o--z};
+    \label{2d-conical-boundary}
+\end{tikzpicture}
+
+\begin{tikzpicture}[scale=.8]
+    \draw[thick](0, 0)ellipse(2 and .5);
+    \node[right] at (2, 0) {$-V$};
+    \draw[thick](0, 1.2)ellipse(2 and .5);
+    \node[right] at (2, 1.2) {$+V$};
+    \draw[->](0, 0)--(1, -.433)node[below]{$a$};
+    \draw[|<->|](-2.2, 0)--(-2.2, 1.2)node[midway, left]{$d$};
+    \label{circular-disk-capacitor}
+\end{tikzpicture}
+
+\begin{tikzpicture}[scale=.8]
+    \draw[<->](0, 5)node[left]{$z$}--(0, 0)node[left]{$O$}--(3, 0)node[right]{$y$};
+    \draw[->](0, 0)--(-1.5, -1)node[left]{$x$};
+    \draw[dashed](2, 0)arc(0:180:2 and .5);
+    \draw[thick](-2, 0)arc(-180:0:2 and .5);
+    \draw[thick](0, 4)ellipse(2 and .5);
+    \draw[thick](2, 0)node[below right]{$a$}--(2, 4);
+    \draw[thick](-2, 0)--(-2, 4)node[midway, left]{$L$};
+    \draw[<-](1, 4)--(2, 5)node[right]{$V(\rho,\phi)$};
+    \label{cylindrical-boundary}
+\end{tikzpicture}
+
+\begin{tikzpicture}[even odd rule]
+    \coordinate[label=left:$O$](O)at(0, 0);
+    \fill[pattern=north east lines](O)circle(2.2)(O)circle(2)(O)circle(.8)(O)circle(.6);
+    \draw[thick](O)circle(.8)(O)circle(2);
+    \draw[->](O)--(30:.8)node[midway, sloped, above]{$a$};
+    \draw[->](O)--(-30:2)node[midway, sloped, above]{$b$};
+    \label{concentric-spheres-boundary}
+\end{tikzpicture}
+
+\begin{tikzpicture}[scale=.7]
+    \draw[<->](0, 3)node[left]{$z$}--(0, 0)node[left]{$O$}--(3, 0)node[right]{$y$};
+    \draw[->](0, 0)--(-3, -1.5)node[below]{$x$};
+    \draw[thick](0, 0)circle(2.5);
+    \node[below right]at(2.5, 0){$b$};
+    \draw(0, 0)ellipse(1.2 and .4);
+    \node[below right]at(1.2, 0){$s$};
+    \label{charged-ring-in-grounded-sphere}
+\end{tikzpicture}
+
+\begin{tikzpicture}[>=latex]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (-1.25,-1.25);
+    \coordinate (B) at ( 1.25,-1.25);
+    \coordinate (C) at ( 1.25, 1.25);
+    \coordinate (D) at (-1.25, 1.25);
+    \fill[gray!16] (O)--(A)--(B)--cycle;
+    \draw[thick] (A)--(B)--(C)--(D)--cycle;
+    \draw (A)--(C) (B)--(D);
+    \foreach \p/\pos/\i in {A/left/1,B/right/2,C/right/3,D/left/4}
+        \fill (\p) circle (1.7pt) node[\pos] {$\Phi_{\i}$};
+    \fill (O) circle (2pt) node[above=3pt] {$O$};
+    \draw[<->] (-1.25,-1.55)--(1.25,-1.55) node[midway,below] {$2h$};
+    \label{triangular-elements}
+\end{tikzpicture}
+
+
+\begin{tikzpicture}[x=7.8cm,y=3.0cm,>=latex,font=\small]
+    \label{outflow-concentration-profiles}
+    \draw[->] (0,0) -- (1.07,0) node[right] {$x/L$};
+    \draw[->] (0,0) -- (0,1.14) node[above] {$\displaystyle\frac{c-c_{\rm in}}{c_{\rm out}-c_{\rm in}}$};
+    \foreach \x in {0.5,1} \draw (\x,0.014) -- (\x,-0.014) node[below] {$\x$};
+    \node[below left] at (0,0) {$0$};
+    \draw (0,1) -- (-.009,1) node[left] {$1$};
+    \draw[gray,densely dashed] (0,0) -- (1,1);
+    \draw[thick,DarkBlue,domain=0:1,samples=90,smooth]
+        plot (\x,{(exp(-3*(1-\x))-exp(-3))/(1-exp(-3))});
+    \draw[very thick,DarkRed,domain=0:1,samples=110,smooth]
+        plot (\x,{(exp(-15*(1-\x))-exp(-15))/(1-exp(-15))});
+    \node[gray,above,rotate=20] at (.35,.35) {$v=0$};
+    \node[DarkBlue,above] at (.63,.30) {$\mathrm{Pe}=3$};
+    \node[DarkRed,below right] at (.86,.27) {$\mathrm{Pe}=15$};
+\end{tikzpicture}
+
+\end{document}

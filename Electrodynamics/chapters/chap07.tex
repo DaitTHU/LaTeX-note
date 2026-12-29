@@ -4,14 +4,13 @@
 本章先求电磁场在金属表面激起的电流和损耗，再由边界条件求波导的模式、截止频率和传输功率。最后将波导两端封闭，考察谐振腔的储能、损耗和品质因子。
 
 \section{导体表面和内部的场}
-理想导体(perfect conductor)的零电阻条件给出内部$\bm E = 0$，由Faraday定律只能推出$\p\bm B/\p t = 0$，即初始磁场保持不变。超导体(superconductor)在Meißner态还会排斥体内磁场（表面穿透层除外），因此零电阻本身并不等价于Meißner效应。下面讨论非零频率的谐振场，或假定导体内部初始磁场为零。
+理想导体(perfect conductor)的零电阻条件给出内部$\bm E = 0$。代入 Faraday 电磁感应定律的微分形式\eqref{eqn:curlE-B}，得到 $\p\bm B/\p t = 0$，即初始磁场保持不变。超导体(superconductor)在Meißner态还会排斥体内磁场（表面穿透层除外），因此零电阻本身并不等价于Meißner效应。下面讨论非零频率的谐振场，或假定导体内部初始磁场为零。
 
 \paragraph{理想导体}
 
 % 首先考虑一个法向量n的表面，从一侧的完美导体向外进入另一侧的非导电介质。
 
-由于理想导体内部的电荷会随着场的变化而瞬间移动，故其内部是没有电场的。
-其表面电荷密度$\varsigma$ (此处符号与电导率$\sigma$区分)和表面电流密度$\bm\jmath$由理想导体外的法向电位移$\bm D$和切向磁场$\bm H$给出：
+取单位法向量$\uvec n$从导体指向外部。紧贴导体外侧，电位移的法向分量由表面电荷决定，磁场的切向分量由表面电流决定。用$\varsigma$表示面电荷密度，以区别于电导率$\sigma$，用$\bm\jmath$表示面电流密度，则
 \begin{subequations}
     \begin{align}
         \uvec n \cdot \bm D &= \varsigma,\\
@@ -19,26 +18,22 @@
         \uvec n \times \bm H &= \bm\jmath.
     \end{align}
 \end{subequations}
-法向量$\uvec n$指向理想导体外部。其余两个边界条件是关于法向$\bm B$和切向$\bm E$的：
+另外，磁感应强度的法向分量和电场的切向分量在界面上连续，
 \begin{subequations}
     \begin{align}
         \uvec n \cdot (\bm B - \bm B_\conductor) &= 0,\\
         \uvec n \times (\bm E - \bm E_\conductor) &= \bm 0.
     \end{align}
 \end{subequations}
-下标c表示导体。
-由此可见：
-在理想导体表面，仅存在法向电场$\bm E$和切向磁场$\bm H$，并且这两个场在理想导体内骤降为0。
+下标c表示导体内侧。由于所讨论的谐振场在理想导体内为零，紧贴导体外侧，电场只能垂直于表面，磁场只能平行于表面。
 
 \paragraph{良导体}
 
-非理想的良导体的电导率$\sigma$有限，其内部会存在电场，
-且振幅随趋肤深度(skin depth)指数衰减：
+金属壁的电导率$\sigma$虽大，终究是有限的。交变电磁场会进入金属内部，振幅随深度按指数衰减。振幅减小到表面值的$1/\e$时所对应的深度称为趋肤深度(skin depth)，
 \begin{equation}
     \delta := \sqrt{\frac2{\mu_\conductor\omega\sigma}}.
 \end{equation}
-而Ohm定律$\bm J = \sigma\bm E$说明表面没有电流$\bm\jmath$：
-% 边界条件应改为
+这时电流$\bm J = \sigma\bm E$分布在表面下方的薄层中。界面本身没有另外一层集中在零厚度上的面电流，因而切向磁场连续，
 \[
     \uvec n \times (\bm H - \bm H_\conductor) = \bm 0,
 \]
@@ -51,7 +46,7 @@
     \bm E_\conductor &\simeq \frac1\sigma\curl\bm H_\conductor \simeq -\frac1\sigma\uvec n \times \pv{\bm H_\conductor}\xi,\\
     \bm H_\conductor &= -\i\frac1{\mu_\conductor\omega}\curl\bm E_\conductor \simeq \i\frac1{\mu_\conductor\omega}\uvec n \times \pv{\bm E_\conductor}\xi.
 \end{align*}
-变形得到
+将第一式代入第二式，消去电场，得
 \begin{align*}
     \Bigp{\pp[2]\xi + \i\frac2{\delta^2}}(\uvec n \times \bm H_\conductor) &\simeq \bm 0,\\
     \uvec n \cdot \bm H_\conductor &\simeq 0.
@@ -64,9 +59,7 @@ $\bm H_\parallel$是导体外表面的切向磁场，则导体内电场
 \begin{equation}
     \bm E_\conductor \simeq \sqrt{\frac{\mu_\conductor\omega}{2\sigma}}(1 - \i)(\uvec n \times \bm H_\parallel)\e^{-\xi/\delta}\e^{\i\xi/\delta}.
 \end{equation}
-故导体内的$\bm H_\conductor$和$\bm E_\conductor$与表面平行，大小随指数迅速衰减，二者有相位差，且磁场比电场强得多。
-在表面外侧，除了法向的$\bm E$和切向的$\bm H$外，还有$\bm E$的一个微小的切向分量存在。
-这意味着有功率流入导体，每单位面积吸收功率的时间平均为
+在这层金属内，电场和磁场都近似平行于表面，振幅都按$\e^{-\xi/\delta}$衰减。由于切向电场连续，壁面外侧也有微弱的切向电场。它与切向磁场的叉乘沿法向，因而有能量流入金属。单位面积的平均吸收功率为
 \begin{equation}
     \dv{P_{\mathrm{loss}}}a = -\frac12\Re[\uvec n \cdot (\bm E \times \bm H\conj)] = \frac{\mu_\conductor\omega\delta}4\abs{\bm H_\parallel}^2.
 \end{equation}
@@ -76,8 +69,7 @@ $\bm H_\parallel$是导体外表面的切向磁场，则导体内电场
 \[
     \dv{P_{\mathrm{loss}}}V = \frac12\Re(\bm J \cdot \bm E\conj) = \frac1{2\sigma}\abs{\bm J}^2 = \frac\sigma2\abs{\bm E}^2.
 \]
-由于电流密度$\bm J$局限于导体表面下的薄层内，
-其等效有效面电流密度为
+把薄层内的体电流密度沿深度积分，就得到等效面电流密度
 \begin{equation}
     \label{eqn:jeff}
     \bm\jmath_\eff := \intRplus\bm J\d\xi = \uvec n \times \bm H_\parallel.
@@ -89,18 +81,15 @@ $\bm H_\parallel$是导体外表面的切向磁场，则导体内电场
     \label{eqn:dPloss/da}
     \dv{P_{\mathrm{loss}}}a = \frac1{2\sigma\delta}\abs{\bm\jmath_\eff}^2.
 \end{equation}
-可定义等效表面电阻$R_{\mathrm{s}} = 1/\sigma\delta$。
+因此可把$R_{\mathrm{s}} = 1/(\sigma\delta)$看成表面电阻。
 % 这说明$1/2\sigma\delta$起着导体表面电阻的作用。
 因此，只要我们解出理想导体边界的场，就可以通过\eqref{eqn:jeff}和\eqref{eqn:dPloss/da}给出的$\bm\jmath_\eff$近似地算出实际波导、谐振腔和传输线的电阻损失。
 
 \section{柱形波导和谐振腔}
 
-本章研究电磁波在中空金属柱体内的传播和激发。
-如果柱体具有端面，就叫做谐振腔(cavity)，否则就叫做波导(waveguide)。
-本节考虑理想导体作为边界面，在实际应用中发生的能量损失，可用上一节的方法来估计。
+一根横截面不随轴向位置改变的空心金属管可以引导电磁波沿管传播，称为波导(waveguide)。若把两端也用金属板封住，行波在端面来回反射，就形成谐振腔(cavity)。先把管壁视为理想导体，求出场以后再用上一节的方法估计壁损。
 
-柱体内是介电常数$\varepsilon$、磁导率$\mu$的均匀非耗散介质。
-当柱体内的场具有谐振关系$\e^{-\i\omega t}$时，Maxwell方程组可化为以下形式：
+设管内充满介电常数为$\varepsilon$、磁导率为$\mu$的均匀无损介质。取时间因子$\e^{-\i\omega t}$，在没有外加电荷和电流的区域内，Maxwell方程为
 \begin{subequations}
     \begin{align}
         \div\bm E &= 0,\\
@@ -109,18 +98,15 @@ $\bm H_\parallel$是导体外表面的切向磁场，则导体内电场
         \curl\bm B &= -\i\mu\varepsilon\omega\bm E.
     \end{align}
 \end{subequations}
-得到Helmholtz方程：
+对第三式取旋度，利用第一式和第四式消去磁场，得到Helmholtz方程
 \[
     (\laplacian + \mu\varepsilon\omega^2)\bm E = \bm 0,
 \]
-假定柱形曲面$S$的截面形状和大小沿轴不变，称轴线方向为纵向(longitudinal)，垂直于纵向的方向为横向(transverse)。
-由边界限制，单独考虑纵向($z$轴)的空间变化：
+取管轴为$z$轴，称轴向为纵向(longitudinal)，垂直于管轴的方向为横向(transverse)。由于侧壁$S$在每个截面上给出的边界条件相同，可把场沿$z$轴的变化单独写出来，
 \[
     \bm E(x,y,z,t) = \bm E(x,y)\e^{\i(\pm k_zz-\omega t)},
 \]
-通过线性组合可以给出纵向的行波或驻波。
-目前，纵向波数$k_z$是一个未知参数，它可能是实数也可能是复数。
-假定了场对$z$有上述依赖关系后，波动方程就简化为二维形式：
+若纵向波数$k_z$为实数，两种符号分别表示沿正、负$z$方向传播的行波，它们可以叠加成驻波。$k_z$也可能是虚数，下节将看到这时场会沿管轴衰减。把上式代入Helmholtz方程，原来的三维问题就化成了截面上的二维问题，
 \begin{equation}
     \label{eqn:lapla_tE}
     (\laplacian_\transv + \mu\varepsilon\omega^2 - k_z^2)\bm E = 0,
@@ -148,7 +134,7 @@ Maxwell方程组变为
         \uvec z \cdot (\nabla_\transv \times \bm B_\transv) &= -\i\mu\varepsilon\omega E_z.
     \end{align}
 \end{subequations}
-结合纵向波数的关系式\eqref{eqn:lapla_tE}，$\bm E_\transv,\bm B_\transv$可以被$E_z,B_z$确定
+先取沿$z$轴的因子为$\e^{\i k_z z}$，这样对$z$求导就相当于乘$\i k_z$。将式\eqref{eqn:EtEzBtBz}中含$\p\bm E_\transv/\p z$和$\p\bm B_\transv/\p z$的两式联立。只要$\mu\varepsilon\omega^2 - k_z^2 \ne 0$，知道$E_z,B_z$就能求出全部横向分量，
 \begin{subequations}
     \label{eqn:EtBt=EzBz}
     \begin{align}
@@ -161,14 +147,14 @@ Maxwell方程组变为
 
 \paragraph{TEM模式}
 
-在讨论中空柱体内可以存在的各种场之前，我们先介绍简并型或特殊型解：横电磁(transverse electromagnetic, TEM)波。这种解只有垂直于传播方向的横场分量，$E_z = B_z = 0$且
+上面两式的分母为零时怎么办？回到式\eqref{eqn:EtEzBtBz}。试取$E_z = B_z = 0$，这时电场和磁场都垂直于传播方向，称为横电磁(transverse electromagnetic, TEM)波。由散度方程和旋度方程的纵向分量可得
 \begin{subequations}
     \begin{align}
         \nabla_\transv \cdot \bm E_\mathrm{TEM} &= 0,\\
         \nabla_\transv \times \bm E_\mathrm{TEM} &= \bm 0,
     \end{align}
 \end{subequations}
-因此$\bm E_\mathrm{TEM}$是二维静电问题的一个解。纵向波数就是无限介质中的波数
+这正是二维无源静电场满足的方程。再看两条旋度方程的横向分量。要使横向场不全为零，必须有$k_z^2 = \mu\varepsilon\omega^2$，也就是刚才分母为零的情形。取正的波数大小，
 \begin{equation}
     \label{eqn:TEM k0}
     k_z = k_0 := \omega\sqrt{\mu\varepsilon},
@@ -187,7 +173,7 @@ Maxwell方程组变为
         E_\rho = \frac{V}{\rho\ln(b/a)},\qquad
         H_\phi = \frac{I}{2\pi\rho},\qquad a < \rho < b .
     \end{equation}
-    对环形截面积分。轴向Poynting通量给出瞬时功率，电场能和磁场能给出单位长度的储能，
+    电场沿径向，磁场沿环向，因此Poynting矢量指向$+z$。将它和电磁能量密度分别在两导体之间的环形截面上积分，就得到通过该截面的瞬时功率$P$和单位长度的储能$U$，
     \begin{subequations}
         \label{eq:ed-coax-power-energy}
         \begin{align}
@@ -205,13 +191,11 @@ Maxwell方程组变为
             \frac P U &= \frac1{\sqrt{L'C'}} = \frac1{\sqrt{\mu\varepsilon}} .
         \end{align}
     \end{subequations}
-    电能和磁能各占一半。电路上测得的$VI$，正是沿两导体之间的介质流过截面的能量率。
+    这说明电场和磁场各储存一半能量。电路中测得的功率$VI$正是电磁场通过两导体之间的环形截面输送的功率。
 \end{example}
 
 \paragraph{TE模式和TM模式}
-横电(TE)波和横磁(TM)波是在中空柱体内(以及高频时的传输线上)出现两类场的构型，
-可以通过纵向分量$E_z$和$B_z$满足的波动方程以及边界条件得到。
-对于理想导电柱体，边界上电场为法向，磁场为切向：
+再回到$\mu\varepsilon\omega^2 - k_z^2 \ne 0$的情形。由式\eqref{eqn:EtBt=EzBz}，可以把横向场分成两部分，一部分只由$E_z$决定，另一部分只由$B_z$决定。在理想导体侧壁上，
 \begin{subequations}
     \begin{align}
         \uvec n \times \bm E &= \bm0,\\
@@ -219,13 +203,13 @@ Maxwell方程组变为
     \end{align}
 \end{subequations}
 % 对于给定频率$\omega$，波数$k$只可能是特定值(波导情况)；或对于给定波数$k$，频率$\omega$只能是特定值(谐振腔)。
-由于$E_z$和$B_z$边界条件不同，所以本征值一般是不同的，场自然可分为两种模式：
+侧壁沿$z$轴延伸，所以$E_z$本身就是切向分量，必须为零。将式\eqref{eqn:Et=EzBz}投影到沿截面边界的切向，$E_z$沿边界的导数也为零，余下的一项要求$B_z$的法向导数为零。这样就得到两类可以分别求解的模式：
 \begin{compactitem}
-	\item TM模式：磁场为横向($B_z = 0$)，边界条件：
+	\item 横磁(TM)模式的磁场完全在横截面内，即$B_z = 0$。待求的$E_z$满足
     \begin{equation}
         \eval{E_z}_S = 0;
     \end{equation}
-	\item TE模式：电场为横向($E_z = 0$)，边界条件：
+	\item 横电(TE)模式的电场完全在横截面内，即$E_z = 0$。待求的$B_z$满足
     \begin{equation}
         \biggeval{\pv{B_z}n}_S = 0,
     \end{equation}
@@ -253,12 +237,12 @@ TM波和TE波的横磁场和横电场的关系如下：
 横向场可由纵向场决定
 \begin{subequations}
     \label{eqn:TE/TM field psi}
-    \begin{alignat}{2}
+    \begin{align}
         \label{eqn:TM field psi}
-        \mathrm{TM}&:\quad&\bm E_\transv &= \pm\i\frac{k_z}{k_\cutoff^2}\nabla_\transv\psi\,\e^{\pm\i k_zz},\quad E_z = \psi\e^{\pm\i k_zz};\\
+        \mathrm{TM}\colon \bm E_\transv &= \pm\i\frac{k_z}{k_\cutoff^2}\nabla_\transv\psi \e^{\pm\i k_zz}, & E_z &= \psi\e^{\pm\i k_zz},\\
         \label{eqn:TE field psi}
-        \mathrm{TE}&:\quad&\bm H_\transv &= \pm\i\frac{k_z}{k_\cutoff^2}\nabla_\transv\psi\,\e^{\pm\i k_zz},\quad H_z = \psi\e^{\pm\i k_zz}.
-    \end{alignat}
+        \mathrm{TE}\colon \bm H_\transv &= \pm\i\frac{k_z}{k_\cutoff^2}\nabla_\transv\psi \e^{\pm\i k_zz}, & H_z &= \psi\e^{\pm\i k_zz}.
+    \end{align}
 \end{subequations}
 其中$k_\cutoff^2 = \mu\varepsilon\omega^2 - k_z^2$。
 标量函数$\psi$满足二维波动方程
@@ -269,10 +253,10 @@ TM波和TE波的横磁场和横电场的关系如下：
 根据边界条件：
 \begin{subequations}
     \label{eq:ed-te-tm-boundary-data}
-    \begin{alignat}{2}
-        \mathrm{TM}&:&\eval{\psi}_S &= 0;\\
-        \mathrm{TE}&:&\quad\biggeval{\pv\psi n}_S &= 0.
-    \end{alignat}
+    \begin{align}
+        \mathrm{TM} &\colon \eval{\psi}_S = 0,\\
+        \mathrm{TE} &\colon \biggeval{\pv\psi n}_S = 0.
+    \end{align}
 \end{subequations}
 可以确定一系列本征值$k_{\mathrm ci}$和本征函数$\psi_i$。TE的Neumann问题还给出$k_\cutoff = 0$的常数解。理想导体壁上的切向电场为零，沿截面边界应用Faraday定律得
 \[
@@ -350,7 +334,7 @@ $E_z = 0,\,H_z = \psi$，边界上$\p\psi/\p n = 0$可得
 \begin{equation}
     \omega_{mn} = \frac\pi{\sqrt{\mu\varepsilon}}\sqrt{\Bigp{\frac ma}^2 + \Bigp{\frac nb}^2}.
 \end{equation}
-其中$m,n$不同时为0，则TE模式的最低截止频率为TE$_{10}$，对应的
+$m,n$为非负整数，不能同时为零。长边沿$x$方向时，取$m = 1,n = 0$便使上式最小。因此最先能在波导中传播的是TE$_{10}$模，其截止角频率和截止波长分别为
 \begin{subequations}
     \label{eq:ed-te10-cutoff-wavelength}
     \begin{align}
@@ -379,10 +363,7 @@ TE模式还含有$H_z$，图中只画出磁场的横向分量。
     \captionof{figure}{矩形波导的前几个TE模式}
     \label{fig:waveguide rect TE}
 \end{notecaptionblock}
-可见，TE$_{m0}$模式就是TE$_{10}$模式在$x$方向上复制$m$倍。
-同样地，
-TE$_{0n}$模式就是TE$_{01}$模式在$y$方向上复制$n$倍；
-TE$_{mn}$模式就是TE$_{11}$模式$x$方向上复制$m$倍、在$y$方向上复制$n$倍。
+从图中也能看出模式下标的含义。TE$_{m0}$模的纵向磁场沿$x$方向排下$m$个半波，沿$y$方向不变。TE$_{0n}$模则沿$y$方向排下$n$个半波。若$m,n$都不为零，$H_z$沿这两个方向分别排下$m$和$n$个半波，相邻半波的符号相反。
 
 \paragraph{TM模式}
 $H_z = 0,\,E_z = \psi$，边界上$\psi = 0$可得
@@ -401,7 +382,7 @@ $H_z = 0,\,E_z = \psi$，边界上$\psi = 0$可得
         E_z &= E_0\sin(k_xx)\sin(k_yy)\e^{\i(k_zz-\omega t)}.
     \end{align}
 \end{subequations}
-同样地可以画出TM模式在截面上的电场线和磁场线，由于TM$_{mn}$模式同样只是TM$_{11}$模式的简单复制，故只需画出TM$_{11}$模式，如\figref{fig:waveguide rect TM} 所示：
+\figref{fig:waveguide rect TM}画出TM$_{11}$模的横向场线。此时$E_z$在四壁上为零，在截面中央幅值最大。更高阶的TM$_{mn}$模在$x$和$y$方向分别有$m - 1$和$n - 1$条内部节线。
 \begin{notecaptionblock}
     \includegraphics[width=0.4\linewidth]{figures/waveguide_rect_TM.pdf}
     \captionof{figure}{矩形波导的TM$_{11}$模式}
@@ -418,10 +399,10 @@ $H_z = 0,\,E_z = \psi$，边界上$\psi = 0$可得
 此时只有TE$_{10}$可以把能量带到均匀波导的远处。馈源、台阶或开口附近仍可含有高阶倏逝模。常用的$a = 2b$使第二组模式的截止频率为基模的两倍。
 
 \begin{example}{振荡电偶极能向矩形波导送入多少功率}{waveguide dipole excitation}
-    在上述单模波段，将给定偶极矩复振幅$\bm p$的小电偶极放在$(x_0,y_0,0)$，波导两端无限延伸。取时间因子$\e^{-\i\omega t}$，正向TE$_{10}$参考模的横向电场和磁场为
+    在上述单模波段，将给定偶极矩复振幅$\bm p$的小电偶极放在$(x_0,y_0,0)$，波导两端无限延伸。取时间因子$\e^{-\i\omega t}$，记波阻抗为 $Z_{\mathrm{TE}} = \omega\mu_0/k_z$。正向TE$_{10}$参考模的横向电场和磁场为
     \begin{align*}
         E_y^+ &= E_{\mathrm{m}}\sin(\pi x/a)\e^{\i k_z z},\\
-        H_x^+ &= -E_y^+/Z_{\mathrm{TE}},\qquad Z_{\mathrm{TE}} = \omega\mu_0/k_z .
+        H_x^+ &= -E_y^+/Z_{\mathrm{TE}}.
     \end{align*}
     这里$E_{\mathrm{m}}$是峰值复振幅。对截面上的$\Re(-E_y^+H_x^{+*})/2$积分，参考模沿正向携带的平均功率为$P_{\mathrm{m}} = ab\abs{E_{\mathrm{m}}}^2/(4Z_{\mathrm{TE}})$。
 
@@ -466,7 +447,10 @@ $H_z = 0,\,E_z = \psi$，边界上$\psi = 0$可得
 
 $H_z = 0,\,E_z = \psi$，边界上$\psi = 0$可得
 \begin{equation}
-    \psi_{mn} = AJ_m(k_\cutoff\rho)\e^{\pm\i m\phi},\quad k_\cutoff = \frac{x_{mn}}a.
+    \begin{aligned}
+        k_\cutoff &= \frac{x_{mn}}a,\\
+        \psi_{mn} &= AJ_m(k_\cutoff\rho)\e^{\pm\i m\phi}.
+    \end{aligned}
 \end{equation}
 其中$x_{mn}$表示$J_m$的第$n$个正零点。
 场的表达式为
@@ -495,7 +479,10 @@ TM$_{11}$ 模的纵向电场在直径两侧异号，两侧各有一个极值点�
 
 $E_z = 0,\,H_z = \psi$，边界上$\p\psi/\p n = 0$可得
 \begin{equation}
-    \psi_{mn} = AJ_m(k_\cutoff\rho)\e^{\pm\i m\phi},\quad k_\cutoff = \frac{x_{mn}'}a.
+    \begin{aligned}
+        k_\cutoff &= \frac{x_{mn}'}a,\\
+        \psi_{mn} &= AJ_m(k_\cutoff\rho)\e^{\pm\i m\phi}.
+    \end{aligned}
 \end{equation}
 其中$x_{mn}'$表示$J_m'$的第$n$个正零点。
 场的表达式为
@@ -524,7 +511,7 @@ $E_z = 0,\,H_z = \psi$，边界上$\p\psi/\p n = 0$可得
 TE和TM的最低模式分别为TE$_{11}$和TM$_{01}$。二者的$k_\cutoff a$分别约为$1.841$和$2.405$，因此圆波导的最低截止模式为TE$_{11}$。
 由于$J_0'(x) = -J_1(x)$，TM$_{1n}$和TE$_{0n}$的截止频率相同。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \subcaptionbox{$J_m(x)$的零点分布}
         {\includegraphics[width=0.45\linewidth]{figures/BesselJzero.pdf}}
@@ -534,7 +521,7 @@ TE和TM的最低模式分别为TE$_{11}$和TM$_{01}$。二者的$k_\cutoff a$分
     \label{fig:Bessel function zeros}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \caption{$J_m(x)$和$J_m'(x)$的零点}
     \subcaptionbox{$J_m(x)$的零点$x_{mn}$}{
@@ -573,11 +560,11 @@ TE和TM的最低模式分别为TE$_{11}$和TM$_{01}$。二者的$k_\cutoff a$分
     \label{fig:rectangle waveguide part-filled}
 \end{notecaptionblock}
 % 后面我们将说明不存在TM模式，
-考虑TE模式，根据金属边界条件，两部分的场形式为：
-\begin{alignat*}{2}
-    H_{z1} &= A\cos(k_{x1}x)\cos(k_{y1}y)\e^{\i k_zz},&k_{y1} &= \frac{n_1\pi}b,\\
-    H_{z2} &= B\cos(k_{x2}(a - x))\cos(k_{y2}y)\e^{\i k_zz},&\quad k_{y2} &= \frac{n_2\pi}b.
-\end{alignat*}
+如\figref{fig:rectangle waveguide part-filled}所示，介质分界面$x = d$把波导分成左右两部分。若存在纯TE模，$H_z$在金属壁上的法向导数必须为零。因此左边从$x = 0$算起，右边从$x = a$算起，分别写成
+\begin{align*}
+    H_{z1} &= A\cos(k_{x1}x)\cos(k_{y1}y)\e^{\i k_zz}, & k_{y1} &= \frac{n_1\pi}b,\\
+    H_{z2} &= B\cos(k_{x2}(a - x))\cos(k_{y2}y)\e^{\i k_zz}, & k_{y2} &= \frac{n_2\pi}b.
+\end{align*}
 且
 \begin{subequations}
     \begin{align}
@@ -585,17 +572,17 @@ TE和TM的最低模式分别为TE$_{11}$和TM$_{01}$。二者的$k_\cutoff a$分
         k_{x2}^2 + k_{y2}^2 + k_z^2 = \mu_2\varepsilon_2\omega^2 =: k_2^2,
     \end{align}
 \end{subequations}
-由$H_z$在介质分界$x = d$处连续，可得$n_1 = n_2 = n$；当$n \neq 0$时，结合
+界面上$H_z$连续，两边随$y$的变化必须相同，故取$n_1 = n_2 = n$。此外，切向分量$H_y$也要连续。由横向场的表达式，
 \[
     H_{yi} = \i\frac{k_z}{k_i^2 - k_z^2}\pv{H_{zi}}y
 \]
-在$x = d$处连续可知，只要$k_z \neq 0$且$H_z$在界面上不恒为零，就须有$\varepsilon_1\mu_1 = \varepsilon_2\mu_2$。两侧折射率不同时，具有这种横向依赖的一般传播模式同时含有$E_z$和$H_z$。
+当$n \ne 0$且界面上$H_z$不恒为零时，两边对$y$的偏导数相同且不恒为零。若$k_z \ne 0$，上式中偏导数前的系数也必须相同，即$\varepsilon_1\mu_1 = \varepsilon_2\mu_2$。两侧折射率不同时，具有这种横向分布的传播模式一般同时含有$E_z$和$H_z$。
 % 由$E_y,H_y,H_z$在介质分界$x=d$处连续，可得$n_1=n_2=n$且$n\neq 0$时，
-但是TE$_{m0}$可以存在，此时$H_y \equiv 0$，再结合
+TE$_{m0}$模则不同。此时场与$y$无关，$H_y$在两边都为零。余下的条件是$H_z$和$E_y$连续。由
 \[
     E_{yi} = -\i\frac{\omega\mu_i}{k_i^2 - k_z^2}\pv{H_{zi}}x
 \]
-在$x = d$处连续，可得
+在$x = d$处令两边的$E_y$相等，再利用$H_z$连续消去振幅$A,B$，得到
 \begin{equation}
     \frac{\mu_1}{k_{x1}}\sin u\cos v
         + \frac{\mu_2}{k_{x2}}\cos u\sin v = 0.
@@ -638,18 +625,18 @@ TE和TM的最低模式分别为TE$_{11}$和TM$_{01}$。二者的$k_\cutoff a$分
     \end{cases}
 \end{equation}
 当横向本征函数$\psi$取实数时，第二项是纯虚数，时间平均能流沿$z$方向。
-对\eqref{eqn:laplat+kc2}分部积分，边界项因$\psi = 0$（TM模）或$\p\psi/\p n = 0$（TE模）而消失，故
+用截面上的面积元$\d A$定义模函数的平方范数$\textstyle \norm{\psi}_A^2 = \int_A\abs{\psi}^2\d A$。对式\eqref{eqn:laplat+kc2}分部积分，边界项因$\psi = 0$（TM模）或$\p\psi/\p n = 0$（TE模）而消失，故
 \[
-    \int_A\abs{\nabla_\transv\psi}^2\d A = k_\cutoff^2\int_A\abs\psi^2\d A.
+    \norm{\nabla_\transv\psi}_A^2 = k_\cutoff^2\norm{\psi}_A^2 .
 \]
 取$C = \varepsilon$（TM模）或$C = \mu$（TE模），通过截面的平均功率$P$和单位长度的平均场能量$U$分别为
 \begin{subequations}
     \label{eq:ed-waveguide-power-energy}
     \begin{align}
         P &= \int_A\Re\bm S \cdot \uvec z\d A
-          = \frac{C\omega k_z}{2k_\cutoff^2}\int_A\abs\psi^2\d A,\\
+          = \frac{C\omega k_z}{2k_\cutoff^2}\norm{\psi}_A^2,\\
         U &= \frac14\int_A\bigp{\varepsilon\abs{\bm E}^2 + \mu\abs{\bm H}^2}\d A
-          = \frac C2\Bigp{\frac{\omega}{\omega_\cutoff}}^2\int_A\abs\psi^2\d A.
+          = \frac C2\Bigp{\frac{\omega}{\omega_\cutoff}}^2\norm{\psi}_A^2 .
     \end{align}
 \end{subequations}
 两式相除给出能量沿波导传播的速度
@@ -701,31 +688,33 @@ $H_x = -\i(k_z/k_\cutoff)H_0\sin(k_\cutoff x)$，二者省略了共同的传播�
 功率损失给出振幅衰减。要同时求相位的变化，需要保留金属壁上切向电场与磁场的相位差。
 沿用从金属指向波导内部的法向量$\uvec n$，前面求出的良导体表面场满足
 \begin{equation}
-    \bm E_\parallel = Z_{\mathrm s}\uvec n \times \bm H_\parallel,
-    \qquad Z_{\mathrm s} = (1 - \i)R_{\mathrm s}.
+    \begin{aligned}
+        Z_{\mathrm s} &= (1 - \i)R_{\mathrm s},\\
+        \bm E_\parallel &= Z_{\mathrm s}\uvec n \times \bm H_\parallel.
+    \end{aligned}
 \end{equation}
 $Z_{\mathrm s}$称为表面阻抗(surface impedance)，虚部的符号对应于时间因子$\e^{-\i\omega t}$。
 
 在同一个实频率下，记理想壁模式为$(\bm E^{(0)},\bm H^{(0)})$，其纵向波数为$k_z$。
-良导体壁上的相应模式记作$(\bm E,\bm H)$，纵向波数为$k_z + \Delta k_z$。
+良导体壁上的相应模式记作$(\bm E,\bm H)$，纵向波数为$k_z + \D k_z$。
 在波导内部用Maxwell方程展开散度，可得
 \begin{align*}
     \div\bm F &= 0,\\
     \bm F &= \bm E \times \bm H^{(0)\ast} + \bm E^{(0)\ast} \times \bm H .
 \end{align*}
-对波导的一薄段应用散度定理。$\bm F$随$z$按$\e^{\i\Delta k_z z}$变化，
+对波导的一薄段应用散度定理。$\bm F$随$z$按$\e^{\i\D k_z z}$变化，
 侧壁处的外法向为$-\uvec n$，理想壁的切向电场为零，故
 \[
-    \i\Delta k_z\int_A\bm F \cdot \uvec z\d A
+    \i\D k_z\int_A\bm F \cdot \uvec z\d A
     = -\oint_{\p A}Z_{\mathrm s}\bm H_\parallel \cdot \bm H^{(0)\ast}_\parallel\d\ell .
 \]
-两端的积分都已乘上一阶小量，可在积分中代入理想壁的场。左端的截面积分等于$4P^{(0)}$，于是
+等号左边的$\D k_z$和右边的$Z_{\mathrm s}$都是一阶小量。若在积分中也保留场的一阶修正，相乘后只会给出二阶项，故两边都可代入理想壁的场。左边的截面积分等于$4P^{(0)}$，于是
 \begin{equation}
-    \Delta k_z \simeq \frac{\i Z_{\mathrm s}}{4P^{(0)}}
+    \D k_z \simeq \frac{\i Z_{\mathrm s}}{4P^{(0)}}
         \oint_{\p A}\abs{\bm H^{(0)}_\parallel}^2\d\ell = (1 + \i)\alpha .
 \end{equation}
 因此场沿轴的因子为$\e^{\i(k_z+\alpha)z}\e^{-\alpha z}$。虚部给出了由能量守恒所得的衰减，实部说明波导波长略有缩短。
-上述微扰要求$\abs{\Delta k_z} \ll k_z$，在十分接近截止处须重新求解有损模式。
+上述微扰要求$\abs{\D k_z} \ll k_z$，在十分接近截止处须重新求解有损模式。
 遇到简并模式时，应先在简并子空间内选取使壁面磁场重叠积分对角化的功率归一化模式。
 
 \section{谐振腔}
@@ -761,11 +750,13 @@ $Z_{\mathrm s}$称为表面阻抗(surface impedance)，虚部的符号对应于�
            {\displaystyle\oint_{\p V}\abs{\bm H_\parallel}^2\d a}.
 \end{equation}
 这里$\omega_0$为谐振角频率，积分范围包括两块端板和侧壁。
-切断激励后，由$\d W/\d t = -P_{\mathrm{loss}}$得
+切断激励后，储能满足 $\d W/\d t = -P_{\mathrm{loss}}$。储能与场振幅的平方成正比，因而电场包络的衰减率是储能衰减率的一半，
 \begin{equation}
     \label{eq:ed-cavity-ringdown}
-    W(t) = W(0)\e^{-\omega_0 t/Q},\qquad
-    E_{\text{包络}}(t) \propto \e^{-\omega_0 t/(2Q)}.
+    \begin{aligned}
+        W(t) &= W(0)\e^{-\omega_0 t/Q},\\
+        E_{\text{包络}}(t) &\propto \e^{-\omega_0 t/(2Q)}.
+    \end{aligned}
 \end{equation}
 对于$Q \gg 1$的孤立共振，将这个指数衰减的振荡作Fourier变换，得到共振附近的功率线形
 \begin{equation}
@@ -773,7 +764,7 @@ $Z_{\mathrm s}$称为表面阻抗(surface impedance)，虚部的符号对应于�
     \abs{E(\omega)}^2 \propto
        \frac1{(\omega - \omega_0)^2 + (\omega_0/2Q)^2}.
 \end{equation}
-两个半功率点之间的角频率差为$\Delta\omega = \omega_0/Q$。若腔还通过耦合口向外输出功率，
+两个半功率点之间的角频率差为$\D\omega = \omega_0/Q$。若腔还通过耦合口向外输出功率，
 求测得的线宽时应将输出功率也计入总损耗。
 
 \paragraph{圆柱腔的TM$_{010}$模}
@@ -781,8 +772,10 @@ $Z_{\mathrm s}$称为表面阻抗(surface impedance)，虚部的符号对应于�
 由圆波导TM模取$p = 0$，得到$\omega_0 = c x_{01}/a$，且仅有两个场分量
 \begin{equation}
     \label{eq:ed-tm010-fields}
-    E_z = E_0J_0(x_{01}\rho/a),\qquad
-    H_\phi = -\i\frac{E_0}{Z_0}J_1(x_{01}\rho/a).
+    \begin{aligned}
+        E_z &= E_0J_0(x_{01}\rho/a),\\
+        H_\phi &= -\i\frac{E_0}{Z_0}J_1(x_{01}\rho/a).
+    \end{aligned}
 \end{equation}
 $H_\phi$在侧壁和端板上均为切向分量。利用Bessel函数的积分恒等式
 \[

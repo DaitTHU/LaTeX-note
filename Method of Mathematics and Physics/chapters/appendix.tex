@@ -1,432 +1,285 @@
-\chapter{附录}
-\section{特征值问题}
-以下Robin条件中的$h,h_1,h_2$均取正值；若允许负值，还须另外讨论零和负特征值。
-\begin{enumerate}
-	\item $\begin{cases}
-		X'' + \lambda X = 0\\
-		X(0) = X(L) = 0
-	\end{cases}$
-	\begin{equation}
-		\label{eq:mmp-interval-dirichlet-spectrum}
-		\lambda_n = \Bigp{\frac{n\pi}L}^2,\quad X_n = \sin\frac{n\pi x}L,\quad n = 1,2,\ldots.
-	\end{equation}
-	\item $\begin{cases}
-		X'' + \lambda X = 0\\
-		X'(0) = X'(L) = 0
-	\end{cases}$
-	\begin{equation}
-		\label{eq:mmp-interval-neumann-spectrum}
-		\lambda_n = \Bigp{\frac{n\pi}L}^2,\quad X_n = \cos\frac{n\pi x}L,\quad n = {\color{red}0},1,\ldots.
-	\end{equation}
-	\item $\begin{cases}
-		X'' + \lambda X = 0\\
-		X'(0) = X(L) = 0
-	\end{cases}$
-	\begin{equation}
-		\label{eq:mmp-interval-neumann-dirichlet-spectrum}
-		\lambda_n = \Bigb{\Bigp{n + \frac12}\frac{\pi}L}^2,\quad X_n = \cos\Bigp{n + \frac12}\frac{\pi x}L,\quad n = 0,1,\ldots.
-	\end{equation}
-	\item $\begin{cases}
-		X'' + \lambda X = 0\\
-		X(0) = X'(L) = 0
-	\end{cases}$
-	\begin{equation}
-		\label{eq:mmp-interval-dirichlet-neumann-spectrum}
-		\lambda_n = \Bigb{\Bigp{n + \frac12}\frac{\pi}L}^2,\quad X_n = \sin\Bigp{n + \frac12}\frac{\pi x}L,\quad n = 0,1,\ldots.
-	\end{equation}
-	\item $\begin{cases}
-		X'' + \lambda X = 0\\
-		X(0) = X'(L) + hX(L) = 0
-	\end{cases} \implies \gamma = -hL\tan\gamma > 0,$
-	\begin{equation}
-		\label{eq:mmp-interval-dirichlet-robin-spectrum}
-		\lambda_n = \Bigp{\frac{\gamma_n}L}^2,\quad X_n = \sin\frac{\gamma_n x}L,\quad n = 1,2,\ldots.
-	\end{equation}
-	\item $\begin{cases}
-		X'' + \lambda X = 0\\
-		X'(0) = X'(L) + hX(L) = 0
-	\end{cases} \implies \gamma = hL\cot\gamma > 0,$
-	\begin{equation}
-		\label{eq:mmp-interval-neumann-robin-spectrum}
-		\lambda_n = \Bigp{\frac{\gamma_n}L}^2,\quad X_n = \cos\frac{\gamma_n x}L,\quad n = 1,2,\ldots.
-	\end{equation}
-	\item $\begin{cases}
-		X'' + \lambda X = 0\\
-		X(0) - h_1X'(0) = 0\\
-		X(L) + h_2X'(L) = 0
-	\end{cases} \implies (1 - h_1h_2\gamma^2)\sin(L\gamma) + (h_1 + h_2)\gamma\cos(L\gamma) = 0,\quad\gamma > 0,$
-	\begin{equation}
-		\label{eq:mmp-interval-robin-spectrum}
-		\lambda_n = \gamma_n^2,\quad X_n = \sin\gamma_n x + h_1\gamma_n\cos\gamma_nx,\quad n = 1,2,\ldots.
-	\end{equation}
-	\item $\begin{cases}
-		\varTheta'' + \lambda\varTheta = 0\\
-		\varTheta(\theta + 2\pi) = \varTheta(\theta)
-	\end{cases}$
-	\begin{equation}
-		\label{eq:mmp-angular-periodic-spectrum}
-		\lambda_n = n^2,\quad\varTheta_n(\theta) = A\cos n\theta + B\sin n\theta,\quad n = 0,1,\ldots.
-	\end{equation}
-\end{enumerate}
+\chapter{边界谱与信号变换公式}
+\label{app:mmp-spectra-transforms}
 
-\section{Fourier和Laplace}
+\section{区间的端点条件与本征波数}
 
-\paragraph{Fourier级数}
-定义实函数$f,g$在区间$[-\pi,\pi]$上的内积
+弦的端点固定还是自由，杆的端面恒温还是绝热，决定了空间振型应当满足哪些条件，见式\eqref{eq:mmp-boundary-types}。若端点给定的值不为零，先减去一个满足这些端点条件的已知函数，再对剩余的部分使用下表。
+
+对于 $0 < x < L$ 上的均匀弦或杆，空间方程都是 $-X'' = k^2X$。同一个波数 $k$ 在弦上对应角频率 $ck$，在杆中对应温差的衰减率 $Dk^2$。表中的振型没有归一化。例如求弦的初位移系数时，要将初位移与 $X_n$ 的内积除以 $X_n$ 的平方积分。
+
+\paragraph{固定、自由与绝热端}
+把 $X(x) = A\cos(kx) + B\sin(kx)$ 代入端点约束，正波数 $k$ 满足下列条件。解 $k = 0$ 时另用 $X(x) = A + Bx$ 检查。
+\begin{align}
+    X(0) = X(L) &= 0, & X_n &= \sin(k_n x), & k_n &= n\pi/L, & n &\ge 1,\label{eq:mmp-interval-dirichlet-spectrum}\\
+    X'(0) = X'(L) &= 0, & X_n &= \cos(k_n x), & k_n &= n\pi/L, & n &\ge 0,\label{eq:mmp-interval-neumann-spectrum}\\
+    X'(0) = X(L) &= 0, & X_n &= \cos(k_n x), & k_n &= (n + \tfrac12)\pi/L, & n &\ge 0,\label{eq:mmp-interval-neumann-dirichlet-spectrum}\\
+    X(0) = X'(L) &= 0, & X_n &= \sin(k_n x), & k_n &= (n + \tfrac12)\pi/L, & n &\ge 0.\label{eq:mmp-interval-dirichlet-neumann-spectrum}
+\end{align}
+第二行的 $n = 0$ 为常数模。两端绝热时，杆的总热量正比于这一模态的系数。第三行给出式\eqref{eq:mmp-mixed-rod-temperature}的衰减极点，第四行则给出式\eqref{eq:mmp-driven-string-solution}中自由振动的固有频率。两种混合边界的波数相同，节点与波腹的位置随端点约束对调。
+
+\paragraph{换热端或弹性支撑}
+在右端，换热杆或弹性支撑弦均满足 $X(L) + bX'(L) = 0$。外推长度 $b$ 对换热杆为 $\kappa/h$，其中 $h$ 为单位面积换热系数；对弦为 $F_{\mathrm T}/k_{\mathrm s}$，其中 $k_{\mathrm s}$ 为端部弹簧劲度。令 $\gamma_n = k_nL$ 为下列方程的第 $n$ 个正根。左端固定场值与左端零法向导数依次给出
+\begin{align}
+    X_n &= \sin(k_n x), & \gamma_n\cos\gamma_n + (L/b)\sin\gamma_n &= 0,\label{eq:mmp-interval-dirichlet-robin-spectrum}\\
+    X_n &= \cos(k_n x), & \gamma_n\sin\gamma_n - (L/b)\cos\gamma_n &= 0.\label{eq:mmp-interval-neumann-robin-spectrum}
+\end{align}
+换热系数减小或端部弹簧变软时，$b$ 增大，右端趋于零法向导数。直接用上式求根可避开正切函数的极点。第一行看似总有 $\gamma = 0$ 的根，代回正弦却为零函数。对 $k = 0$ 的线性解，左端要求 $A = 0$，右端要求 $(L + b)B = 0$，故有限正 $b$ 时也没有特征值为零的振型。
+
+两端均为换热边界时，用两端各自的外推长度 $b_1,b_2 > 0$ 写成 $X(0) - b_1X'(0) = 0$、$X(L) + b_2X'(L) = 0$。令 $k > 0$，得到
 \begin{equation}
-	\label{eq:mmp-fourier-inner-product}
-	\inp fg := \int_{-\pi}^\pi f(x)g(x)\d x.
+    \label{eq:mmp-interval-robin-spectrum}
+    \begin{aligned}
+        X_k(x) &= \sin(kx) + b_1k\cos(kx),\\
+        0 &= (1 - b_1b_2k^2)\sin(kL) + (b_1 + b_2)k\cos(kL).
+    \end{aligned}
 \end{equation}
-对正整数$m,n$，注意到
-\begin{subequations}
-	\label{eqn:intsincos}
-	\begin{align}
-		\int_{-\pi}^\pi\sin nx\d x &= \int_{-\pi}^\pi\cos nx\d x = 0.\\
-		\int_{-\pi}^\pi\cos nx\cos mx\d x & = \frac12\int_{-\pi}^\pi\cos(n - m)x + \cos(n + m)x\d x = \pi\delta_{nm};\\
-		\int_{-\pi}^\pi\sin nx\cos mx\d x & = \frac12\int_{-\pi}^\pi\sin(n + m)x + \sin(n - m)x\d x = 0; \\
-		\int_{-\pi}^\pi\sin nx\sin mx\d x & = \frac12\int_{-\pi}^\pi\cos(n - m)x - \cos(n + m)x\d x = \pi\delta_{nm} .
-	\end{align}
-\end{subequations}
-因此
-\[\{1,\sin x,\cos x,\sin2x,\ldots\}\]
-构成$L^2[-\pi,\pi]$的一组完备正交基，归一化之
+端点符号来自左右相反的外法向。若改成能向系统供能的边界，正根表可能漏掉增长模态，须另查 $k^2 = 0$ 和 $k^2 < 0$。
+
+\paragraph{首尾相接}
+沿圆周转过一圈，函数及其一阶导数都应回到原值。因此角向本征函数及本征值为
 \begin{equation}
-	\label{eq:mmp-trigonometric-orthonormal-basis}
-	\biggB{\frac1{\sqrt{2\pi}},\frac{\sin x}{\sqrt\pi},\frac{\cos x}{\sqrt\pi},\frac{\sin2x}{\sqrt\pi},\ldots}.
+    \label{eq:mmp-angular-periodic-spectrum}
+    \begin{aligned}
+        \lambda_0 &= 0, & Y_0 &= 1,\\
+        \lambda_n &= n^2\quad(n \ge 1), & Y_{n,\cosine} &= \cos(n\theta),\quad Y_{n,\sine} = \sin(n\theta).
+    \end{aligned}
 \end{equation}
+每个正本征值都对应一对正弦、余弦振型。若以弧长为坐标，波数变为 $n/R$。
 
-用这一组基可将周期为$2\pi$的平方可积函数$f(x)$按平方平均意义展开
+\section{周期信号的谐波投影}
+
+记录一个周期 $P$ 的实电压 $V(t)$。以 $\theta = \Omega t$ 标记相位，其中 $\Omega = 2\pi/P$，并记 $f(\theta) = V(\theta/\Omega)$。求各谐波的投影时，在一个周期 $[-\pi,\pi]$ 上取式\eqref{eq:mmp-interval-inner-product}的函数内积，简记为
 \begin{equation}
-	\label{eq:mmp-trigonometric-fourier-series}
-	f(x) = \frac{a_0}2 + \sum_{n=1}^\infty(a_n\cos nx + b_n\sin nx),
+    \label{eq:mmp-fourier-inner-product}
+    \inp{f}{g} = \int_{-\pi}^{\pi}f(\theta)\conj g(\theta)\d\theta .
 \end{equation}
-其中
+积化和差消去不同整数频率，对 $m,n \ge 1$ 有
 \begin{subequations}
-	\label{eq:mmp-trigonometric-fourier-coefficients}
-	\begin{align}
-		a_n & = \frac1\pi\inp f{\cos nx} = \frac1\pi\int_{-\pi}^\pi f(x)\cos nx\d x, \\
-		b_n & = \frac1\pi\inp f{\sin nx} = \frac1\pi\int_{-\pi}^\pi f(x)\sin nx\d x.
-	\end{align}
+    \label{eqn:intsincos}
+    \begin{align}
+        \inp{\cos m\theta}{\cos n\theta} &= \inp{\sin m\theta}{\sin n\theta} = \pi\delta_{mn},\\
+        \inp{\cos m\theta}{\sin n\theta} &= \inp1{\cos n\theta} = \inp1{\sin n\theta} = 0 .
+    \end{align}
 \end{subequations}
-
-\paragraph{Fourier变换}
-利用$\e^{\i x} = \cos x + \i\sin x$，可得到Fourier级数的复数形式：
+因此一组归一化的实基和相应的展开为
+\begin{align}
+    &\frac1{\sqrt{2\pi}},\quad\frac{\cos n\theta}{\sqrt\pi},\quad
+      \frac{\sin n\theta}{\sqrt\pi}\quad(n \ge 1),\label{eq:mmp-trigonometric-orthonormal-basis}\\
+    f(\theta) &= \frac{a_0}2 + \sum_{n\ge1}
+        [a_n\cos(n\theta) + b_n\sin(n\theta)],\label{eq:mmp-trigonometric-fourier-series}\\
+    a_n &= \frac1\pi\inp{\cos n\theta}{f},\qquad
+    b_n = \frac1\pi\inp{\sin n\theta}{f}.\label{eq:mmp-trigonometric-fourier-coefficients}
+\end{align}
+若电压平方可积，级数就在均方意义下收敛。若电压还分段光滑，由式\eqref{eq:mmp-fourier-midpoint-convergence}可知，跳变时刻的级数和等于跳变前后电压的平均值。用复系数可同时表示各次谐波的振幅和相位，
 \begin{subequations}
-	\label{eq:mmp-complex-fourier-series}
-	\begin{align}
-		f(x) &= \sum_{n=-\infty}^{+\infty}c_n\e^{\i nx},\\
-		c_n &= \frac1{2\pi}\int_{-\pi}^\pi f(x)\e^{-\i nx}\d x.
-	\end{align}
+    \label{eq:mmp-complex-fourier-series}
+    \begin{align}
+        f(\theta) &= \sum_{n\in\mathbb Z}c_n\e^{\i n\theta},\\
+        c_n &= \frac1{2\pi}\inp{\e^{\i n\theta}}{f} .
+    \end{align}
 \end{subequations}
-对于其他周期$T = \lambda,\;k = 2\pi/\lambda$
-\begin{subequations}
-	\label{eq:mmp-periodic-fourier-series}
-	\begin{align}
-		f(x) &= \sum_{n=-\infty}^{+\infty}c_n\e^{\i nkx},\\
-		c_n &= \frac1\lambda\int_{-\lambda/2}^{\lambda/2} f(x)\e^{-\i nkx}\d x.
-	\end{align}
-\end{subequations}
+换回时间变量，从任一时刻 $t_0$ 起积分一个周期，得到各次谐波的复振幅
+\begin{equation}
+    \label{eq:mmp-periodic-fourier-series}
+    c_n = \frac1P\int_{t_0}^{t_0+P}V(t)\e^{-\i n\Omega t}\d t .
+\end{equation}
+若记录时长比整数个周期多出一小段，不同频率的正弦波在这段记录上一般不再正交。此时用式\eqref{eqn:intsincos}中的正交关系提取某次谐波，会混入其他谐波的贡献。
 
-有限区间上的平方可积函数仍可作Fourier级数展开，其区间外延拓是周期的；若要直接描述整条实轴上的非周期函数，则引入Fourier变换。
-然而，若认为其周期$\lambda = 2N$充分大，令$\xi = nk$，
-\[f(x) = \sum_\xi\biggb{\frac{k}{2\pi}\int_{-N}^Nf(x)\e^{-\i\xi x}\d x}\e^{\i\xi x}.\]
-再让$N \to \infty,\;k \to 0$，定义
-\[\hat f(\xi) := \intR f(x)\e^{-\i\xi x}\d x,\]
-以及
-\[f(x) = \frac1{2\pi}\intR\hat f(\xi)\e^{\i\xi x}\d\xi,\]
-这就是Fourier变换。
-
-\subsection{Fourier系数}
-
-下面简要介绍不同函数的Fourier系数如何计算。各不定积分中的 $C$ 表示任意积分常数。
-
-\paragraph{多项式函数}
-只需要利用分部积分将$x^k$不断微分降幂，
-\begin{subequations}
-	\label{eq:mmp-polynomial-trigonometric-primitives}
-	\begin{align}
-		\int x\cos ax\d x &= \frac{x\sin ax}a + \frac{\cos ax}{a^2} + C.\\
-		\int x\sin ax\d x &= -\frac{x\cos ax}a + \frac{\sin ax}{a^2} + C.\\
-		\int x^2\cos ax\d x &= \frac{x^2\sin ax}a + \frac{2x\cos ax}{a^2} - \frac{2\sin ax}{a^3} + C.\\
-		\int x^2\sin ax\d x &= -\frac{x^2\cos ax}a + \frac{2x\sin ax}{a^2} + \frac{2\cos ax}{a^3} + C.\\
-		\int x^3\cos ax\d x &= \frac{x^3\sin ax}a + \frac{3x^2\cos ax}{a^2} - \frac{6x\sin ax}{a^3} - \frac{6\cos ax}{a^4} + C.\\
-		\int x^3\sin ax\d x &= -\frac{x^3\cos ax}a + \frac{3x^2\sin ax}{a^2} + \frac{6x\cos ax}{a^3} - \frac{6\sin ax}{a^4} + C.
-	\end{align}
-\end{subequations}
-\begin{remark}可以证明，按照降幂顺序，系数的规律是：
-	\begin{itemize}
-		\item 正弦系数的符号$-,+,+,-$，余弦系数的符号$+,+,-,-$；
-		\item 共有$n + 1$项，系数分别为
-		\[
-			\frac1a,\enspace\frac n{a^2},\enspace\frac{n(n - 1)}{a^3},\enspace\ldots,\enspace\frac{n!}{a^{n+1}}.
-		\]
-		\item 正弦函数$\cos$打头，余弦$\sin$打头，然后正余弦交替。
-	\end{itemize}
-\end{remark}
-
-\paragraph{三角函数}
-积分结果已经在\eqref{eqn:intsincos}中给出。
-
-\paragraph{指数函数}
-对于指数函数的Fourier系数，只需记住
-\begin{subequations}
-	\label{eq:mmp-exponential-trigonometric-primitives}
-	\begin{align}
-		\mathcal I := \int\e^{ax}\cos bx\d x = \e^{ax} \cdot \frac{a\cos bx + b\sin bx}{a^2 + b^2} + C;\\
-		\mathcal J := \int\e^{ax}\sin bx\d x = \e^{ax} \cdot \frac{a\sin bx - b\cos bx}{a^2 + b^2} + C.
-	\end{align}
-\end{subequations}
-\begin{proof}
-	分部积分
-	\begin{align*}
-		\mathcal I &= \frac1b\int\e^{ax}\d\sin bx = \frac1b\e^{ax}\sin bx - \frac ab\mathcal J;\\
-		\mathcal J &= -\frac1b\int\e^{ax}\d\cos bx = -\frac1b\e^{ax}\cos bx + \frac ab\mathcal I.
-	\end{align*}
-	即可解得上式。
-\end{proof}
-
-\paragraph{双曲函数}
-有
-\begin{subequations}
-	\label{eq:mmp-hyperbolic-trigonometric-primitives}
-	\begin{align}
-		\int\cosh ax\cos bx\d x = \frac{a\sinh ax\cos bx + b\cosh ax\sin bx}{a^2 + b^2} + C,\\
-		\int\cosh ax\sin bx\d x = \frac{a\sinh ax\sin bx - b\cosh ax\cos bx}{a^2 + b^2} + C,\\
-		\int\sinh ax\cos bx\d x = \frac{a\cosh ax\cos bx + b\sinh ax\sin bx}{a^2 + b^2} + C,\\
-		\int\sinh ax\sin bx\d x = \frac{a\cosh ax\sin bx - b\sinh ax\cos bx}{a^2 + b^2} + C.
-	\end{align}
-\end{subequations}
-
-\paragraph{对数函数}
-对数函数乘正弦函数分部积分后会出现$\Si x$。
-
-\paragraph{反三角函数}
-反三角函数更是没有积分结果。
-
-% 因此靠上面的公式可以解决绝大部分Fourier系数的习题。
-\subsection{Fourier变换}
-
-\paragraph{Fourier变换的性质}
-\label{The Property of Fourier Transformation}
-Fourier变换的定义见第~\pageref{dfn:Integral Transformation}~页\dfnref{dfn:Integral Transformation}。
-
-\begin{enumerate}
-	\item 线性
-		\begin{equation}
-			\label{eq:mmp-fourier-linearity}
-			\FT[\alpha f + \beta g] = \alpha\FT[f] + \beta\FT[g];
-		\end{equation}
-	\item 微分
-		\begin{equation}
-			\label{eq:mmp-fourier-derivative}
-			\FT[f'] = \i\xi\hat f.
-		\end{equation}
-	\item 积分
-		\begin{equation}
-			\label{eq:mmp-fourier-primitive}
-			\FT\biggb{\int_{-\infty}^xf(\eta)\d\eta} = \frac1{\i\xi}\hat f.
-		\end{equation}
-		其中积分式的Fourier变换存在，且$\hat f(0) = 0$．
-	\item $\hat f(\xi)$微分
-		\begin{equation}
-			\label{eq:mmp-fourier-frequency-derivative}
-			\hat f'(\xi) = \FT[-\i xf](\xi).
-		\end{equation}
-	\item $\hat f(\xi)$积分
-			\begin{gather}
-				\int_{-\infty}^\xi\hat f(\zeta)\d\zeta = \FT\Bigb{\frac{f(x)}{-\i x}}(\xi) + C_1,\\
-				\int_\xi^{+\infty}\hat f(\zeta)\d\zeta = \FT\Bigb{\frac{f(x)}{\i x}}(\xi) + C_2.
-			\end{gather}
-	\item 位移性质
-			\begin{subequations}
-				\label{eq:mmp-fourier-shift}
-				\begin{gather}
-					\FT[f(x - a)](\xi) = \hat f(\xi)\e^{-\i a\xi},\\
-					\hat f(\xi - \alpha) = \FT[f(x)\e^{\i\alpha x}](\xi).
-				\end{gather}
-			\end{subequations}
-	\item 相似
-			\begin{equation}
-				\label{eq:mmp-fourier-dilation}
-				\FT[f(kx)](\xi) = \frac1{\abs k}\hat f\Bigp{\frac\xi{k}}.
-			\end{equation}
-	\item 卷积\footnote{$f,g$的卷积\[f \ast g(x) = \intR f(\eta)g(x - \eta)\d\eta.\]且有$f \ast g = g \ast f$．}
-			\begin{equation}
-				\label{eq:mmp-fourier-convolution}
-				\FT[f \ast g] = \hat f\hat g.
-			\end{equation}
-	\item 象函数卷积
-			\begin{equation}
-				\label{eq:mmp-fourier-product}
-				\hat f \ast \hat g = 2\pi\FT[fg]
-			\end{equation}
-	\item 反射
-			\begin{equation}
-				\label{eq:mmp-fourier-reflection}
-				\FT[\hat f(\xi)](x) = 2\pi f(-x).
-			\end{equation}
-			因此Fourier逆变换
-			\[\FT\inv[g](x) = \frac1{2\pi}\intR g(\xi)\e^{\i\xi x}\d\xi.\]
-			在$f$连续点处$\FT\inv[\hat f(\xi)](x) = f(x)$．
-\end{enumerate}
-高维下Fourier变换的性质是相似的．
-\paragraph{Fourier正余弦变换的性质}\label{The Property of Sine and Cosine Transformation}\footnote{定义见第~\pageref{dfn:Fourier Sine and Cosine Transformation}~页~\ref{dfn:Fourier Sine and Cosine Transformation}。}
-\begin{enumerate}
-	\item 微分
-	\begin{subequations}
-		\label{eq:mmp-half-line-derivatives}
-		\begin{align}
-			\FT_\sine[f'](\xi) &= f(x)\sin\xi x|_{x=0}^{+\infty} - \xi\FT_\cosine[f](\xi);\\
-			\FT_\cosine[f'](\xi) &= f(x)\cos\xi x|_{x=0}^{+\infty} + \xi\FT_\sine[f](\xi);\\
-			\FT_\sine[f''](\xi) &= \Bigp{f'(x)\sin\xi x - \xi f(x)\cos\xi x}_{x=0}^{+\infty} - \xi^2\FT_\sine[f](\xi);\\
-			\FT_\cosine[f''](\xi) &= \Bigp{f'(x)\cos\xi x + \xi f(x)\sin\xi x}_{x=0}^{+\infty} - \xi^2\FT_\cosine[f](\xi).
-		\end{align}
-	\end{subequations}
-	\item 积分
-	\begin{subequations}
-		\label{eq:mmp-half-line-primitives}
-		\begin{align}
-			\FT_\sine\biggb{\int_0^xf(\eta)\d\eta}(\xi) &= \frac1\xi\FT_\cosine[f](\xi);\\
-			\FT_\cosine\biggb{\int_0^xf(\eta)\d\eta}(\xi) &= -\frac1\xi\FT_\sine[f](\xi).
-		\end{align}
-	\end{subequations}
-	其中$\textstyle \intRplus f(x)\d x = 0$。
-	\item 象函数微分
-	\begin{subequations}
-		\label{eq:mmp-half-line-frequency-derivatives}
-		\begin{align}
-			\hat f_\sine' &= \FT_\cosine[xf]&\hat f_\sine'' &= -\FT_\sine[x^2f]\\
-			\hat f_\cosine' &= -\FT_\sine[xf]&\hat f_\cosine'' &= -\FT_\cosine[x^2f].
-		\end{align}
-	\end{subequations}
-	\item 半轴伸缩（$k > 0$）\begin{subequations}
-		\label{eq:mmp-half-line-dilation}
-		\begin{align}
-				\FT_\sine[f(kx)](\xi) = \frac1k\hat f_\sine\Bigp{\frac\xi{k}},\\
-				\FT_\cosine[f(kx)](\xi) = \frac1k\hat f_\cosine\Bigp{\frac\xi{k}}.
-			\end{align}
-\end{subequations}
-	\item 在半轴上连续施行两次同种变换，由反演公式得（$\xi > 0$）\begin{subequations}
-		\label{eq:mmp-half-line-inversion}
-		\begin{align}
-				\FT_\sine[\hat f_\sine(x)](\xi) &= \frac\pi{2}f(\xi),\\
-				\FT_\cosine[\hat f_\cosine(x)](\xi) &= \frac\pi{2}f(\xi).
-			\end{align}
-\end{subequations}
-\end{enumerate}
-\paragraph{Fourier变换函数表}
-下表的衰减指数和二次相位公式取$a > 0$。广义函数各式中，$1/x$取Cauchy主值，$1/x^n$取由其逐次求导定义的有限部，$1/(\i\xi)$也取主值。
-\begin{enumerate}
-	\item $\FT[\delta(x)] = 1,$\qquad$\FT[\delta^{(n)}(x)] = (\i\xi)^n;$
-	\item $\FT[1] = 2\pi\delta(\xi),$\qquad$\FT[x^n] = 2\pi\i^n\delta^{(n)}(\xi);$
-	\item $\FT[\e^{\i ax}] = 2\pi\delta(\xi - a);$
-	\item $\FT[\cos ax] = \pi\Bigp{\delta(\xi - a) + \delta(\xi + a)};$
-	\item $\FT[\sin ax] = -\i\pi\Bigp{\delta(\xi - a) - \delta(\xi + a)};$
-	\item 对二次相位的余弦与正弦，记$u = \xi^2/(4a)$，则
-	\begin{subequations}
-		\label{eq:mmp-quadratic-phase-transforms}
-		\begin{align}
-			\FT[\cos ax^2] &= \sqrt{\frac{\pi}{2a}}(\cos u + \sin u),\\
-			\FT[\sin ax^2] &= \sqrt{\frac{\pi}{2a}}(\cos u - \sin u).
-		\end{align}
-	\end{subequations}
-	\item $\FT[\e^{-a\abs x}] = 2a/(a^2 + \xi^2);$
-	\item $\FT[\e^{-ax^2}] = \sqrt{\pi/a}\e^{-\xi^2/(4a)};$
-	\item $\FT[\e^{-\i ax^2}] = \sqrt{\pi/a}\e^{\i(\xi^2/(4a)-\pi/4)};$
-	\item $\FT[1/x] = -\i\pi\sgn\xi;$
-	\item 对有限部$1/x^n$，一般式与$n = 2$的特例为
-	\begin{subequations}
-		\label{eq:mmp-finite-part-fourier}
-		\begin{align}
-			\FT[\frac1{x^n}] &= -\i\pi\frac{(-\i\xi)^{n-1}}{(n - 1)!}\sgn\xi,\\
-			\FT[\frac1{x^2}] &= -\pi\xi\sgn\xi.
-		\end{align}
-	\end{subequations}
-	\item $\FT[\abs x^\alpha] = -2\Gamma(\alpha + 1)\sin(\pi\alpha/2)\abs\xi^{-1-\alpha},\quad -1 < \alpha < 0;$
-	\item $\FT[\Heaviside(x)] = 1/(\i\xi) + \pi\delta(\xi);$
-	\item $\FT[\Lambda](\xi) = \sinc^2(\xi/2)$；
-	\item $\FT[\sinc](\xi) = \pi\Pi(\xi/2)$。
-\end{enumerate}
-这里 $\sinc x = \sin(x)/x$，在 $x = 0$ 连续取值为 $1$。单位宽矩形窗 $\Pi(x)$ 在
-$\abs x < 1/2$ 时取 $1$，在 $\abs x > 1/2$ 时取 $0$，两个端点取 $1/2$。
-两个矩形窗的卷积等于它们平移后的重叠长度，给出三角窗 $\Lambda(x) = (\Pi \ast \Pi)(x) = \max(1 - \abs x,0)$。
-直接积分得
+\paragraph{分段初态的投影}
+拨弦点两侧各有一段斜坡。要把斜坡投影到正弦、余弦上，可分别取同一个积分的虚部、实部。设
 \[
-	\FT[\Pi](\xi) = \int_{-1/2}^{1/2}\e^{-\i\xi x}\d x = \sinc(\xi/2).
+    I_m(x;k) = \int x^m\exp(\i kx)\d x .
 \]
-卷积定理给出表中的平方。
-把矩形窗加宽一倍得 $\FT[\Pi(x/2)](\xi) = 2\sinc\xi$，再用 $\FT[\hat f](\xi) = 2\pi f(-\xi)$ 即得最后一式；
-按对称截断取极限时，$\xi = \pm1$ 处的变换值为 $\pi/2$。
-
-Heaviside阶梯函数
+对 $k \ne 0$ 分部积分得
 \begin{equation}
-	\label{eq:mmp-heaviside}
-	\Heaviside(x) := \begin{cases}
-	1,&x > 0\\
-	0,&x \leqslant 0
-	\end{cases}
+    \label{eq:mmp-polynomial-trigonometric-primitives}
+    \begin{aligned}
+        I_0(x;k) &= \frac{\e^{\i kx}}{\i k},\\
+        I_m(x;k) &= \frac{x^m\e^{\i kx}}{\i k} - \frac{m}{\i k}I_{m-1}(x;k).
+    \end{aligned}
 \end{equation}
-\subsection{Laplace变换}
-\paragraph{Laplace变换的性质}注：$x < 0$函数值取0。
-\begin{enumerate}
-	\item 线性
-	\item 微分
-	\begin{subequations}
-		\label{eq:mmp-laplace-derivatives}
-		\begin{align}
-			\LT[f'] &= \xi\bar f - f(0);\\
-			\LT[f''] &= \xi^2\bar f - \xi f(0) - f'(0);\\
-			\LT[f^{(n)}] &= \xi^n\bar f - \Bigp{\xi^{n-1}f(0) + \xi^{n-2}f'(0) + \cdots + f^{(n-1)}(0)}.
-		\end{align}
-	\end{subequations}
-	\item 积分 
-	\begin{equation}
-		\label{eq:mmp-laplace-primitive}
-		\LT\biggb{\int_0^xf(\eta)\d\eta} = \frac1\xi\bar f.
-	\end{equation}
-	\item 像函数微分
-	\begin{equation}
-		\label{eq:mmp-laplace-frequency-derivative}
-		\bar f' = \LT[-xf].
-	\end{equation}
-	\item 像函数积分
-	\begin{equation}
-		\label{eq:mmp-laplace-frequency-primitive}
-		\int_\xi^{+\infty}\bar f(\xi)\d\xi = \LT\Bigb{\frac fx}.
-	\end{equation}
-	积分路径$\Re\xi > \sigma_0$。
-	\item 复频移与时滞
-	\begin{subequations}
-		\label{eq:mmp-laplace-shift}
-		\begin{align}
-			\LT[f(x)\e^{\alpha x}] &= \bar f(\xi - \alpha),\quad \alpha \in \CC\\
-			\LT[f(x - a)] &= \bar f\e^{-a\xi},\qquad\; a \geqslant 0 % \Heaviside(x-a)
-		\end{align}
-	\end{subequations}
-	\item 相似
-	\begin{equation}
-		\label{eq:mmp-laplace-dilation}
-		\LT[f(kx)] = \frac1k\bar f\Bigp{\frac\xi{k}},\quad k > 0
-	\end{equation}
-	\item 卷积
-	\begin{equation}
-		\label{eq:mmp-laplace-convolution}
-		\LT[f \ast g] = \LT f\LT g
-		\end{equation}
-	\item 像函数卷积
-	\begin{equation}
-		\label{eq:mmp-laplace-product}
-		\LT[fg](\xi) = \frac1{2\pi\i}\int_{\sigma-\i\infty}^{\sigma+\i\infty}\bar f(\zeta)\bar g(\xi - \zeta)\d\zeta,
-		\end{equation}
-	其中竖直积分线应同时位于两变换的收敛域，即$\sigma_f < \sigma < \Re\xi - \sigma_g$，并假定反演积分收敛。
-\end{enumerate}
-\paragraph{Laplace变换函数表}
-\begin{enumerate}
-	\item $\LT[\delta(t)] = 1,\quad \LT[\delta^{(n)}(t)] = s^n;$
-	\item $\LT[\sgn t] = \LT[\Heaviside(t)] = 1/s,\quad \LT[t\Heaviside(t)] = 1/s^2;$
-	\item $\LT\bigb{1/\sqrt{\pi t}} = 1/\sqrt{s};$%,\quad\LT\Bigb{2\sqrt{\frac t\pi}}=\frac1{s\sqrt s};$
-	\item $\LT[\e^{at}] = 1/(s - a);$
-	\item $\LT[\sin at] = a/(s^2 + a^2),\quad \LT[\sinh at] = a/(s^2 - a^2);$
-	\item $\LT[\cos at] = s/(s^2 + a^2),\quad \LT[\cosh at] = s/(s^2 - a^2);$
-\end{enumerate}
+这里忽略不定积分的加法常数，实际在各段两端作差。指数包络同样可一次算出正、余弦投影，
+\begin{equation}
+    \label{eq:mmp-exponential-trigonometric-primitives}
+    \int\e^{bx}\e^{\i kx}\d x = \frac{\e^{(b+\i k)x}}{b + \i k} + C .
+\end{equation}
+例如消逝场用 $b < 0$，$\cosh(bx)$ 和 $\sinh(bx)$ 可由两种指数结果组合，
+\begin{equation}
+    \label{eq:mmp-hyperbolic-trigonometric-primitives}
+    \int\{\cosh(bx),\sinh(bx)\}\e^{\i kx}\d x
+ = \frac12\bigg[\frac{\e^{(b+\i k)x}}{b + \i k}
+        \mathbin{\pm}\frac{\e^{(-b+\i k)x}}{-b + \i k}\bigg] + C .
+\end{equation}
+上、下号依次对应双曲余弦与双曲正弦。分母为零时，应回到原来的定积分取极限。若函数在端点附近像对数一样发散但仍可积，可以先截去端点附近的一小段，分部积分后再让这段长度趋于零。结果中若出现正弦积分 $\textstyle \Si(z) = \int_0^z\sin(t)\d t/t$，可以保留这个函数。
 
+\section{空间 Fourier 变换与常用波形}
+\label{The Property of Fourier Transformation}
+
+本节均采用式\eqref{eq:mmp-fourier-transform}的正负号和 $\d k/(2\pi)$ 反演测度。先对光滑、迅速衰减的 $f,g$ 给出规则。应用到非衰减的平面波或阶跃之前，须改在广义函数意义下解释。
+
+\paragraph{平移、伸缩与微分}
+多个热源同时作用时，可将它们的 Fourier 变换按相同的权重相加，
+\begin{equation}\label{eq:mmp-fourier-linearity}
+    \widehat{\alpha f + \beta g} = \alpha\hat f + \beta\hat g.
+\end{equation}
+平移热源会改变各谱分量的相位。反过来，在空间中乘以平面波会平移整个频谱，
+\begin{subequations}\label{eq:mmp-fourier-shift}
+    \begin{align}
+        \FT[f(x - x_0)](k) &= \e^{-\i kx_0}\hat f(k),\\
+        \FT[\e^{\i k_0x}f](k) &= \hat f(k - k_0).
+    \end{align}
+\end{subequations}
+改变热源的宽度时，换元还须计入积分测度的变化，
+\begin{equation}\label{eq:mmp-fourier-dilation}
+    \FT[f(bx)](k) = \abs b^{-1}\hat f(k/b),\quad b \ne 0.
+\end{equation}
+空间导数与频域斜率分别由分部积分和积分号下求导给出，
+\begin{align}
+    \widehat{f'}(k) &= \i k\hat f(k),\label{eq:mmp-fourier-derivative}\\
+    \hat f'(k) &= \FT[-\i xf](k).\label{eq:mmp-fourier-frequency-derivative}
+\end{align}
+若要求 $\textstyle F(x) = \int_{-\infty}^x f(y)\d y$ 在两端均趋零，则必须有 $\hat f(0) = 0$；在 $F$ 也可积时，
+\begin{equation}
+    \label{eq:mmp-fourier-primitive}
+    \hat F(k) = \frac{\hat f(k)}{\i k}\quad (k \ne 0).
+\end{equation}
+例如，热核的积分为一，因而它的原函数 $F$ 在 $x \to +\infty$ 时趋于一。若直接使用上式，就会漏掉零频处的 $\delta$ 项。可以先从 $F$ 中减去单位阶跃，求出差的变换，再加上阶跃的分布变换。
+
+\paragraph{脉冲响应与有限窗}
+线性、平移不变的仪器对输入 $g$ 的读数是 $\textstyle (f*g)(x) = \int f(y)g(x - y)\d y$，其中 $f$ 是仪器对单位脉冲的响应。对卷积作 Fourier 变换，再利用反演公式，可得
+\begin{align}
+    \FT[f*g] &= \hat f\hat g,\label{eq:mmp-fourier-convolution}\\
+    \FT[fg] &= (\hat f*\hat g)/(2\pi),\label{eq:mmp-fourier-product}\\
+    \FT[\hat f](x) &= 2\pi f(-x).\label{eq:mmp-fourier-reflection}
+\end{align}
+宽度为 $L$、高度为一、以原点为中心的矩形窗 $w_L$ 有变换 $L\sinc(kL/2)$，其中 $\sinc z = \sin(z)/z$。归一化卷积 $(w_L*w_L)/L$ 是高度为一的三角窗 $\max(1 - \abs{x}/L,0)$，其变换为 $L\sinc^2(kL/2)$。反过来，若 $k_0 > 0$，波形 $\sinc(k_0x)$ 在 $\abs k < k_0$ 有恒定频谱 $\pi/k_0$，在 $\abs k > k_0$ 频谱为零；对称截断在两个边缘给出 $\pi/(2k_0)$。
+
+\paragraph{扩散、衰减与二次相位}
+若热斑的标准差或衰减包络的特征长度为 $\ell > 0$，变换对为
+\begin{align*}
+    \FT[\exp(-x^2/(2\ell^2))](k)
+        &= \sqrt{2\pi}\,\ell\exp[-(k\ell)^2/2],\\
+    \FT[\exp(-\abs x/\ell)](k)
+        &= \frac{2\ell}{1 + (k\ell)^2}.
+\end{align*}
+两种谱宽均与空间尺度 $\ell$ 成反比。在高斯中把 $1/(2\ell^2)$ 换为 $\epsilon - \i a$，保持 $\epsilon > 0$ 再令它趋零，便得到二次相位波形的振荡积分。设 $a > 0$、$v = k^2/(4a)$，实、虚部为
+\begin{subequations}
+    \label{eq:mmp-quadratic-phase-transforms}
+    \begin{align}
+        \FT[\cos(ax^2)] &= \sqrt{\pi/(2a)}(\cos v + \sin v),\\
+        \FT[\sin(ax^2)] &= \sqrt{\pi/(2a)}(\cos v - \sin v).
+    \end{align}
+\end{subequations}
+若直接令 $\epsilon = 0$，被积函数的绝对值就不再衰减。先乘上衰减因子，算完积分再让 $\epsilon \to 0^+$，就明确了上述振荡积分所取的极限。
+
+\paragraph{理想点源、平面波与阶跃}
+$\widehat{\delta} = 1$，故 $\widehat{\delta^{(n)}} = (\i k)^n$；对偶给出 $\widehat{1} = 2\pi\delta(k)$ 和 $\widehat{x^n} = 2\pi\i^n\delta^{(n)}(k)$。用频移即得 $\FT[\exp(\i k_0x)] = 2\pi\delta(k - k_0)$，正弦和余弦各由两条谱线组成。对阶跃函数，取广义函数极限有
+\begin{equation}
+    \label{eq:mmp-heaviside}
+    \widehat{\Heaviside}(k) = \pi\delta(k) + \PV\frac1{\i k}.
+\end{equation}
+阶跃在原点的取值不影响变换。上式可由 $\Heaviside(x)\exp(-\epsilon x)$ 在 $\epsilon\downarrow0$ 的极限得到。对其他奇异核，从 $\FT[\PV(1/x)] = -\i\pi\sgn k$ 出发，按照分布导数定义 $1/x^n$ 的有限部，得
+\begin{equation}
+    \label{eq:mmp-finite-part-fourier}
+    \FT\bigg[\operatorname{Fp}\frac1{x^n}\bigg]
+ = -\i\pi\frac{(-\i k)^{n-1}}{(n - 1)!}\sgn k,\qquad n \ge 1 .
+\end{equation}
+例如 $n = 2$ 给出 $-\pi\abs k$。原点附近可积、远处按幂律衰减的核在 $-1 < \alpha < 0$ 时给出
+$\FT[\abs x^\alpha] = -2\Gamma(1 + \alpha)\sin(\pi\alpha/2)\abs k^{-1-\alpha}$，可从阻尼余弦积分取极限。区间外不能直接延用该式作为普通函数积分。
+
+\section{半无限介质的端点通量}
+\label{The Property of Sine and Cosine Transformation}
+
+采用式\eqref{eq:mmp-sine-cosine-transforms}的半轴变换，$k > 0$。若远端项消失，分部积分一次得到
+\begin{subequations}
+    \label{eq:mmp-half-line-derivatives}
+    \begin{align}
+        \widehat{f'}_{\sine}(k) &= -k\hat f_{\cosine}(k),\\
+        \widehat{f'}_{\cosine}(k) &= -f(0) + k\hat f_{\sine}(k).
+    \end{align}
+\end{subequations}
+再作一次分部积分便是式\eqref{eq:mmp-half-line-second-derivatives}，其中的边界项决定了端部热流在式\eqref{eq:mmp-half-line-heat-flux}中的符号。反过来，若 $\textstyle P(x) = \int_0^x f(x')\d x'$ 在远端也趋零且相应变换存在，则有
+\begin{equation}
+    \label{eq:mmp-half-line-primitives}
+    \begin{aligned}
+        \widehat{P}_{\sine}(k) &= \frac{\hat f_{\cosine}(k)}k,\\
+        \widehat{P}_{\cosine}(k) &= -\frac{\hat f_{\sine}(k)}k.
+    \end{aligned}
+\end{equation}
+若 $xf$ 可积，以下波数导数可在积分号下求得，
+\begin{equation}
+    \label{eq:mmp-half-line-frequency-derivatives}
+    \begin{aligned}
+        \partial_k\hat f_{\sine} &= \widehat{(xf)}_{\cosine},\\
+        \partial_k\hat f_{\cosine} &= -\widehat{(xf)}_{\sine}.
+    \end{aligned}
+\end{equation}
+若 $x^2 f$ 也可积，波数二阶导数分别为 $-\widehat{(x^2f)}_{\sine}$ 和 $-\widehat{(x^2f)}_{\cosine}$。两种变换的伸缩和重复变换使用相同系数。对于 $\alpha\in\{\sine,\cosine\}$，若 $g(x) = f(bx)$ 且 $b > 0$，换元给出
+\begin{equation}
+    \label{eq:mmp-half-line-dilation}
+    \hat g_\alpha(k) = \frac1b\hat f_\alpha(k/b).
+\end{equation}
+取 $g(k) = \hat f_\alpha(k)$ 并对 $k$ 作同种变换时，由反演式\eqref{eq:mmp-inverse-half-range-transforms}得
+\begin{equation}
+    \label{eq:mmp-half-line-inversion}
+    \hat g_\alpha(x) = \frac{\pi}{2}f(x).
+\end{equation}
+
+\section{因果信号的单边 Laplace 变换}
+
+沿用式\eqref{eq:mmp-laplace-transform}的单边变换与收敛域，$F(s)$ 对应接通后的 $f(t)$。对 $t > 0$ 的经典导数，以右初值分部积分可得
+\begin{equation}
+    \label{eq:mmp-laplace-derivatives}
+    \LT[f^{(n)}](s) = s^nF(s) - \sum_{j=0}^{n-1}s^{n-1-j}f^{(j)}(0^+).
+\end{equation}
+若改为把因果延拓当作全轴分布微分，开关跳跃还会产生端点冲量。约定从 $0^-$ 计入整个单位冲量，则 $\LT[\delta(t)] = 1$、$\LT[\delta^{(n)}] = s^n$。这两种导数的端点处理决定了能否正确代入初始速度或初始温度。
+
+\paragraph{延时、重复输入与时间矩}
+电信号经过纯延迟 $t_0$ 时，应连同输入开始时间一起平移。对 $t_0 \ge 0$、$b > 0$，有
+\begin{align}
+    \LT[\Heaviside(t - t_0)f(t - t_0)] &= \e^{-st_0}F(s),\quad
+       \LT[\e^{\gamma t}f(t)] = F(s - \gamma),\label{eq:mmp-laplace-shift}\\
+    \LT[f(bt)] &= b^{-1}F(s/b),\label{eq:mmp-laplace-dilation}\\
+    \LT\bigg[\int_0^t f(\tau)\d\tau\bigg] &= F(s)/s,\label{eq:mmp-laplace-primitive}\\
+    F'(s) &= -\LT[tf(t)](s).\label{eq:mmp-laplace-frequency-derivative}
+\end{align}
+在收敛半平面内沿向右的水平线积分，若 $f(t)/t$ 在原点可积且可交换积分，则
+\begin{equation}
+    \label{eq:mmp-laplace-frequency-primitive}
+    \int_0^\infty F(s + r)\d r = \LT[f(t)/t](s).
+\end{equation}
+例如恒定阶跃违反原点条件，两边均会出现对数发散。
+
+若线性、时不变仪器的因果冲激响应为 $h(t)$，则输入 $f$ 对应的输出为 $\textstyle \int_0^t h(t - \tau)f(\tau)\d\tau$。在两变换的公共收敛域内，
+\begin{equation}
+    \label{eq:mmp-laplace-convolution}
+    \LT[h*f](s) = \LT[h](s)F(s).
+\end{equation}
+例如式\eqref{eq:mmp-rc-transfer}的电路有 $\LT[h](s) = 1/(1+s\tau)$，令 $s = \i\omega$ 就得到同一电路的 Fourier 频响 $\hat h(\omega)$。
+
+反之，两个时间信号相乘时要在复频率上作卷积。分别记 $F,G$ 的绝对收敛横坐标为 $\sigma_f,\sigma_g$。若 $\Re s > \sigma_f + \sigma_g$ 并满足反演和交换积分条件，可取 $\sigma_f < \sigma < \Re s - \sigma_g$，有
+\begin{equation}
+    \label{eq:mmp-laplace-product}
+    \LT[fg](s) = \frac1{2\pi\i}\int_{\sigma-\i\infty}^{\sigma+\i\infty}
+                F(z)G(s - z)\d z .
+\end{equation}
+
+\paragraph{常用时间信号与收敛域}
+表中只列 $t > 0$ 的取值，负时间取零。实频率 $\omega > 0$，参数 $b > 0$。乘上相同的输入幅度会将变换乘以同一因子。
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+    \toprule
+    时间信号 $f(t)$ & 单边变换 $F(s)$ & 绝对收敛域 \\
+    \midrule
+    $1$, $t$                    & $1/s$, $1/s^2$ & $\Re s > 0$ \\
+    $\exp(\gamma t)$            & $1/(s - \gamma)$ & $\Re s > \Re\gamma$ \\
+    $\sin(\omega t)$, $\cos(\omega t)$
+                                & $\omega/(s^2 + \omega^2)$, $s/(s^2 + \omega^2)$
+                                & $\Re s > 0$ \\
+    $\sinh(bt)$, $\cosh(bt)$    & $b/(s^2 - b^2)$, $s/(s^2 - b^2)$
+                                & $\Re s > b$ \\
+    $1/\sqrt{\pi t}$            & $1/\sqrt{s}$ & $\Re s > 0$ \\
+    \bottomrule
+\end{tabular}
+\end{center}
+最后一行的平方根取在正实轴上为正的分支。式\eqref{eq:mmp-half-line-heat-flux}在端面 $x = 0$ 的热响应含有这个核，因而变换在 $s = 0$ 出现支点。有限杆的同类测量则含有式\eqref{eq:mmp-mixed-rod-temperature}给出的一列离散衰减极点。

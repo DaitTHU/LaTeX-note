@@ -1,298 +1,206 @@
-\chapter{积分变换法}
-\begin{definition}{积分变换}{Integral Transformation}
-	积分变换
-	\begin{equation}
-		\label{eq:mmp-integral-transform}
-		\mathcal T\bigb{f}(\xi) = \int_a^bf(x)K(x,\xi)\d x.
-	\end{equation}
-	其中$K$是核函数(kernel)。
-\end{definition}
-\section{Fourier变换}
-\setcounter{subsubsection}{1}
-\begin{definition}{Fourier变换}{Fourier Transformation}
-	定义Fourier变换
-	\begin{equation}
-		\label{eq:mmp-fourier-transform}
-		\hat f(\xi) \equiv \FT[f](\xi) := \intR f(x)\e^{-\i\xi x}\d x,\quad \xi \in \RR,
-	\end{equation}
-	及其逆变换
-	\begin{equation}
-		\label{eq:mmp-inverse-fourier-transform}
-		f(x) = \FT\inv\big[\hat f\big](x) = \frac1{2\pi}\intR\hat f(\xi)\e^{\i\xi x}\d\xi.
-	\end{equation}
-\end{definition}
-Fourier变换的相关性质见第 \pageref{The Property of Fourier Transformation} 页的附录内容。
-\begin{example}{无限长杆热传导}{}
-	无限长杆热传导
-	\begin{align*}
-		\begin{cases}
-			u_t = a^2u_{xx} + f(x,t),\\
-			u(x,0) = \varphi(x).
-		\end{cases} \longrightarrow \quad\begin{cases}
-			\hat u_t = -a^2\xi^2\hat u + \hat f,\\
-			\hat u(\xi,0) = \hat\varphi(\xi).
-		\end{cases}
-	\end{align*}
-	因此
-	\begin{align*}
-		\hat u(\xi,t) &= \e^{-a^2\xi^2t}\biggb{\int_0^t\hat f(\xi,\tau)\e^{a^2\xi^2\tau}\d\tau + \hat\varphi(\xi)}.
-		% \\
-		% &=\int_0^t\hat f(\xi,\tau)\e^{-a^2\xi^2(t-\tau)}\d\tau+\hat\varphi(\xi)\e^{-a^2\xi^2t}.
-	\end{align*}
-	再用Fourier逆变换
-	\begin{align}
-		u(x,t) &= \FT\inv\biggb{\int_0^t\hat f(\xi,\tau)\e^{-a^2\xi^2(t-\tau)}\d\tau} + \FT\inv\bigb{\hat\varphi(\xi)\e^{-a^2\xi^2t}}\notag\\
-		&= \int_0^t\FT\inv\bigb{\hat f(\xi,\tau)} \ast \FT\inv\bigb{\e^{-a^2\xi^2(t-\tau)}}\d\tau + \FT\inv\bigb{\hat\varphi(\xi)} \ast \FT\inv\bigb{\e^{-a^2\xi^2t}}\notag\\
-		&= \int_0^tf(x,\tau) \ast \frac{\e^{-x^2/4a^2(t-\tau)}}{2a\sqrt{\pi(t - \tau)}}\d\tau + \frac1{2a\sqrt{\pi t}}\intR\varphi(\eta)\e^{-(x-\eta)^2/4a^2t}\d\eta\notag\\
-		&= \int_0^t\frac1{2a\sqrt{\pi(t - \tau)}}\intR f(\eta,\tau)\e^{-(x-\eta)^2/4a^2(t-\tau)}\d\eta\d\tau +\notag\\
-		&\qqquad\frac1{2a\sqrt{\pi t}}\intR\varphi(\eta)\e^{-(x-\eta)^2/4a^2t}\d\eta.\label{eq:mmp-forced-heat-kernel-solution}
-	\end{align}
-	以上只是形式解。
-\end{example}
-\subsection{Fourier正余弦变换}
-对于定义在$\RR_{\geqslant  0}$上的函数，可将其奇偶延拓至$\RR$后再作Fourier变换
-\begin{definition}{Fourier正余弦变换}{Fourier Sine and Cosine Transformation}
-	正余弦变换分别为
-	\begin{subequations}
-		\label{eq:mmp-sine-cosine-transforms}
-		\begin{align}
-			\hat f_\sine(\xi) \equiv \FT_\sine[f](\xi) := \intRplus f(x)\sin\xi x\d x;\\
-			\hat f_\cosine(\xi) \equiv \FT_\cosine[f](\xi) := \intRplus f(x)\cos\xi x\d x.
-		\end{align}
-	\end{subequations}
-	其反变换
-	\begin{equation}
-		\label{eq:mmp-inverse-half-range-transforms}
-		\begin{aligned}
-			f(x) &= \frac2\pi\intRplus\hat f_\sine(\xi)\sin\xi x\d\xi =: \FT_\sine\inv[\hat f_\sine(\xi)]\\
-			&= \frac2\pi\intRplus\hat f_\cosine(\xi)\cos\xi x\d\xi =: \FT_\cosine\inv[\hat f_\cosine(\xi)]
-		\end{aligned}
-	\end{equation}
-\end{definition}
-变换的性质见第 \pageref{The Property of Sine and Cosine Transformation} 页的附录内容。
-\begin{example}{半无限长杆热传导}{}
-	半无限长杆热传导方程问题
-	\begin{align*}
-		\begin{cases}
-			u_t = a^2u_{xx},\quad x > 0,\;t > 0\\
-			u(x,0) = 0,\\
-			u_x(0,t) = \varphi(t)\\
-		\end{cases}
-	\end{align*}
-	自然边界条件
-	\[
-		\lim_{x\to\infty}u(x,t) = \lim_{x\to\infty}u_x(x,t) = 0
-	\]
-	
-	若用Fourier正弦变换，则会出现$u(0,t)$，此边界条件没有给出，因此只能用余弦变换，记$U(\xi,t) = \FT_\cosine[u(x,t)]$
-	\begin{align*}
-		U_t(\xi,t) &= a^2\bigb{u_x(x,t)\cos\xi x + \xi u(x,t)\sin\xi x}_0^\infty - a^2\xi^2U(\xi,t)\\
-		&= -a^2\varphi(t) - a^2\xi^2U(\xi,t).
-	\end{align*}
-	故
-	\[
-		U(\xi,t) = -a^2\int_0^t\varphi(\tau)\e^{-a^2\xi^2(t-\tau)}\d\tau
-	\]
-	逆变换
-	\begin{align}
-		u(x,t) &= -\frac{2a^2}\pi\intRplus\biggb{\int_0^t\varphi(\tau)\e^{-a^2\xi^2(t-\tau)}\d\tau}\cos\xi x\d\xi\notag\\
-		&= -\frac{2a^2}\pi\int_0^t\varphi(\tau)\biggp{\intRplus\e^{-a^2\xi^2(t-\tau)}\cos\xi x\d\xi}\d\tau\notag\\
-		&= -a\int_0^t\varphi(\tau)\frac{\e^{-x^2/4a^2(t-\tau)}}{\sqrt{\pi(t - \tau)}}\d\tau.\label{eq:mmp-half-line-heat-flux}
-	\end{align}
-\end{example}
-\begin{example}{半无限长弦振动}{}
-	半无界弦振动问题
-	\begin{align*}
-		\begin{cases}
-			u_{tt} = a^2u_{xx},\quad x > 0,\;t > 0\\
-			u_x(0,t) = f(t),\\ % \quad u(0,t)=f(t),
-			u(x,0) = u_t(x,0) = 0,\\
-			\lim_{x\to\infty}u(x,t) = \lim_{x\to\infty}u_x(x,t) = 0.
-		\end{cases}
-	\end{align*}
-	最后一行是无穷远处的自然边界条件。对空间坐标作Fourier余弦变换，得到
-	\[
-		U_{tt}(\xi,t) = -a^2f(t) - a^2\xi^2U(\xi,t).
-	\]
-	齐次方程通解$\cos a\xi t,\;\sin a\xi t$，运用\eqref{General to Particular Solution}和边界条件$U(\xi,0) = U_t(\xi,0) = 0$
-	\begin{align*}
-		U(\xi,t) &= \int_0^t - a^2f(\tau)\frac{\cos a\xi\tau\sin a\xi t - \cos a\xi t\sin a\xi\tau}{\cos a\xi\tau(\sin a\xi\tau)' - (\cos a\xi\tau)'\sin a\xi\tau}\d\tau\\
-		&= -\frac a\xi\int_0^tf(\tau)\sin a\xi(t - \tau)\d\tau.
-	\end{align*}
-	逆变换
-	\begin{align*}
-		u(x,t) &= -\frac{2}\pi\intRplus\biggb{\frac a\xi\int_0^tf(\tau)\sin a\xi(t - \tau)\d\tau}\cos \xi x\d\xi\\
-		&= -2a\int_0^tf(\tau) \cdot \frac1{2\pi}\intR\frac1\xi\sin a\xi(t - \tau)\e^{\i\xi x}\d\xi\d\tau
-	\end{align*}
-	由
-	\[
-		\FT\inv\Bigb{\frac{\sin a\xi}\xi}(x) = \frac{\Heaviside(x + a) - \Heaviside(x - a)}2,\quad a > 0.
-	\]
-	其中$\Heaviside(x)$为Heaviside跳跃函数，故
-	\begin{equation}
-		\label{eq:mmp-half-line-wave-flux}
-		u(x,t)  %=-a\int_0^tf(\tau)[H(x+a(t-\tau))-H(x-a(t-\tau))]\d\tau\\
-		% =-a\int_0^{t-x/a}f(\tau)\Heaviside(x+a(t-\tau))\d\tau
-		= \begin{cases}-a\int_0^{t-x/a}f(\tau)\d\tau,&0 \leq x < at,\\0,&x \geq at.\end{cases}
-	\end{equation}
-对足够光滑的$f$，若要求跨越波前$x = at$的古典解，还需初边值相容条件$f(0) = f'(0) = 0$；否则应在弱解意义下理解波前处的导数。
-\end{example}
-\subsection{Fourier变换与分离变量法}
-无界区域是否有相应的分离变量法？
-\begin{example}{无界长杆热传导}{}
-	
-	无界长杆热传导
-	\begin{align*}
-		\begin{cases}
-			u_t = a^2u_{xx},\quad x \in \RR,\;t > 0\\
-			u(x,0) = \varphi(x)
-		\end{cases}
-	\end{align*}
-	分离变量$u(x,t) = X(x)T(t)$特征值
-	\[
-		X'' + \lambda X = 0,\;T' + \lambda a^2T = 0
-	\]
-	讨论知$\lambda = \xi^2 \geqslant 0$
-	\[
-		X = \e^{\i\xi x},\quad T = \e^{-a^2\xi^2t}.
-	\]
-	故
-	\begin{align*}
-		u(x,t) &= \frac1{2\pi}\intR A(\xi)X(x,\xi)T(t,\xi)\d\xi\\
-		&= \frac1{2\pi}\intR A(\xi)\e^{\i\xi x}\e^{-a^2\xi^2t}\d\xi.
-	\end{align*}
-	边界条件
-	\[
-		u(x,0) = \frac1{2\pi}\intR A(\xi)\e^{\i\xi x}\d\xi \equiv \FT\inv[A] = \varphi(x),
-	\]
-	故$\varphi(x)$是$A(\xi)$的Fourier逆变换，即$A = \FT[\varphi]$。
-\end{example}
-可见对无界区间上的问题，分离变量法依然适用，只是特征值是连续分布的。
-\section{Laplace变换}
-\begin{definition}{Laplace变换}{Laplace Transformation}
-	定义Laplace变换
-	\begin{equation}
-		\label{eq:mmp-laplace-transform}
-		\bar f(\xi) \equiv \LT[f](\xi) := \intRplus f(x)\e^{-\xi x}\d x,\quad\Re\xi > \sigma_0.
-	\end{equation}
-	
-	其逆变换
-	\begin{equation}
-		\label{eq:mmp-bromwich-inversion}
-		f(x) = \LT\inv[\bar f(\xi)] = \frac1{2\pi\i}\int_{\sigma-\i\infty}^{\sigma+\i\infty}\bar f(\xi)\e^{\xi x}\d\xi,\quad x \geqslant 0.
-	\end{equation}
-\end{definition}
-Laplace变换存在的一组充分条件是$f$局部可积，且$\exists M,\sigma_0$使得
-	\[
-		\abs{f(x)} < M\e^{\sigma_0x},\quad\forall x > 0.
-	\]
-	% $x$为$f$连续点处
-% 再看Laplace逆变换$\LT\inv[\bar f(\xi)]\to f(x)$。
-% \begin{theorem}{Riemann-Mellin反演公式}{Riemann-Mellin Inversion Formula}
-其逆变换中$\sigma > \sigma_0$；注意，Laplace变换的积分中本身不包含$\RR_{<0}$的部分，一般认为$f(< 0) \equiv 0$。
-\begin{theorem}{第一展开定理}{}
-	设$F(\xi)$在$\infty$邻域内有Laurent展开式
-	\[
-		F(\xi) = \sum_{n=1}^\infty\frac{c_n}{\xi^n},
-	\]
-	则
-	\begin{equation}
-		\label{eq:mmp-laplace-series-inverse}
-		f(x) = \LT\inv[F(\xi)] = \sum_{n=1}^\infty\frac{c_n}{(n - 1)!}x^{n-1},\quad x \geqslant 0
-	\end{equation}
-\end{theorem}
-\begin{theorem}{第二展开定理}{}
-	设$F(\xi) = A(\xi)/B(\xi)$是有理函数，$\deg A < \deg B$，$B(\xi)$只有单零点$\xi_1,\xi_2,\ldots,\xi_n$且是$F(\xi)$的单极点，则
-	\begin{equation}
-		\label{eq:mmp-laplace-simple-poles}
-		f(x) = \LT\inv[F(\xi)] = \sum_{k=1}^n\frac{A(\xi_k)}{B'(\xi_k)}\e^{\xi_kx} = \sum_{k=1}^n\Res\bigb{F(\xi)\e^{\xi x},\xi_k}.
-	\end{equation}
-\tcblower
-	若$F(\xi)$满足
-	\begin{compactenum}
-		\item 在$\CC$上除了有限个奇点$\xi_1,\xi_2,\ldots,\xi_n$外解析；
-		\item 在半平面$\Re\xi > \sigma_0$上解析；
-		\item $\exists M > 0,\;R > 0$使得当$\abs\xi > R$时
-		\[
-			\abs{F(\xi)} \leqslant \frac M{\abs\xi},
-		\]
-	\end{compactenum}
-	则对于$x \geqslant 0$有
-	\begin{equation}
-		\label{eq:mmp-laplace-residue-inversion}
-		f(x) = \LT\inv[F(\xi)] = \sum_{k=1}^n\Res[F(\xi)\e^{\xi x},\xi_k].
-	\end{equation}
-\end{theorem}
-% \subsection{Laplace定理的应用}
-\begin{example}{有限杆热传导}{}
-	有限杆热传导
-	\[
-		\begin{cases}
-			u_t = u_{xx},\quad x \in (0,L),\;t > 0,     \\
-			u_x(0,t) = 0,\quad u(L,t) = A, \\
-			u(x,0) = B.
-		\end{cases}
-	\]
-	关于$t$作Laplace变换，记$U(x,s) = \LT[u(x,t)](s)$
-	\[
-		s U(x,s) - u(x,0) = U_{xx}(x,s),
-	\]
-	由$u(x,0) = B$，
-	\[
-		U(x,s) = c_1\cosh\sqrt s x + c_2\sinh\sqrt s x + \frac Bs.
-	\]
-	再由$U_x(0,s) = 0,\;U(L,s) = A/s$
-	\[
-		U(x,s) = \frac{(A - B)\cosh\sqrt s x}{s\cosh\sqrt s L} + \frac Bs.
-	\]
-	逆变换
-	\begin{align*}
-		u(x,t) &= \LT\inv\biggb{\frac{(A - B)\cosh\sqrt s x}{s\cosh\sqrt s L}}(t) + \LT\inv\biggb{\frac Bs}(t)\\
-		&= (A - B)\LT\inv\biggb{\frac{\cosh\sqrt s x}{s\cosh\sqrt s L}}(t) + B.
-	\end{align*}
-	括号内函数的孤立奇点\footnote{注意，0不是此函数的孤立奇点，不能用留数算出。逆变换结果中的1是围道积出来的。详情可见附录}应使得$\cosh\sqrt s L = 0$
-	\[
-		s_n = -\biggb{\frac{(2n - 1)\pi}{2L}}^2,\quad n = 1,2,\ldots
-	\]
-	由
-	\begin{align}
-		u(x,t) &= B + (A - B)\biggp{1 + \sum_{n=1}^\infty\Res\biggb{\frac{\cosh\sqrt s x}{s\cosh\sqrt s L}\e^{s t},s_n}}\notag\\
-		&= A + \frac{4(A - B)}\pi\sum_{n=1}^\infty\frac{(-1)^n}{2n - 1}\cos\biggb{\frac{(2n - 1)\pi}{2L}x}\exp\biggb{-\frac{(2n - 1)^2\pi^2}{4L^2}t}.\label{eq:mmp-mixed-rod-temperature}
-	\end{align}
-\end{example}
-\begin{example}{有限长弦受迫振动}{}
-	有限长弦受迫振动
-	\begin{align*}
-		\begin{cases}
-			u_{tt} = a^2u_{xx},\quad x \in (0,L),\;t > 0\\
-			u(0,t) = 0,\quad u_t(L,t) = A\sin\omega t\\
-			u(x,0) = u_t(x,0) = 0
-		\end{cases}
-	\end{align*}
-	关于$t$作Laplace变换，记$U(x,s) = \LT[u(x,t)](s)$
-	\[
-		s^2U(x,s) - s u(x,0) - u_t(x,0) = a^2U_{xx}(x,s).
-	\]
-	结合$U_x(L,s) = A\omega/(s^2 + \omega^2)$
-	\[
-		U(x,s) = \frac{Aa\omega}{s(s^2 + \omega^2)}\sinh\frac{xs}a\sech\frac{Ls}a.
-	\]
-	其所有的孤立奇点：可去奇点0；一级奇点$\pm\i\omega_k$，
-	\[
-		\omega_k :=
-		\begin{cases}
-			\omega,&k = 0\\
-			\frac{2k - 1}{2L}\pi a,&k \geqslant 1
-		\end{cases}
-	\]
-	故
-	\begin{align}
-		&u(x,t) = \sum_{k=0}^\infty\Res[U(x,s)\e^{st},\i\omega_k] + \Res[U(x,s)\e^{st},-\i\omega_k]\notag\\
-		&= 2\Re\sum_{k=0}^\infty\Res[U(x,s)\e^{st},\i\omega_k]\notag\\
-		&= 2\Re\Bigb{\frac{Aa\omega}{s(s + \i\omega)}\sinh\frac{xs}a\sech\frac{Ls}a\e^{st}}_{\i\omega} +\notag\\
-		&\qquad 2\Re\sum_{k=1}^\infty\Bigb{\frac{Aa\omega}{s(s^2 + \omega^2)}\sinh\frac{xs}a \cdot \frac aL\csch\frac{Ls}a\e^{st}}_{\i\omega_k}\notag\\
-		&= \frac{Aa}\omega\sinh\frac{\omega x}a\sec\frac{\omega L}a\sin\omega t +\notag\\
-		&\qquad 16Aa\omega^2L\sum_{k=1}^\infty\frac{(-1)^{k-1}}{(2k - 1)[4\omega^2L^2 - (2k - 1)^2\pi^2a^2]}\sin\frac{\omega_kx}a\sin\omega_kt.\label{eq:mmp-driven-string-solution}
-	\end{align}
-\end{example}
+\chapter{热脉冲与受迫振动的积分变换}
+\label{chap:mmp-transforms}
 
+短暂加热一根长杆的中部，热斑会逐渐变宽。把温升分解成不同波数的正弦波，就能看出哪些起伏先消失，进而算出热斑的宽度。这是空间 Fourier 变换的一个应用。对于一端受周期力驱动的弦，我们关心的则是从接通驱动那一刻起，弦上各点怎样运动。对时间作单边 Laplace 变换，弦的初位移和初速度就会直接出现在变换后的方程中。
+
+\section{无限杆的热斑与连续波数}
+\label{sec:mmp-fourier-transform}
+
+均匀杆的横截面积为 $A$，体积热容为 $C_{\mathrm{vol}}$，单位长度热容为 $C_\ell = A C_{\mathrm{vol}}$。由温度计读数 $T(x,t)$ 减去均匀背景温度 $T_{\mathrm{ref}}$，得到温升 $\vartheta(x,t)$，初始温升记为 $\vartheta_0(x)$。热斑到任一端的距离都显著超过扩散长度 $\sqrt{Dt}$ 时，可用全实轴近似。先考虑长度为 $L$ 的周期延拓，允许波数的间距为 $\D k = 2\pi/L$。令 $L$ 增大，级数中的 $\textstyle(1/L)\sum_n$ 便趋于连续的波数积分，其测度为 $\d k/(2\pi)$。
+
+\begin{definition}{空间 Fourier 变换}{Fourier Transformation}
+设 $f(x)$ 是一次空间测量记录，例如某一时刻的温升。以 $\exp(\i kx)$ 合成空间分量，变换和反演分别为
+\begin{align}
+    \hat f(k) &= \FT[f](k) = \intR f(x)\e^{-\i kx}\d x,\label{eq:mmp-fourier-transform}\\
+    f(x) &= \frac1{2\pi}\intR \hat f(k)\e^{\i kx}\d k.\label{eq:mmp-inverse-fourier-transform}
+\end{align}
+若 $f,\hat f$ 均绝对可积，反演式给出一个连续函数，它与 $f$ 几乎处处相等。只改变某一点的函数值，积分便察觉不到，反演也无法恢复这一改动。$\hat f$ 的量纲等于 $f$ 的量纲乘以长度。《量子力学》用动量 $p = \hbar k$ 标记平面波，归一化时积分元也要换成 $\d p = \hbar\d k$。
+\end{definition}
+
+令 $P_\ell(x,t)$ 为外源在单位长度上输入的热功率。截面上产热均匀时，它等于式\eqref{eq:mmp-heat-local-balance}中的体积产热率 $\dot q_{\mathrm{vol}}$ 乘以 $A$。热方程中的源项 $P_\ell/C_\ell$ 具有温度除以时间的量纲。若温升及其空间导数在远处充分衰减，分部积分得 $\widehat{\partial_x^2\vartheta} = -k^2\widehat{\vartheta}$。于是各波数独立演化，
+\begin{align*}
+    \partial_t\widehat{\vartheta} + Dk^2\widehat{\vartheta} &= \frac{\widehat{P}_\ell}{C_\ell},\\
+    \widehat{\vartheta}(k,0) &= \widehat{\vartheta}_0(k).
+\end{align*}
+解这个一阶方程，得到
+\[
+    \widehat{\vartheta}(k,t) = \widehat{\vartheta}_0(k)\e^{-Dk^2t}
+        + \frac1{C_\ell}\int_0^t \e^{-Dk^2(t - t')}\widehat P_\ell(k,t')\d t' .
+\]
+第一项描述初始热斑在时间 $t$ 内的扩散。第二项中，时刻 $t'$ 输入的热量只来得及扩散 $t - t'$ 这么长时间。由高斯积分，$\exp(-Dk^2t)$ 的逆变换为
+\begin{equation}
+    \label{eq:mmp-heat-kernel}
+    K_D(x,t) = \frac1{\sqrt{4\pi Dt}}\exp\bigg(-\frac{x^2}{4Dt}\bigg),
+    \qquad t > 0 .
+\end{equation}
+波数空间的乘法对应实际空间的卷积，探头读出的温升为
+\begin{equation}
+    \label{eq:mmp-forced-heat-kernel-solution}
+    \vartheta(x,t) = \intR K_D(x - x',t)\vartheta_0(x')\d x'
+        + \frac1{C_\ell}\int_0^t\intR K_D(x - x',t - t')P_\ell(x',t')\d x'\nd t' .
+\end{equation}
+若热量 $Q$ 起初集中在原点，随后停止加热，则 $\vartheta = QK_D/C_\ell$。因为 $K_D$ 的空间积分为一，对 $C_\ell\vartheta$ 积分仍得 $Q$。将非负的热量分布除以总热量，用所得分布的方差衡量热斑的宽度。热核的方差为 $2Dt$，卷积后两个分布的方差相加。因此，只要初始方差有限，间隔 $\D t$ 的两次测量中，方差的增量就是 $2D\D t$。即使不知道初始宽度，也能由此求出 $D$。\chapref{chap:mmp-green}将从单位热脉冲出发再讨论 $K_D$。
+
+同一高斯核也给出粒子位置的概率密度，此时参数 $D$ 表示粒子的扩散系数。《概率论与数理统计》把一维 Wiener 位移的方差写为 $\sigma^2t$，对应 $\sigma^2 = 2D$。《统计力学》从标记粒子的速度关联求自扩散系数。在三维各向同性、无漂移的扩散区间内，每个笛卡尔分量的位移方差为 $2Dt$，三个分量相加给出均方位移 $6Dt$。若观察时间很短，粒子的速度还来不及明显改变，位移就近似等于初速度乘以时间。此时均方位移正比于 $t^2$，用 $6Dt$ 来拟合就会算错扩散系数。
+
+若杆温在远处趋于非零常数，直接对 $T$ 作全轴 Fourier 积分会发散。实验上减去均匀背景即可对热斑取变换；要保留背景，可在广义函数意义下用 $\widehat{1} = 2\pi\delta(k)$ 单独记录零波数。
+
+\section{半无限介质的端部热流与横向力}
+
+在半轴 $x > 0$ 上，偶延拓给出余弦变换，奇延拓给出正弦变换。设 $k > 0$，两种变换为
+\begin{subequations}
+    \label{eq:mmp-sine-cosine-transforms}
+    \begin{align}
+        \hat f_{\sine}(k) &= \int_0^\infty f(x)\sin(kx)\d x,\\
+        \hat f_{\cosine}(k) &= \int_0^\infty f(x)\cos(kx)\d x .
+    \end{align}
+\end{subequations}
+由全轴反演和奇偶性，两种反演各有系数 $2/\pi$，
+\begin{equation}
+    \label{eq:mmp-inverse-half-range-transforms}
+    f(x) = \frac2\pi\int_0^\infty\hat f_{\cosine}(k)\cos(kx)\d k
+         = \frac2\pi\int_0^\infty\hat f_{\sine}(k)\sin(kx)\d k .
+\end{equation}
+若远端项消失，在半轴上分部积分两次仍须保留左端项，
+\begin{subequations}
+    \label{eq:mmp-half-line-second-derivatives}
+    \begin{align}
+        \widehat{f''}_{\cosine} &= -f'(0) - k^2\hat f_{\cosine},\\
+        \widehat{f''}_{\sine} &= kf(0) - k^2\hat f_{\sine}.
+    \end{align}
+\end{subequations}
+给定端温时，正弦变换的端项直接含有给定值 $f(0)$；给定端面热流时，余弦变换的端项直接含有斜率 $f'(0)$。丢掉端项会预测初始温升为零的杆在持续加热后仍无温升。
+
+均匀半无限杆的初始温度为 $T_{\mathrm{ref}}$。从左端流入杆内的热流密度为 $j_{\mathrm{in}}(t) = -j_{Q,n}(0,t)$。由 Fourier 导热定律得 $\partial_x\vartheta(0,t) = -j_{\mathrm{in}}(t)/\kappa$。取余弦变换，温升满足
+\[
+    \partial_t\widehat{\vartheta}_{\cosine} + Dk^2\widehat{\vartheta}_{\cosine}
+        = D j_{\mathrm{in}}(t)/\kappa .
+\]
+求解并反演得
+\begin{equation}
+    \label{eq:mmp-half-line-heat-flux}
+    \vartheta(x,t) = \frac{\sqrt D}{\kappa}\int_0^t
+       \frac{j_{\mathrm{in}}(t')}{\sqrt{\pi(t - t')}}
+       \exp\bigg[-\frac{x^2}{4D(t - t')}\bigg]\d t' .
+\end{equation}
+若输入恒为 $j_0 > 0$，端面温度升高 $2j_0\sqrt{Dt/\pi}/\kappa$。温升在 $t > 0$ 时处处为正，距端面几倍扩散长度后已很小。
+
+把杆换成初始静止的半无限弦。张力 $F_{\mathrm T}$、线密度 $\mu$ 给出波速 $c = \sqrt{F_{\mathrm T}/\mu}$。在左端施加横向力 $F_\perp(t)$，端点受力平衡给出 $-F_{\mathrm T}\partial_x y(0,t) = F_\perp(t)$，其中 $y$ 为弦的横位移。其余弦分量满足受迫振子方程，
+\[
+    \partial_t^2\hat y_{\cosine} + (ck)^2\hat y_{\cosine}
+        = \frac{c^2}{F_{\mathrm T}}F_\perp(t).
+\]
+代入式\eqref{General to Particular Solution}的振子响应，
+\[
+    \hat y_{\cosine}(k,t) = \frac{c}{kF_{\mathrm T}}
+        \int_0^t F_\perp(t')\sin[ck(t - t')]\d t'.
+\]
+反演时，$\sin[ck(t - t')]/k$ 正是区间 $0 < x < c(t - t')$ 上取一、其余地方取零的函数的余弦变换。因此在位置 $x$ 处，只有 $t' < t - x/c$ 时施加的力才有贡献。于是
+\begin{equation}
+    \label{eq:mmp-half-line-wave-flux}
+    y(x,t) =
+       \begin{cases}
+           \dfrac{c}{F_{\mathrm T}}\displaystyle\int_0^{t-x/c}F_\perp(t')\d t',&0 \le x < ct,\\
+           0,&x \ge ct .
+       \end{cases}
+\end{equation}
+扰动以波速 $c$ 传播，经过时间 $x/c$ 才到达测点。在波前后方 $0 < x < ct$，弦的斜率为 $-F_\perp(t - x/c)/F_{\mathrm T}$。若端力在接通时突跳，波前也带有斜率跳跃，此处的二阶空间导数就不再存在。
+
+\section{开关、因果性与 Laplace 反演}
+\label{sec:mmp-laplace-transform}
+
+空间 Fourier 变换对一张温度图像作加权积分。一般地，若取样变量为 $\eta$，权函数为 $K(\xi,\eta)$，积分变换写为
+\begin{equation}
+    \label{eq:mmp-integral-transform}
+    F(\xi) = \int_{\mathcal I}K(\xi,\eta)f(\eta)\d\eta .
+\end{equation}
+对于开关在 $t = 0$ 接通的系统，实验给出初值和接通后的时间记录。在 $t \ge 0$ 对记录 $f(t)$ 取单边 Laplace 变换，记变换后的函数为 $F(s)$，
+\begin{equation}
+    \label{eq:mmp-laplace-transform}
+    F(s) = \LT[f](s) = \int_0^\infty f(t)\e^{-st}\d t,\qquad s = \sigma + \i\omega .
+\end{equation}
+$s$ 的量纲是时间的倒数，$F$ 的量纲等于 $f$ 的量纲乘时间。若 $f$ 局部可积且在 $t$ 足够大时至多按 $\exp(\sigma_0t)$ 增长，取 $\sigma > \sigma_0$ 可确保绝对收敛。记 $\Heaviside(t)$ 为单位阶跃，$t < 0$ 时为零、$t > 0$ 时为一。幅度为 $f_0$ 的开关信号 $f_0\Heaviside(t)$ 在普通 Fourier 积分中不可积，乘上 $\exp(-\sigma t)$ 后给出 $F(s) = f_0/s$。若输入以 $\exp(\alpha t)$ 增长而仍取 $\sigma < \alpha$，积分发散，尽管分式 $1/(s - \alpha)$ 在收敛域外也有定义。
+
+令 $h_\sigma(t) = \exp(-\sigma t)f(t)$，在负时间取零。沿竖线的 $F(\sigma + \i\omega)$ 正是 $h_\sigma$ 的 Fourier 变换。因此 Fourier 反演给出 Bromwich 积分
+\begin{equation}
+    \label{eq:mmp-bromwich-inversion}
+    f(t) = \frac1{2\pi\i}\int_{\sigma-\i\infty}^{\sigma+\i\infty}
+             F(s)\e^{st}\d s,\qquad t > 0 .
+\end{equation}
+对分段光滑的时间记录，对称截断的反演在跳点给出左右极限的平均。若对 $t > 0$ 可向左闭合而补上的积分趋零，且只有孤立极点，则
+\begin{equation}
+    \label{eq:mmp-laplace-residue-inversion}
+    f(t) = \sum_j\Res[F(s)\e^{st},s_j] .
+\end{equation}
+留数的计算见\secref{sec:mmp-residues}。例如，设 $F = P/Q$，分子的次数低于分母，且 $Q$ 的根 $s_j$ 都是单根。在每个根附近，$Q(s)$ 的一次项为 $Q'(s_j)(s - s_j)$。因此各极点产生的指数项相加，得到
+\begin{equation}
+    \label{eq:mmp-laplace-simple-poles}
+    f(t) = \sum_j\frac{P(s_j)}{Q'(s_j)}\e^{s_jt}.
+\end{equation}
+若两个极点靠拢，分别计算的系数可能发散，要先合并两项再取极限。例如 $1/(s + \gamma)^2$ 的反演为 $t\exp(-\gamma t)$。若 $F = 1/\sqrt{s}$，原点是支点，反演积分的贡献来自割线两侧。只找孤立极点会误以为结果是零。
+
+还可以用接通后最初一段时间的响应来核对反演结果。若 $F(s) = \textstyle\sum_{n\ge1}c_n/s^n$ 在无穷远的邻域收敛，利用 $t^{n-1}/(n - 1)!$ 的变换为 $1/s^n$，便得
+\begin{equation}
+    \label{eq:mmp-laplace-series-inverse}
+    f(t) = \sum_{n=1}^\infty c_n\frac{t^{n-1}}{(n - 1)!}.
+\end{equation}
+若只有渐近展开，只能据此求短时间内的响应。
+
+\section{有限杆的衰减时间与弦的共振}
+
+长为 $L$ 的均匀杆起初处处温度为 $T_{\mathrm i}$。左端绝热，右端在 $t = 0$ 改与恒温热浴 $T_{\mathrm b}$ 接触。取 $T_{\mathrm{ref}} = T_{\mathrm i}$，则温升 $\vartheta$ 的初值为零，右端温度的改变量为 $\D T = T_{\mathrm b} - T_{\mathrm i}$。记 $\vartheta(x,t)$ 的时间变换为 $\Theta(x,s)$。对时间导数分部积分得到 $s\Theta - \vartheta(x,0)$，所以变换后的问题为
+\begin{gather*}
+    D\partial_x^2\Theta = s\Theta,\\
+    \partial_x\Theta(0,s) = 0,\quad \Theta(L,s) = \frac{\D T}{s}.
+\end{gather*}
+解此空间常微分方程得
+\[
+    \Theta(x,s) = \frac{\D T}{s}
+            \frac{\cosh(x\sqrt{s/D})}{\cosh(L\sqrt{s/D})}.
+\]
+两个双曲余弦均只含 $\sqrt{s}$ 的偶次幂，故平方根没有产生割线。原点的留数 $\D T$ 给出最终温升。暂态的极点是 $s_n = -Dk_n^2$，其中 $k_n = (2n - 1)\pi/(2L)$。对各极点求留数，便得到杆上的温度分布。也可以直接把初温与热浴的温差 $-\D T$ 展开成余弦级数，结果相同，
+\begin{equation}
+    \label{eq:mmp-mixed-rod-temperature}
+    T(x,t) = T_{\mathrm b} + \frac{4\D T}{\pi}\sum_{n=1}^\infty
+          \frac{(-1)^n}{2n - 1}\cos(k_nx)\e^{-Dk_n^2t}.
+\end{equation}
+最慢模态的时间常数为 $4L^2/(\pi^2D)$。在右端 $x = L$，所有余弦项都为零，所以杆端一接触热浴，温度就变为 $T_{\mathrm b}$。在杆内任一点，令 $t \downarrow 0$ 却得到初温 $T_{\mathrm i}$。如果这两个温度不同，解在 $(L,0)$ 处就不连续。
+
+对长度同为 $L$、起初静止的弦，固定 $x = 0$，在 $x = L$ 施加横向力 $F_\perp(t) = F_0\sin(\omega t)$。记位移 $y(x,t)$ 的时间变换为 $Y(x,s)$。右端外法向指向 $+x$，端点受力平衡为 $F_{\mathrm T}\partial_x y(L,t) = F_\perp(t)$，其符号与式\eqref{eq:mmp-half-line-wave-flux}中的左端相反。时间变换给出
+\begin{gather*}
+    c^2\partial_x^2 Y = s^2 Y,\\
+    Y(0,s) = 0,\quad \partial_x Y(L,s) = \frac{F_0}{F_{\mathrm T}}\frac{\omega}{s^2 + \omega^2}.
+\end{gather*}
+因此
+\[
+    Y(x,s) = \frac{F_0}{F_{\mathrm T}}\frac{c\omega}{s(s^2 + \omega^2)}
+           \frac{\sinh(xs/c)}{\cosh(Ls/c)} .
+\]
+原点为可去奇点。分母分别给出驱动极点 $\pm\i\omega$ 和自由振动极点 $\pm\i\omega_n$，其中 $\omega_n = (2n - 1)\pi c/(2L)$。若各极点不同，合并每对共轭留数得到
+\begin{equation}
+    \label{eq:mmp-driven-string-solution}
+    \begin{aligned}
+    y(x,t) = \frac{F_0}{F_{\mathrm T}}\bigg[&
+        \frac{c}{\omega}\frac{\sin(\omega x/c)}{\cos(\omega L/c)}\sin(\omega t)\\
+       &+ \frac{2c^2\omega}{L}\sum_{n=1}^\infty
+        \frac{(-1)^{n-1}\sin(\omega_n x/c)\sin(\omega_n t)}
+             {\omega_n(\omega^2 - \omega_n^2)}\bigg].
+    \end{aligned}
+\end{equation}
+第一项随外力的频率振动，满足右端的受力条件，但它在 $t = 0$ 时通常已有速度。第二项是弦的自由振动，恰好抵消这个初速度。弦没有阻尼，所以这部分运动一直存在。若驱动频率等于 $\omega_n$，驱动和自由振动对应的两个单极点就合成了一个二重极点。
+
+要算出共振时振幅增长得有多快，可以直接考察端点的力对第 $n$ 个模态做的功。取振型 $X_n(x) = \sin(\omega_n x/c)$。位移系数改变 $\d q_n$ 时，端点位移改变 $X_n(L)\d q_n$，所以端力对该模的广义力为 $X_n(L)F_\perp(t)$。弦的均匀线密度给出模态质量
+\[
+    \norm{X_n}_\mu^2 = \int_0^L \mu X_n^2(x)\d x = \frac{\mu L}{2}.
+\]
+在驱动端 $X_n(L) = (-1)^{n-1}$，位移系数满足
+\begin{align*}
+    \ddot q_n + \omega_n^2 q_n &= a_n\sin(\omega t),\\
+    a_n &= \frac{2(-1)^{n-1}F_0}{\mu L}.
+\end{align*}
+$a_n$ 是加速度振幅。取 $\omega = \omega_n$ 并代入静止初值，得
+\[
+    q_n(t) = \frac{a_n}{2\omega_n^2}
+       [\sin(\omega_n t) - \omega_n t\cos(\omega_n t)] .
+\]
+在波腹处，第 $n$ 个模态的振幅随时间线性增长。在节点处，$X_n(x) = 0$，即使发生共振也测不到这一分量。若从式\eqref{eq:mmp-driven-string-solution}出发，须先把分母趋于零的两项合并，再取 $\omega \to \omega_n$ 的极限。

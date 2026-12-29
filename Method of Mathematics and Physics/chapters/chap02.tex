@@ -1,480 +1,210 @@
-\chapter{分离变量法}
-回忆一些典型ODE方程的基本解法
-\begin{method}{二阶常系数齐次方程}{}
-	形如
-	\begin{equation}
-		y'' + ay' + by = 0.
-	\end{equation}
-	其特征方程$\lambda^2 + a\lambda + b = 0$的解$\lambda_{1,2}$
-	\begin{compactenum}[I.]
-		\item $\Delta > 0,$\quad$y = A\e^{\lambda_1x} + B\e^{\lambda_2x};$
-		\item $\Delta = 0,$\quad$\lambda_{1,2} = \lambda,$\quad$y = (A + Bx)\e^{\lambda x};$
-		\item $\Delta < 0,$\quad$\lambda_{1,2} = \alpha \pm \i\beta$,\quad$y = (A\cos\beta x + B\sin\beta x)\e^{\alpha x}$。
-	\end{compactenum}
-\end{method}
-\begin{method}{二阶非齐次方程}{}
-	形如
-	\begin{equation}
-		y'' + a(x)y' + b(x)y = f(x).
-	\end{equation}
-	二阶非齐次方程
-	根据叠加定理，其解$y = y_0 + y_\mathrm s;$其中$y_0$为$f(x) \equiv 0$时的齐次通解，$y_\mathrm s$为特解。
-	
-	若$y_1,y_2$为对应的齐次方程线性无关解，则可求出一特解
-	\begin{align}\label{General to Particular Solution}
-		y_\mathrm s(x) = \int_{x_0}^x\frac{y_1(\xi)y_2(x) - y_1(x)y_2(\xi)}{y_1(\xi)y_2'(\xi) - y_1'(\xi)y_2(\xi)}f(\xi)\d \xi,\quad\forall x_0.
-	\end{align}
-	特解满足齐次边界条件
-	\[
-		y_\mathrm s(x_0) = 0,\quad y'_\mathrm s(x_0) = 0.
-	\]
-\end{method}
-\begin{method}{Euler方程}{}
-	形如
-	\begin{equation}
-		x^2y'' + axy' + by = f(x).
-	\end{equation}
-	令$x = \e^t,\;u(t) = y(\e^t) = y(x)$方程变为
-	\begin{align}
-		u'' + (a - 1)u' + bu = f(\e^t).
-	\end{align}
-\end{method}
+\chapter{有限系统的振动与弛豫模态}
+\label{chap:mmp-separation}
 
-\section{特征值和特征函数}
-在讨论分离变量前，先引入Fourier级数的概念。
-\begin{definition}{Fourier级数}{Fourier Series}
-	$f(x)$周期为$2\ell$，则$f(x)$的Fourier级数
-	\begin{align}
-		f(x) \sim \frac{a_0}2 + \sum_{n=1}^\infty\Bigp{a_n\cos\frac{n\pi x}\ell + b_n\sin\frac{n\pi x}\ell}.
-	\end{align}
-	其中Fourier系数
-	\begin{subequations}
-		\label{eq:mmp-fourier-coefficients}
-		\begin{align}
-			a_n & = \frac1\ell\int_{-\ell}^\ell f(x)\cos\frac{n\pi x}\ell\d x; \\
-			b_n & = \frac1\ell\int_{-\ell}^\ell f(x)\sin\frac{n\pi x}\ell\d x.
-		\end{align}
-	\end{subequations}
-\end{definition}
-\begin{theorem}{Parseval等式}{Parserval Equality}
-	若$f \in L^2\bigb{-\ell,\ell}$即平方可积，则
-	\begin{equation}
-		\label{eq:mmp-trigonometric-parseval}
-		\frac1\ell\int_{-\ell}^\ell \abs{f(x)}^2\d x = \frac{\abs{a_0}^2}2 + \sum_{n=1}^\infty(\abs{a_n}^2 + \abs{b_n}^2).
-	\end{equation}
-\end{theorem}
-\begin{theorem}{Dirichlet收敛定理}{Dirichlet Convergence Theorem}
-	若
-	\begin{compactenum}
-		\item $f,f'$连续或分段连续，至多有有限个第一类间断点；%（可去或跳跃）
-		\item $f$至多有有限个极值点；
-	\end{compactenum}
-	则
-	\begin{equation}
-		\label{eq:mmp-fourier-midpoint-convergence}
-		f(x)
-		\sim \begin{cases}
-			\bigb{f(x^+) + f(x^-)}/2,        & x \in (-\ell,\ell) \\
-			\bigb{f(-\ell^+) + f(\ell^-)}/2, & x = \pm\ell
-		\end{cases}
-	\end{equation}
-	在$f$连续点处，$f(x)$与其Fourier级数相等。
-\end{theorem}
-\begin{example}{有界弦问题}{}
-	有界弦
-	\begin{align*}
-		\begin{cases}
-			u_{tt} = a^2u_{xx},\quad x \in (0,L),\;t > 0 \\
-			u(0,t) = u(L,t) = 0,                 \\
-			u(x,0) = \varphi(x)\quad u_t(x,0) = \psi(x).
-		\end{cases}
-	\end{align*}
-	假设变量是可以分离的，即$u(x,t) = X(x)T(t),$则引入\textbf{特征值}$\lambda$
-	\[
-		\frac{X''}X = \frac{T''}{a^2T} = -\lambda.
-	\]
-	要使$X'' + \lambda X = 0$且$X(0) = X(L) = 0$仅有
-	\begin{equation}
-		\label{eq:mmp-string-dirichlet-eigenpairs}
-		\lambda_n = \Bigp{\frac{n\pi}L}^2,\quad X_n(x) = \sin\frac{n\pi x}L,\quad n = 1,2,\ldots.
-	\end{equation}
-	进而$T'' + a^2\lambda T = 0$
-	\[
-		T_n(t) = C_n\cos\frac{n\pi at}L + D_n\sin\frac{n\pi at}L.
-	\]
-	因此原方程应有\textit{形式解}
-	\begin{align}
-		u(x,t) = \sum_{n=1}^\infty\Bigb{C_n\cos\Bigp{\frac{n\pi at}L} + D_n\sin\Bigp{\frac{n\pi at}L}}\sin\Bigp{\frac{n\pi x}L}.
-	\end{align}
-	$C_n,D_n$由初始条件确定
-	\begin{align*}
-		u(x,0) &= \sum_{n=1}^\infty C_n\sin\Bigp{\frac{n\pi x}L} = \varphi(x),            \\
-		u_t(x,0) &= \sum_{n=1}^\infty D_n\frac{n\pi a}L\sin\Bigp{\frac{n\pi x}L} = \psi(x).
-	\end{align*}
-	恰好对应Fourier正弦系数$\varphi^{\sine}_n,\psi^{\sine}_n$
-	\begin{subequations}
-		\label{eq:mmp-string-mode-coefficients}
-		\begin{align}
-			C_n & = \frac2L\int_0^L\varphi(x)\sin\Bigp{\frac{n\pi x}L}\d x =: \varphi_n^{\sine},                  \\
-			D_n & = \frac2{n\pi a}\int_0^L\psi(x)\sin\Bigp{\frac{n\pi x}L}\d x =: \frac{L}{n\pi a}\psi_n^{\sine}.
-		\end{align}
-	\end{subequations}
-	
-	将形式级数当作古典解时，还须检查逐项微分的收敛性及初边值相容性；仅有平方可积初值时，应在相应的弱解意义下理解展开。
-\end{example}
-\begin{example}{圆域Laplace方程}{}
-	圆域上的Laplace方程，采用极坐标
-	\begin{align*}
-		\begin{cases}
-			\laplacian u = u_{rr} + \frac1ru_r + \frac1{r^2}u_{\theta\theta} = 0,&r < r_0\\
-			u(r_0,\theta) = \varphi(\theta)
-		\end{cases}
-	\end{align*}
-	还应包括自然条件，即
-	\[
-		\limsup_{r\to0^+}\abs{u(r,\theta)} < \infty.
-	\]
-	和周期边界条件
-	\[
-		u(r,0) = u(r,2\pi),\quad u_\theta(r,0) = u_\theta(r,2\pi).
-	\]
-	
-	分离变量$u(r,\theta) = R(r)\varTheta(\theta)$
-	\begin{align*}
-		\begin{cases}
-			r^2R'' + rR' - \lambda R = 0\\
-			\varTheta'' + \lambda\varTheta = 0.
-		\end{cases}
-	\end{align*}
-	由周期条件，特征值$\lambda = n^2,\;n = 0,1,2,\ldots$
-	\[
-		\varTheta_n(\theta) = a_n\cos n\theta + b_n\sin n\theta.
-	\]
-	再解$R$的Euler方程，可得
-	\[
-		R_n(r) =
-		\begin{cases}
-			c_0 + d_0\ln r,&n = 0\\
-			c_nr^n + d_nr^{-n},&n \geqslant 1
-		\end{cases}
-	\]
-	再由自然条件$\abs{R(0)} < \infty$，可知$d_i \equiv 0$，进而
-	\begin{equation}
-		\label{eq:mmp-harmonic-disk-series}
-		u(r,\theta) = \frac{a_0}2 + \sum_{n=1}^\infty r^n(a_n\cos n\theta + b_n\sin n\theta),
-	\end{equation}
-	结合边界条件$u(r_0,\theta) = \varphi(\theta)$，求得系数
-	\begin{align*}
-		a_n &= \frac1{\pi r_0^n}\int_0^{2\pi}\varphi(\vartheta)\cos n\vartheta\d\vartheta,\\
-		b_n &= \frac1{\pi r_0^n}\int_0^{2\pi}\varphi(\vartheta)\sin n\vartheta\d\vartheta.
-	\end{align*}
-	因此
-	\begin{align*}
-		u(r,\theta) &= \frac1{2\pi}\int_0^{2\pi}\varphi(\vartheta)\d\vartheta +\\
-		&\qquad\frac1\pi\sum_{n=1}^\infty\Bigp{\frac r{r_0}}^n\int_0^{2\pi}\varphi(\vartheta)(\cos n\vartheta\cos n\theta + \sin n\vartheta\sin n\theta)\d\vartheta\\
-		&= \frac1{2\pi}\int_0^{2\pi}\varphi(\vartheta)\biggb{1 + 2\sum_{n=1}^\infty\Bigp{\frac r{r_0}}^n\cos n(\theta - \vartheta)}\d\vartheta
-	\end{align*}
-	又由Euler公式
-	\begin{align*}
-	\sum_{n=0}^\infty k^n\cos n\theta = \sum_{n=0}^\infty\Re k^n\e^{\i n\theta} = \Re\frac1{1 - k\e^{\i\theta}} = \frac{1 - k\cos\theta}{1 + k^2 - 2k\cos\theta}.
-	\end{align*}
-	故得到圆域内的Poisson公式
-	\begin{align}
-		u(r,\theta) &= \frac1{2\pi}\int_0^{2\pi}\frac{(r_0^2 - r^2)\varphi(\vartheta)}{r_0^2 + r^2 - 2r_0r\cos(\theta - \vartheta)}\d\vartheta
-	\end{align}
-	积分内式子称为Poisson核。
-\end{example}
-\begin{example}{圆域Neumann问题}{}
-	圆域上的Neumann问题
-	\begin{align*}
-		\begin{cases}
-			\laplacian u = 0,\quad r < R\\
-			\biggeval{\pv un}_{r=R} = \varphi(\theta)
-		\end{cases}
-	\end{align*}
-	由~\textcolor[rgb]{0,.8,0}{Green公式}
-	\begin{align*}
-		{\color[rgb]{0,.8,0}{\int_{D_R}\laplacian u\d x\nd y = \oint_{r=R}\pv un\d\ell}} = R\int_0^{2\pi}\varphi(\theta)\d\theta = 0.
-	\end{align*}
-	剩下的证明留给读者
+同一根弦，拨弦的位置不同，音色也不同。弦的固有频率没有变，变的是各次谐波的振幅。怎样从拨弦的位置算出这些振幅？类似地，杆上的温差可以分解为许多衰减快慢不同的分量。要知道哪一项对冷却过程影响最大，既要算出各项的衰减率，也要知道它们在初始温差中各占多少。
+
+\section{固定弦的频谱与拨弦位置}
+
+一根长 $L$、波速 $c$ 的均匀弦两端固定。先寻找位移各处按相同比例变化的运动 $y(x,t) = X(x)q(t)$，让无量纲振型 $X$ 描述形状，模态坐标 $q$ 描述位移。代入无外力的式\eqref{eq:mmp-string-local-balance}，得 $c^2 X''q = X\ddot q$。在 $Xq \ne 0$ 处两边分离，$X''/X$ 只能为常数，记作 $-\lambda$。空间方程 $-X'' = \lambda X$ 可选实解；乘以 $X$ 积分，由两固定端消去边界项，得
+\[
+    \lambda\int_0^L X^2\d x = \int_0^L (X')^2\d x .
+\]
+取 $\lambda = 0$ 只能得到处处为零的振型。取 $\lambda > 0$，两个固定端选出
+\begin{equation}
+    \label{eq:mmp-string-dirichlet-eigenpairs}
+    \begin{aligned}
+        k_n &= n\pi/L,\quad n = 1,2,\ldots,\\
+        X_n(x) &= \sin(k_nx),\\
+        \lambda_n &= k_n^2.
+    \end{aligned}
+\end{equation}
+每个模态满足 $\ddot q_n + \omega_n^2 q_n = 0$，角频率为 $\omega_n = c k_n$。把各次振动叠加，得到位移
+\begin{equation}
+    \label{eq:mmp-string-free-mode-sum}
+    y(x,t) = \sum_{n=1}^{\infty}
+    \bigg[q_n(0)\cos(\omega_nt) + \frac{\dot q_n(0)}{\omega_n}\sin(\omega_nt)\bigg]X_n(x).
+\end{equation}
+要求第 $n$ 个振型的振幅，可以把初位移 $y_0$ 和初速度 $v_0$ 分别投影到 $X_n$ 上。区间 $I$ 上的函数内积与平方范数记作
+\begin{equation}
+    \label{eq:mmp-interval-inner-product}
+    \begin{aligned}
+        \inp{f}{g}_I &= \int_I f(x)\conj g(x)\d x,\\
+        \norm{f}_I^2 &= \inp{f}{f}_I.
+    \end{aligned}
+\end{equation}
+这里 $I = [0,L]$，振型为实函数。不同振型正交，且 $\norm{X_n}_I^2 = L/2$，所以
+\begin{subequations}
+    \label{eq:mmp-string-mode-coefficients}
+    \begin{align}
+        q_n(0) &= \frac2L\inp{X_n}{y_0}_I,\\
+        \dot q_n(0) &= \frac2L\inp{X_n}{v_0}_I .
+    \end{align}
+\end{subequations}
+测量时还要看探头放在哪里。第 $n$ 个模态在 $x_{\mathrm d}$ 处产生的位移是 $X_n(x_{\mathrm d})q_n(t)$。若探头恰在这个振型的节点上，即使弦在以该频率振动，探头也测不到这一分量。
+
+\begin{example}{拨弦点决定的泛音}{mmp-plucked-string}
+在 $0 < b < L$ 处把弦缓慢拉高 $H$，使两侧各呈直线，随后从静止释放。求各次泛音的振幅。
+
+\begin{solution}
+初始位移在 $x < b$ 时为 $Hx/b$，在 $x > b$ 时为 $H(L - x)/(L - b)$。在这两段分别积分，将斜率的跳变计入式\eqref{eq:mmp-string-mode-coefficients}，得
+\[
+    q_n(0) = \frac{2H}{b(L - b)k_n^2}\sin(k_nb),\qquad \dot q_n(0) = 0 .
+\]
+在中央拨弦时，偶次谐波全部消失。折点使振幅的包络按 $1/n^2$ 衰减。若逐项作两次空间微分，这个衰减因子便被 $k_n^2$ 抵消，在折点用逐项微分验证经典波动方程会出错。分段光滑的弦形仍有有限弹性能，可在积分意义下求运动。
+\end{solution}
 \end{example}
 
-\section{Sturm--Liouville定理}
-\begin{example}{有限杆热传导}{}
-	设杆温度$u = u(x,t)$，则定解问题
-	\begin{align*}
-		\begin{cases}
-			u_t = a^2u_{xx},\quad x \in (0,L),\;t > 0,\\
-			u(0,t) = 0,\quad u_x(L,t) + hu(L,t) = 0,\\
-			u(x,0) = \varphi(x).
-		\end{cases}
-	\end{align*}
-	其中$h > 0$是表面换热系数与热导率之比，量纲为长度的倒数，环境温度取为零。
-	
-	分离常数$u(x,t) = X(x)T(t),$
-	\begin{equation}
-		\label{eq:mmp-mixed-rod-eigenproblem}
-		\begin{cases}
-			X'' + \beta^2X = 0, \\
-			X(0) = 0,\quad X'(L) + hX(L) = 0.
-		\end{cases} \implies \beta + h\tan\beta L = 0.
-	\end{equation}
-	$\implies X_n(x) = \sin\beta_nx,\quad T_n(t) = C_n\e^{-\beta_n^2a^2t}$。
-	
-	可以验证$X_n$是正交的，即
-	\[
-		\inp{X_m}{X_n} = \int_0^LX_m(x)X_n(x)\d x = 0,\quad m \neq n.
-	\]
-	形式解
-	\begin{equation}
-		\label{eq:mmp-mixed-rod-heat-series}
-		u(x,t) = \sum_{n=1}^\infty C_n\e^{-\beta_n^2a^2t}\sin\beta_nx.
-	\end{equation}
-	
-	再根据初始条件
-	\[
-		u(x,0) = \sum_{n=1}^\infty C_n\sin\beta_nx = \varphi(x).
-	\]
-	这是后文式\eqref{eq:mmp-generalized-fourier-expansion}所给的广义Fourier级数，其系数
-	\[
-		C_n = \frac{\inp{\varphi}{\sin\beta_nx}}{\inp{\sin\beta_nx}{\sin\beta_nx}} = \frac{\int_0^L\varphi(x)\sin\beta_nx\d x}{\int_0^L\sin^2\beta_nx\d x}.
-	\]
-\end{example}
-\begin{definition}{加权内积}{Weight Inner Product}
-	定义在$\bigb{a,b}$上的实函数$f,g$的$\rho$\;-\;加权内积
-	\begin{equation}
-		\label{eq:mmp-weighted-inner-product}
-		\inp fg_\rho := \int_a^bf(x)g(x)\rho(x)\d x.
-	\end{equation}
-	其中权函数$\rho \geqslant 0$分段连续且零点孤立。
-	% 若$f,g$正交，则$\inp fg_\rho=0$。
-	%定义范数$\norm f_\rho:=\inp ff_\rho^{1/2}$。及
+\section{有限测量精度与 Fourier 展开}
 
-	加权平方可积函数空间把几乎处处相等的函数视为同一个元素，记作
-	\begin{equation}
-		\label{eq:mmp-weighted-square-integrable}
-		L^2_\rho\bigb{a,b} := \set f{\norm f_\rho < \infty}.
-	\end{equation}
-\end{definition}
-\begin{theorem}{广义Fourier级数}{Generalized Fourier Series}
-	若$f_1,f_2,\ldots$在$L^2_\rho$中完备且加权正交，则$\forall f \in L^2_\rho$有广义Fourier级数展开
-	\begin{subequations}
-		\label{eq:mmp-generalized-fourier-expansion}
-		\begin{align}
-			f(x) &\sim \sum_{i=1}^\infty a_if_i(x),\\
-			a_i &= \frac{\inp f{f_i}_\rho}{\norm{f_i}^2_\rho}.
-		\end{align}
-	\end{subequations}
-	且有Parseval等式
-	\begin{equation}
-		\label{eq:mmp-generalized-parseval}
-		\norm f_\rho^2 = \sum_{i=1}^\infty\bigginp f{\frac{f_i}{\norm{f_i}_\rho}}_\rho^2.
-	\end{equation}
-\end{theorem}
-\begin{definition}{Sturm--Liouville方程}{Sturm-Liouville Equation}
-	定义域$[a,b]$，常见一维特征值问题都可以化为
-	\begin{equation}
-		\label{eq:mmp-sturm-liouville-ode}
-		\bigb{k(x)f'(x)}' - q(x)f(x) + \lambda\rho(x)f(x) = 0.
-	\end{equation}
-	其中$\lambda$为参数，$k,q,\rho$为实函数。
-	记
-	\begin{equation}
-		\label{eq:mmp-sturm-liouville-operator}
-		\SLop[f] := -\frac{(kf')' - qf}\rho.
-	\end{equation}
-	则
-	\begin{equation}
-		\label{eq:mmp-sturm-liouville-lagrange-identity}
-		\inp{\SLop[f]}g_\rho - \inp f{\SLop[g]}_\rho = \bigb{k(fg' - f'g)}_a^b.
-	\end{equation}
-	好的边界条件可以使上式等于0。
-\end{definition}
-\begin{definition}{正则Sturm--Liouville问题}{}
-    正则Sturm--Liouville问题
-    \begin{equation}
-        \label{eq:mmp-sturm-liouville-eigenproblem}
-        \SLop[f](x) = \lambda f(x).
-    \end{equation}
-    
-    正则条件：保证Sturm--Liouville方程在$\bigb{a,b}$上没有奇点。
-    \begin{equation}
-        \label{eq:mmp-regular-sturm-liouville-coefficients}
-        k \in \cont^2\bigb{a,b},\;q,\rho \in \cont\bigb{a,b};\;k,\rho > 0.
-    \end{equation}
-    
-    
-    好的边界条件：
-    \begin{center}
-    	可分：$\begin{cases}
-                c_1f(a) + c_2f'(a) = 0, \\
-                d_1f(b) + d_2f'(b) = 0.
-    		\end{cases}$\quad 或 \quad 周期：
-    	$\begin{cases}
-                f(a) = f(b) \\
-			k(a)f'(a) = k(b)f'(b)
-    		\end{cases}$
-    \end{center}
-    可分边界的实系数对$(c_1,c_2),(d_1,d_2)$均不同时为零。上述条件可使$\SLop$是对称算子，即
-    \begin{equation}
-        \label{eq:mmp-symmetric-sturm-liouville}
-        \inp{\SLop[f]}g_\rho = \inp f{\SLop[g]}_\rho.
-    \end{equation}
-\end{definition}
-\begin{theorem}{Sturm--Liouville定理1}{Sturm-Liouville Theorem I}
-	正则Sturm--Liouville问题
-	\begin{compactenum}
-		\item 有可数多个实特征值（以下按互异特征值编号）
-		      \begin{equation}
-                \label{eq:mmp-sturm-liouville-spectrum}
-				\lambda_1 < \lambda_2 < \cdots < \lambda_n < \cdots,\quad\lim_{n\to\infty}\lambda_n = +\infty.
-			  \end{equation}
-		      % 对应特征函数
-		      % \[X_1(x),X_2(x),\ldots,X_n(x),\ldots\]
-		\item 不同特征值对应的特征函数加权$\rho$\;-\;正交；同一特征子空间内可选取正交基；
-		\item 特征值的特征子空间至多2维，
+如果仪器只能分辨前 $N$ 次谐波，用测得的速度分布计算动能会少算多少？均匀弦的动能正比于速度的平方积分，因而可以用速度的均方误差来回答。设沿长为 $2\ell$ 的周期系统测得实速度分布 $v(x)$。取一个周期 $I = [-\ell,\ell]$，记 $k_n = n\pi/\ell$。将 $v$ 投影到各次谐波，得到余弦、正弦振幅
+\begin{subequations}
+    \label{eq:mmp-fourier-coefficients}
+    \begin{align}
+        a_n &= \frac1\ell\inp{\cos(k_nx)}{v}_I,\\
+        b_n &= \frac1\ell\inp{\sin(k_nx)}{v}_I .
+    \end{align}
+\end{subequations}
+记 $v_N$ 为常数 $a_0/2$ 与前 $N$ 次正、余弦项之和。正交投影使速度误差的平方积分在同样次数的三角多项式中最小；三角函数系的完备性保证对平方可积的 $v$，这一误差趋零。由此得到 Parseval 等式
+\begin{equation}
+    \label{eq:mmp-trigonometric-parseval}
+    \frac{\norm{v}_I^2}{\ell}
+    = \frac{\abs{a_0}^2}2 + \sum_{n=1}^\infty(\abs{a_n}^2 + \abs{b_n}^2).
+\end{equation}
+右边 $n > N$ 的尾和乘以 $\mu\ell/2$，就是均匀弦上未计入的动能。
 
-		      可分边界条件下，特征子空间为1维；
-		\item 特征函数构成$L^2_\rho$上完备的正交基底。
-	\end{compactenum}
-    \tcblower
-    奇异Sturm--Liouville问题不满足上述正则条件，例如端点处系数退化或区间无界。此时必须另外确定端点条件和算子的自伴定义域，谱可能含连续部分，不能直接套用上述离散谱结论。
-\end{theorem}
-\begin{theorem}{Sturm--Liouville定理2}{Sturm-Liouville Theorem II}
-	若正则Sturm--Liouville问题还满足$q \geqslant 0$；可分边界条件下还需满足$c_1c_2 \leqslant 0,\;d_1d_2 \geqslant 0$。
-	\begin{compactenum}
-		\item 所有特征值非负；
+均方误差趋于零，并不保证每一点的速度都算对了。例如，设速度分布是周期方波，在 $(-\ell,0)$ 和 $(0,\ell)$ 分别为 $-v_*$ 和 $v_*$，并单独规定 $v(0) = v_* > 0$。改动一点对系数积分毫无影响，所有 $v_N(0)$ 仍为零。对分段光滑的周期数据，Dirichlet 收敛定理给出
+\begin{equation}
+    \label{eq:mmp-fourier-midpoint-convergence}
+    \lim_{N\to\infty}v_N(x) = \frac{v(x^-) + v(x^+)}2 ,
+\end{equation}
+端点处取周期延拓的左右极限。跳点上给定的速度与级数的极限可以不同。实际探头在有限宽度内取样时，还须用它的空间灵敏度对速度加权平均。
 
-		      特别地，在上述可分边界条件下，存在0特征值的充要条件是$q \equiv 0$且两端为Neumann条件，此时常函数为特征函数；周期边界下，$q \equiv 0$也给出常函数零模；
-		\item 周期边界下特征值可为单重或二重，不能断言所有非最低特征值均二重简并。例如常系数问题$-f'' = \lambda f$在周期区间上具有正弦、余弦两种同频模式，但一般变系数问题不一定保留这一简并。
-	\end{compactenum}
-\end{theorem}
-\begin{example}{扇形域Dirichlet问题}{}
-	扇形域上的Dirichlet问题
-	\begin{align*}
-		\begin{cases}
-			\laplacian u = 0,\quad r \in (1,\e),\;\theta \in (0,\pi/2).\\
-			u(1,\theta) = u(\e,\theta) = 0,\\
-			u(r,0) = 0,\quad u(r,\pi/2) = g(r).
-		\end{cases}
-	\end{align*}
-	化为Sturm--Liouville型
-	\[
-		(rR')' + \frac{\lambda}rR = 0,
-	\]
-	对应\(k = r,\;q = 0,\;\rho = 1/r\)，因此\(\lambda > 0\)，进而
-	\begin{gather*}
-		\lambda_n = (n\pi)^2,\quad R_n(r) = \sin(n\pi\ln r),\quad n = 1,2,\ldots
-		\\
-		\varTheta_n(\theta) = A_n\e^{n\pi\theta} + B_n\e^{-n\pi\theta}.
-	\end{gather*}
-	再结合$u$的边界条件即可解出。
+\section{换热边界与带权的本征模态}
+\label{sec:mmp-sturm-liouville}
+
+将长度 $L$ 的均匀杆左端保持在 $T_{\mathrm{ref}}$，右端向同温环境散热，侧壁绝热。温差 $\vartheta = T - T_{\mathrm{ref}}$ 满足 $\partial_t\vartheta = D\partial_x^2\vartheta$。右端的导热通量为 $-\kappa\partial_x\vartheta$，向环境传出的通量为 $h\vartheta$，其中 $h$ 是单位面积的换热系数。两者相等，得到定义\ref{dfn:Definite Condition}的 Robin 条件。令温差按单一衰减率演化，则其空间振型满足
+\begin{equation}
+    \label{eq:mmp-mixed-rod-eigenproblem}
+    \begin{gathered}
+        X'' + k^2 X = 0,\\
+        X(0) = 0,\quad \kappa X'(L) + h X(L) = 0.
+    \end{gathered}
+\end{equation}
+左端选出正弦振型，右端要求 $k\cos(kL) + (h/\kappa)\sin(kL) = 0$。对每个正根 $k_n$，记 $X_n(x) = \sin(k_nx)$。把初温差 $\vartheta_0$ 投影到杆长区间 $I = [0,L]$ 上的这些振型，得
+\begin{equation}
+    \label{eq:mmp-mixed-rod-heat-series}
+    \vartheta(x,t) = \sum_{n=1}^\infty
+       \frac{\inp{X_n}{\vartheta_0}_I}{\norm{X_n}_I^2}
+       X_n(x)\e^{-Dk_n^2t}.
+\end{equation}
+若初温差在 $X_1$ 上的投影非零，经过足够长的时间，温差就主要由衰减最慢的第一项决定。只要测点不在 $X_1$ 的节点上，便能测出时间常数 $1/(Dk_1^2)$。将 $h$ 从零增至无穷，右端从绝热趋向恒温，最低波数从 $\pi/(2L)$ 趋向 $\pi/L$。若两端都绝热，还要保留反映全杆总热量的常数模态；漏掉它会把均匀的非零温差误判为继续衰减。
+
+非均匀的弦为什么要改变投影权重？弦段的动能是 $\mu(x)(\partial_t y)^2\d x/2$，每一点对动能的贡献都与线密度成正比。杆上一小段的过剩热量同样按线热容 $C_\ell(x) = A(x) C_{\mathrm{vol}}(x)$ 加权，$A$ 是截面积。记 $w(x)$ 为这类惯性或储热权重，$K(x)$ 为乘在振型梯度前的材料系数，$b(x)$ 为分布的线性回复力或热损失的系数。空间本征方程与带权算子写作
+\begin{align}
+    -(K X')' + b X &= \lambda w X,\label{eq:mmp-sturm-liouville-ode}\\
+    \SLop X &= \frac1w[-(K X')' + b X],\label{eq:mmp-sturm-liouville-operator}\\
+    \SLop X_n &= \lambda_n X_n .\label{eq:mmp-sturm-liouville-eigenproblem}
+\end{align}
+对弦有 $K = F_{\mathrm T}$、$w = \mu$、$\lambda = \omega^2$；对杆有 $K = \kappa A$、$w = C_\ell$，$\lambda$ 是温差衰减率。没有分布式弹性支承的弦和侧壁绝热的杆均取 $b = 0$。要在有限区间上用离散模态重构初态，先讨论正则情形。设区间两端有限，系数为实数，并满足
+\begin{equation}
+    \label{eq:mmp-regular-sturm-liouville-coefficients}
+    K \in C^1[x_1,x_2],\qquad b,w \in C[x_1,x_2],\qquad K > 0,\quad w > 0 .
+\end{equation}
+相应的内积及平方可积空间为
+\begin{align}
+    \inp{f}{g}_w &= \int_{x_1}^{x_2} f(x)\conj\,g(x) w(x)\d x,\label{eq:mmp-weighted-inner-product}\\
+    L_w^2[x_1,x_2] &= \{ f : \inp{f}{f}_w < \infty \}.\label{eq:mmp-weighted-square-integrable}
+\end{align}
+带权平方范数为 $\norm{f}_w^2 = \inp{f}{f}_w$，几乎处处相同的函数代表同一个元素。第一个因子取共轭，与《量子力学》卷的内积约定相同。
+
+为什么不同本征值的振型在这个带权内积下正交？关键在于分部积分产生的边界项是否为零。对满足端点条件的振型 $f,g$ 分部积分，得
+\begin{equation}
+    \label{eq:mmp-sturm-liouville-lagrange-identity}
+    \inp{\SLop f}g_w - \inp f{\SLop g}_w
+    = \bigl[K(f\conj g' - (f')\conj g)\bigr]_{x_1}^{x_2} .
+\end{equation}
+每端各施加一个齐次的固定端、自由端或实 Robin 条件，该项便逐端消失。首尾相连时，振型和通量 $KX'$ 分别满足周期条件，两个端点的贡献抵消。这两种情形都给出
+\begin{equation}
+    \label{eq:mmp-symmetric-sturm-liouville}
+    \inp{\SLop f}g_w = \inp f{\SLop g}_w .
+\end{equation}
+在上述正则条件及相应的自伴定义域上，Sturm--Liouville 算子的本征值均为实数。式\eqref{eq:mmp-symmetric-sturm-liouville}于是给出 $(\lambda_n - \lambda_m)\inp{X_n}{X_m}_w = 0$。不同本征值的振型正交，同一本征值的振型可正交化。谱是离散的，按不同的本征值计有
+\begin{equation}
+    \label{eq:mmp-sturm-liouville-spectrum}
+    \lambda_1 < \lambda_2 < \cdots,\qquad \lambda_n \longrightarrow +\infty .
+\end{equation}
+分离的端点条件给出单重本征值。周期条件下，均匀环上同一正波数的余弦和正弦可以简并。无限长杆允许任意实波数，不能直接套用这个离散谱结论。
+
+衰减率一定非负吗？将式\eqref{eq:mmp-sturm-liouville-ode}乘以 $X\conj$ 并积分，得
+\[
+    \lambda \norm{X}_w^2
+    = \int_{x_1}^{x_2} (K\abs{X'}^2 + b\abs X^2)\d x
+        - [K X\conj X']_{x_1}^{x_2} .
+\]
+若 $b \ge 0$，且右边最后一项连同负号在内也非负，就有 $\lambda \ge 0$。要使 $\lambda = 0$，振型必须是满足端点条件的常数，且 $b \equiv 0$。仅凭算子自伴，不能排除负本征值。例如在左右端都规定同一坐标导数 $X' = \eta X$，实常数 $\eta \ne 0$，则 $X = \exp(\eta x)$ 满足 $-X'' = -\eta^2 X$；此时热方程的对应模态随时间增长。
+
+完备性说明初始速度或温差的加权平方积分都能由模态求和恢复。设 $f$ 是需展开的初始分布，$X_n$ 遍历含简并在内的一组完备正交振型，则
+\begin{subequations}
+    \label{eq:mmp-generalized-fourier-expansion}
+    \begin{align}
+        f &= \sum_n a_n X_n\quad\text{（加权均方收敛）},\\
+        a_n &= \frac{\inp{X_n}{f}_w}{\norm{X_n}_w^2}.
+    \end{align}
+\end{subequations}
+相应的 Parseval 等式为
+\begin{equation}
+    \label{eq:mmp-generalized-parseval}
+    \norm{f}_w^2 = \sum_n \abs{a_n}^2\norm{X_n}_w^2 .
+\end{equation}
+例如，若弦起初只以基频振动，对所有偶次谐波作投影都会得到零。偶次谐波虽两两正交，却无法表示这样的初态，所以它们不构成完备系。
+
+\section{驱动力与运动边界}
+
+对两端固定的弦，单位长度的横向外力为 $f_\perp(x,t)$。在弦长区间 $I = [0,L]$ 上把力密度投影到实振型 $X_n$，便得到该模态的广义力。模态质量 $\norm{X_n}_\mu^2$ 含线密度权重 $\mu(x)$。两者之比为
+\[
+    a_n^{\mathrm{ext}}(t) = \frac{\inp{X_n}{f_\perp(\cdot,t)}_I}{\norm{X_n}_\mu^2} .
+\]
+这就是外力引起的模态加速度。给定初位移和初速度后，各模态的运动由下式确定
+\begin{equation}
+    \label{eq:mmp-forced-modal-equations}
+    \ddot q_n + \omega_n^2 q_n = a_n^{\mathrm{ext}}(t) .
+\end{equation}
+在时刻 $s$ 附近的短时间 $\d s$ 内，外力使第 $n$ 个模态的速度增加 $a_n^{\mathrm{ext}}(s)\d s$。从这时到观测时刻 $t$，这部分运动经历了 $t - s$ 的自由振动。把各个时刻的贡献相加，得到外力引起的附加位移，
+\begin{equation}
+    \label{eq:mmp-string-mode-response}
+    q_{n,\mathrm{drive}}(t) = \int_0^t \frac{\sin[\omega_n(t - s)]}{\omega_n}\, a_n^{\mathrm{ext}}(s)\d s .
+\end{equation}
+这是式\eqref{eq:mmp-duhamel-principle}按模态写出的形式。总位移还要加上式\eqref{eq:mmp-string-free-mode-sum}中由初值决定的自由振动。若其他端点条件允许 $\omega_n = 0$，相应的核为 $t - s$，这与无回复力质点从加速度恢复位移的二次积分一致。
+
+更一般地，单个振子的阻尼率 $\gamma(t)$ 与固有频率 $\omega_0(t)$ 可以随时间变化。取 $\ddot q + 2\gamma\dot q + \omega_0^2 q = a_{\mathrm{ext}}(t)$ 的两个线性无关齐次解 $q_1,q_2$，零初值位移为
+\begin{equation}
+    \label{General to Particular Solution}
+    q(t) = \int_0^t
+        \frac{q_1(s)q_2(t) - q_2(s)q_1(t)}
+        {q_1(s)\dot q_2(s) - \dot q_1(s)q_2(s)} a_{\mathrm{ext}}(s)\d s .
+\end{equation}
+分母称为 Wroński 行列式。要看清它的来历，可以在时刻 $s$ 给振子一个短促的冲量。位移来不及改变，此后的附加位移却正比于速度的改变量。式中的核就是附加位移与速度改变量之比。因此在 $t = s$ 处，核必须为零，对 $t$ 的导数必须为一。用这两个条件求 $q_1,q_2$ 的线性组合时，系数行列式恰好就是上式的分母。若两个解成比例，行列式就为零。临界阻尼时特征方程只有一个重根 $r$，仍可用 $\exp(rt)$ 与 $t\exp(rt)$ 作为两个独立解。
+
+\begin{example}{振动端驱动的弦}{mmp-driven-string-end}
+一根均匀弦起初静止在平衡位置，左端固定，右端由振动器带动，位移为 $d(t)$，且 $d(0) = \dot d(0) = 0$。除两端外，弦上各处都不受横向外力。怎样用两端固定的弦的振型，算出这根弦的位移？
+
+\begin{solution}
+两端固定的弦的每个振型在 $x = L$ 处都为零，无论怎样叠加也得不到 $d(t)$。先画一条连接两个端点的直线 $y_{\mathrm b}(x,t) = (x/L)d(t)$。弦偏离这条直线的位移 $\widetilde y = y - y_{\mathrm b}$ 在两端都为零，正好可以用这些振型展开。先保留一般的外力项，代入波动方程得
+\begin{equation}
+    \label{eq:mmp-boundary-lifting}
+    \begin{aligned}
+        \partial_t^2 \widetilde y - c^2\partial_x^2 \widetilde y &= \frac{f_\perp}{\mu} - \frac{x}{L}\ddot d(t),\\
+        \widetilde y(0,t) &= \widetilde y(L,t) = 0.
+    \end{aligned}
+\end{equation}
+本题中 $f_\perp = 0$，$\widetilde y$ 的初位移和初速度也都是零。方程右边仍有一项 $-(x/L)\ddot d(t)$，它来自所选直线的加速度。把这一项投影到 $X_n(x) = \sin(n\pi x/L)$ 上，得
+\[
+    a_n^{\mathrm{ext}}(t)
+    = -\frac{2\ddot d(t)}L \int_0^L \frac{x}{L}\sin(n\pi x/L)\d x
+    = \frac{2(-1)^n}{n\pi}\ddot d(t).
+\]
+将上式代入式\eqref{eq:mmp-string-mode-response}，再按振型叠加，得到的是 $\widetilde y$。弦的实际位移还要加上 $(x/L)d(t)$。在右端，振型之和为零，恰好只剩下振动器的位移 $d(t)$。
+\end{solution}
 \end{example}
 
-\section{非齐次方程}
-
-对非齐次方程，有时可靠直觉找出特解$v$，但对一般的非齐次方程，需要借助齐次化原理转化为齐次方程：
-
-\begin{method}{齐次化原理法}{}
-	设$\DiffOp_t$中关于2阶导数的系数为1
-	\begin{align*}
-		\begin{cases}
-			\DiffOp_xu + \DiffOp_tu = f(x,t),\quad x \in (a,b),\;t > 0\\
-			(\alpha_1u - \beta_1u_x)_{x=a} = 0,\\
-			(\alpha_2u + \beta_2u_x)_{x=b} = 0,\\
-			\eval u_{t=0} = \eval{u_t}_{t=0} = 0.
-		\end{cases}
-	\end{align*}
-	由 \pageref{thm:Homogeneity Principle} 页的\thmref{thm:Homogeneity Principle} 知，有解
-	\[
-		u(x,t) = \int_0^tv(x,t - \tau;\tau)\d\tau
-	\]
-	$v$满足
-	\begin{align*}
-		\begin{cases}
-			\DiffOp_xv + \DiffOp_tv = 0,\quad x \in (a,b),\;t > 0\\
-			(\alpha_1v - \beta_1v_x)_{x=a} = 0,\\
-			(\alpha_2v + \beta_2v_x)_{x=b} = 0,\\
-			\eval v_{t=0} = 0,\quad\eval{v_t}_{t=0} = f(x,\tau).
-		\end{cases}
-	\end{align*}
-\end{method}
-
-\begin{method}{广义Fourier展开法}{}
-	对于 
-	\begin{align*}
-		\begin{cases}
-			\DiffOp_xu + \DiffOp_tu = f(x,t),\quad x \in (a,b),\;t > 0\\
-			(\alpha_1u - \beta_1u_x)_{x=a} = 0,\\
-			(\alpha_2u + \beta_2u_x)_{x=b} = 0,\\
-			\eval u_{t=0} = \varphi(x),\quad\eval{u_t}_{t=0} = \psi(x).
-		\end{cases}
-	\end{align*}
-	\begin{compactenum}
-		\item 首先分离变量，求出$f \equiv 0$对应的特征值问题
-		\[
-			\DiffOp_xX = -\lambda X.
-		\]
-		解出特征值$\{\lambda_n\}$和本征函数$\{X_n(x)\}$，注意$n$的取值是否含0。
-		\item 根据Sturm--Liouville定理判断$\{X_n\}$的完备性，展开
-		\begin{align*}
-			u(x,t) &= \sum T_n(t)X_n(x),\\
-			f(x,t) &= \sum f_n(t)X_n(x),\\
-			\varphi(x) &= \sum\varphi_nX_n(x),\\
-			\psi(x) &= \sum\psi_nX_n(x).
-		\end{align*}
-		求解
-		\begin{equation}
-			\label{eq:mmp-forced-modal-equations}
-			\begin{cases}
-				\DiffOp_tT_n(t) - \lambda_nT_n(t) = f_n(t),\\
-				T_n(0) = \varphi_n,\quad T_n'(0) = \psi_n.
-			\end{cases}
-		\end{equation}
-		\item 解出$T_n(t)$，得$u(x,t)$
-	\end{compactenum}
-\end{method}
-
-\begin{method}{一般地非齐次问题}{}
-	对于一般地非齐次问题
-	\begin{align*}
-		\begin{cases}
-			\DiffOp_xu + \DiffOp_tu = f(x,t),\quad x \in (a,b),\;t > 0\\
-			(\alpha_1u - \beta_1u_x)_{x=a} = g_1(t),\\
-			(\alpha_2u + \beta_2u_x)_{x=b} = g_2(t),\\
-			\eval u_{t=0} = \varphi(x),\quad\eval{u_t}_{t=0} = \psi(x).
-		\end{cases}
-	\end{align*}
-	首先将非齐次边界条件齐次化，寻找$v(x,t)$满足 
-	\begin{align*}
-		(\alpha_1v - \beta_1v_x)_{x=a} &= g_1(t),\\
-		(\alpha_2v + \beta_2v_x)_{x=b} &= g_2(t).
-	\end{align*}
-	
-	显然$v$不唯一，若无法直觉看出，可设为$x$的线性函数
-	\[
-		v(x,t) = A(t)x + B(t),
-	\]
-	整理得
-	\[
-		\begin{cases}
-			(\alpha_1a - \beta_1)A(t) + \alpha_1B(t) = g_1(t),\\
-			(\alpha_2b + \beta_2)A(t) + \alpha_2B(t) = g_2(t).
-		\end{cases}
-	\]
-	便可解出$A,B$若无解还可设为$x$的二次函数。
-	
-	这样便可将$u$分解为$u = v + w$，而$w$的边界条件是齐次化的：
-	\begin{equation}
-		\label{eq:mmp-boundary-lifting}
-		\begin{cases}
-			\DiffOp_xw + \DiffOp_tw = f(x,t) - \DiffOp_xv - \DiffOp_tv,\quad x \in (a,b),\;t > 0\\
-			(\alpha_1w - \beta_1w_x)_{x=a} = 0,\\
-			(\alpha_2w + \beta_2w_x)_{x=b} = 0,\\
-			\eval w_{t=0} = \varphi(x) - \eval v_{t=0},\\
-			\eval{w_t}_{t=0} = \psi(x) - \eval{v_t}_{t=0}.
-		\end{cases}
-	\end{equation}
-	这在前面已解决。
-\end{method}
-
+若两端规定不同的斜率，一个线性函数无法同时匹配，可选导数随 $x$ 线性变化的二次函数后再展开。

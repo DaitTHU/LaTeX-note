@@ -1,0 +1,114 @@
+\chapter{球面与柱面模态的计算公式}
+\label{chap:mmp-special-functions}
+
+在球壳上给出一块电极的电压，要积分求它在各角模态上的投影；在圆管上改变边界形状，要计算径向函数及其法向导数。\chapref{chap:mmp-electrostatic-separation}确定了何时选用这些模态。本附录从边界条件求出计算系数、场强和波通量所用的式子。
+
+\section{球面电势的投影与角向导数}
+\label{sec:Legendre polynomial}
+
+要计算轴对称电极在每一阶模态上的电压，式\eqref{eqn:Phi(r, theta)}需要知道 $P_\ell(x)$，其中 $x = \cos\theta$。要求球面两极电势都有界。先在赤道 $x = 0$ 将角方程\eqref{eqn:Legendre}的解展开为 $\textstyle P = \sum_{j=0}^\infty a_jx^j$，比较同次幂得到
+\begin{equation}
+    \label{eq:ed-legendre-series-recurrence}
+    a_{j+2} = \frac{j(j + 1) - \ell(\ell + 1)}{(j + 1)(j + 2)}a_j .
+\end{equation}
+偶次和奇次幂分别由 $a_0,a_1$ 决定。当 $\ell$ 为非负整数，选与 $\ell$ 同奇偶性的解，递推在 $j = \ell$ 截断，归一化 $P_\ell(1) = 1$ 给出多项式。另一个独立解的行为可由零阶直接看出：$\ell = 0$ 时 $(1 - x^2)P' = C$，第二支是 $\tfrac12\ln[(1 + x)/(1 - x)]$，它作为电势会在极点发散。在锥形区域只要求一个极点正则，另一端是电极，故不能把整个球面的整数 $\ell$ 直接用于锥面边界。
+
+用 Rodrigues 公式计算高阶多项式，需要反复求导。也可以从点电荷的电势出发，推导一个递推公式。在 $1/|\bm r - \bm r'|$ 中提出因子 $1/r_>$。令 $s = r_</r_>$，则
+\begin{equation}
+    F(s,x) = (1 - 2xs + s^2)^{-1/2} = \sum_{\ell=0}^\infty P_\ell(x)s^\ell,\qquad |s| < 1.
+\end{equation}
+对 $s$ 求导得 $(1 - 2xs + s^2)\partial_sF = (x - s)F$，逐项比较便得由 $P_0 = 1,P_1 = x$ 起算的三项递推。再用 $\partial_x F = s(1 - 2xs + s^2)^{-3/2}$ 比较角向导数，得到
+\begin{subequations}
+    \begin{align}
+        (\ell + 1)P_{\ell+1} &= (2\ell + 1)xP_\ell - \ell P_{\ell-1},\\
+        (2\ell + 1)P_\ell &= P'_{\ell+1} - P'_{\ell-1},\qquad \ell \ge 1,
+            \label{eqn:Legendre recurrence 1}\\
+        P'_{\ell+1} &= xP'_\ell + (\ell + 1)P_\ell,\\
+        (1 - x^2)P'_\ell &= \ell(P_{\ell-1} - xP_\ell),\qquad \ell \ge 1 .
+    \end{align}
+\end{subequations}
+若上半球电极保持恒定电势，求第 $\ell$ 阶系数时要算 $\textstyle \int_0^1 P_\ell(x)\d x$。当 $\ell \ge 1$ 时，对式\eqref{eqn:Legendre recurrence 1}积分，利用 $P_{\ell-1}(1) = P_{\ell+1}(1) = 1$，只剩下端点 $x = 0$ 的贡献 $[P_{\ell-1}(0) - P_{\ell+1}(0)]/(2\ell + 1)$。取 $\ell = 1,3$，积分分别为 $1/2$ 和 $-1/8$，所以两半球问题中偶极项和八极项的系数异号。
+
+电极宽度还随方位角改变时，对正的整数 $m$ 取
+\begin{equation}
+    \begin{aligned}
+        P_\ell^m(x) &= (-1)^m(1 - x^2)^{m/2}\dv[m]{P_\ell}x,\\
+        P_\ell^{-m}(x) &= (-1)^m\frac{(\ell - m)!}{(\ell + m)!}P_\ell^m(x).
+    \end{aligned}
+\end{equation}
+这个相位约定要同球谐函数的归一化一起使用。对固定 $m$，不同 $\ell$ 的解来自同一自伴角方程，在 $\d x$ 下正交；结合方位角积分得到式\eqref{eq:ed-spherical-harmonic-orthogonality}。若固定 $\ell$ 而比较正阶数 $m,m'$，两条角方程相减则给出另一种权重：
+\begin{subequations}
+    \begin{align}
+        \int_{-1}^1 P_\ell^m P_{\ell'}^m \d x
+           &= \frac{2(\ell + m)!}{(2\ell + 1)(\ell - m)!}\delta_{\ell\ell'},\label{eq:mmp-associated-legendre-norm}\\
+        \int_{-1}^1 \frac{P_\ell^m P_\ell^{m'}}{1 - x^2}\d x
+           &= \frac{(\ell + m)!}{m(\ell - m)!}\delta_{mm'},\qquad 1 \le m,m' \le \ell.
+    \end{align}
+\end{subequations}
+在曲面电极上混用这两个测度会改变模态振幅；球面电压的实际投影始终用面积元。
+
+\section{圆柱径向模态的轴线与壁面条件}
+\label{sec:Bessel function}
+
+对半径 $a$ 的圆管，设径向波数为 $k$，记 $x = k\rho$。以 $\nu$ 记式\eqref{eqn:Bessel eqn}的阶数，完整圆周上 $\nu = |m|$。令 $\textstyle R = x^\alpha\sum_{j \ge 0}a_jx^j$，最低幂给出 $\alpha^2 = \nu^2$。选在轴线上有界的一支 $\alpha = \nu \ge 0$，则 $a_1 = 0$，$a_{2j} = -a_{2j - 2}/[4j(j + \nu)]$。取 $a_0 = 2^{-\nu}/\Gamma(\nu + 1)$ 即得
+\begin{equation}
+    J_\nu(x) = \sum_{j=0}^\infty
+    \frac{(-1)^j}{j!\Gamma(j + \nu + 1)}\bigg(\frac{x}{2}\bigg)^{2j + \nu}.
+\end{equation}
+在环形管中还需要第二个自由系数来匹配内壁。对非整数 $\nu$ 可以取 $J_{-\nu}$，但整数阶有
+\begin{equation}
+    \label{eq:ed-bessel-integer-reflection}
+    J_{-m}(x) = (-1)^mJ_m(x).
+\end{equation}
+例如，在轴对称的环形区域，单用 $J_0$ 只有一个待定系数，一般无法同时满足内外两壁的电势条件。取实的第二支 $Y_\nu = [J_\nu\cos(\pi\nu) - J_{-\nu}]/\sin(\pi\nu)$，在整数阶按极限取值。检验轴线附近电势是否有界时，可以直接用
+\begin{subequations}
+    \label{eq:ed-bessel-small-argument}
+    \begin{align}
+        J_\nu(x)& \sim \frac{(x/2)^\nu}{\Gamma(\nu + 1)},\\
+        Y_0(x)&= \frac2\pi[\ln(x/2) + \gamma] + \bigo(x^2|\ln x|),\\
+        Y_\nu(x)& \sim - \frac{\Gamma(\nu)}{\pi}(x/2)^{-\nu},\qquad \nu > 0 .
+    \end{align}
+\end{subequations}
+这里 $x \to 0^+$，$\gamma$ 为 Euler 常数。壁面若给定电势，需要 $J_m(ka)$；若指定法向场，需要 $kJ'_m(ka)$。由级数逐项求导可得递推，对 $Z_\nu = J_\nu,Y_\nu$ 及其线性组合均成立，
+\begin{subequations}
+    \label{eq:ed-cylindrical-bessel-recurrences}
+    \begin{align}
+        Z_{\nu-1} + Z_{\nu+1} &= (2\nu/x)Z_\nu,\\
+        Z_{\nu-1} - Z_{\nu+1} &= 2Z_\nu' .
+    \end{align}
+\end{subequations}
+例如 $J_0' = -J_1$，所以由 $J_0(ka) = 0$ 得恒温壁的第一径向波数约为 $2.405/a$；由 $J'_0(ka) = 0$ 得绝热壁的第一非零径向波数约为 $3.832/a$。
+\begin{notecaptionblock}
+    \includegraphics[width=.57\linewidth]{figures/BesselJp.pdf}
+    \captionof{figure}{绝热壁取 $J_m'$ 的零点，恒温壁取图\ref{fig:bessel J function}中 $J_m$ 的零点。}
+\end{notecaptionblock}
+对绝热壁还须单列 $k = 0$ 的均匀温度模式，它保存截面平均热量。
+
+\section{远处的行波与衰减解}
+
+给定实波数 $k > 0$，要求圆柱波向外辐射。令 $R = x^{-1/2}u$ 得 $u''+[1 - (\nu^2 - 1/4)/x^2]u = 0$。固定阶数、$x \gg 1$ 时，$u$ 的振幅趋于常数；结合标准归一化，令 $\chi = x - \nu\pi/2 - \pi/4$，得
+\begin{subequations}
+    \label{eq:ed-bessel-large-argument}
+    \begin{align}
+        J_\nu(x)&= \sqrt{\frac{2}{\pi x}}\,[\cos\chi + \bigo(x^{-1})],\\
+        Y_\nu(x)&= \sqrt{\frac{2}{\pi x}}\,[\sin\chi + \bigo(x^{-1})].
+    \end{align}
+\end{subequations}
+取时间因子 $\exp(-\i\omega t)$。$H_\nu^{(1)} = J_\nu + \i Y_\nu$ 的相位含 $k\rho - \omega t$，等相位面随时间向外移动，故它表示向外传播的波。同理，$H_\nu^{(2)} = J_\nu - \i Y_\nu$ 表示向内传播的波。
+
+振幅正比于 $\rho^{-1/2}$，单位面积的平均能流就正比于 $1/\rho$。圆柱面的周长正比于 $\rho$，故通过单位长度圆柱面的总功率不变。若阶数很高且 $x \approx \nu$，方程中略去的项与常数项相当，远场近似就不再可靠。近轴与远场的标准归一化见 \href{https://dlmf.nist.gov/10.7}{DLMF §10.7} 和 \href{https://dlmf.nist.gov/10.17}{§10.17}。
+
+若沿轴向对静电势作 Fourier 变换，$\partial_z^2$ 给出 $-k^2$，径向方程中常数项的符号随之改变。取 $x = |k|\rho > 0$，有
+\begin{equation}
+    \label{eq:ed-modified-bessel-equation}
+    x^2R'' + xR' - (x^2 + \nu^2)R = 0.
+\end{equation}
+以实的增长解 $I_\nu$ 和衰减解 $K_\nu$ 为基，沿标准分支有
+\begin{subequations}
+    \label{eq:ed-modified-bessel-functions}
+    \begin{align}
+        I_\nu(x)&= \e^{-\i\pi\nu/2}J_\nu(\i x),\\
+        K_\nu(x)&= \frac{\pi\i}{2}\e^{\i\pi\nu/2}H_\nu^{(1)}(\i x).
+    \end{align}
+\end{subequations}
+$K_0$ 在轴线上按对数发散。轴上有线源时可以取这一支，无源且包含轴线的区域应选 $I_\nu$。在柱面点源处，两侧解的径向导数之差由式\eqref{eq:ed-modified-bessel-wronskian}确定。

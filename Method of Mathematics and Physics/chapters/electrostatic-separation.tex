@@ -1,0 +1,295 @@
+\chapter{电极几何与静电势的模态展开}
+\label{chap:mmp-electrostatic-separation}
+
+金属槽的两块侧壁接地，槽底排着一列彼此绝缘的电极，相邻电极分别接正、负电压。离槽底越远，越难从电势的起伏中分辨出一块块电极。电极间距减半，能分辨出这些起伏的距离会怎样变化？在没有电荷的真空中，电势满足 $\laplacian\Phi = 0$，场强为 $\bm E = -\grad\Phi$。先求出槽底电压的各个 Fourier 分量随高度衰减的规律。
+
+\section{矩形槽内电极电压的穿透深度}
+\label{ssec:2D boundary problem}
+
+取两侧壁为 $x = 0$ 和 $x = a$，从槽底竖直向上量高度 $y$。槽沿垂直纸面的方向延伸。在远离两端处，场可看作二维。槽底给定电势 $V(x)$，要求解在 $y \to \infty$ 时衰减。
+\begin{notecaptionblock}
+    \tikzfigure{2d-rectangular-hole}
+    \captionof{figure}{矩形槽的两侧壁接地，槽底电势随横坐标改变。}
+    \label{fig:2D rectangular hole}
+\end{notecaptionblock}
+
+先设槽底电势正比于 $\sin(kx)$。把 $\Phi = \sin(kx)Y(y)$ 代入 Laplace 方程，得 $Y'' = k^2Y$。两侧壁接地，要求 $\sin(ka) = 0$，故 $k = k_n = n\pi/a$。又因远处电势趋于零，$Y$ 只能保留随高度衰减的指数项。将一般的 $V(x)$ 展开成正弦级数，逐项求解再相加，得
+\begin{subequations}
+    \begin{align}
+        \Phi(x,y)&= \sum_{n=1}^\infty V_n\sin(k_n x)\e^{-k_n y},\\
+        V_n &= \frac2a\inp{\sin(k_n x)}{V}_{[0,a]} .
+        \label{eq:ed-real-fourier-coefficients}
+    \end{align}
+\end{subequations}
+第二式利用了不同正弦函数的正交性。高度每增加 $1/k_n = a/(n\pi)$，第 $n$ 项的振幅就减为原来的 $1/\e$。这个距离称为穿透深度。槽底电压的空间周期越短，穿透深度也越小，周期减半，穿透深度就减半。反过来，若想根据高度 $y$ 处的电势求 $V_n$，就得把测得的第 $n$ 项乘以 $\exp(k_n y)$。测量误差也被放大同样的倍数，所以很难从远处的测量恢复槽底电压的细节。
+
+\subsection{有限电极、投影与边界跳变}
+\label{sec:orthogonal functions and expansions}
+若整个槽底都保持电势 $V_0$，积分得偶数项为零，奇数项 $V_n = 4V_0/(n\pi)$。只要 $y > 0$，指数因子就能保证级数及其各阶空间导数收敛。可是在槽底的两个角点，每一项正弦都为零。为什么这与给定的 $V_0$ 不同？我们忽略了电极间绝缘缝的宽度，沿槽底趋近角点时电势为 $V_0$，沿侧壁趋近时却为零。改变角点本身的取值不影响投影积分，也不改变槽内任何一点的电势。
+
+矩形槽的电压投影是式\eqref{eq:mmp-generalized-fourier-expansion}在边界上的应用。对一般电极面 $S$，内积按该面的面积元 $\d\mu$ 积分。若模态 $X_j$ 在这个内积下正交归一，则电压 $V$ 在各模态上的分量为
+\begin{equation}
+    \label{eq:ed-orthonormal-expansion}
+    V_j = \inp{X_j}{V}_S = \int_S X_j^*(s)V(s)\d\mu(s).
+\end{equation}
+要从全部投影系数 $V_j$ 恢复电极上的电势分布，模态还必须完备。例如，若只用关于槽底中线对称的模态，那么左半边为 $+V_0$、右半边为 $-V_0$ 的电压分布在每个模态上的投影都是零。只看这些系数，就无法把这种情况与整个槽底接地区分开。
+
+\section{金属盒的底面怎样影响电势}
+\label{ssec:separation of variables}
+
+一个长、宽、高为 $a,b,c$ 的金属盒，顶面保持 $V(x,y)$，其余各面接地。此时已有四个接地侧壁，要用两个方向的正弦模态。
+\begin{notecaptionblock}
+    \tikzfigure{3d-rectangular-box}
+    \captionof{figure}{接地金属盒与单独供电的顶面。}
+    \label{fig:cuboid boundary}
+\end{notecaptionblock}
+记 $X_{mn} = \sin(m\pi x/a)\sin(n\pi y/b)$，$k_{mn}^2 = (m\pi/a)^2 + (n\pi/b)^2$。每一横向模态的轴向方程仍是 $Z'' = k_{mn}^2 Z$，但这次有底面条件 $Z(0) = 0$，要把两支指数配成双曲正弦。在顶面 $S = [0,a]\times[0,b]$ 上，每个振型的平方范数都是 $ab/4$，所以
+\begin{subequations}
+    \begin{align}
+        \Phi(x,y,z)&= \sum_{m,n \ge 1} V_{mn}X_{mn}(x,y)
+           \frac{\sinh(k_{mn}z)}{\sinh(k_{mn}c)},\label{eq:ed-rectangular-box-expansion}\\
+        V_{mn} &= \frac4{ab}\inp{X_{mn}}{V}_S .
+           \label{eq:ed-rectangular-box-coefficients}
+    \end{align}
+\end{subequations}
+如果六个面都给定电势，可依次让一个面保持给定电势，其余五面接地，再把六个解相加。远离底面、靠近顶面时，高阶项中的双曲正弦之比近似为 $\exp[-k_{mn}(c - z)]$，与深槽中一样按指数衰减。求电场还要对电势求导，会多出波数因子，因此在电势突变的边缘附近不能轻易略去高阶项。
+
+\section{金属尖角附近的场强}
+
+把极坐标原点取在金属的尖角上。设真空所占的区域为 $0 < \phi < \beta$，两侧金属表面的电势同为 $V$。对 $\Phi - V$ 分离变量，角向函数在 $\phi = 0,\beta$ 处均为零，因而可取 $\sin(n\pi\phi/\beta)$。径向 Euler 方程的两支解为 $\rho^{\pm n\pi/\beta}$。要求尖端处电势有界，须舍去负幂。若最低阶系数非零，尖端附近就有
+\begin{equation}
+    \Phi(\rho,\phi) - V \simeq A\rho^{\pi/\beta}\sin(\pi\phi/\beta).
+\end{equation}
+\begin{notecaptionblock}
+    \tikzfigure{2d-angular-boundary}
+    \captionof{figure}{两面同电势；$\beta$ 是真空一侧的张角。}
+    \label{fig:2D angular boundary}
+\end{notecaptionblock}
+在 $\phi = 0$ 面，指向真空的法向为 $+\uvec\phi$。由 $E_\phi = -\rho^{-1}\partial_\phi\Phi$ 得 $\sigma = \varepsilon_0 E_\phi \simeq -\varepsilon_0 A(\pi/\beta)\rho^{\pi/\beta - 1}$。金属向外凸起时，真空一侧的张角 $\beta > \pi$，于是 $\pi/\beta - 1 < 0$。这就解释了为什么尖端处的电势有限，场强却会发散。实际尖端有一定的圆角半径，距离与这个半径相当时，上述近似便不再适用。仅凭场强增大也不能断定气体已经放电。
+
+若把楔形区域换成完整的圆环，沿角向走一圈必须回到同一个电势。周期为 $2\pi$ 的条件要求角向因子为 $\exp(\i m\phi)$，其中 $m$ 为整数。相应的径向通解为
+\begin{equation}
+    \label{eq:ed-cylindrical-laplace-radial}
+    R_m(\rho) =
+    \begin{cases}
+        A + B\ln(\rho/\rho_0),&m = 0,\\
+        A\rho^{|m|} + B\rho^{-|m|},&m \ne 0 .
+    \end{cases}
+\end{equation}
+$\rho_0$ 是参考长度。在包含轴线的无源区域，奇异支不能保留；在同轴导体的环形间隙内，两个圆柱面可以保持不同的恒定电势，恰要靠对数项给出电压差。
+
+\section{球面电极的角分布与远场}
+\label{sec:laplace equation in spherical coordinate}
+
+把半径为 $a$ 的薄球壳沿赤道分成相互绝缘的两半，上、下半球分别保持电势 $+V_{\rm p}$、$-V_{\rm p}$。求球心处的电场和远处的电势。选两极的连线为极轴，球坐标中的 Laplace 方程为
+\begin{equation}
+    \label{eqn:Laplace in spherical}
+    \frac1{r^2}\partial_r(r^2\partial_r\Phi)
+       +\frac1{r^2\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta\Phi)
+       +\frac1{r^2\sin^2\theta}\partial_\phi^2\Phi = 0 .
+\end{equation}
+取 $\Phi = R(r)P(\theta)Q(\phi)$，有
+\begin{subequations}
+    \begin{align}
+        (r^2R')' - \ell(\ell + 1)R&= 0,\label{eqn:Laplace in spherical r}\\
+        \frac1{\sin\theta}\dv{}{\theta}\bigg(\sin\theta\dv P\theta\bigg)
+        +\bigg[\ell(\ell + 1) - \frac{m^2}{\sin^2\theta}\bigg]P&= 0,\label{eqn:Laplace in spherical theta}\\
+        Q'' + m^2Q&= 0 .\label{eqn:Laplace in spherical phi}
+    \end{align}
+\end{subequations}
+绕极轴一周后电势必须回到原值，故 $m$ 为整数。再要求角向函数在南北两极都正则，便将 $\ell$ 限制为不小于 $|m|$ 的整数。径向方程的两个解是 $r^\ell$ 和 $r^{-\ell-1}$。在球内，后一项在球心发散，须舍去它。在球外，若要求无穷远处电势趋于零，就只能保留后一项。
+
+\subsection{两半球上的反对称电压}
+\label{ssec:Legendre polynomial}
+本题沿方位角无变化，$m = 0$。取 $x = \cos\theta$ 后，角方程化为
+\begin{equation}
+    \label{eqn:Legendre}
+    \dv{}x\bigg[(1 - x^2)\dv Px\bigg] + \ell(\ell + 1)P = 0.
+\end{equation}
+按 $P_\ell(1) = 1$ 归一的正则解满足 Rodrigues 公式
+\begin{equation}
+    \label{eqn:Rodrigues}
+    P_\ell(x) = \frac1{2^\ell\ell!}\dv[\ell]{}{x}(x^2 - 1)^\ell .
+\end{equation}
+$P_0 = 1$、$P_1 = x$、$P_2 = (3x^2 - 1)/2$ 分别给出常量、偶极和四极模态的角分布。
+\begin{notecaptionblock}
+    \includegraphics[width=.61\linewidth]{figures/Legendre.pdf}
+    \captionof{figure}{轴对称球面模态随方向余弦的变化。}
+\end{notecaptionblock}
+对轴对称电势 $V(x)$，沿方位角积分后，立体角元给出 $2\pi \d x$。由附录式\eqref{eq:mmp-associated-legendre-norm}可得平方范数 $\norm{P_\ell}_{[-1,1]}^2 = 2/(2\ell + 1)$，所以
+\begin{subequations}
+    \label{eqn:Phi(r, theta)}
+    \begin{align}
+        V_\ell &= \frac{2\ell + 1}{2}\inp{P_\ell}{V}_{[-1,1]},\\
+        \Phi(r,\theta) &= \sum_{\ell \ge 0}V_\ell P_\ell(\cos\theta)F_\ell(r).
+    \end{align}
+\end{subequations}
+球内要求电势在球心有界，取 $F_\ell = (r/a)^\ell$。球外要求电势在无穷远处趋于零，取 $F_\ell = (a/r)^{\ell+1}$。
+\begin{example}{两半球的中心电场和远处电势}{2 hemisphere conductor at different potentials II}
+令 $V(x) = V_{\rm p}\,\mathrm{sgn}(x)$，求球心处的电场，并写出球外电势在远处展开的前两个非零项。
+
+\begin{solution}
+$V(x)$ 是奇函数，偶数阶的展开系数都为零。奇数阶的系数为
+\[
+    V_\ell = (2\ell + 1)V_{\rm p}\int_0^1 P_\ell(x)\d x .
+\]
+代入前三个奇数阶的 Legendre 多项式，得 $V_1 = 3V_{\rm p}/2$、$V_3 = -7V_{\rm p}/8$、$V_5 = 11V_{\rm p}/16$。在中心附近，$rP_1(\cos\theta) = z$，故 $E_z(0) = -3V_{\rm p}/(2a)$。在球外远处，
+\[
+    \Phi(r,\theta) = \frac{3V_{\rm p}}{2}(a/r)^2 P_1(\cos\theta)
+        -\frac{7V_{\rm p}}{8}(a/r)^4P_3(\cos\theta) + \bigo\big(V_{\rm p}(a/r)^6\big).
+\]
+若两半球增加同一偏置 $\bar V$，球内势整体增加 $\bar V$，球外另有单极项 $\bar V a/r$。
+\end{solution}
+\end{example}
+赤道处的规定电压从 $+V_{\rm p}$ 跳到 $-V_{\rm p}$。有限个连续多项式的和仍然连续，无法在整个球面上一致逼近这组数据。不过，求球心处的电场只需偶极项，因为更高次的项在球心的梯度都为零。求远处的电势也只需保留前几项，因为每增加两阶，就多一个小因子 $(a/r)^2$。
+
+\subsection{任意方向的电极与点源的多极展开}
+\label{ssec:associated Legendre function and spherical harmonics}
+若球面电势还随方位角 $\phi$ 变化，可将它展开成 $\e^{\i m\phi}$ 的级数。对每一个 $m$，令 $x = \cos\theta$，角方程变为
+\begin{equation}
+    \label{eqn:general Legendre}
+    \dv{}x\bigg[(1 - x^2)\dv Px\bigg]
+      +\bigg[\ell(\ell + 1) - \frac{m^2}{1 - x^2}\bigg]P = 0 .
+\end{equation}
+取附录\ref{chap:mmp-special-functions}给定相位的 $P_\ell^m$。完整球面上的归一角模态是
+\begin{equation}
+    Y_{\ell m}(\theta,\phi) =
+    \sqrt{\frac{(2\ell + 1)(\ell - m)!}{4\pi(\ell + m)!}}\,
+    P_\ell^m(\cos\theta)\e^{\i m\phi}.
+\end{equation}
+给定球面电势 $V(\Omega)$，其球谐展开系数就是内积 $\inp{Y_{\ell m}}{V}_{S^2}$，因为球谐函数按立体角元 $\d\Omega$ 正交归一，
+\begin{equation}
+    \label{eq:ed-spherical-harmonic-orthogonality}
+    \inp{Y_{\ell m}}{Y_{\ell' m'}}_{S^2}
+        = \int_{S^2}Y_{\ell m}^*(\Omega)Y_{\ell' m'}(\Omega)\d\Omega
+        = \delta_{\ell\ell'}\delta_{mm'} .
+\end{equation}
+《量子力学》中轨道角动量本征态的角向波函数也是 $Y_{\ell m}$。对于实电势，可将 $m$ 与 $-m$ 两项合并，改用含 $\cos(m\phi)$ 和 $\sin(m\phi)$ 的实球谐函数。图中的两种颜色表示函数值的正负。
+\begin{notecaptionblock}
+    \includegraphics[width=.80\linewidth]{figures/sphericalharmonicY.png}
+    \captionof{figure}{实球谐模态。各行 $\ell = 0,\ldots,5$，各列依次为 $m = -\ell,\ldots,\ell$。负、正 $m$ 列分别取正弦、余弦组合；各小图径向长度单独缩放，颜色表示正负。}
+    \label{fig:mmp-real-spherical-harmonics}
+\end{notecaptionblock}
+
+点电荷位于一般方向 $\Omega'$ 时，以源的径向方向为极轴，角变量只剩两方向夹角 $\gamma$。对 $r_< = \min(r,r') < r_> = \max(r,r')$，Legendre 母函数给出
+\begin{equation}
+    \label{eqn:1/|r-r'|}
+    \frac1{|\bm r - \bm r'|} = \frac1{r_>}\sum_{\ell=0}^\infty
+              (r_</r_>)^\ell P_\ell(\cos\gamma).
+\end{equation}
+若有多个点电荷，每算一个电荷就换一次极轴，很难把各项直接相加。我们要把 $P_\ell(\cos\gamma)$ 写成两组球谐函数的乘积之和，一组只含场点的方向 $\Omega$，另一组只含源点的方向 $\Omega'$。
+
+对固定的 $\ell$，空间转动只会把不同 $m$ 的球谐函数作幺正变换。所以下式左边对 $m$ 求和后，同时转动两个方向不会改变结果。暂时把源点转到北极，此时只有 $m = 0$ 的球谐函数在北极不为零，场点的极角正好为 $\gamma$。代入 $Y_{\ell 0}$ 的表达式便得到加法定理
+\begin{equation}
+    \sum_{m = -\ell}^{\ell}Y_{\ell m}(\Omega)Y_{\ell m}^*(\Omega')
+        = \frac{2\ell + 1}{4\pi}P_\ell(\cos\gamma).
+\end{equation}
+于是 Coulomb 核可写成
+\begin{equation}
+    \label{eqn:1/|r-r'|=YY}
+    \frac1{|\bm r - \bm r'|} = \sum_{\ell=0}^\infty
+       \frac{4\pi}{2\ell + 1}\frac{r_<^\ell}{r_>^{\ell+1}}
+       \sum_{m = -\ell}^\ell Y_{\ell m}(\Omega)Y_{\ell m}^*(\Omega').
+\end{equation}
+为什么要区分 $r_<$ 和 $r_>$？若在 $r < r'$ 时仍沿用外部展开，取 $\gamma = 0$，级数中就会出现 $(r'/r)^\ell$，通项甚至不趋于零。因此，若场点内外都有电荷，通常要以 $r' = r$ 为界，分两段作径向积分。《电动力学》的多极矩在所有源之外使用外部展开。
+
+\subsection{锥面边界的非整数阶}
+若空腔呈圆锥形，角度范围就缩小为 $0 \le \theta < \beta$。原来在南极要求解正则，现在改在锥壁 $\theta = \beta$ 处要求电势为零。因此角方程的阶数不一定是整数。
+\begin{notecaptionblock}
+    \tikzfigure{2d-conical-boundary}
+    \captionof{figure}{轴对称锥形孔。角本征值由锥壁的位置决定。}
+    \label{fig:conical hole}
+\end{notecaptionblock}
+在无源尖端附近取 $\Phi \propto r^\nu P_\nu(\cos\theta)$。轴上正则的分支由 $P_\nu(1) = 1$ 决定，锥壁要求 $P_\nu(\cos\beta) = 0$。实际计算可令 $s = (1 - \cos\theta)/2$、$\textstyle P_\nu(1 - 2s) = \sum c_js^j$，则 $c_0 = 1$，
+\[
+    c_{j+1} = \frac{(j - \nu)(j + \nu + 1)}{(j + 1)^2}c_j .
+\]
+在系数非零的各项中，记最小的正根为 $\nu_1$。由于对径向幂函数求一次导数会使幂次减一，尖端附近的场强正比于 $r^{\nu_1 - 1}$。锥壁上的法向分量还含有因子 $\sin\beta\,P'_{\nu_1}(\cos\beta)$。例如 $\beta = \pi/2$ 时锥壁变成平面，最低阶解为 $P_1(\cos\theta) = \cos\theta$，场强有限。
+
+\section{圆柱电极的径向谱}
+\label{sec:laplace equation in cylindrical coordinate}
+在式\eqref{eq:ed-cylindrical-laplace-radial}中，电势沿轴向不变。若圆管的两端电势不同，Laplace 方程中就要保留 $\partial_z^2\Phi$ 项。在半径 $a$、长 $L$ 的圆柱腔内令侧壁与下底接地，顶面电极给定电压 $V(\rho,\phi)$。
+\begin{notecaptionblock}
+    \tikzfigure{cylindrical-boundary}
+    \captionof{figure}{圆柱侧壁限定横向波数，端面电极决定每个模态的幅度。}
+    \label{fig:cylindrical boundary}
+\end{notecaptionblock}
+以 $\Phi = R(\rho)Q(\phi)Z(z)$ 分离圆柱 Laplace 方程
+\begin{equation}
+    \label{eqn:Laplace in cylinder}
+    \rho^{-1}\partial_\rho(\rho\partial_\rho\Phi)
+      +\rho^{-2}\partial_\phi^2\Phi + \partial_z^2\Phi = 0,
+\end{equation}
+得到
+\begin{subequations}
+    \begin{align}
+        (\rho R')' + (k^2\rho - m^2/\rho)R&= 0,\label{eqn:Laplace in cylinder rho}\\
+        Q'' + m^2Q&= 0,\label{eqn:Laplace in cylinder phi}\\
+        Z'' - k^2Z&= 0.\label{eqn:Laplace in cylinder z}
+    \end{align}
+\end{subequations}
+\subsection{圆管的离散径向波数}
+\label{ssec:Bessel functions}
+取 $x = k\rho$，径向方程为
+\begin{equation}
+    \label{eqn:Bessel eqn}
+    x^2 R'' + xR' + (x^2 - m^2)R = 0 .
+\end{equation}
+完整无源截面包含轴线，须取轴上有界的 $J_{|m|}$；图中的 $Y_{|m|}$ 在轴上发散，可用于挖掉中心的环形区域。侧壁条件 $J_{|m|}(ka) = 0$ 将 $k$ 限定为 $k_{mn} = x_{|m|n}/a$，其中 $x_{pn}$ 是 $J_p$ 的第 $n$ 个正零点。
+\begin{figure}[!htp]
+    \centering
+    \subcaptionbox{轴上正则的 $J_m(x)$\label{fig:bessel J function}}
+      {\includegraphics[width=.46\linewidth]{figures/BesselJ.pdf}}
+    \subcaptionbox{轴上奇异的 $Y_m(x)$\label{fig:bessel Y function}}
+      {\includegraphics[width=.46\linewidth]{figures/BesselY.pdf}}
+    \caption{圆柱径向方程的两支实解。}
+    \label{fig:Bessel function}
+\end{figure}
+先沿方位角投影端面电势，得到
+\[
+    V_m(\rho) = \frac{1}{2\pi}\inp{\e^{\i m\phi}}{V(\rho,\cdot)}_{[0,2\pi]} .
+\]
+记 $p = |m|$，$R_{mn}(\rho) = J_p(k_{mn}\rho)$。径向方程的自伴形式中本征值 $k^2$ 乘着 $\rho R$，因此径向内积使用面积权重，
+\[
+    \inp{f}{g}_\rho = \int_0^a f(\rho)\conj g(\rho)\,\rho\d\rho .
+\]
+各径向模态的平方范数为 $\norm{R_{mn}}_\rho^2 = a^2J_{p+1}^2(x_{pn})/2$。沿半径投影就得到 Fourier--Bessel 系数，
+\begin{subequations}
+    \begin{align}
+        V_m(\rho) &= \sum_{n \ge 1}V_{mn}R_{mn}(\rho),\label{eq:ed-fourier-bessel-series}\\
+        V_{mn} &= \frac{\inp{R_{mn}}{V_m}_\rho}{\norm{R_{mn}}_\rho^2} .
+                  \label{eq:ed-fourier-bessel-coefficients}
+    \end{align}
+\end{subequations}
+配上底面为零、顶面为一的轴向因子，得
+\[
+    \Phi = \sum_{m \in \mathbb Z}\sum_{n \ge 1} V_{mn}
+       J_{|m|}(k_{mn}\rho)\e^{\i m\phi}
+       \frac{\sinh(k_{mn}z)}{\sinh(k_{mn}L)} .
+\]
+若顶面电势轴对称，允许的最小波数为 $x_{01}/a$。只要这一项的系数不为零，在长管内远离顶面处，它就比其余各项衰减得慢。因而圆管中最长的穿透深度为 $a/x_{01}$，矩形槽中则为 $a/\pi$。
+
+\subsection{有限圆盘与连续径向谱}
+去掉侧壁，放置两块半径为 $a$、相距为 $d$ 的同轴圆盘。取两盘中间的平面为 $z = 0$，上盘电势为 $V$，下盘为 $-V$。没有侧壁就不再需要 $J_0(ka) = 0$，波数 $k$ 可以连续取值。电势在轴上有界，径向函数因而取 $J_0$。又因上下两盘的电势相反，$\Phi$ 对 $z$ 是奇函数，故两盘之间的电势可以写成
+\begin{equation}
+    \Phi(\rho,z) = \int_0^\infty B(k)J_0(k\rho)\sinh(kz)\d k .
+\end{equation}
+\begin{notecaptionblock}
+    \tikzfigure{circular-disk-capacitor}
+    \captionof{figure}{有限圆盘电容器。盘外的平面上同样存在电场。}
+    \label{fig:circular disk capacitor}
+\end{notecaptionblock}
+看似只需使上盘的电势为 $V$。例如有积分关系
+\begin{equation}
+    \label{eq:ed-disk-bessel-integral}
+    \int_0^\infty J_0(k\rho)\frac{\sin(ka)}k\d k
+        = \begin{cases}\pi/2,&0 \le \rho < a,\\ \arcsin(a/\rho),&\rho > a.\end{cases}
+\end{equation}
+令 $B(k) = 2V\sin(ka)/[\pi k\sinh(kd/2)]$ 后，确实满足圆盘上的电势。但这样一来，$z = d/2$ 平面上圆盘以外的电势也被指定为 $(2V/\pi)\arcsin(a/\rho)$。那里并没有电极，电势应由盘间和盘外的解共同确定。电势连续给出外部每个谱分量的高度因子 $\sinh(kd/2)\exp[-k(z - d/2)]$，再匹配两侧法向场，得到决定 $B(k)$ 的两条积分条件
+\begin{subequations}
+    \begin{align}
+        \int_0^\infty J_0(k\rho)B(k)\sinh(kd/2)\d k &= V, & \rho &< a,\\
+        \int_0^\infty kJ_0(k\rho) B(k)\e^{kd/2}\d k &= 0, & \rho &> a.
+    \end{align}
+\end{subequations}
+在 $\rho > a$ 处没有面电荷，法向场必须连续，这正是第二式的由来。在圆盘上，法向场可以不连续。取同一法向，将圆盘两侧法向场的差乘以 $\varepsilon_0$，就得到盘上的面电荷密度。

@@ -1,0 +1,106 @@
+\chapter{尺度分离与近似误差}
+\label{chap:mmp-asymptotic-methods}
+
+用小角度公式计算单摆的周期，每个周期只差一点，几百次摆动以后，摆球经过最低点的时刻却可能差得很远。管内的浓度分布也有类似的问题。忽略扩散，在大部分管段内都算得很准，到了出口却可能连边界条件都不满足。下面分别估计近似解能用多长时间、在哪些位置有效，最后再看怎样估算热平衡时能量涨落的大小。
+
+\section{单摆的频率修正与久期项}
+\label{sec:mmp-pendulum-frequency}
+将摆长为 $l$ 的单摆拉到偏角 $\theta_0$ 处，在 $t = 0$ 时从静止释放。
+沿用《经典力学》的记号，摆角按弧度计，弧长振幅为 $A = l\theta_0$。
+设 $\omega_0 = \sqrt{g/l}$，$\varepsilon = (A/l)^2 \ll 1$。
+准确的方程与初值为
+\begin{equation}
+    \begin{gathered}
+        \ddot\theta + \omega_0^2\sin\theta = 0,\\
+        \theta(0) = \theta_0,\quad \dot\theta(0) = 0.
+    \end{gathered}
+\end{equation}
+先以线性摆的相位 $\phi_0 = \omega_0 t$ 计时，尝试在固定 $\phi_0$ 下展开归一化摆角，
+\[
+    \theta/\theta_0 = \cos\phi_0 + \varepsilon\theta_1(\phi_0) + \bigo(\varepsilon^2).
+\]
+其中 $\theta_1$ 是摆角相对于初始振幅的一阶修正。对 $\phi_0$ 求导后，代回运动方程得
+\[
+    \theta_1'' + \theta_1 = \tfrac16\cos^3\phi_0
+        = \tfrac18\cos\phi_0 + \tfrac1{24}\cos(3\phi_0).
+\]
+右边第一项与自由振动同频，因此 $\theta_1$ 中出现了随时间增长的项 $\phi_0\sin\phi_0/16$。真实摆球的能量守恒、摆角有界，这个增长项却使近似在 $\omega_0 t$ 达到 $1/\varepsilon$ 量级时失去精度。这样的项称为久期项。过零时刻的误差逐周累积，提示应让频率本身也随振幅改变。
+
+取实际相位 $\phi = \omega t$，设 $\omega/\omega_0 = 1 + b\varepsilon + \bigo(\varepsilon^2)$。写 $\theta/\theta_0 = \cos\phi + \varepsilon\theta_1^{\rm per}(\phi) + \bigo(\varepsilon^2)$，其中 $\theta_1^{\rm per}$ 是以实际周期计时所见的波形修正。代回方程得
+\[
+    (\theta_1^{\rm per})'' + \theta_1^{\rm per}
+       = (2b + 1/8)\cos\phi + \tfrac1{24}\cos(3\phi).
+\]
+要求轨道每隔 $2\pi$ 重复，同频项的系数须为零，故 $b = -1/16$。释放时摆角已定且摆球静止，因此修正及其一阶导数在 $\phi = 0$ 均为零，解为 $\theta_1^{\rm per}(\phi) = [\cos\phi - \cos(3\phi)]/192$。这就是同时展开频率和轨道的 Lindstedt--Poincaré 法。对应的可测频率为
+\begin{equation}
+    \label{eq:mmp-nonlinear-pendulum-frequency}
+    \omega = \sqrt{\frac gl}\left[1 - \frac{A^2}{16l^2} + \bigo\bigl((A/l)^4\bigr)\right].
+\end{equation}
+从第一次经过最低点开始计时。此后每沿同一方向经过最低点一次，就记一个周期。经过 $m$ 个周期，实测时间比小角度公式预计的时间长约 $m(2\pi/\omega_0)\varepsilon/16$。若时钟能分辨的最短时间为 $\D t$，要使累积的差别达到这个数，估计要观察 $8\omega_0\D t/(\pi\varepsilon)$ 个周期，实际计数向上取整。保留一阶频率修正后，剩余的相位误差仍会按 $\varepsilon^2\omega_0t$ 的量级累积。由能量积分直接展开周期，可独立核对式\eqref{eq:mmp-nonlinear-pendulum-frequency}。
+
+\section{稳态平流扩散的出口边界层}
+\label{sec:mmp-outflow-layer}
+沿长 $L$ 的直管向右维持均匀流速 $v > 0$，两端储液槽的溶质浓度分别为 $c_{\rm in}$ 和 $c_{\rm out}$。截面内混合充分、管内无反应时，轴向通量 $j = vc - D \d c/\nd x$ 沿管守恒。于是
+\begin{equation}
+    \begin{gathered}
+        D c'' - v c' = 0,\\
+        c(0) = c_{\rm in},\quad c(L) = c_{\rm out}.
+    \end{gathered}
+\end{equation}
+扩散时间与流过全管的时间之比为 $\mathrm{Pe} = vL/D$。当 $\mathrm{Pe} \gg 1$ 时，入口附近的浓度几乎不变。若在整根管中都忽略扩散，方程就变成 $v \d c/\nd x = 0$。由入口条件得 $c = c_{\rm in}$，可这又怎样满足出口处不同的浓度 $c_{\rm out}$ 呢？
+
+设浓度主要在出口附近长为 $\delta$ 的一小段内变化，改变量为 $\D c$。在这段管内，扩散项约为 $D\abs{\D c}/\delta^2$，平流项约为 $v\abs{\D c}/\delta$。让两项同阶，得 $\delta = D/v$。令 $\xi = (L - x)/\delta$，以 $C(\xi)$ 表示放大这段管后看到的浓度。方程化为 $C'' + C' = 0$，出口给出 $C(0) = c_{\rm out}$，而远离出口时，$C$ 应趋于上游的浓度 $c_{\rm in}$。于是
+\begin{equation}
+    \label{eq:mmp-outflow-profile}
+    c_{\rm app}(x) = c_{\rm in} + (c_{\rm out} - c_{\rm in})\exp[-(L - x)/\delta].
+\end{equation}
+要测出这个边界层内的浓度变化，测点间距应小于 $D/v$。扩散系数 $D$ 虽小，边界层内的二阶导数却很大，扩散项仍与平流项同样重要。令小参数为零会使方程降阶，这就是奇异摄动的一个例子。
+
+图\ref{fig:mmp-outflow-profiles}给出了不同 $\mathrm{Pe}$ 下浓度沿管长的精确分布。直接积分还能检验近似在整根管内的误差。记 $z = \exp[-(L - x)/\delta]$，其入口值为 $p = \exp(-\mathrm{Pe})$。用两端浓度确定积分常数，得
+\[
+    c(x) = c_{\rm in} + (c_{\rm out} - c_{\rm in})\frac{z - p}{1 - p}.
+\]
+当 $0 \le x \le L$ 时，$p \le z \le 1$。将近似解与精确解相减，误差的绝对值正比于 $1 - z$，所以最大误差出现在入口，为 $\abs{c_{\rm out} - c_{\rm in}}\exp(-\mathrm{Pe})$。当 $\mathrm{Pe}$ 很大时，整根管内的误差都很小。若只用常数 $c_{\rm in}$ 近似，管内每个固定位置 $x < L$ 的误差虽也趋于零，出口处却始终差了两端浓度之差。反过来，当 $\mathrm{Pe} \to 0$ 时，精确解趋于连接两端浓度的直线，出口附近也看不到薄的边界层了。
+
+\begin{notecaptionblock}
+    \tikzfigure[width=.71\linewidth]{outflow-concentration-profiles}
+    \captionof{figure}{相同两端浓度下的稳态剖面。减小扩散系数使浓度变化集中到出口附近；无平流时为直线。}
+    \label{fig:mmp-outflow-profiles}
+\end{notecaptionblock}
+
+\section{Laplace 渐近法与能量涨落}
+\label{sec:mmp-laplace-energy-peak}
+固定粒子数 $N$、体积 $V$，令体系与温度为 $T$ 的热库平衡。测得的能量会在某个值周围涨落；若只计算最概然能量，便丢掉了分布的宽度。在连续能谱近似下，以 $g(E)\d E$ 计数，取固定的参考能宽 $\Delta_0$，定义 $S(E) = \kB\ln[g(E)\Delta_0]$。正则分布为
+\begin{equation}
+    p(E) = \frac{1}{Z\Delta_0}\exp\biggb{\frac{S(E)}{\kB} - \beta E},
+    \qquad \beta = 1/(\kB T).
+\end{equation}
+固定粒子密度，取每粒子能量 $x = E/N$ 作变量。熵和能量都随粒子数成比例增加，所以在热力学极限下，指数的主项可写成 $Nf(x)$。$N$ 很大时，峰顶附近很窄的区间就能贡献归一化积分的大部分。怎样估算这段区间的宽度？
+
+设 $f$ 在闭区间 $[a,b]$ 上连续，唯一的最大值点 $x_*$ 在区间内部，$f$ 在该点附近光滑，且 $f''(x_*) < 0$。另设权函数 $h$ 连续，$h(x_*) > 0$。峰顶处的一阶导数为零，所以离开峰顶时，指数先减小约 $N\abs{f''(x_*)}(x - x_*)^2/2$。让这个改变量达到一，就知道峰宽与 $1/\sqrt N$ 成正比。
+
+令 $y = \sqrt{N\abs{f''(x_*)}}(x - x_*)$。对每个固定的 $y$，减去峰顶值后的指数趋于 $-y^2/2$。在峰顶的任一固定邻域外，$f$ 与最大值之间有正的间隔，因而那部分积分相对峰顶的贡献随 $N$ 指数减小。将峰顶附近的高斯函数积分，得到
+\begin{equation}
+    \label{eq:mmp-laplace-asymptotic-integral}
+    \int_a^b h(x)\e^{Nf(x)}\d x
+       \sim h(x_*)\e^{Nf(x_*)}\sqrt{\frac{2\pi}{N\abs{f''(x_*)}}}.
+\end{equation}
+这里 $\sim$ 指比值趋于一。在无界区间使用它还须控制尾部。例如 $f(x) = -x^4$ 的最高点唯一，曲率却为零；置 $y = N^{1/4}x$ 可见峰宽按 $N^{-1/4}$ 缩小，套用高斯宽度会给出发散的结果。两个等高的峰则都要计入积分。\footnote{不同阶数峰和区间端点的 Laplace 渐近公式见 \href{https://dlmf.nist.gov/2.3}{NIST DLMF, \S 2.3(iii)}。}
+
+对能量分布应用这一近似。记体系在能量 $E$ 时的温度为 $T_{\rm sys}(E)$，由 $1/T_{\rm sys} = (\partial S/\partial E)_{V,N}$ 定义。若概率密度在区间内部的 $E_*$ 处取极大值，则指数对 $E$ 的导数为零，即 $T_{\rm sys}(E_*) = T$。在该点记 $C_* = (\partial E/\partial T_{\rm sys})_{V,N}$，再次求导得
+\[
+    S''(E_*)/\kB = -1/(\kB T^2 C_*).
+\]
+稳定单峰的高斯近似给出方差 $\kB T^2 C_*$。《统计力学》从配分函数对 $\beta$ 求导，得到的是正则系综的精确方差
+\begin{equation}
+    \label{eq:mmp-canonical-energy-variance}
+    \begin{aligned}
+        C_V &= (\partial\langle E\rangle/\partial T)_{V,N},\\
+        \langle(E - \langle E\rangle)^2\rangle &= \pv[2]{\ln Z}\beta = \kB T^2 C_V.
+    \end{aligned}
+\end{equation}
+对于处在单一相中、热容与粒子数成正比的体系，在热力学极限下，$C_*$ 和 $C_V$ 正比于 $N$ 的那一项相同。为看清有限体系的差别，取三维单原子理想气体，令 $s = 3N/2$。动量空间体积给出 $g(E) \propto E^{s-1}$，以 Gamma 积分归一化得到
+\[
+    p(E) = \frac{\beta^s}{\Gamma(s)}E^{s-1}\e^{-\beta E},\qquad E > 0.
+\]
+最概然能量为 $(s - 1)/\beta$，平均能量为 $s/\beta$。由峰顶曲率估计的方差为 $(s - 1)/\beta^2$，直接积分算出的方差为 $s/\beta^2$，所以高斯近似把方差低估了 $1/s$ 的比例。粒子数增加时，总能量的标准差随 $\sqrt N$ 增大，只有将能量除以粒子数后，标准差才按 $1/\sqrt N$ 缩小。

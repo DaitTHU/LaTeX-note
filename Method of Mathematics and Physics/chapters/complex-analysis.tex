@@ -1,0 +1,162 @@
+\chapter{复变函数与物理响应}
+\label{chap:mmp-complex-analysis}
+
+给串联的电阻和电容加一个短电压脉冲，电容两端的电压在脉冲期间迅速升高，随后缓慢衰减。若把电压信号分解成正弦波，每个分量在脉冲到来之前就已经在振荡。为什么把它们加起来，脉冲到来之前的电压却恰好为零？把频率看成复变量，用围道积分计算 Fourier 逆变换，就能看清这些分量怎样相互抵消。
+
+\section{弛豫时间与复频率}
+\label{sec:mmp-complex-frequency}
+取时间因子 $\exp(\i\omega t)$，记输入电压为 $V_{\rm in}$，电容电压为 $V$。由串联电流相等，有
+\begin{equation}
+    \tau\dot V + V = V_{\rm in},\qquad \tau = RC .
+\end{equation}
+设电容起初未充电，以 $h(t)$ 记电路对单位面积电压脉冲的响应。按照式\eqref{eq:mmp-fourier-transform}对时间取 Fourier 变换，导数变成 $\i\omega$。各频率的电压传递关系为
+\begin{equation}
+    \label{eq:mmp-rc-transfer}
+    \begin{aligned}
+        \hat h(\omega) &= \frac{1}{1 + \i\omega\tau},\\
+        \widehat V(\omega) &= \hat h(\omega)\widehat V_{\rm in}(\omega).
+    \end{aligned}
+\end{equation}
+同一电路在 Laplace 域的传递函数为 $1/(1 + s\tau)$，在 $s = \i\omega$ 处就是上述频响。实轴上的低频信号几乎原样通过，高频振幅按 $1/(\abs\omega\tau)$ 衰减。频率响应在实轴上处处光滑，为什么在零频处作 Taylor 展开却只能用来算低频响应？令 $z = \omega\tau$，几何级数 $1 - \i z + (\i z)^2 + \cdots$ 只在 $\abs z < 1$ 收敛。最近的奇点在复平面的 $z = \i$，它距原点恰好为一。这个极点的位置也决定了电压衰减的快慢。
+
+\subsection{解析性与围道积分}
+\label{sec:mmp-holomorphic}
+先问积分路径可以在哪里移动。令 $z = x + \i y$，$f(z) = u(x,y) + \i v(x,y)$。若 $f$ 在开集上复可微（全纯），沿实、虚两个方向计算差商必得同一导数，故
+\begin{equation}
+    \label{eq:mmp-cauchy-riemann}
+    u_x = v_y,\qquad u_y = -v_x .
+\end{equation}
+反过来，若 $u,v$ 作为二元实函数可微，并满足这两个等式，那么沿任何方向计算差商都会得到同一个极限。仅仅在实轴上知道一个函数，还不能任意指定它在复平面上的值。例如 $z$ 和 $\bar z$ 在实轴上相同，$\bar z$ 沿实方向和虚方向的差商却分别为 $1$ 和 $-1$。沿单位圆逆时针积分，$\bar z$ 的积分为 $2\pi\i$。若仅凭它的实部、虚部都光滑就把围道缩成一点，会误算出零。
+
+\subsection{Cauchy 积分公式与 Taylor 展开}
+\label{sec:mmp-cauchy-integral}
+取正向分段光滑简单闭曲线 $C$。若 $f$ 在 $C$ 及其内部全纯，Cauchy 积分定理给出
+\[
+    \oint_C f(z)\d z = 0 .
+\]
+在偏导连续时，把 $f\d z$ 分成实、虚两部分，分别用平面 Green 公式化为面积积分，两个被积式都由式\eqref{eq:mmp-cauchy-riemann}消掉。因此，在无奇点的区域内连续移动路径会保持积分值。
+
+在 $C$ 内一点 $z_0$ 挖去一个小圆，对 $f(z)/(z - z_0)$ 作相同的变形。小圆内边界的取向与 $C$ 相反，令半径趋于零，得到 Cauchy 积分公式以及对 $z_0$ 求导的公式
+\begin{subequations}
+    \label{eq:mmp-cauchy-integral}
+    \begin{align}
+        f(z_0) &= \frac1{2\pi\i}\oint_C \frac{f(z)}{z - z_0}\d z,\\
+        f^{(n)}(z_0) &= \frac{n!}{2\pi\i}\oint_C \frac{f(z)}{(z - z_0)^{n+1}}\d z .
+    \end{align}
+\end{subequations}
+以 $z_0$ 为圆心、$R$ 为半径取围道。若整块闭圆盘都在全纯区域内，则对 $\abs h < R$，核 $1/(z - z_0 - h)$ 可写成 $(z - z_0)^{-1}$ 乘以公比为 $h/(z - z_0)$ 的几何级数。它在围道上一致收敛，逐项积分便得到 Taylor 展开
+\begin{equation}
+    \label{eq:mmp-holomorphic-taylor-series}
+    f(z_0 + h) = \sum_{n=0}^\infty \frac{f^{(n)}(z_0)}{n!}h^n .
+\end{equation}
+现在可以解释式\eqref{eq:mmp-rc-transfer}的低频展开。以原点为圆心作圆。只要半径小于一，传递函数就在闭圆盘及其某个邻域内全纯。半径增至一时，圆周就碰到了 $z = \i$ 处的极点。
+
+\section{留数定理与因果脉冲响应}
+\label{sec:mmp-residues}
+历时很短而面积为 $S$ 的输入电压脉冲，在脉宽远小于 $\tau$ 时可用 $S\delta(t)$ 代替。$S$ 的单位是电压乘时间。设 $V(t) = S h(t)$，要计算
+\begin{equation}
+    h(t) = \frac1{2\pi}\intR \frac{\e^{\i\omega t}}{1 + \i\omega\tau}\d\omega .
+\end{equation}
+$t > 0$ 时沿上半圆闭合，因为 $\abs{\exp(\i\omega t)} = \exp[-t\Im\omega]$ 在上半平面随虚部增大而衰减。令 $\omega = R\e^{\i\theta}$，在半圆的前一半用 $\sin\theta \ge 2\theta/\pi$ 估计指数因子，后一半用对称性，便知圆弧上的积分随 $R \to \infty$ 趋于零。围道内只有一个极点 $\omega = \i/\tau$。若 $t < 0$，则应在下半平面闭合，围道内没有极点。
+
+为什么只须知道极点附近一个系数？若 $f$ 在 $0 < \abs{z - z_0} < R$ 全纯，沿内外两条圆分别展开 Cauchy 核可得 Laurent 级数
+\begin{subequations}
+    \label{eq:mmp-laurent-series}
+    \begin{align}
+        f(z) &= \sum_{n = -\infty}^\infty a_n(z - z_0)^n,\\
+        a_n &= \frac1{2\pi\i}\oint_{\abs{z - z_0} = r}\frac{f(z)}{(z - z_0)^{n+1}}\d z,\qquad 0 < r < R .
+    \end{align}
+\end{subequations}
+沿小圆积分时，只有 $(z - z_0)^{-1}$ 项保留下来，其系数 $a_{-1}$ 称为留数。若 $C$ 内有有限个孤立奇点 $z_j$，可分别挖去小圆，得到
+\begin{equation}
+    \label{eq:mmp-residue-theorem}
+    \oint_C f(z)\d z = 2\pi\i\sum_j\Res[f,z_j].
+\end{equation}
+例如，若 $q(z_0) = 0$ 且 $q'(z_0) \ne 0$，则 $p/q$ 在 $z_0$ 的留数为 $p(z_0)/q'(z_0)$。Laurent 级数中的负幂项合称主部。没有负幂项时，奇点可去，例如 $\sin z/z$ 在原点的情形。有有限个非零负幂项时，奇点是极点。若像 $\exp(1/z)$ 那样有无穷多个非零负幂项，原点就是本性奇点。无论主部有多少项，式\eqref{eq:mmp-residue-theorem}只用到 $a_{-1}$。\footnote{围道变形、Laurent 级数与留数的详细条件见 \href{https://dlmf.nist.gov/1.10}{NIST DLMF, \S 1.10}。}
+
+回到电容电压的反演积分。$t > 0$ 时，极点 $\omega = \i/\tau$ 在围道内，指数因子在这里取值 $\e^{-t/\tau}$。$t < 0$ 时，围道内没有极点，积分为零。由此得到脉冲响应，再将各时刻的输入叠加，得到
+\begin{equation}
+    \begin{aligned}
+        h(t) &= \frac{\Heaviside(t)}{\tau}\e^{-t/\tau},\\
+        V(t) &= \int_{-\infty}^{t}h(t - t')V_{\rm in}(t')\d t'.
+    \end{aligned}
+\end{equation}
+在 $t = 0$ 附近对原电路方程积分，还可核对电压的跃升为 $S/\tau$。若电动力学采用 $\exp(-\i\omega t)$ 合成波，极点换到另一半平面；在两种时间约定下，脉冲到来前电容电压均为零。
+
+\begin{example}{空间信号的谱宽}{mmp-residue-fourier}
+设沿一条直线测得的信号为 $1/(x^2 + a^2)$，其中 $a > 0$ 是半高半宽。求它的 Fourier 变换。信号变窄时，波数谱会怎样变化？
+
+\begin{solution}
+取 $k \ge 0$，在上半平面对 $\exp(\i kz)/(z^2 + a^2)$ 积分。半圆弧的贡献至多为 $\pi R/(R^2 - a^2)$；内部只有 $z = \i a$ 处的留数 $\exp(-ka)/(2\i a)$。再用余弦分量关于 $k$ 的偶性，得
+\begin{equation}
+    \intR\frac{\cos(kx)}{x^2 + a^2}\d x = \frac{\pi}{a}\e^{-a\abs k}.
+\end{equation}
+信号越窄，其波数谱越宽。与弛豫极点一样，此处的谱尺度也由距实轴最近的奇点给出，不过 $a$ 具有长度量纲。
+\end{solution}
+\end{example}
+
+\section{共形映射与平面电场}
+\label{sec:mmp-conformal-electrostatics}
+现在的复变量代表截面上的两个位置坐标。无电荷且介电常数均匀时，电势 $\Phi$ 满足 $\laplacian\Phi = 0$。在单连通域中，微分 $-\Phi_Y\d X + \Phi_X\d Y$ 的闭路积分由 Laplace 方程保证为零，故可沿路积分得到单值函数 $\Psi$。式\eqref{eq:mmp-cauchy-riemann}说明 $\Phi + \i\Psi$ 解析。两组等值线在梯度非零处正交，$\Psi$ 的等值线即电场线。
+
+为什么要假设区域单连通？对围住一根带电细线的环形区域，$\ln(r/a)$ 调和，但其共轭函数是方位角，沿闭路回到起点增加 $2\pi$。电势依然单值，若写一个全域的复对数，则须引入支切。在改变边界形状时还须检验映射是否把不同的边界值混在一起：$z = w^2$ 在避开原点处局部保角，整圆上的对径两点却有相同的像。
+
+\begin{example}{两段半圆电极内的电势}{mmp-disk-electrodes}
+半径为 $a$ 的无限长圆柱空腔沿轴向均匀，腔内无电荷。左右半圆电极的电势分别为 $V_{\rm L},V_{\rm R}$，上下交界处各有理想的零宽绝缘缝。求腔内有界电势及圆心电场。
+
+\begin{solution}
+在上半平面，辐角在正、负实轴上分别为 $0$ 和 $\pi$。若能把两块半圆电极分别映到这两条半轴，就可以用辐角表示电势。令 $w = (X + \i Y)/a$，取映射
+\begin{equation}
+    \begin{aligned}
+        z &= f(w) = \frac{w + \i}{1 + \i w},\\
+        \Im z &= \frac{1 - \abs w^2}{\abs{1 + \i w}^2}.
+    \end{aligned}
+\end{equation}
+由第二式，腔内映入上半平面。反解得 $w = (z - \i)/(1 - \i z)$；对 $\Im z > 0$ 有 $\abs{1 - \i z}^2 - \abs{z - \i}^2 = 4\Im z > 0$，故上半平面每一点都恰有一个腔内原像。两个接缝分别映到零和无穷，电极中点 $w = \pm1$ 保持不动，故右电极对应正实轴。解析映射在 $f'(w) \ne 0$ 处局部只作旋转和伸缩；链式法则给出 $\laplacian_w(\Phi_z\circ f) = \abs{f'}^2(\laplacian_z\Phi_z)\circ f$，调和解因而可以带回原坐标。
+\begin{notecaptionblock}
+    \tikzfigure[width=.9\linewidth]{disk-to-upper-half-plane}
+    \captionof{figure}{两电极和两个接缝在圆盘与上半平面上的对应。}
+    \label{fig:mmp-disk-half-plane}
+\end{notecaptionblock}
+在上半平面取 $0 < \arg z < \pi$，其边界值分别为 $0,\pi$。要求电势在正实轴上为 $V_{\rm R}$，在负实轴上为 $V_{\rm L}$，得
+\begin{equation}
+    \label{eq:mmp-disk-electrode-potential}
+    \Phi(X,Y) = V_{\rm R} + \frac{V_{\rm L} - V_{\rm R}}{\pi}
+        \arg f\bigl((X + \i Y)/a\bigr).
+\end{equation}
+圆心的像为 $\i$，故电势是两极电势的平均。由 $f'(0) = 2$ 和 $\d\arg f = \Im[(f'/f)\d w]$ 得
+\[
+    E_X(0,0) = \frac{2(V_{\rm L} - V_{\rm R})}{\pi a},\qquad E_Y(0,0) = 0 .
+\]
+当左侧电势较高时，场向右。对实际坐标 $X,Y$ 求导时要除以半径 $a$，所以电势差相同时，空腔越小，圆心处的场强越大。沿两块电极分别趋近接缝时，电势的极限不同，因而不能再要求电势在零宽接缝处连续。
+\end{solution}
+\end{example}
+
+\subsection{圆盘的角向模态与圆心电场}
+把圆周电势记为 $V(\theta)$。应用有限弦的模态方法，周期边界现在沿角坐标，模态编号 $n$ 必须是整数；沿半径的衰减则取代时间振荡。将 $\Phi = P(r)Y(\theta)$ 代入 Laplace 方程，得到
+\begin{align*}
+    Y'' + n^2Y &= 0,\\
+    r^2P'' + rP' - n^2P &= 0.
+\end{align*}
+代入 $P \propto r^\nu$ 得 $\nu = \pm n$；对于重根 $n = 0$ 有常数和 $\ln(r/a)$ 两个解。空腔包含圆心且电势有界，排除负次幂和对数项。沿用电极半径 $a$，若 $\textstyle V = a_0/2 + \sum_{n\ge1}(a_n\cos n\theta + b_n\sin n\theta)$，则
+\begin{equation}
+    \label{eq:mmp-harmonic-disk-series}
+    \Phi(r,\theta) = \frac{a_0}2 + \sum_{n=1}^\infty
+        \bigg(\frac ra\bigg)^n(a_n\cos n\theta + b_n\sin n\theta).
+\end{equation}
+在半圆电极例题中，$a_1 = 2(V_{\rm R} - V_{\rm L})/\pi$，$b_1 = 0$，因为 $V$ 关于 $X$ 轴对称。圆心的场只取决于一次项 $a_1r\cos\theta/a$；高次项在那里的一阶导数全为零。因此 $E_X(0,0) = -a_1/a$，与共形解给出的方向和大小一致。对于任意圆周电势也可以把各个模态重新合成。令 $s = r/a < 1$，用几何级数求和得
+\[
+    \Phi(r,\theta) = \frac1{2\pi}\int_0^{2\pi}
+      \frac{1 - s^2}{1 - 2s\cos(\theta - \vartheta) + s^2}V(\vartheta)\d\vartheta .
+\]
+若改用式\eqref{eq:mmp-bc-neumann}给定 $g(\theta) = \partial_r\Phi(a,\theta)$，由无电荷区域的 Gauss 定律，必须有 $\textstyle a\int_0^{2\pi}g(\theta)\d\theta = 0$。对 $(r/a)^n$ 求导，在 $r = a$ 处得到 $n/a$。所以对 $n \ge 1$，用 $g$ 的第 $n$ 次 Fourier 系数乘以 $a/n$，就能求得电势的相应系数。常数项在求导时消失，须另选电势零点。若给定的法向导数处处相等且不为零，上面的积分条件就无法满足，因而无解。
+
+\subsection{环形扇区的对数映射}
+考虑内、外半径 $r_1,r_2$、张角 $\alpha$ 的环形扇区。两圆弧及 $\theta = 0$ 的直边接地，在 $\theta = \alpha$ 给定电势 $g(r)$。取 $0 < \alpha < 2\pi$，在这一扇区上给连续辐角 $\theta$ 选定分支。复对数 $\log[(X + \i Y)/r_1] = z + \i\theta$ 将扇区一一映为矩形，横坐标 $z = \ln(r/r_1)$。两圆弧给出区间 $0 < z < \ell = \ln(r_2/r_1)$ 的固定端，允许的波数为 $k_n = n\pi/\ell$。因此
+\begin{align*}
+    \Phi(r,\theta) &= \sum_{n=1}^\infty
+      g_n\sin(k_nz)\frac{\sinh(k_n\theta)}{\sinh(k_n\alpha)},\\
+    g_n &= \frac{2}{\ell}\inp{\sin(k_nz)}{g(r_1\e^z)}_{[0,\ell]}
+         = \frac{2}{\ell}\int_{r_1}^{r_2} g(r)\sin\bigl(k_n\ln(r/r_1)\bigr)\frac{\d r}{r} .
+\end{align*}
+由 $z = \ln(r/r_1)$ 得 $\d z = \d r/r$，这正是径向方程 $-(rP')' = \lambda P/r$ 给出的积分权重。例如取 $r_2 = \e r_1$、$\alpha = \pi/2$，映射后的矩形宽为 $1$、高为 $\pi/2$。

@@ -3,19 +3,13 @@
 
 \label{chap:magnetostatics}
 
-本章主要介绍静磁学(magnetostatics)的内容，与前几章介绍的静电学在多处均有呼应。%当然，本文为节省篇幅省略了一些科学史的介绍及磁学的发展研究历程，感兴趣的读者可以自行查找相关资料了解。同时，对于一些过于基础性的概念也仅仅只做大致的描述。
-类似于静电学，我们建立了静磁学的基本方程组，通过几个边值问题阐述了静磁学问题的处理方法。%（如均匀带电圆环在全空间产生的磁场……）。
-%，……
-%第三节介绍似稳场(quasi-static field)理论，……
-
-第二节介绍Faraday定律，将静电学和静磁学中的恒稳态问题变为与时间有关的时变场(time-varying field)问题。
+一根通着稳恒电流的导线会使附近的小磁针偏转。若把小磁针换成闭合线圈，接通或断开导线中的电流时，线圈中还会出现短暂的感应电流。前一个现象只需知道稳恒电流产生的磁场，后一个现象则要看穿过线圈的磁通量怎样随时间变化。
 
 \section{磁感应强度、电流密度}
 \label{sec:introduction to magnetostatics}
 
 %值得注意的是，
-磁场(magnetic field)的基本规律最早并不是直接根据人类对磁性材料的接触中得出的，原因在于静磁学和静电学存在一个根本上的差别：人们没有发现自由磁荷(free magnetic charge)的存在。
-在磁学中，基本单元是磁偶极子(magnetic dipole)，用于测量磁场的磁偶极子一般是小磁针，对应电学中的试探电荷。
+研究静电场时，可以用试探电荷所受的力测量场强。磁场(magnetic field)的测量稍有不同。至今没有发现能单独存在的磁荷(free magnetic charge)，但我们可以用小磁针这样的磁偶极子(magnetic dipole)来探测磁场。
 \begin{definition}
     {磁感应强度}{magnetic induction intensity}
     磁场通常用磁感应强度(magnetic induction intensity) $\bm B$描述，其方向为磁偶极子稳定平衡时磁矩$\bm\mu$的方向，大小可以由磁偶极子偏转时所受力矩$\bm N$来衡量：
@@ -26,7 +20,7 @@
 Ørsted等人的实验发现：通电导线可使小磁针偏转，也就是说磁场可以由电流产生。
 \begin{definition}
     {电流密度}{current density}
-    电流(current)相当于运动电荷，其大小为单位时间通过某界面的电荷量：
+    选定截面的正向，记沿正向通过截面的净电荷量为$q$，则电流(current)为
     \begin{equation}
         I := \dv qt,
     \end{equation}
@@ -44,14 +38,13 @@
     \end{equation}
 \end{corollary}
 
-\begin{theorem}
-    {连续性方程}{continuity equation}
+\begin{law*}{电荷守恒定律}
     由于电荷守恒(conservation of charge)，电荷密度和电流密度满足连续性方程(continuity equation)
     \begin{equation}
         \label{eqn:continuity}
         \pv\rho t + \div\bm J = 0,
     \end{equation}
-\end{theorem}
+\end{law*}
 \begin{proof}
     先考虑一种守恒的载流子。取随其运动的体积微元$\delta V$，其内电荷量不随时间改变：
     \begin{equation*}
@@ -79,7 +72,7 @@
 \end{proof}
 
 \begin{corollary}
-    稳恒(steady-state)磁现象满足空间各处的$\rho$不变，于是连线性方程\eqref{eqn:continuity}变为
+    在稳恒(steady-state)情况下，各处的电荷密度$\rho$都不随时间改变，连续性方程\eqref{eqn:continuity}化为
     \begin{equation}
         \div\bm J = 0.
     \end{equation}
@@ -91,7 +84,7 @@
 
 %尽管磁现象的发现有很悠久的历史，但直到建立了电流和磁场之间的联系，磁现象才得到定量描述。
 为了描述电流在激发磁场时的作用，我们引入电流元(current element)的概念：$\d\bm\ell$是通电流$I$的导线的长度元，指向电流方向，则电流元为$I\d\bm\ell$。
-\begin{theorem}{Biot--Savart定律}{Biot and Savart Law}
+\begin{law*}{Biot--Savart定律}
     原点处电流元$I\d\bm\ell$在$\bm r$处激发的磁感应强度$\d\bm B$为
     \begin{equation}
         \label{eqn:B-S law}
@@ -102,17 +95,14 @@
         k_\magnetic = \frac{\mu_0}{4\pi} \approx \qty{1e-7}{\newton\per\ampere\squared},
     \]
     其中真空磁导率$\mu_0 \approx 4\pi \times {10^{-7}}\,\unit{\newton\per\ampere\squared}.$
-\end{theorem}
+\end{law*}
 \begin{remark}
-    尽管电流元磁感应强度\eqref{eqn:B-S law}与点电荷电场强度\eqref{eqn:E of q}有相似的形式，但电流元只有在积分中才有意义，因为电流元本身并不满足连续性方程\eqref{eqn:continuity}。
+    式\eqref{eqn:B-S law}与点电荷的场强公式\eqref{eqn:E of q}很相似，但一小段电流不能单独构成稳恒电流。若没有别的电流在两端流入、流出，电荷就会在端点积累。因此要沿完整的电流回路积分。
     \footnote{将电流元$I\d\bm\ell$换成运动电荷$q\bm v$可以满足连续性方程，但得到的表达式
     \[
         \bm B = k_\magnetic\frac{q\bm v \times \uvec r}{r^2}.
     \]
-    与时间相关，并且只有当电荷速度$v \ll c$且加速度可忽略不计时才成立。
-    而式\eqref{eqn:B-S law}是精确的：
-    考虑相对论电磁场理论(包括加速度效应)，
-    在电荷单元$e \to 0$极限下，稳恒电流系统会激发静磁场，并且形式上等于对式\eqref{eqn:B-S law}遍历电流积分所得的场。}
+    描述的是随电荷位置而变的磁场，只在$v \ll c$且加速度可以忽略时适用。对连续分布的稳恒电流则不同，即使从相对论的电磁场公式出发，把各载流子的贡献相加，也会得到式\eqref{eqn:B-S law}沿回路的积分。}
 \end{remark}
 \begin{example}{无限长直导线的磁场}{B of straight line}
     $z$轴上的长直导线电流方向为$+z$，距离其$\rho$处的磁感应强度方向服从右手定则，即$\uvec\phi$方向，
@@ -143,14 +133,14 @@
     \[
         \oint\frac{\uvec r_{12} \cdot \d\bm\ell_1}{\bm r_{12}^2} = \oint\frac{\d r_{12}}{r_{12}^2} = 0.
     \]
-    第二项是对称的，因此满足Newton第三定律。
+    交换两个回路的编号，第二项中的线元点积不变，$\uvec r_{12}$反向，因而两回路所受的力大小相等、方向相反。
 \end{example}
 \begin{example}{两条长平行直导线之间的力}{F of 2 parallel lines}
-    由\exmref{exm:B of straight line}，两条长平行直导线之间的力为
+    两条长直导线平行放置，相距$d$。把\exmref{exm:B of straight line}求得的磁场代入Ampère力公式，得每单位长度的受力大小
     \begin{equation}
         \dv F\ell = \frac{\mu_0}{2\pi}\frac{I_1I_2}d.
     \end{equation}
-    旧的SI单位制便由此式及$\mu_0$定义电流单位安培（\unit{A}）。
+    电流同向时两导线相吸，反向时相斥。旧的SI单位制便由此式及$\mu_0$定义电流单位安培（\unit{A}）。
 \end{example}
 
 \paragraph{电流密度表示}
@@ -180,14 +170,13 @@
 %     \bm N=\bm r\times\bm F=\int_V\bm r\times(\bm J\times\bm B)\d V.
 % \]
 
-\begin{theorem}
-    {磁场的散度}{divB}
-    磁场的Gauss定律(的微观形式)为
+\begin{law*}{磁场的Gauss定律}
+    磁感应强度的散度处处为零，
     \begin{equation}
         \label{eqn:divB}
         \div\bm B = 0,
     \end{equation}
-\end{theorem}
+\end{law*}
 
 \begin{proof}
     利用电流密度，Biot--Savart定律\eqref{eqn:B-S law}可以写成旋度的形式
@@ -199,14 +188,13 @@
     由旋度的散度为零\eqref{eqn:divcurl}即得。
 \end{proof}
 
-\begin{theorem}
-    {磁场的旋度}{curlB}
-    也称Ampère定律的微观形式：
+\begin{law*}{Ampère定律的微分形式}
+    在稳恒条件下，电流密度给出磁感应强度的旋度，
     \begin{equation}
         \label{eqn:curlB}
         \curl\bm B = \mu_0\bm J.
     \end{equation}
-\end{theorem}
+\end{law*}
 
 \begin{proof}
     利用\eqref{eqn:curlcurl}
@@ -222,7 +210,7 @@
     \[
         \int_V\bm J(\bm r') \cdot \nabla'\biggp{\frac1{\abs{\bm r - \bm r'}}}\d V' = \cancel{\oint_{\p V}\frac{\bm J(\bm r')}{\abs{\bm r - \bm r'}} \cdot \d\bm A'} - \int_V\frac{\cancel{\nabla' \cdot \bm J(\bm r')}}{\abs{\bm r - \bm r'}}\d V' = 0.
     \]
-    注意积分区域$V$必须考虑所有的电流分布，因此边界(一般是无穷远处)项为0。
+    这里取$V$包住全部电流，因而没有电流穿过边界，面积分为零。电流稳恒，$\nabla' \cdot \bm J = 0$，所以体积分也为零。
 \end{proof}
 \iffalse
 \begin{align*}
@@ -237,13 +225,13 @@
 \end{align*}
 \fi
 
-\begin{theorem}{Ampère定律}{Ampere's law}
-    磁感应强度沿闭合曲线$\p S$的环量与穿过$S$的电流$I$的关系为：
+\begin{law}{Ampère定律}{Ampere's law}
+    电流稳恒时，磁感应强度沿闭合曲线$\p S$的环量与穿过$S$的电流$I$满足
     \begin{equation}
         \label{eqn:Ampere}
         \oint_{\p S}\bm B \cdot \d\bm\ell = \mu_0I.
     \end{equation}
-\end{theorem}
+\end{law}
 
 \begin{proof}
     由磁场的旋度\eqref{eqn:curlB}
@@ -309,7 +297,7 @@
     \begin{equation}
         \laplacian\bm A = -\mu_0\bm J.
     \end{equation}
-    在无边界条件时，
+    对于局限在有限区域内的电流，取$\bm A$在无穷远处趋于零，则全空间的解为
     \begin{equation}
         \label{eqn:A-J}
         \bm A(\bm r) := \frac{\mu_0}{4\pi}\int\frac{\bm J(\bm r')}{\abs{\bm r - \bm r'}}\d V',
@@ -335,13 +323,13 @@
     \[
         k^2 := \frac{4ar\sin\theta}{a^2 + r^2 + 2ar\sin\theta}.
     \]
-    $K(k),E(k)$为第一、二类完全椭圆积分
+    在 $\abs{k} < 1$ 时，第一类和第二类完全椭圆积分分别为
     \begin{subequations}
         \label{eq:ed-complete-elliptic-integrals}
-        \begin{alignat}{2}
-            K(k) &= \int_0^1\frac{\d x}{\sqrt{(1 - x^2)(1 - k^2x^2)}}&,\enspace\abs{k} &< 1,\\
-            E(k) &= \int_0^1\sqrt{\frac{1 - k^2x^2}{1 - x^2}}\d x,&\abs{k} &< 1.
-        \end{alignat}
+        \begin{align}
+            K(k) &= \int_0^1\frac{\d x}{\sqrt{(1 - x^2)(1 - k^2x^2)}},\\
+            E(k) &= \int_0^1\sqrt{\frac{1 - k^2x^2}{1 - x^2}}\d x.
+        \end{align}
     \end{subequations}
     \begin{notecaptionblock}
         \includegraphics[width=0.8\linewidth]{figures/ellipseKE.pdf}
@@ -392,7 +380,7 @@
     &= \frac{\mu_0}{4\pi}\int_V\bm J(\bm r')\biggp{\frac1r + \frac{\bm r' \cdot \uvec r}{r^2} + \cdots}\d V'\\
     &= \bm 0 + \frac{\mu_0}{4\pi}\frac{\bm m \times \uvec r}{r^2} + \cdots.
 \end{align}
-由于$\bm J$的体积分为$\bm 0$，磁单极矩(magnetic monopole moment)不存在，因此最低阶非零项为磁偶极矩(magnetic dipole moment) $\bm m$，简称磁矩。经过推导，可以得到磁矩的表达式：
+为什么第一项为零？稳恒电流满足$\nabla' \cdot \bm J = 0$，所以$J_\alpha = \nabla' \cdot (x'_\alpha\bm J)$。取包住全部电流的闭合曲面，穿过它的电流处处为零，故由散度定理可知各分量的体积分都为零。展开式中最先可能出现的是磁偶极项，其中的磁偶极矩(magnetic dipole moment)简称磁矩，定义为
 \begin{equation}
     \bm m := \frac12\int_V\bm r' \times \bm J(\bm r')\d V'.
 \end{equation}
@@ -456,7 +444,7 @@
     \]
     其中$r_< := \min(r',R),\,r_> := \max(r',R)$。
     \tcblower
-    考虑两种极端情形：电荷分布全在球内($r' < R$)和全在球外($r' > R$)，有
+    分别考虑电流全在球内($r' < R$)和全在球外($r' > R$)两种情形，有
     \begin{equation}
         \label{eqn:int B dV}
         \int_{r<R}\bm B(\bm r)\d V = \begin{cases}
@@ -470,7 +458,7 @@
 \subsection{磁矩的力、力矩和能量}
 \label{ssec:force, torque and energy of magnetic moment}
 
-外部磁感应强度$\bm B(\bm r)$中电流密度$\bm J(\bm r)$受到的总力
+设电流分布的范围远小于外场$\bm B$显著变化的尺度。把外场展开到坐标的一阶项，常量项因$\bm J$的体积分为零而消失，留下的总力为
 \begin{equation}
     \label{eq:ed-magnetic-dipole-force}
     \bm F = \int_V\bm J(\bm r) \times \bm B(\bm r)\d V \simeq (\bm m \times \nabla) \times \bm B = \grad(\bm m \cdot \bm B) - \bm m\cancel{(\div\bm B)},
@@ -492,8 +480,7 @@
 \begin{remark}
     $U$并不是外磁场$\bm B$中磁矩$\bm m$的总能量，因为它不包含产生磁矩$\bm m$并维持$\bm m$恒定所需的能量。
 \end{remark}
-可见，当磁矩$\bm m$和$\bm B$方向相同时，$U$最低，因此磁矩倾向于偏转自己平行于磁场。
-力矩与作用在磁偶极子上的力矩表达式相同：
+固定磁矩的大小，$\bm m$与$\bm B$同向时势能最低。促使磁矩转向这个方向的力矩，可由各电流元所受的力对原点取矩求得，
 \begin{equation}
     \bm N = \int_V\bm r' \times (\bm J \times \bm B)\d V' \simeq \bm m \times \bm B,
 \end{equation}
@@ -502,7 +489,7 @@
 \section{宏观介质静磁学}
 \label{sec:macroscopic magnetostatics}
 
-在物质中，由原子电子贡献的有效(effective)原子电流和本征(intrinsic)磁矩产生的偶极场在原子尺度上变化非常明显。因此在宏观观测时，我们也需要对微观取空间平均\footnote{不需要对时间平均。}：
+电子的轨道运动和本征磁矩都会产生磁场。在原子尺度上，这个场随位置剧烈变化。和处理电介质时一样，对微观磁场取空间平均\footnote{这里讨论稳恒情形，不需要对时间平均。}，得到宏观磁场
 \begin{equation}
     \label{eqn:divB-macro}
     \div\bm B_\text{micro} = 0 \implies \div\bm B = 0.
@@ -515,7 +502,7 @@
         \bm M := \sum_iN_i\ave{\bm m_i}.
     \end{equation}
 \end{definition}
-可得矢量势
+把每个体积元看成磁矩为$\bm M\d V'$的磁偶极子。将各偶极子的矢量势叠加，分部积分后再加上自由电流$\bm J$产生的矢量势，得
 \begin{equation}
     \bm A(\bm r) = \frac{\mu_0}{4\pi}\int_V\frac{\bm J(\bm r') + \nabla' \times \bm M(\bm r')}{\abs{\bm r - \bm r'}}\d V'.
 \end{equation}
@@ -543,11 +530,11 @@
     \end{equation}
     其比例系数$\mu$称为磁导率(permeability)。
     
-    根据磁导率可以将物质分为以下磁性：
+    比较三类常见材料的磁性。
     \begin{itemize}
         \item 顺磁性(paramagnetism)：$\mu\gtrapprox\mu_0$，如碱金属(Li, Na, Cs)、碱土金属(Mg, Ca)；
         \item 抗磁性(diamagnetism)：$\mu\lessapprox\mu_0$，如H$_2$O、Cu、C (石墨)、Pb等；
-        \item 铁磁性(ferromagnetism)：$\mu \gg \mu_0$，且$\mu$与$\bm H$的关系较为复杂，如\figref{fig:hysteresis}，称为磁滞现象(hysteresis)。如Fe, Co, Ni。%由于其，有时可对边界条件作出简化假设。
+        \item 铁磁性(ferromagnetism)：Fe、Co、Ni等材料的磁导率可远大于$\mu_0$。逐渐增大再减小外场时，同一$H$可对应不同的$B$，这就是磁滞现象(hysteresis)，见\figref{fig:hysteresis}。
     \end{itemize}
     \begin{notecaptionblock}
         \includegraphics[width=0.7\linewidth]{figures/hysteresis.pdf}
@@ -558,7 +545,7 @@
 
 \paragraph{表面分布}
 
-考虑介质界面上$\bm B$和$\bm H$的分布，$\uvec n$是边界上从区域(1)指向区域(2)的法向量，我们可以得到：
+取界面上由区域(1)指向区域(2)的单位法向量$\uvec n_{21}$。用跨过界面的小柱体考察$\bm B$的通量，用跨过界面的小矩形回路考察$\bm H$的环量，得
 \begin{subequations}
     \begin{align}
         \label{eqn:Bn2-Bn1}
@@ -567,7 +554,7 @@
         (\bm H_2 - \bm H_1) \times \uvec n_{21} &= -\bm K,
     \end{align}
 \end{subequations}
-其中$\bm K$是理想化的表面电流密度(surface current density)。
+其中$\bm K$是自由面电流密度(surface current density)。
 % 对于满足线性关系\eqref{eqn:B=muH}的各向同性介质，可以写成
 % \begin{subequations}
 %     \begin{align}
@@ -576,15 +563,15 @@
 %     \end{align}
 % \end{subequations}
 
-当$\mu_1 \gg \mu_2$时，$H_{2,\perp} \gg H_{1,\perp}$，磁场$\bm H_2$与边界面垂直。所以，极高磁导率材料表面上$\bm H$的边界条件与导体表面上$\bm E$的边界条件相同：
+若界面上没有自由面电流，$\bm H$的切向分量连续。当区域(1)的磁导率远大于区域(2)，且材料内的$\bm B$保持有限时，由$\bm H_1 = \bm B_1/\mu_1$可知，界面两侧的切向场强都很小。于是外侧的$\bm H_2$近似垂直于界面，情形与静电平衡时导体表面外的电场相似。
 \begin{notecaptionblock}
 	\tikzfigure{h-between-magnetic-surfaces}
-	\captionof{figure}{极高磁导率材料表面的$\bm H$表现}
+	\captionof{figure}{高磁导率材料表面附近的磁场强度$\bm H$}
     \label{fig:H between magnetic surfaces}
 \end{notecaptionblock}
-因此，我们可以把静电势理论用于磁场上，高磁导率材料的表面是近似的等势面。这种类比在许多磁铁设计问题中用到：先决定场的形式，然后把极面设计成等势面的形状。
-\begin{example}{}{}
-    对于真空中的极高磁导率材料，若其表面无电流，则
+在可以引入磁标势的区域，高磁导率材料的表面因而近似为等势面。设计磁铁时，可以先求出所需磁场的等势面，再照着它的形状加工磁极。
+\begin{example}{高磁导率材料外的切向磁场}{}
+    设材料周围是真空，下标$0$表示紧靠表面的真空一侧。界面上没有自由面电流，故
     \[
         H_\parallel = H_{0,\parallel},\quad B_\perp = B_{0,\perp},
     \]
@@ -592,7 +579,7 @@
     \[
         B^2 = B_{0,\perp}^2 + \frac{\mu^2}{\mu_0^2}B_{0,\parallel}^2.
     \]
-    两边同除$\mu$便得到了能量密度的形式，由于材料中储存的能量是有限的，故$B_{0,\parallel} = 0$
+    两边同除以$2\mu$，左边就是材料中的磁能密度。若$\mu$趋于无穷时磁能密度保持有限，右边的$\mu B_{0,\parallel}^2/(2\mu_0^2)$也须有限，因此$B_{0,\parallel}$必趋于零。
 \end{example}
 
 \subsection{静磁学中的边界条件问题}
@@ -600,18 +587,18 @@
 
 \paragraph{磁势}
 %对于磁化材料外部的磁场问题，
-若材料是磁导率$\mu \gg \mu_0$的硬铁磁体（其磁矩密度$\bm M$与外场无关），则材料外表面上的$\bm B$垂直于界面，内表面上的$\bm B$平行于界面。如果其内没有电流($\bm J = \bm0$)，则可引入磁势$\Phi_\magnetic$并解其Laplace方程。
+对于硬铁磁体，可以近似把磁化强度$\bm M$看作给定的分布。若所考察的单连通区域内没有自由电流，式\eqref{eqn:curlH}给出$\curl\bm H = \bm 0$，因而可以引入磁标势$\Phi_\magnetic$。再用$\div\bm B = 0$，得到磁标势满足的Poisson方程
 \begin{subequations}
     \begin{align}
         \bm H &= -\grad\Phi_\magnetic,\\
         \laplacian\Phi_\magnetic &= -\rho_\magnetic = \div\bm M.
     \end{align}
 \end{subequations}
-若无边界条件，则有解
+对局限在有限区域内的磁化分布，取无穷远处的磁标势为零，得
 \begin{equation}
     \Phi_\magnetic(\bm r) = -\frac1{4\pi}\int_V\frac{\nabla' \cdot \bm M(\bm r')}{\abs{\bm r - \bm r'}}\d V',
 \end{equation}
-若$\bm M$是局域的，可通过分部积分得到
+对源点坐标分部积分，把微分移到场点坐标上，得到
 \begin{equation}
     \Phi_\magnetic(\bm r) = -\frac1{4\pi}\div\int_V\frac{\bm M(\bm r')}{\abs{\bm r - \bm r'}}\d V',
 \end{equation}
@@ -623,7 +610,7 @@
         \bm m &= \int_V\bm M\d V.
     \end{align}
 \end{subequations}
-对于有边界条件的情形，在边界$\p V$处$\bm M$瞬间变为0，运用静电学中的结论：
+若只在磁体内部积分，须把表面上$\bm M$从内部值突变为零的贡献单独写出来，得
 \begin{equation}
     \label{eqn:PhiM with boundary}
     \Phi_\magnetic(\bm r) = -\frac1{4\pi}\int_V\frac{\nabla' \cdot \bm M(\bm r')}{\abs{\bm r - \bm r'}}\d V' + \frac1{4\pi}\oint_{\p V}\frac{\bm M(\bm r') \cdot \uvec n'}{\abs{\bm r - \bm r'}}\d A',
@@ -641,7 +628,7 @@
     \label{eqn:A with boundary}
     \bm A(\bm r) = \frac{\mu_0}{4\pi}\int_V\frac{\nabla' \times \bm M(\bm r')}{\abs{\bm r - \bm r'}}\d V' + \frac{\mu_0}{4\pi}\oint_{\p V}\frac{\bm M(\bm r') \times \uvec n'}{\abs{\bm r - \bm r'}}\d A',
 \end{equation}
-上式两项分别对应有效电流密度$\bm J_\magnetic$和有效面电流密度$\bm K$的贡献
+两项分别来自体磁化电流和面磁化电流。这里的$\bm K$指磁化产生的等效面电流密度，与前面边界条件中的自由面电流密度要区分开来。
 \begin{subequations}
     \begin{align}
         \bm J_\magnetic &= \curl\bm M;\\
@@ -700,7 +687,7 @@
     \[
         \bm B_\internal + 2\mu_0\bm H_\internal = 3\bm B_0,
     \]
-    上式可以在磁滞图上画一条直线，并会产生交点。
+    在$B$--$H$图上，上式代表一条直线。根据磁化的历史选定磁滞回线的相应分支，它与直线的交点就给出了球内的$H$和$B$。
 \end{example}
 \begin{example}{外场下的磁化球壳}{magnetized sphere shell in external field}
     内外半径为$a,b$的球壳具有均匀磁导率$\mu$，球腔和外界均为真空。沿$z$方向施加匀强场$\bm B_0 = \mu_0 H_0\uvec z$。各区域均无自由电流，磁势满足Laplace方程。由于外场的角依赖为$\cos\theta$，两个同心球面上的边界条件只激发$\ell = 1$项。由原点处正则及无穷远处趋于外场，可写成
@@ -719,85 +706,79 @@
     \end{align*}
     消去$D$，再用第一行的$C/B = (\mu_\relative - 1)/(2\mu_\relative + 1)$，得到球腔中的匀强场
     \begin{equation}
-        \bm B_{\mathrm{cav}} = A\bm B_0,\qquad
-        A = \frac{9\mu_\relative}
-        {9\mu_\relative + 2(\mu_\relative - 1)^2(1 - f)}.
+        \begin{aligned}
+            \bm B_{\mathrm{cav}} &= A\bm B_0,\\
+            A &= \frac{9\mu_\relative} {9\mu_\relative + 2(\mu_\relative - 1)^2(1 - f)}.
+        \end{aligned}
     \end{equation}
     当$\mu_\relative = 1$或壳厚趋于零时，球腔内恢复外场。固定壳厚且$\mu_\relative > 1$时，增大磁导率会使更多磁通经由壳层，球腔内的场随之减弱。对于$0 < \mu_\relative < 1$的抗磁壳，由于$(\mu_\relative - 1)^2/\mu_\relative$在$\mu_\relative$减小时增大，球腔内的场也随之减弱。
 \end{example}
-最后探究了在一侧具有渐近均匀切向磁场的完全导电平面上的圆孔的影响，略。
 
 \section{Faraday电磁感应定律}
 \label{sec:Faraday}
 
-我们在前几章里论述了静电学和静磁学中的稳恒态问题。我们虽然用了相似的数学方法，但把电现象和磁现象当作相互独立的现象来处理。两者之间唯一的联系在于如下事实：\textit{磁场是由电流产生的，而电流就是运动的电荷。}
-但当我们考虑与时间有关的问题时，电现象和磁现象的几乎独立的性质便会消失：随时间变化的磁场会产生电场，反之亦然。%这时我们必须说电磁场，而不能说电场或磁场.只有在狭
-
-Faraday在探究时变磁场中电流表现的实验表明：
+电流稳恒时，我们可以分别求解静电场和静磁场。电流一旦改变，它产生的磁场也随之改变，附近的闭合回路中就可能出现电流。Faraday发现，以下三种操作都能使回路中出现短暂的感应电流。
 \begin{compactenum}
-    \item 接通/断开临近电路的稳恒电流；
-    \item 临近电路的稳恒电流相对于本电路移动；
-    \item 将一根永磁体插入/抽出电路
+    \item 接通或断开附近电路的电源；
+    \item 移动附近通有稳恒电流的线圈；
+    \item 把永磁体插入回路或从中抽出。
 \end{compactenum}
-都会在电路中产生瞬态(transient)电流。Faraday把瞬态电流的产生解释为电路环绕磁通量(magnetic flux)%\footnote{本笔记中，$\Phi$已经被标量势占用了，$\phi$被方位角占用了，$\psi$和$\varphi$似乎还没人占用。}
+这三种操作有什么共同之处？取回路为曲面$S$的边界，穿过它的磁通量(magnetic flux)为
 \begin{equation}
     \varPhi := \int_S\bm B \cdot \d\bm A
 \end{equation}
-的变化所引起的。变化的磁通量会再电路周围感感生(induce)一个电场驱动电路电荷运动形成电流，其电动势(electromotive force, emf)为
+三种操作都会改变这个磁通量。为描述推动电荷沿回路运动的作用，定义电动势(electromotive force, emf)为
 \begin{equation}
     \emf := \oint_{\p S}\bm E' \cdot \d\bm \ell.
 \end{equation}
-$\bm E'$是在运动坐标系或介质中的电场。则Faraday的观测结果可总结为：
-\begin{equation}
+这里$\bm E'$是随导线一起运动的观察者测得的电场。Faraday发现，电动势与磁通量的变化率成正比，
+\begin{equation*}
     \label{eqn:emf propto varPhi'}
     \emf \propto -\dv\varPhi t.
     \tag{$\ast$}
-\end{equation}
-其符号由Lenz定律决定：感生电流磁通量总是对抗磁通量的变化。
+\end{equation*}
+负号表示Lenz定律给出的方向。磁通量增加时，感应电流产生的磁场阻碍它增加，磁通量减少时则阻碍它减少。
 
 \paragraph{Galileo变换}
 
-下面我们希望得到式\eqref{eqn:emf propto varPhi'}中的比例系数$k$，%事实上此系数已经可以从已有的单位制推出，而不像$\varepsilon_0$等需要引入新的单位。
-我们将从已有单位制推导(而非定义)该比例系数。
-
-在狭义相对论(special relativity)发现之前（或处理低速情况时），所有物理学家都公认（虽然不经常明确说出）物理定律在Galileo变换(Galilean transformation)：
+记式\eqref{eqn:emf propto varPhi'}中的比例系数为$k$。要确定$k$，可以比较实验室和随回路运动的参考系中测得的电动势。设回路以恒定速度$\bm v$平动，且$v \ll c$。在低速近似下，从回路坐标换到实验室坐标可用Galileo变换(Galilean transformation)
 \begin{align*}
     (t,\bm r) &\mapsto (t,\bm r + \bm vt),
 \end{align*}
-下应该是不变的。$\bm v$是两个参考系之间的相对速度。也就是说，两个以恒定速度$\bm v$作相对运动的观察者看到的物理现象是一样的。%，只要这两组空间坐标和时间坐标的关系遵从Galileo变换：
+Faraday的实验中，移动通电的初级线圈或移动次级线圈，只要两者的相对运动相同，在次级线圈中测得的感应电流也相同。这里作低速近似，电磁场的精确变换将在相对论部分讨论。
 
-Faraday从实验上证实电磁感应现象在Galileo变换下不变：无论是载电流的初级电路静止、次级电路运动；或者是次级电路静止、而载电流的初级电路作同样的相对运动，在次级电路中感生的电流是相同的。
-
-现在讨论一个运动电路的Faraday定律，如果电路以恒定速度$\bm v$移动，则磁场的迁移导数为
+跟随回路上的一个点，磁场的变化有两个来源。一是固定位置上的场本身随时间变化，二是这个点移动到了场值不同的地方。合起来有
 \begin{align*}
     \dv{\bm B}t &= \pv{\bm B}t + (\bm v \cdot \nabla)\bm B\\
     &= \pv{\bm B}t + \curl(\bm B \times \bm v) + (\bm B \cdot \cancel{\nabla)\bm v} - \bm B(\cancel{\div\bm v}) + \bm v(\cancel{\div\bm B}),
 \end{align*}
-即，
+回路只作平动，面元大小和方向都不变。在随动曲面$S$上积分，并对旋度项用Stokes公式，得
 \begin{equation}
     \label{eq:ed-moving-surface-flux}
     \dd t\int_S\bm B \cdot \d\bm A = \int_S\pv{\bm B}t \cdot \d\bm A + \oint_{\p S}(\bm B \times \bm v) \cdot \d\bm\ell,
 \end{equation}
-因此 
+代入$\emf = -k \d\varPhi/\d t$，把运动引起的那一项移到左边，便有
 \[
-    \oint_{\p V}\bigp{\bm E' - k\bm v \times \bm B}\d\bm\ell = -k\int_S\pv{\bm B}t \cdot \d\bm A.
+    \oint_{\p S}\bigp{\bm E' - k\bm v \times \bm B} \cdot \d\bm\ell = -k\int_S\pv{\bm B}t \cdot \d\bm A.
 \]
-由Galileo变换下电场力和Lorentz力的形式，应有：
+在实验室中，与导线一起运动的电荷还受到磁场力$q\bm v \times \bm B$。因此在上述低速近似下，导线参考系中的电场为
 \[
     \bm E' = \bm E + \bm v \times \bm B,
 \]
-即$k = 1$，因此Faraday定律可以写成等式：
-\begin{equation}
-    \label{eqn:Faraday}
-    \emf = -\dv\varPhi t,
-\end{equation}
-并可由Stokes公式转化为微分形式
-\begin{equation}
-    \label{eqn:curlE-B}
-    \curl\bm E = -\pv{\bm B}t.
-\end{equation}
-而%我们知道
-静电场的旋度\eqref{eqn:curlE}为0！由此可见，时变场将电场和磁场联系了起来。
+代回上式，左边应当只剩下实验室电场$\bm E$沿同一瞬时回路的环量。因此运动项的系数必须相消，即$k = 1$。
+\begin{law*}{Faraday电磁感应定律}
+    选定闭合回路的正向，按右手定则取磁通的正向。回路中的感应电动势为
+    \begin{equation}
+        \label{eqn:Faraday}
+        \emf = -\dv\varPhi t .
+    \end{equation}
+    对固定回路应用 Stokes 公式，得到微分形式
+    \begin{equation}
+        \label{eqn:curlE-B}
+        \curl\bm E = -\pv{\bm B}t .
+    \end{equation}
+\end{law*}
+当磁场不随时间变化时，上式还原为静电场的无旋条件\eqref{eqn:curlE}。
 
 \section{磁场的能量}
 \label{sec:energy in the magnetic field}
@@ -830,7 +811,7 @@ Faraday从实验上证实电磁感应现象在Galileo变换下不变：无论是
 用$\bm B/\mu_0 = \bm H + \bm M$相减，储能增加量为
 \begin{equation}
     \label{eq:ed-insert-magnetic-material-energy}
-    \Delta W = \frac12\int(\bm H_0 \cdot \bm B - \bm H \cdot \bm B_0)\d V
+    \D W = \frac12\int(\bm H_0 \cdot \bm B - \bm H \cdot \bm B_0)\d V
             = \frac12\int_{\text{材料}}\bm M \cdot \bm B_0\d V .
 \end{equation}
 材料移动时电源仍在做功，因此还须计算电源功，才能从储能的变化求力。

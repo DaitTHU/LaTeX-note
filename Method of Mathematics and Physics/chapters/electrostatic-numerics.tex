@@ -1,0 +1,121 @@
+\chapter{电势与电容的数值计算}
+\label{chap:mmp-electrostatic-numerics}
+
+两根金属管一根套在另一根外面，外管接地，内管保持电势 $U$。对于同轴圆管，用分离变量法就能求出电势。若内管偏离轴心，或两管之间只填了一部分电介质，怎样求电容？设管子足够长，可以忽略两端的影响。已知两管之间的截面 $\Omega$ 和各处的介电常数 $\varepsilon(\bm r) > 0$，下面计算单位长度的电容 $C'$。
+
+\section{静电场能与电容的变分上界}
+设管间没有自由电荷。先猜一个电势分布 $\psi$，只要求它在两根管壁上取给定的电势，在材料界面处连续，并且场能有限。对每个这样的试探电势，都可以算出单位长度的场能
+\begin{equation}
+    W'[\psi] = \frac12\int_\Omega \varepsilon\abs{\grad\psi}^2\d A
+\end{equation}
+给定函数 $\psi$，$W'[\psi]$ 就是一个确定的数。这样的映射称为泛函。下面证明，真实电势 $\Phi$ 使 $W'$ 取最小值。为此，在截面上的实矢量场之间定义带权内积
+\begin{equation}
+    \label{eq:mmp-electrostatic-field-inner-product}
+    \inp{\bm F}{\bm G}_\varepsilon = \int_\Omega \varepsilon \bm F \cdot \bm G \d A .
+\end{equation}
+令 $w = \psi - \Phi$。由于 $\psi$ 和 $\Phi$ 在两根管壁上相等，$w$ 在管壁上为零。展开场能的平方项会出现内积 $\inp{\grad\Phi}{\grad w}_\varepsilon$。对它分部积分，体积分因 $\div(\varepsilon\grad\Phi) = 0$ 而消失，边界积分也因 $w = 0$ 而消失。因此
+\begin{equation}
+    \label{eq:mmp-capacitance-trial-bound}
+    \begin{aligned}
+        W'[\psi] - W'[\Phi] &= \frac12\norm{\grad w}_\varepsilon^2 \ge 0,\\
+        C' &= \frac{2W'[\Phi]}{U^2}.
+    \end{aligned}
+\end{equation}
+所以用试探电势算出的 $2W'[\psi]/U^2$ 是电容的上界。若忘了管壁上的电势条件，取常数函数就会得到零场能，竟会把加了电压的电容器的电容算成零。
+
+\begin{example}{同轴电容的能量上界}{mmp-capacitance-upper-bound}
+内、外管的半径分别为 $a,b$，管间介质均匀。若假定电势沿半径从 $U$ 线性降到零，算出的电容会比真值大多少？
+
+\begin{solution}
+取 $\psi(r) = U(b - r)/(b - a)$，它满足 $\psi(a) = U$ 和 $\psi(b) = 0$。按实际面积元 $2\pi r\d r$ 积分，再用式\eqref{eq:mmp-capacitance-trial-bound}，有
+\[
+    C' \le \frac{\pi\varepsilon(a + b)}{b - a}.
+\]
+另一方面，Gauss 定律给出 $r\varepsilon E_r = \text{常量}$，沿半径积分得到 $C' = 2\pi\varepsilon/\ln(b/a)$。在 $b = 2a$ 时，上界与真值之比为 $3\ln2/2 \simeq 1.040$。这个相差约百分之四的估计只需一次积分；增加试探势的自由度即可逐步降低上界。
+\end{solution}
+\end{example}
+
+若有已知的自由电荷密度 $\rho$，取 $\partial\Omega$ 的外法向为 $\uvec n$。在部分边界 $S_N$ 上按式\eqref{eq:mmp-bc-neumann}给定外向电位移 $D_n = -\varepsilon\partial_n\Phi$，试探电势可以在这段边界上变动。令带体源与边界通量的泛函为
+\begin{equation}
+    \label{eq:ed-electrostatic-fem-functional}
+    \mathcal J[\psi] = \frac12\norm{\grad\psi}_\varepsilon^2
+    -\int_\Omega\rho\psi\d A + \int_{S_N}D_n\psi \d l .
+\end{equation}
+对给定电势的边界取 $w = 0$，令 $\mathcal J[\Phi + s w]$ 在 $s = 0$ 的导数为零，得到
+\begin{equation}
+    \label{eq:ed-electrostatic-fem-weak-form}
+    \inp{\grad\Phi}{\grad w}_\varepsilon
+    = \int_\Omega\rho w\d A - \int_{S_N}D_n w \d l .
+\end{equation}
+这称为方程的弱形式。测试函数局限在材料内部时，对应 $-\div(\varepsilon\grad\Phi) = \rho$。当 $\varepsilon$ 为常量时，体内方程化为 $-\laplacian\Phi = \rho/\varepsilon$。若整圈都给定通量，则允许 $w = 1$。此时右端必须为零，这正是总电荷与向外通量的相容条件；若不满足这个条件，给试探电势加上适当的常数就能使泛函任意小。
+
+\section{网格上的通量平衡}
+若介质均匀，电极表面与坐标轴平行，可把截面划成边长为 $h$ 的正方形小格。由 Gauss 定律，穿过每格四条边的电位移通量之和等于格内单位长度的自由电荷。例如，右边界的法向电场近似为 $-(\Phi_{i+1,j} - \Phi_{i,j})/h$。乘以 $\varepsilon$ 和边长 $h$ 就得到该边的通量。将四条边的通量相加，得
+\begin{equation}
+    \label{eq:mmp-electrode-five-point}
+    4\Phi_{i,j} - \Phi_{i + 1,j} - \Phi_{i - 1,j} - \Phi_{i,j + 1} - \Phi_{i,j - 1}
+ = \frac{h^2\rho_{i,j}}{\varepsilon}.
+\end{equation}
+\begin{notecaptionblock}
+    \tikzfigure{finite-difference-method}
+    \captionof{figure}{由中心到邻点的电势改变量除以网格宽度并取负号，给出相应面的外法向电场近似值。}
+    \label{fig:finite difference method}
+\end{notecaptionblock}
+当 $\rho = 0$ 时，每个内部节点的电势等于四个相邻节点电势的平均值，电势的最高、最低值能从边界找到。若 $\Phi$ 在该格内有连续到四阶的空间导数，将 $\Phi(x\pm h,y)$ 分别展开，奇次项相消，中心差商为 $\partial_x^2\Phi + h^2\partial_x^4\Phi/12 + o(h^2)$。这样得到二阶局部截断误差。尖角电极附近电场可能奇异，在那里继续套用同一个余项估计便失去依据。
+
+迭代时，可固定边界电势，逐行扫描内部格点。设刚扫到的左、下邻点已取本轮新值，右、上邻点仍用上轮值。由式\eqref{eq:mmp-electrode-five-point}算出该点的电势 $\Phi_*$
+\[
+    \Phi_* = \tfrac14\bigl(\Phi_{i - 1,j}^{(n + 1)} + \Phi_{i,j - 1}^{(n + 1)}
+       +\Phi_{i + 1,j}^{(n)} + \Phi_{i,j + 1}^{(n)} + h^2\rho_{i,j}/\varepsilon\bigr).
+\]
+用 $\Phi_*$ 减去该点的旧值，就得到这次迭代建议的改变量。将改变量乘以松弛因子 $\omega$ 再加回旧值，得到
+\begin{equation}
+    \Phi_{i,j}^{(n + 1)} = \Phi_{i,j}^{(n)} + \omega\bigl(\Phi_*-\Phi_{i,j}^{(n)}\bigr).
+\end{equation}
+$\omega = 1$ 是 Gauss--Seidel 迭代。在边长 $L$、四边固定电势的正方形上，等距网格、上述排序给出 $\omega_{\rm opt} = 2/[1 + \sin(\pi h/L)]$，而 $0 < \omega < 2$ 保证收敛。相应的迭代矩阵分析见《数值分析》卷。残差很小，只说明近似解已基本满足当前网格上的方程。要估计网格太粗造成的误差，还得加密网格，比较前后两次算出的 $C'$。
+
+\section{介质界面与三角形单元}
+\label{sec:finite element analysis}
+若两个电极之间紧贴着两层绝缘材料，电势连续而斜率通常不连续。这时上节的 Taylor 展开无法跨越界面。取厚度各为 $h$、介电常数分别为 $\varepsilon_1,\varepsilon_2$ 的平层，界面无自由电荷，法向 $D_n$ 连续。两个材料内的电压降相加给出
+\begin{align*}
+    U &= hD_n\bigl(1/\varepsilon_1 + 1/\varepsilon_2\bigr),\\
+    C/A &= \frac{1}{h/\varepsilon_1 + h/\varepsilon_2}.
+\end{align*}
+若把两层直接当作介电常数为算术平均的均匀材料，令 $\varepsilon_2 \gg \varepsilon_1$，算出的 $C/A$ 会随 $\varepsilon_2$ 增大而无界，而真值趋于 $\varepsilon_1/h$。因此应分别计算两层中的场强，同时要求电势在界面上连续。若在两层内各取一个不同的常数电势，逐层积分看似得到零场能，却漏掉了界面处的电势突变。设电势在厚度为 $\delta$ 的薄层内从一个常数线性变化到另一个常数，场强就正比于 $1/\delta$，场能也正比于 $1/\delta$。令 $\delta$ 趋于零，场能发散。
+
+对于弯曲的界面，可以用短线段逐段逼近，再把截面划分成三角形，让这些线段恰好成为三角形的边。在每个三角形内用一个平面近似电势。相邻三角形只要在公共边的两个端点上取值相同，整条边上的电势就连续，垂直于边的斜率却可以不同。式\eqref{eq:ed-electrostatic-fem-weak-form}只含电势的一阶导数，正好适合这种近似。
+
+在三角形 $e$ 内，令线性函数 $N_i$ 在顶点 $i$ 取一、在另外两个顶点取零。于是 $\textstyle \Phi_h = \sum_{j=1}^3N_j\Phi_j$ 在三个顶点处分别等于给定的节点电势。依次取各个 $N_i$ 作测试函数。若单元面积为 $A_e$，内部的 $\rho_e,\varepsilon_e$ 均为常量，积分得
+\begin{subequations}
+    \begin{align}
+        K^{(e)}_{ij} &= \varepsilon_e A_e\,\grad N_i \cdot \grad N_j,\\
+        b^{(e)}_i &= \rho_e A_e/3 .
+    \end{align}
+\end{subequations}
+在有给定通量的单元边，还须给右端加上 $\textstyle -\int_{\partial e\cap S_N}D_nN_i\d l$；两电极均给定电势时该项为零。$b_i^{(e)}$ 是分配给节点 $i$ 的源项，量纲为电荷除以长度。第二式用到了 $\textstyle \int_e N_i\d A = A_e/3$。相邻单元共用节点电势，把同一节点收到的贡献相加，有
+\begin{equation}
+    \label{eq:ed-electrostatic-fem-assembly}
+    \sum_j K_{ij}\Phi_j = b_i .
+\end{equation}
+固定金属上的节点电势后，从其余节点方程求 $\Phi_h$。当 $\rho = 0$，以所有节点电势组成列向量 $\bm\Phi$，施加边界条件前组装的完整矩阵 $K$ 给出
+\[
+    C'_h = \bm\Phi\transp K\bm\Phi/U^2 .
+\]
+为什么加密网格能降低电容的上界？若只把原来的三角形再分成更小的三角形，旧网格的电势在新网格上仍是一个允许的试探解。新网格还可以选择别的电势，最小场能因而不会增大。这个结论要求边界保持不变、积分准确。若加密时也重新描画金属轮廓，两次计算的区域就不同了，电容估计未必单调变化。
+
+\begin{example}{由四个三角形求中心电势}{four triangular elements}
+边长 $2h$ 的方形截面由中心 $O$ 与四角连成四个三角形。各边电势在给定的角点电势间线性变化，材料和电荷密度均匀。求中心节点的方程。
+
+\begin{solution}
+取 $O$ 为原点。下方三角形的三个形函数为 $1 + y/h$ 和 $(-y\mp x)/(2h)$。对中心一行，单元贡献的对角元为 $\varepsilon$，两个角点的系数各为 $-\varepsilon/2$。四个单元共用中心，每个角点出现两次，故
+\begin{equation}
+    4\varepsilon\Phi_O - \varepsilon\sum_{j=1}^4\Phi_j = 4\rho h^2/3 .
+\end{equation}
+\begin{notecaptionblock}
+    \tikzfigure{triangular-elements}
+    \captionof{figure}{每个三角形同时向中心节点和两个边界节点贡献电通量。}
+    \label{fig:triangular-elements}
+\end{notecaptionblock}
+无电荷时，中心电势等于四个角点电势的平均值。例如取 $\Phi = E_0x$，线性插值应当在每一点都给出准确的电势。若连这个结果都算不对，可以先查各单元相加时的正负号。要检验非均匀场的计算，还可以与前面同轴电容器的解析解比较。
+\end{solution}
+\end{example}

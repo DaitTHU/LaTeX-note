@@ -1,563 +1,182 @@
-\chapter{基本解方法}
-\section{广义函数}
-\begin{definition}{$\delta$函数}{delta function}
-	原点处的 Dirac 分布描述集中在一点的单位总量。若 $a < b$ 且两个端点均非零，对连续函数 $f$ 有
-	\begin{equation}
-		\label{eq:mmp-dirac-sifting}
-		\int_a^bf(x)\delta(x)\d x =
-		\begin{cases}
-			f(0),&0 \in (a,b)\\
-			0,&0 \notin [a,b]
-		\end{cases}
-	\end{equation}
-	因此$f \ast \delta(\xi) = f(\xi)$。
-\end{definition}
-\begin{theorem}{$\delta$复合函数}{}
-	设 $u \in \cont^1(\RR)$ 且在实轴上只有单零点$x_1,x_2,\ldots,x_n$，则
-	\begin{align}
-		\delta(u(x)) = \sum_{k=1}^n\frac{\delta(x - x_k)}{\abs{u'(x_k)}}.
-	\end{align}
-\end{theorem}
-例如 $a \neq 0$ 时，$\delta(ax) = \delta(x)/\abs a$。
+\chapter{点源、脉冲与传播核}
+\label{chap:mmp-green}
 
-\begin{definition}{线性泛函}{Linear Functional}
-	函数空间$\functionspace$到数域$\FF$的映射$\mathcal T$，若$\forall a,b \in \FF,\;u,v \in \functionspace$均有
-	\begin{equation}
-		\label{eq:mmp-distribution-linearity}
-		\mathcal T(au + bv) = a\mathcal Tu + b\mathcal Tv
-	\end{equation}
-	则 $\mathcal T$ 是 $\functionspace$ 上的线性泛函。全体线性泛函构成代数对偶 $\functionspace^\ast$。给定测试函数空间的拓扑后，连续线性泛函构成连续对偶 $\functionspace'$，下文用 $\inp f\varphi$ 表示泛函 $f$ 在测试函数 $\varphi$ 上的取值。
-\end{definition}
-\begin{example}{支撑集}{support set}
-	记实函数$f$的支撑集
-	\begin{align}
-		\supp f := \overline{\set x{f(x) \neq 0}}.
-	\end{align}
-	并记
-	\[
-		\mathscr L_0(\RR) := \biggset f{\intR\abs{f(x)}\d x < \infty,\;\supp f\,\text{有界}}
-	\]
-	则$\forall f \in \mathscr L_0(\RR)$，$f$确定了$\cont(\RR)$上一个线性泛函：
-	\begin{align}
-		\mathcal T_f\bigb{\varphi(x)} \equiv \inp f\varphi := \intR f(x)\varphi(x)\d x \in \RR.
-	\end{align}
-\end{example}
-\begin{theorem}{广义函数的导数}{}
-	紧支撑光滑测试函数构成空间
-	\begin{align}
-		\testspace(\RR) \equiv \cont_{\mathrm c}^\infty(\RR) := \set f{f \in \cont^\infty(\RR),\;\supp f\,\text{有界}}
-	\end{align}
-	该空间的连续对偶记为 $\testspace'(\RR)$，其元素称为分布（广义函数）。对 $f \in \testspace'(\RR)$，定义其 $n$ 阶导数
-	\begin{align}
-		\inp{f^{(n)}}\varphi := (-1)^n\inp f{\varphi^{(n)}},\quad\forall\varphi \in \testspace(\RR).
-	\end{align}
-	特别地， 
-	\begin{equation}
-		\label{eq:mmp-delta-derivatives}
-		\intR\delta^{(n)}(x)\varphi(x)\d x = (-1)^n\varphi^{(n)}(0).
-	\end{equation}
-	
-	泛函意义下，任意一个广义函数都是无穷阶可导的。
-\end{theorem}
-\begin{theorem}{广义函数的卷积}{}
-	设 $f,g \in \testspace'(\RR)$，且至少一个具有紧支撑，则卷积 $f \ast g$ 由下式定义
-	\begin{align}
-		\inp{f \ast g}\varphi := \Biginp{f(x)}{\biginp{g(y)}{\varphi(x + y)}}.
-	\end{align}
-	一般地，对常系数微分算子$\DiffOp$
-	\begin{equation}
-		\label{eq:mmp-convolution-differentiation}
-		\DiffOp(f \ast g) = \DiffOp f \ast g = f \ast \DiffOp g.
-	\end{equation}
-\end{theorem}
-\begin{theorem}{广义函数的Fourier变换}{}
-	速降函数空间$\Schwartz(\RR) \subset \cont^\infty(\RR)$，%$\forall\varphi\in\Schwartz(\RR)$，有
-	\begin{align}
-		\Schwartz(\RR) := \set{\varphi \in \cont^\infty(\RR)}{\lim_{\abs x\to\infty}x^m\varphi^{(n)}(x) = 0,\quad m,n = 0,1,\ldots}.
-	\end{align}
-	比如$\varphi(x) = p(x)\e^{-ax^2}$，$p(x)$是多项式，$a > 0$，则$\varphi(x) \in \Schwartz(\RR)$。
-	
-	速降测试函数的连续对偶 $\Schwartz'(\RR)$ 称为温和分布空间。给定 $f \in \Schwartz'(\RR)$，其 Fourier 变换及逆变换定义为
-	\begin{align}
-		\begin{aligned}
-			\inp{\FT[f]}\varphi &= \inp f{\FT[\varphi]}\\
-			\inp{\FT\inv[f]}\varphi &= \inp f{\FT\inv[\varphi]}
-		\end{aligned},\quad\forall\varphi \in \Schwartz.
-	\end{align}
-	Fourier变换作用转移到测试函数上，它们保持着经典意义下的基本性质。
-\end{theorem}
-\begin{theorem}{广义函数序列的收敛性}{}
-	设广义函数列$\{f_n\}$及广义函数$f$，若对测试函数空间的$\varphi$都有
-	\begin{equation}
-		\label{eq:mmp-distributional-convergence}
-		\lim_{n\to\infty}\inp{f_n}\varphi = \inp f\varphi.
-	\end{equation}
-	则称 $f_n$ 在分布意义下弱收敛到 $f$，记作 $f_n\rightharpoonup f$。
-\end{theorem}
-\begin{theorem}{}{}
-	若 $f_n,f \in \Schwartz'(\RR)$，则求导保持这种收敛性
-	\begin{equation}
-		\label{eq:mmp-weak-derivative-continuity}
-		f_n\rightharpoonup f \implies f_n'\rightharpoonup f'.
-	\end{equation}
-\end{theorem}
-\begin{theorem}{高维广义函数}{}
-	多重指标 $\alpha = (\alpha_1,\ldots,\alpha_n)$ 的分量为非负整数，记 $\p^\alpha = \p_{x_1}^{\alpha_1}\cdots\p_{x_n}^{\alpha_n}$。与一维类似，函数空间
-	\begin{subequations}
-		\label{eq:mmp-multidimensional-test-spaces}
-		\begin{gather}
-			\testspace(\RR^n) \equiv \cont_{\mathrm c}^\infty(\RR^n) := \set f{f \in \cont^\infty(\RR^n),\;\supp f\,\text{有界}},\\
-			\Schwartz(\RR^n) := \Bigset{\varphi \in \cont^\infty(\RR^n)}{\lim_{\norm X\to\infty}\norm X^m\p^\alpha\varphi(X) = 0,\quad m = 0,1,\ldots,\;\forall\alpha}.
-		\end{gather}
-	\end{subequations}
-	局部可积函数 $f$ 在测试函数空间上给出连续线性泛函
-	\begin{equation}
-		\label{eq:mmp-regular-multidimensional-distribution}
-		\inp f\varphi = \int_{\RR^n}f(X)\varphi(X)\d X,\quad\forall\varphi \in \testspace(\RR^n).
-	\end{equation}
-	
-	取 $\alpha = (k_1,\ldots,k_n)$，$k = k_1 + \cdots + k_n$。广义函数 $f \in \testspace'(\RR^n)$ 的偏导数定义为
-	\begin{equation}
-		\label{eq:mmp-distribution-multiindex-derivative}
-		\inp{\p^\alpha f}{\varphi} := (-1)^k\inp{f}{\p^\alpha\varphi},\quad\varphi \in \testspace(\RR^n).
-	\end{equation}
-	特别地，$f = \delta$时
-	\begin{equation}
-		\label{eq:mmp-delta-multiindex}
-		\inp{\p^\alpha\delta}{\varphi} = (-1)^k(\p^\alpha\varphi)(\bm 0).
-	\end{equation}
-\end{theorem}
-\begin{example}{$\delta$函数与Laplace算子}{}
-	\begin{equation}
-		\delta(x_1,\ldots,x_n) = \begin{cases}
-			\frac1{2\pi}\laplacian\ln r,&n = 2\\
-			-\frac1{(n - 2)S_{n}}\laplacian\frac1{r^{n-2}},&n \geqslant 3
-		\end{cases}
-	\end{equation}
-	其中$r = \norm{\bm x}$，$S_n$为$n$维单位球的表面积。特别地，$S_3 = 4\pi$。
-\end{example}
-若至少一个分布具有紧支撑，高维卷积同样由配对定义
+用激光加热长杆的一小段。光斑换了位置，照射时间也变了，是否每次都得重新解热方程？只要方程和边界条件是线性的，就可以把加热过程分成许多短脉冲，分别算出各个脉冲引起的温升，再把它们相加。弦上各处受力引起的位移、许多点电荷产生的电势也都可以这样求。
+
+\section{有限宽度的源与单位点源}
+
+设沿杆的能量线密度为 $Q\,p_b(x - x_0)$，其中 $Q$ 是总热量，$b$ 是光斑的半宽。取 $p_b = 1/(2b)$ 于 $|x| < b$，其余处为零。探头的空间灵敏度记为连续函数 $h$，则它对这次输入的加权读数为
 \begin{equation}
-	\label{eq:mmp-multidimensional-convolution}
-	\inp{f \ast g}\varphi := \Biginp{f(X)}{\biginp{g(Y)}{\varphi(X + Y)}}.
+    \label{eq:mmp-dirac-sifting}
+    Q\int_{\RR}p_b(x - x_0)h(x)\d x
+        = \frac{Q}{2b}\int_{x_0 - b}^{x_0 + b} h(x)\d x
+    \longrightarrow Qh(x_0).
+\end{equation}
+令光斑半宽 $b$ 趋于零时，要保持灵敏度函数 $h$ 不变。若探头的口径也随之缩小，就仍有可能分辨光斑内部的细节。对于任意固定的光滑函数 $h$，上式的极限都是 $Qh(x_0)$。我们用 $Q\delta(x - x_0)$ 表示这样的点热源。一维 $\delta$ 函数的量纲为长度的倒数。若先取逐点极限，除 $x_0$ 外处处得到零。在 $x_0$ 处无论补上什么有限值，积分都为零，原来的总热量 $Q$ 就丢失了。
+
+把源记作 $S$，用 $\inp{S}{h}$ 表示灵敏度为 $h$ 的探头读出的信号。这里的尖括号表示用 $h$ 对源作加权测量。即使 $S$ 和 $h$ 取复值，也不对任何一方取共轭。前面式\eqref{eq:mmp-weighted-inner-product}中的尖括号表示内积，要对第一个因子取复共轭。若将两种灵敏度按比例相加，读数也按同样的比例相加，
+\begin{equation}
+    \label{eq:mmp-distribution-linearity}
+    \inp{S}{a h_1 + b h_2} = a\inp{S}{h_1} + b\inp{S}{h_2}.
+\end{equation}
+把光滑且在某个有限区域外为零的函数 $h$ 称为\textbf{测试函数}，它们构成的空间记为 $\testspace = C^\infty_{\mathrm c}$。这样选取 $h$，分部积分任意多次都不会留下边界项。在 $\testspace$ 上连续的线性泛函称为\textbf{分布}。这里的连续性是说，若一列测试函数都在同一紧集外为零，且函数本身及各阶导数分别一致趋于零，则分布作用于它们所得的数值也趋于零。局部可积的密度和点源都能定义分布，
+\begin{equation}
+    \label{eq:mmp-regular-multidimensional-distribution}
+    \begin{aligned}
+        \inp{\rho}{h} &= \int_{\RR^d}\rho(\bm x)h(\bm x)\d^d x,\\
+        \inp{\delta_{\bm x_0}}{h} &= h(\bm x_0).
+    \end{aligned}
+\end{equation}
+现在逐渐缩小光斑。若每一个固定探头测得的信号都趋于换成源 $S$ 时的信号，就称 $S_b$ 在分布意义下收敛到 $S$，即
+\begin{equation}
+    \label{eq:mmp-distributional-convergence}
+    S_b \rightharpoonup S
+    \quad\Longleftrightarrow\quad
+    \inp{S_b}{h} \longrightarrow \inp{S}{h}
+    \quad(h \in \testspace).
 \end{equation}
 
-\section{\texorpdfstring{$\PDEop u = 0$}{Pu=0}型方程的基本解} % {$\$}
-讨论用基本解方法求解方程
-\[
-	\PDEop u(M) = f(M),\quad M \in \RR^n,
-\]
-其中，$\PDEop$是常系数线性偏微分算子。
-
-在测试函数上按分布意义满足$\PDEop u = f$的解称为\textbf{广义解}。分布可以逐阶求导。若$u$由足够光滑的函数给出且$f$连续，则此等式也逐点成立，$u$是经典解。
-\begin{definition}{$\PDEop u = 0$型方程的基本解}{Basic Solution of Pu=0}
-	方程
-	\begin{align}
-		\PDEop U(M) = \delta(M)
-	\end{align}
-	的解$U(M)$称作$\PDEop u = 0$型方程的基本解。
-\end{definition}
-对一般的函数$f$，其对应的解是一般的源所产生的物理场。故基本解也叫点源函数。
-
-设$U$是基本解，源$f$为光滑紧支撑函数。若$U$局部可积，可写
-\begin{align}
-	u(M) := U \ast f(M) = \int U(M - N)f(N)\d N.
-\end{align}
-由积分叠加原理
-\[
-	\PDEop u(M) = \int\PDEop U(M - N)f(N)\d N = \int\delta(M - N)f(N)\d N = f(M).
-\]
-即$u$满足方程$\PDEop u = f$。更一般地，只要分布卷积存在，就有$\PDEop(U \ast f) = (\PDEop U) \ast f = f$；例如$f$具有紧支撑时成立。再加任意齐次解仍满足同一非齐次方程。
-\begin{example}{}{}
-	求下面方程的基本解：
-	\[
-		y' + ay = f(x),\quad a > 0
-	\]
-	
-	基本解$U$满足
-	\[
-		U' + aU = \delta(x),
-	\]
-	取在$x < 0$处为零的因果基本解，由
-	\begin{equation}
-		\label{eq:mmp-first-order-causal-kernel}
-		\dd x(U\e^{ax}) = \delta(x)\e^{ax} = \delta(x) \implies U(x) = \Heaviside(x)\e^{-ax}.
-	\end{equation}
-	因此，只要下式积分收敛，便得到原方程的一个特解
-	\begin{equation}
-		\label{eq:mmp-causal-first-order-solution}
-		y(x) = U \ast f(x) = \intR\Heaviside(\xi)\e^{-a\xi}f(x - \xi)\d\xi = \int_{-\infty}^xf(\xi)\e^{-a(x-\xi)}\d\xi.
-	\end{equation}
-\end{example}
-\begin{example}{3维Helmholtz方程}{}
-	求3维Helmholtz方程的基本解：
-	\[
-		\laplacian u + cu = 0
-	\]
-	
-	由于只有一个点源，方程具有对称性，可设方程有球对称基本解$U(r)$，
-	当$r > 0$时，$\delta(r) = 0$，
-	\[
-		\frac1{r^2}\dd r\Bigp{r^2\dv Ur} + cU = \frac1r\Bigb{\dd[2]r(rU) + crU} = 0,
-	\]
-	
-	当$c = 0$时，化为Laplace方程
-	\[
-		(rU)'' = 0 \implies U(r) = \frac Ar + \cancel{B}.
-	\]
-	记$B_r$为半径为$r$的球内部分，则
-	\[
-		\int_{B_r}\laplacian U\d V = \int_{B_r}\delta(x,y,z)\d V = 1.
-	\]
-	由Green公式
-	\[
-		\int_{B_r}\laplacian U\d V = \oint_{\p B_r}\pv Un\d S = -\frac A{r^2} \cdot 4\pi r^2 = 1 \implies U(r) = -\frac1{4\pi r}.
-	\]
-	
-	当$c < 0$时，记$k := \sqrt{-c}$
-	\[
-		(rU)'' - k^2rU = 0 \implies U = A\frac{\e^{-kr}}r + B\frac{\e^{kr}}r.
-	\]
-	由积分条件
-	\[
-		\int_{B_r}\laplacian U - k^2U\d V = \oint_{\p B_r}\pv Un\d S - k^2\int_{B_r}U\d V = 1,
-	\]
-	且
-	\begin{align*}
-		&\quad\oint_{\p B_r}\Bigp{\pp\rho\frac{\e^{k\rho}}\rho}_rr^2\sin\theta\d\theta\nd\phi - k^2\int_{B_r}\frac{\e^{k\rho}}\rho\rho^2\sin\theta\d\rho\nd\theta\nd\phi\\
-		&= 4\pi(kr - 1)\e^{kr} - 4\pi\bigb{(k\rho - 1)\e^{k\rho}}_0^r = -4\pi.
-	\end{align*}
-	故$-4\pi(A + B) = 1$，即
-	\begin{equation}
-		\label{eq:mmp-modified-helmholtz-fundamental}
-		U(r) = -\frac{\e^{-kr}}{4\pi r},\; -\frac{\e^{kr}}{4\pi r}.
-	\end{equation}
-	
-	当$c > 0$时，记$k := \sqrt c$
-	\[
-		U = A\frac{\cos kr}r + B\frac{\sin kr}r.
-	\]
-	$\sin kr/r$在原点光滑，是齐次解。点源归一化给出$-4\pi A = 1$，而$B$可任取。例如取$B = 0$得到
-	\begin{equation}
-		\label{eq:mmp-real-helmholtz-fundamental}
-		U(r) = -\frac{\cos kr}{4\pi r}.
-	\end{equation}
-\end{example}
-\section{Poisson方程Green函数法}
-首先引入Green公式。
-\begin{theorem}{Green公式}{Green Formula}
-	设非空有界开集$\Omega \subset \RR^n(n \geqslant 2)$满足边界$\p\Omega$光滑，则
-	
-	设$u,v$在$\bar\Omega$的一个开邻域上二阶连续可微，有
-	\begin{gather}
-		\label{Green's 1st formula}
-		\int_\Omega v\laplacian u\d V = \oint_{\p\Omega}v\pv un\d S - \int_\Omega\grad v \cdot \grad u\d V;\\
-		\label{Green's 2nd formula}
-		\int_\Omega(u\laplacian v - v\laplacian u)\d V = \oint_{\p\Omega}\biggp{u\pv vn - v\pv un}\d S.
-	\end{gather}
-	%其中$\p u/\p n=\grad u\cdot\uvec{n}$。
-\end{theorem}
-\begin{proof}
-	由散度定理
-	\begin{align*}
-		\int_\Omega\div\bm A\d V = \oint_{\p\Omega}\bm A \cdot \uvec{n}\d S,
-	\end{align*}
-	取$\bm A = v\grad u$，
-	可得式\eqref{Green's 1st formula}：
-	\[
-		\oint_{\p\Omega}v\pv un\d S \equiv \oint_{\p\Omega}v\grad u \cdot \uvec{n}\d S = \int_\Omega\div(v\grad u)\d V = \int_\Omega(\grad v \cdot \grad u + v\laplacian u)\d V.
-	\]
-	将$u,v$互换位置并与原式相减，即得式\eqref{Green's 2nd formula}。
-\end{proof}
-\paragraph{Poisson方程第I边值问题}
-\begin{align}
-	\begin{cases}
-		\laplacian u = -f(M),&M \in V \subseteq \RR^3\\
-		\eval u_{\p V} = \varphi(M),
-	\end{cases}
-\end{align}
-在介电常数为$\varepsilon$的均匀介质中，电势满足$\laplacian u = -\rho/\varepsilon$。这里的源项对应电荷体密度$\rho = \varepsilon f$，边界电势为$\varphi$。
-
-由叠加原理，$u = v + w$，$v,w$分别满足
-\begin{align*}
-	\begin{cases}
-		\laplacian v = -f(M),\\
-		\eval v_{\p V} = 0,
-	\end{cases}\quad
-	\begin{cases}
-		\laplacian w = 0,\\
-		\eval w_{\p V} = \varphi(M),
-	\end{cases}
-\end{align*}
-其中$v$是边界接地时体内电荷产生的电势，$w$是体内无电荷时由给定边界电势产生的解。
-\begin{definition}{Poisson第I边值问题的Green函数}{}
-	定解问题
-	\begin{align}
-		\begin{cases}
-			\laplacian G(M;N) = -\delta(M - N),\\
-			\eval G_{\p V} = 0.
-		\end{cases}
-	\end{align}
-	的解$G(M;N)$称为Poisson第I边值问题的Green函数。
-\end{definition}
-在介电常数为$\varepsilon$的均匀介质中，若边界接地，置于$N$点的点电荷$q$在$M$点产生的电势为$qG(M;N)/\varepsilon$。
-\begin{align}
-	u(M) = \int_Vf(N)G(M;N)\d N - \oint_{\p V}\varphi(N)\pv Gn\d S.
-\end{align}
-\begin{proof}
-	\begin{align*}
-		u(M) &= \int_Vu(N)\delta(M - N)\d N = -\int_Vu(N)\,\laplacian G(M;N)\d N\\
-		&= -\int_V u\,\laplacian G\d N + \int_VG\,\laplacian u\d N - \int_VG\,\underline{\laplacian u}\d N\tag{Green II}\\
-		&= \oint_{\p V}\cancel{G}\pv un - \underline{u}\pv Gn\d S + \int_VG f\d N\\
-		&= -\oint_{\p V}\varphi\pv Gn\d S + \int_VGf\d N.
-	\end{align*}
-\end{proof}
-Fourier方法是求Green函数的基本方法，但对于一些特殊的区域，可以采用一些特殊方法，如镜像法。
-\begin{method}{镜像法}{}
-	分解$G = U + g$，$U$满足$\laplacian U = -\delta(M - N)$，可取
-	\begin{equation}
-		\label{eq:mmp-free-laplace-kernels}
-		U = \begin{cases}
-			-\frac1{2\pi}\ln r,&n = 2\\[1ex]
-			\frac1{4\pi r},&n = 3
-		\end{cases}
-	\end{equation}
-	%其中$r$是$M,N$间距离。
-	而$g$满足 
-	\[
-		\begin{cases}
-			\laplacian g = 0,\\
-			\eval g_{\p V} = -U,
-		\end{cases}
-	\]
-	是$N$点的电荷在边界上诱导的电荷所产生的电势。
-	
-	区域外的点源在$V$内产生的电势满足Laplace方程。若区域\emph{外}的虚设电荷产生的电势满足$g$的边界条件，由解的唯一性，它在$V$内就等于$g$。这种方法叫镜像法。% 它的关键困难在于如何在区域外合适地虚设电荷，对应某些特殊的区域如半空间、球域等等，可以用较直观的方法找到。
-\end{method}
-\begin{example}{镜像法应用·半空间}{}
-	求上半空间Poisson方程第I边值问题的Green函数。
-	
-	$V$内$N(\xi,\eta,\zeta)$点的正电荷$\varepsilon$在空间$(x,y,z)$产生的电势为
-	\[
-		U_0 = \frac1{4\pi r} = \frac1{4\pi\sqrt{(x - \xi)^2 + (y - \eta)^2 + (z - \zeta)^2}},
-	\]
-	可虚设电荷$-\varepsilon$于$N$关于$z = 0$平面对称的点$M_1(\xi,\eta,-\zeta)$，产生的电势为
-	\[
-		U_1 = \frac{-1}{4\pi\sqrt{(x - \xi)^2 + (y - \eta)^2 + (z + \zeta)^2}},
-	\]
-	在边界上$\eval{U_0}_{z=0} = -\eval{U_1}_{z=0}$
-    \begin{equation}
-        \label{eq:mmp-half-space-dirichlet-green}
-        \begin{aligned}
-            G = \frac1{4\pi}\bigg[&\frac1{\sqrt{(x - \xi)^2 + (y - \eta)^2 + (z - \zeta)^2}} -\\
-            &\qquad\frac1{\sqrt{(x - \xi)^2 + (y - \eta)^2 + (z + \zeta)^2}}\bigg],
-        \end{aligned}
-    \end{equation}
-	边界方向导数
-	\[
-		\biggeval{\pv Gn}_{\zeta=0} = \biggeval{-\pv G\zeta}_{\zeta=0} = \frac{-z}{2\pi[(x - \xi)^2 + (y - \eta)^2 + z^2]^{3/2}}
-	\]
-	故对于上半空间Dirichlet问题
-	\[
-		\begin{cases}
-		\laplacian u = 0,&z > 0\\
-		\eval u_{z=0} = \varphi(x,y)
-	\end{cases}
-	\]
-	解的Poisson公式
-	\begin{equation}
-		\label{eq:mmp-half-space-poisson-integral}
-		u(x,y,z) = \frac z{2\pi}\int_{\RR^2}\frac{\varphi(\xi,\eta)\d\xi\nd\eta}{[(x - \xi)^2 + (y - \eta)^2 + z^2]^{3/2}}
-	\end{equation}
-	\tcblower
-	二维情况
-	\begin{subequations}
-		\label{eq:mmp-half-plane-dirichlet-green}
-		\begin{align}
-			G &= \frac1{4\pi}\ln\frac{(x - \xi)^2 + (y + \eta)^2}{(x - \xi)^2 + (y - \eta)^2},\\
-			u(x,y) &= \frac y\pi\intR\frac{\varphi(\xi)\d\xi}{(x - \xi)^2 + y^2}
-		\end{align}
-	\end{subequations}
-\end{example}
-
-\begin{example}{镜像法应用·球域}{}
-	设球半径为$R$，场点$M$和源点$N$到球心的距离分别为$r$和$\rho$，两条径向矢量的夹角为$\psi$。球面的Poisson核等于Dirichlet Green函数对源点的外法向导数取负号：
-	\begin{gather}
-		\begin{cases}
-			\laplacian_N G(M;N) = -\delta(M - N),&0 \leqslant \rho < R\\
-			\eval G_{\rho=R} = 0
-		\end{cases}\notag\\
-		\implies -\biggeval{\pv Gn}_{\rho=R} = \frac{R^2 - r^2}{4\pi R(R^2 + r^2 - 2Rr\cos\psi)^{3/2}}.\label{eq:mmp-ball-poisson-kernel}
-	\end{gather}
-	故球内Dirichlet问题，解的Poisson形式
-	\begin{gather}
-		\begin{cases}
-			\laplacian u = 0,&0 \leqslant r < R\\
-			\eval u_{r=R} = \varphi(\theta,\phi)
-		\end{cases}\notag\\
-		\implies u(r,\theta,\phi) = \frac1{4\pi R}\oint_{S_R}\frac{(R^2 - r^2)\varphi(\theta_0,\phi_0)\d S_0}{(R^2 + r^2 - 2Rr\cos\psi)^{3/2}}.\label{eq:mmp-ball-poisson-integral}
-	\end{gather}
-\end{example}
-
-\subparagraph*{Fourier法}
-Fourier法是求Green函数的基本方法，主要思想是按照特征函数作广义Fourier展开，包括分离变量与积分变换。
-\begin{example}{Fourier法应用}{}	
-	求矩形区域$\Omega = [0,L] \times [0,M]$上第I类边值Poisson方程的Green函数
-	\begin{align*}
-		\begin{cases}
-			\laplacian G(x,y;\xi,\eta) = -\delta(x - \xi,y - \eta),\quad x,\xi \in [0,L];\;y,\eta \in [0,M]\\
-			G(0,y) = G(L,y) = G(x,0) = G(x,M) = 0,
-		\end{cases}
-	\end{align*}
-	有特征值 
-	\[
-		G(x,y) = \sum_{m,n}C_{mn}\sin\frac{m\pi x}L\sin\frac{n\pi y}M.
-	\]
-	系数 
-	{\footnotesize
-	\begin{align*}
-		\Bigb{\Bigp{\frac{m\pi}L}^2 + \Bigp{\frac{n\pi}M}^2}C_{mn} &= \frac4{LM}\int_0^M\int_0^L\delta(x - \xi,y - \eta)\sin\frac{m\pi x}L\sin\frac{n\pi y}M\d x\nd y\\
-		&= \frac4{LM}\sin\frac{m\pi\xi}L\sin\frac{n\pi\eta}M.
-	\end{align*}}
-	后略。
-\end{example}
-\begin{example}{Fourier法应用·有限高}{}
-	\begin{equation*}
-		\begin{cases}
-			\laplacian u = 0,\quad x > 0,y \in [0,a]\\
-			u(x,0) = \varphi(x),\enspace u(x,a) = \psi(x),\\
-			u(0,y) = 0,
-		\end{cases}
-	\end{equation*}
-	取光滑且紧支撑于$(0,\infty)$的边界数据，并取$x \to \infty$时衰减的解。有
-	\begin{align*}
-		u(x,y) &= -\biggb{\intRplus\varphi(\xi)\biggeval{\pv Gn}_{\eta=0}\d\xi + \intRplus\psi(\xi)\biggeval{\pv Gn}_{\eta=a}\d\xi}\\
-		&= \intRplus\varphi(\xi)\biggeval{\pv G\eta}_{\eta=0}\d\xi - \intRplus\psi(\xi)\biggeval{\pv G\eta}_{\eta=a}\d\xi
-	\end{align*}
-	Green函数在$\eta$和$y$方向都采用正弦基，对源坐标$\eta$求导后得
-	\begin{align*}
-		\pv G\eta &= \sum_{n=1}^\infty4n\intRplus\frac{\sin\omega\xi\sin\omega x}{n^2\pi^2 + a^2\omega^2}\d\omega \cdot \cos\frac{n\pi\eta}a\sin\frac{n\pi y}a;\\
-		u(x,y) &= \sum_{n=1}^\infty4n\intRplus\intRplus\frac{\sin\omega\xi\sin\omega x}{n^2\pi^2 + a^2\omega^2}[\varphi(\xi) - (-1)^n\psi(\xi)]\d\omega\nd\xi \cdot \sin\frac{n\pi y}a.
-	\end{align*}
-	最后一式用于$0 < y < a$，两端的边界值由内部极限取得。
-\end{example}
-\paragraph{$^\ast$Poisson方程第II, III边值问题}
-\begin{align}
-	\begin{cases}
-		\laplacian u = -f(M),&M \in V \subseteq \RR^n\\
-		\Bigp{\alpha u + \beta\pv un}_{\p V} = \varphi(M),&\alpha,\beta \neq 0.
-	\end{cases}
-\end{align}
-设$V$为连通有界区域，取常系数Robin条件，且齐次问题只有零解（例如$\alpha/\beta > 0$）。相应的Green函数满足
+\subsection{从薄层电荷到电偶极层}
+在 $x = \pm b/2$ 处分别放电荷 $+q,-q$。让 $b$ 趋于零，同时保持偶极矩 $p = qb$ 不变。两电荷对测试函数 $h$ 的作用之和为 $q[h(b/2) - h(-b/2)] \to p h'(0)$。为什么对应的电荷分布写作 $-p\delta'$，要多一个负号？对于光滑密度，把导数移到 $h$ 上要作一次分部积分，因而多出一个负号。我们沿用这一关系定义任意分布的导数，
 \begin{equation}
-	\label{eq:mmp-robin-green-problem}
-	\begin{cases}
-		\laplacian G = -\delta(M - N),&M,N \in V \subseteq \RR^n\\
-		\Bigp{\alpha G + \beta\pv Gn}_{\p V} = 0,&\alpha,\beta \neq 0.
-	\end{cases}
+    \label{eq:mmp-delta-derivatives}
+    \begin{aligned}
+        \inp{S^{(n)}}{h} &= (-1)^n\inp{S}{h^{(n)}},\\
+        \inp{\delta^{(n)}}{h} &= (-1)^n h^{(n)}(0).
+    \end{aligned}
 \end{equation}
-原问题的解
-\begin{align}
-	u(M) &= \int_Vf(N)G(M;N)\d N + \frac1\beta\oint_{\p V}\varphi(N)G(M;N)\d S\\
-	&= \int_Vf(N)G(M;N)\d N - \frac1\alpha\oint_{\p V}\varphi(N)\pv Gn\d S
-\end{align}
-$\beta = 0$即第I边值问题。$\alpha = 0$时，记给定的外法向导数为$g = \varphi/\beta$。对第II边值问题，常数是齐次解。若同时要求$\laplacian G = -\delta$与齐次Neumann边界，对全域积分便与散度定理矛盾。因此可选用以下任一修正
+例如阶跃函数 $\Heaviside$ 的弱导数为 $\delta$。若只在左右两侧求普通导数，会得到零并漏掉穿过界面时的跳变。因为 $h'$ 仍是测试函数，由式\eqref{eq:mmp-distributional-convergence}还可推出
 \begin{equation}
-	\label{eq:mmp-normalized-neumann-kernels}
-	\begin{cases}
-		\laplacian G = -\delta(M - N) + \frac1v,\\
-		\biggeval{\pv Gn}_{\p V} = 0,
-	\end{cases}\enspace\text{或}\quad
-	\begin{cases}
-		\laplacian G = -\delta(M - N),\\
-		\biggeval{\pv Gn}_{\p V} = -\frac1s,
-	\end{cases}
+    \label{eq:mmp-weak-derivative-continuity}
+    S_b \rightharpoonup S \Longrightarrow S'_b \rightharpoonup S'.
 \end{equation}
-其中$v,s$为$V$的体积和表面积。有解
-\begin{align}
-	u(M) = \int_Vf(N)G(M;N)\d N + \oint_{\p V}g(N)G(M;N)\d S + \const.
-\end{align}
-相容性条件
-\begin{align}
-	\int_Vf(M)\d M + \oint_{\p V}g(M)\d S = 0.
-\end{align}
-\section{初值问题的基本解方法}
-本节主要用基本解方法来求解发展方程，如$u_t = \PDEop u$型方程
-\begin{align}
-	\begin{cases}
-		u_t = \PDEop u + f(M,t),&M \in \RR^n,t > 0\\
-		u(M,0) = \varphi(M).
-	\end{cases}
-\end{align}
-这里所涉及的$\PDEop$是关于空间变量$M$的常系数线性偏微分算子。
+空间中沿各轴重复分部积分即可处理多极源。若 $\alpha$ 记录各方向的导数阶数而 $|\alpha|$ 为总阶数，则
+\begin{subequations}
+    \begin{align}
+        \inp{\partial^\alpha S}{h} &= (-1)^{|\alpha|}\inp{S}{\partial^\alpha h},
+            \label{eq:mmp-distribution-multiindex-derivative}\\
+        \inp{\partial^\alpha\delta}{h} &= (-1)^{|\alpha|}(\partial^\alpha h)(\bm 0).
+            \label{eq:mmp-delta-multiindex}
+    \end{align}
+\end{subequations}
 
-\begin{definition}{$u_t = \PDEop u$型方程初值问题的基本解}{Basic Solution of ut=Pu}
-	基本解$U(M,t)$满足
-	\begin{align}
-		\begin{cases}
-			U_t = \PDEop U,&M \in \RR^n,t > 0\\
-			U(M,0) = \delta(M).
-		\end{cases}
-	\end{align}
-\end{definition}
-有
-\begin{align}
-	u(M,t) = U(M,t) \ast \varphi(M) + \int_0^tU(M,t - \tau) \ast f(M,\tau)\d\tau.
-\end{align}
-证明过程略。
+\subsection{点源的坐标变换与积分测度}
+计算频率积分时，常遇到 $\delta(g(\omega))$。在 $g$ 的每个单根附近，改用 $g$ 作积分变量。由于 $\abs{\d\omega} = \abs{\d g}/\abs{g'(\omega)}$，各根的贡献为
+\begin{equation}
+    \delta(g(\omega)) = \sum_{g(\omega_j) = 0}
+    \frac{\delta(\omega - \omega_j)}{|g'(\omega_j)|}.
+\end{equation}
+对色散关系 $g(\omega) = \omega^2 - \omega_0^2$ 且 $\omega_0 > 0$，两个根各带权重 $1/(2\omega_0)$。若令 $\omega_0 = 0$，这个推导便失效：以半宽 $\epsilon$、高度 $1/(2\epsilon)$ 的单位方脉冲代替 $\delta(g)$，$\delta_\epsilon(\omega^2)$ 在 $|\omega| < \sqrt{\epsilon}$ 内的总量为 $1/\sqrt{\epsilon}$。这个积分随 $\epsilon \to 0$ 发散。
 
-以及$u_{tt} = \PDEop u$型方程
-\begin{align}
-	\begin{cases}
-		u_{tt} = \PDEop u + f(M,t),&M \in \RR^n,t > 0\\
-		u(M,0) = \varphi(M),\enspace u_t(M,0) = \psi(M).
-	\end{cases}
-\end{align}
-\begin{definition}{$u_{tt} = \PDEop u$型方程初值问题的基本解}{Basic Solution of utt=Pu}
-	基本解$U(M,t)$满足
-	\begin{align}
-		\begin{cases}
-			U_{tt} = \PDEop U,&M \in \RR^n,t > 0\\
-			U(M,0) = 0,\enspace U_t(M,0) = \delta(M).
-		\end{cases}
-	\end{align}
-\end{definition}
-有
-\begin{align}
-	\begin{aligned}
-		u(M,t) =&\;U \ast \psi + \pp t(U \ast \varphi) + \int_0^tU(M,t - \tau) \ast f(M,\tau)\d\tau.
-	\end{aligned}
-\end{align}
-\paragraph{*混合问题的Green函数}对于发展方程的混合问题通常用分离变量法或积分变换法求解，当然也可以用Green函数（点源函数）法。
-\begin{example}{一维波动方程的混合问题}{}
-	一维波动方程的混合问题
-	\begin{align*}
-		\begin{cases}
-			u_{tt} = a^2u_{xx} + f(x,t),\quad x \in (0,L),\;t > 0\\
-			u(0,t) = u(L,t) = 0\\
-			u(x,0) = \varphi(x),\quad u_t(x,0) = \psi(x)
-		\end{cases}
-	\end{align*}
-	Green函数$G(x,t;\xi)$满足 
-	\begin{align*}
-		\begin{cases}
-			G_{tt} = a^2G_{xx},\quad x,\xi \in (0,L),\;t > 0\\
-			G(0,t) = G(L,t) = 0\\
-			G(x,0) = 0,\quad G_t(x,0) = \delta(x - \xi)
-		\end{cases}
-	\end{align*}
-	利用Fourier方法可得
-	\begin{equation}
-		\label{eq:mmp-mixed-string-retarded-green}
-		G(x,t;\xi) = \sum_{n=1}^\infty\frac2{n\pi a}\sin\frac{n\pi\xi}L\sin\frac{n\pi x}L\sin\frac{n\pi at}L,
-	\end{equation}
-	进而解
-	\begin{align}
-		\begin{aligned}
-			u(x,t) = {}&\int_0^L\psi(\xi)G\d\xi + \pp t\int_0^L\varphi(\xi)G\d\xi +\\
-			&\int_0^t\int_0^L f(\xi,\tau)G(x,t - \tau;\xi)\d\xi\nd\tau
-		\end{aligned}
-	\end{align}
-\end{example}
+球坐标中的体积元为$\d V = r^2\sin\theta \d r\nd\theta\nd\phi$，所以在极轴以外，三个坐标的 $\delta$ 函数之积还要除以 $r^2\sin\theta$。若点源恰在原点，直接用它对测试函数的作用 $h(\bm 0)$ 来定义即可，原点处的角坐标没有意义。
 
-% \input{Append.tex}
+\section{时间脉冲、因果性与叠加}
+\label{sec:mmp-fundamental-solutions}
+
+先看一个内部温度均匀的量热器。设热容为 $C$，到热浴的热导为 $K$，温升 $\vartheta(t)$ 对加热功率 $P(t)$ 满足 $C\dot\vartheta + K\vartheta = P$。取 $\tau = C/K$，将方程除以 $C$ 后，对算子 $\partial_t + 1/\tau$ 施加单位脉冲 $\delta(t)$。跨过 $t = 0$ 积分得响应跃升 $1$，之后只有热泄漏，故
+\begin{equation}
+    \label{eq:mmp-first-order-causal-kernel}
+    G(t) = \Heaviside(t)\e^{-t/\tau}.
+\end{equation}
+在脉冲前已与热浴平衡时，对一般功率曲线，
+\begin{equation}
+    \label{eq:mmp-causal-first-order-solution}
+    \vartheta(t) = \frac1C\int_{-\infty}^{t} G(t - t')P(t')\d t'.
+\end{equation}
+例如短脉冲 $Q\delta(t)$ 使温度立即升高 $Q/C$。若只写微分方程，$G + B\e^{-t/\tau}$ 也有同样的单位跃升；指定脉冲到来前的温度才把 $B$ 定为零。
+
+现在让热源的位置也可以改变。把单位热源放在 $x'$，在 $x$ 处测温，就得到一个依赖于两个位置的函数。一般地，设所求的场满足线性方程，方程左边的微分算子为 $\PDEop$。若给定齐次边界条件后解存在且唯一，就把放在 $x'$ 的单位点源在 $x$ 处产生的场称为 Green 函数 $G(x,x')$。对随时间演化的问题，推迟 Green 函数还要求在施加源之前扰动为零。
+
+怎样才算一个单位的源？这要看叠加各处的源时用什么积分元。若积分元为 $\d\mu$，单位点源 $\delta_\mu$ 和 Green 函数满足
+\begin{subequations}
+    \label{eq:mmp-unit-green-source}
+    \begin{align}
+        \PDEop_x G(x,x') &= \delta_\mu(x,x'),\\
+        \int\delta_\mu(x,x')h(x')\d\mu(x') &= h(x).
+    \end{align}
+\end{subequations}
+把这些点源按源密度 $f(x')$ 叠加，得到的场便是 $\textstyle \int G(x,x')f(x')\d\mu(x')$。在量热器的例子中，$x,x'$ 分别代表观测时刻和加热时刻，$f = P/C$。
+
+若容器四周绝热，持续向内部供热又没有别的散热途径，就不可能得到稳态温度。即使总产热功率为零，给稳态解处处加上同一个常数，仍满足方程和边界条件。这个常数解就是零模。因此要先检查源的总量，还要另给一个条件，例如指定平均温度，见式\eqref{eq:mmp-normalized-neumann-kernels}。
+
+在均匀无限介质中，平移源和探头相同的距离不会改变读数。此时核只依赖两点之差，叠加化成卷积。对光滑紧支撑源有
+\begin{equation}
+    \label{eq:mmp-convolution-differentiation}
+    \PDEop(G*f) = (\PDEop G)*f = f.
+\end{equation}
+这里 $\PDEop$ 为常系数线性微分算子。若 $G$ 和 $f$ 都是分布，只要至少一个有紧支撑，就可以通过它们对测试函数的作用定义卷积，
+\begin{equation}
+    \label{eq:mmp-multidimensional-convolution}
+    \inp{G*f}{h} = \biginp{G(x)}{\inp{f(y)}{h(x + y)}} .
+\end{equation}
+卷积并非总有意义。例如，在整条实轴上把两个常数函数 $1$ 作卷积，就要对常数 $1$ 从负无穷积到正无穷。
+
+对平面波等不衰减的信号，怎样定义 Fourier 变换？可以先对测试函数作变换，再让原信号作用在变换后的测试函数上。为此选取光滑函数，要求它们本身和各阶导数在无穷远都比任意反幂衰减得快。这些函数构成 Schwartz 空间 $\Schwartz(\RR^d)$，作 Fourier 变换后仍在这个空间中。用这种办法就能处理 $\delta$、平面波和至多按多项式增长的密度。对按指数增长的信号，通常改用 Laplace 变换并指定收敛域。
+
+\section{温升的扩散与弦上的传播}
+
+在截面积为 $A$ 的无限均匀杆中，单位长度热容 $C_\ell = A C_{\mathrm{vol}}$。若杆起初与热浴等温，在原点瞬时注入热量 $Q$，单位长度的加热功率为 $P_\ell = Q\delta(x)\delta(t)$。将温升方程 $\partial_t\vartheta - D\partial_x^2\vartheta = P_\ell/C_\ell$ 在零时刻前后积分，得到
+\begin{equation}
+    \vartheta(x,0^+) - \vartheta(x,0^-) = (Q/C_\ell)\delta(x).
+\end{equation}
+脉冲过后不再加热，把上式给出的温升作为初值即可。用式\eqref{eq:mmp-heat-kernel}中的热核 $K_D$，并要求脉冲到来之前温升为零，得
+\begin{equation}
+    \begin{aligned}
+        G_{\mathrm{heat}}(x,t) &=
+        \begin{cases}
+            K_D(x,t), & t > 0,\\
+            0, & t < 0,
+        \end{cases}\\
+        \vartheta(x,t) &= (Q/C_\ell)G_{\mathrm{heat}}(x,t).
+    \end{aligned}
+\end{equation}
+$t > 0$ 时空间积分 $\textstyle \int C_\ell\vartheta \d x = Q$，且任意远处都有非零温升。有限宽度、持续加热时，把实际功率代入式\eqref{eq:mmp-forced-heat-kernel-solution}即可。
+
+弦受到瞬时冲击时，发生突变的是速度。设弦长为 $L$、两端固定，波速 $c = \sqrt{F_{\mathrm T}/\mu}$。在 $\xi$ 处施加横向冲量 $J$，位移 $y$ 连续，速度却跃变 $(J/\mu)\delta(x - \xi)$。在正弦模态 $k_n = n\pi/L$ 上，单位点源的展开系数为 $(2/L)\sin(k_n\xi)$。各模从零位移起振，单位初速度在时刻 $t$ 产生位移 $\sin(ck_nt)/(ck_n)$。故 $y = (J/\mu)G_{\mathrm w}$，其中
+\begin{equation}
+    \label{eq:mmp-mixed-string-retarded-green}
+    G_{\mathrm w}(x,t;\xi) = \Heaviside(t)\frac2L\sum_{n=1}^\infty
+    \sin(k_n x)\sin(k_n\xi)\frac{\sin(ck_nt)}{ck_n}.
+\end{equation}
+两端的位移为零，$\partial_tG_{\mathrm w}(x,0^+;\xi) = \delta(x - \xi)$。在无限长弦上，由 d'Alembert 公式对初速度积分，核为 $\Heaviside(t - |x - \xi|/c)/(2c)$。探头最早在 $|x - \xi|/c$ 时读到位移，有限弦上还会随后收到端点反射。若把热杆的核用于弦，会在波前到达之前就预报出位移。
+
+若初位移为 $y_0$、初速度为 $v_0$，单位长度横向力为 $f_\perp$，则对 $t > 0$，
+\begin{equation}
+    \begin{aligned}
+       y(x,t) = {}& \int_0^L\big[\partial_tG_{\mathrm w}(x,t;\xi)y_0(\xi)
+                     + G_{\mathrm w}(x,t;\xi)v_0(\xi)\big]\d\xi\\
+       &+ \int_0^t \int_0^L G_{\mathrm w}(x,t - t';\xi)
+                  \frac{f_\perp(\xi,t')}{\mu}\d\xi\nd t'.
+    \end{aligned}
+\end{equation}
+初位移和初速度可以独立给定。对初位移所乘的核多求一次时间导数，既复原了相应的初始值，也使两项都具有长度量纲。
+
+\section{静电、屏蔽与辐射的空间响应}
+\label{sec:mmp-poisson-green}
+
+在真空中放入点电荷 $q$，由 $-\laplacian\Phi = q\delta^{(3)}(\bm r)/\varepsilon_0$ 可写 $\Phi = qG_0/\varepsilon_0$。在球心外 $\laplacian G_0 = 0$，球对称且远处衰减的解是 $A/r$。对包住电荷的小球积分，得 $-4\pi r^2\partial_r G_0 = 1$，于是
+\begin{equation}
+    \label{eq:mmp-free-laplace-kernels}
+    \begin{aligned}
+        G_0^{(3)}(r) &= \frac1{4\pi r},\\
+        G_0^{(2)}(r) &= -\frac1{2\pi}\ln\frac{r}{r_0}.
+    \end{aligned}
+\end{equation}
+二维的结果可由沿圆周积分得到，$r_0$ 是选定电势零点的参考长度。三维的 $G_0$ 在 $r > 0$ 处处满足 Laplace 方程，点源体现在哪里？无论球面缩得多小，$-\grad G_0$ 穿过球面的通量总是 $1$，所以 $-\laplacian G_0$ 在原点有一个单位 $\delta$ 源。
+
+在含线性屏蔽的均匀介质中，设屏蔽长度为 $\ell_{\rm s}$，记屏蔽波数 $k_{\rm s} = 1/\ell_{\rm s}$，算子变成 $-\laplacian + k_{\rm s}^2$。源以外 $(rG)'' - k_{\rm s}^2(rG) = 0$，无穷远衰减选出负指数，小球通量仍决定原点的系数，得
+\begin{equation}
+    \label{eq:mmp-modified-helmholtz-fundamental}
+    G_{\mathrm{scr}}(r) = \frac{\e^{-k_{\rm s}r}}{4\pi r}.
+\end{equation}
+对时间因子 $\exp(-\i\omega t)$ 的波场，算子为 $-\laplacian - k^2$。小球通量同时允许 $\exp(\pm\i kr)/(4\pi r)$，因而还需说明远方有无入射波。点源向无穷远辐射时，
+\begin{equation}
+    \label{eq:mmp-real-helmholtz-fundamental}
+    \begin{aligned}
+        G_{\mathrm{out}}(r) &= \frac{\e^{\i kr}}{4\pi r},\\
+        \lim_{r \to \infty}r(\partial_r - \i k)G_{\mathrm{out}}(r) &= 0.
+    \end{aligned}
+\end{equation}
+两支的半和 $\cos(kr)/(4\pi r)$ 具有同一单位源，却描述驻波。再按 $\omega$ 合成，$k = \omega/c$ 时相位给出的时间延迟为 $r/c$，因此算子 $c^{-2}\partial_t^2 - \laplacian$ 的三维推迟核为 $\delta(t - r/c)/(4\pi r)$。对源时刻积分时，$\delta$ 函数选出的是 $t - r/c$ 时刻的源强。《电动力学》的推迟势使用同一约定。
+
+若测温杆有端点、点电荷附近有接地壁，移动源点会改变它与边界的距离，此时响应依赖两个独立的位置。下一章先从电极的几何形状求无源区域的模态，\chapref{chap:mmp-electrostatic-boundaries}再利用这些模态与镜像构造满足实际边界的点源响应。

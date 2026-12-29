@@ -1,15 +1,17 @@
 \chapter{Maxwell方程组}
 \label{chap:Maxwell}
 \section{Maxwell位移电流}
-在前面的讨论中，我们已经得到了关于电场和磁场的基本定律，分别是：
-\begin{alignat*}{3}
-    \text{电场Gauss定律}&\,\eqref{eqn:divD}&\qqquad\div\bm D &= \rho,\\
-    \text{磁场Gauss定律}&\,\eqref{eqn:divB-macro}&\div\bm B &= 0,\\
-    \text{Ampère定律}&\,\eqref{eqn:curlH}&\curl\bm H &= \bm J,\\
-    \text{Faraday电磁感应定律}&\,\eqref{eqn:curlE-B}&\curl\bm E &= -\pv{\bm B}t.
-\end{alignat*}
+前面得到的四条电磁场定律可以并列写成
+\[
+    \begin{array}{@{}lcr@{}l@{}}
+        \text{电场 Gauss 定律} & \eqref{eqn:divD} & \div\bm D &{}= \rho,\\
+        \text{磁场 Gauss 定律} & \eqref{eqn:divB-macro} & \div\bm B &{}= 0,\\
+        \text{Ampère 定律} & \eqref{eqn:curlH} & \curl\bm H &{}= \bm J,\\
+        \text{Faraday 电磁感应定律} & \eqref{eqn:curlE-B} & \curl\bm E &{}= -\displaystyle\pv{\bm B}t.
+    \end{array}
+\]
 %除了Faraday定律外，所有定律都是在稳恒态条件下得到的。
-但在\chapref{chap:magnetostatics}推导Ampère定律时，我们设定了稳恒电流条件$\div\bm J = 0$，这在非稳恒态问题中便显然不适用了，而应该修正为连续性方程\eqref{eqn:continuity}：%与连续性方程不一致了。
+在\chapref{chap:magnetostatics}推导 Ampère 环路定律（\lawref{law:Ampere's law}）时，我们假定电流稳恒，因而 $\div\bm J = 0$。当电荷密度随时间变化时，连续性方程\eqref{eqn:continuity}给出
 %Maxwell受Faraday观察结果的启发，发现了方程组中的矛盾。
 \[
     \pv\rho t + \div\bm J = \div\biggp{\pv{\bm D}t + \bm J} = 0.
@@ -39,14 +41,14 @@ Maxwell将附加项$\p\bm D/\p t$称为位移电流(displacement current)。
     \label{eqn:Lorentz}
     \bm F = q(\bm E + \bm v \times \bm B),
 \end{equation}
-以及Newton第二定律结合起来，就可以完全描写相互作用 带电粒子和电磁场的经典动力学。
+和Newton第二定律结合起来，就能同时描述带电粒子的运动和电磁场的演化。粒子的电荷和运动决定场的源，场又通过Lorentz力改变粒子的运动。
 %Maxwell方程组是非常自洽、有非常深刻的物理背景。
 \begin{example}{真空中电磁波}{electromagnetic wave}
     在无源的真空中
-    \begin{gather*}
-        \rho = 0,\enspace\bm J = \bm 0;\\
-        \bm D = \varepsilon_0\bm E,\enspace\bm H = \bm B/\mu_0;
-    \end{gather*}
+    \begin{align*}
+        \rho &= 0, & \bm J &= \bm 0,\\
+        \bm D &= \varepsilon_0\bm E, & \bm H &= \bm B/\mu_0.
+    \end{align*}
     利用式\eqref{eqn:curlcurl}，可得
     \begin{align*}
         \laplacian\bm E &= \grad(\div\bm E) - \curl(\curl\bm E) = 0 + \pp t(\curl\bm B)
@@ -67,7 +69,7 @@ Maxwell将附加项$\p\bm D/\p t$称为位移电流(displacement current)。
 
 \subsection{标量势和矢量势}
 
-Maxwell方程组是4个联立的一阶偏微分方程组，它们将电场和磁场的各个分量联系起来。在简单情况下这一方程组可以解出来，但是引入势往往更方便。
+电场和磁场的各个分量在Maxwell方程组中相互耦合。引入标量势和矢量势后，其中两条方程会自动满足，因而只须求解另外两条。
 
 \begin{definition}
     {标量势和矢量势}{scalar potential and vector potential}
@@ -102,7 +104,7 @@ Maxwell方程组是4个联立的一阶偏微分方程组，它们将电场和磁
             \laplacian\bm A - \frac1{c^2}\pv[2]{\bm A}t - \grad\biggp{\div\bm A + \frac1{c^2}\pv\Phi t} &= -\mu_0\bm J.
         \end{align}
     \end{subequations}
-    下一步是解耦合(decouple)式\eqref{eqn:Phi-A coupled}中的$\Phi$和$\bm A$。
+式\eqref{eqn:Phi-A coupled}中$\Phi$和$\bm A$仍相互耦合。能否让每个方程只含一个待求的势？
 \end{corollary}
 
 \begin{theorem}
@@ -123,7 +125,7 @@ Maxwell方程组是4个联立的一阶偏微分方程组，它们将电场和磁
 \end{proof}
 
 \begin{corollary}
-    总能将任意$(\Phi,\bm A)$规范变换为满足特定约束条件的$(\Phi',\bm A')$。
+    选取不同的$\varLambda$，就能在不改变电磁场的前提下给势附加条件。下面看两种常用的选择。
 \end{corollary}
 
 \paragraph{Lorenz规范}
@@ -168,21 +170,20 @@ Maxwell方程组是4个联立的一阶偏微分方程组，它们将电场和磁
     \label{eq:ed-coulomb-gauge-potential}
     \Phi(\bm r,t) = \frac1{4\pi\varepsilon_0}\int_V\frac{\rho(\bm r',t)}{\abs{\bm r - \bm r'}}\d V'
  \end{equation}
-这说明：标量势$\Phi(\bm r,t)$是由电荷密度$\rho(\bm r',t)$产生的瞬时Coulomb势\footnote{这是其被称为Coulomb规范的原因。}，%二者在不同地方同时改变，
-它在这个规范下表现为瞬时函数；但势不是直接可观测量，这不表示电磁信号可以瞬时传播。$-\grad\Phi$与$-\p\bm A/\p t$中的非推迟部分相消后，物理电磁场仍满足因果传播。
+注意被积式里的时间是$t$，与观察时刻相同。这样求出的$\Phi$称为瞬时Coulomb势。若远处的电荷分布发生变化，这里的电场会立刻改变吗？计算可观测的电场时还要加上$-\p\bm A/\p t$，它的瞬时部分恰好与$-\grad\Phi$相消，因此信号仍以有限速度传播。
 
-对于式\eqref{eqn:Coulomb gauge A}，将电流密度$\bm J$写成纵向(longitudinal,或无旋irrotational)电流$\bm J_{\mathrm{l}}$和横向(transverse，或螺旋solenoidal)电流$\bm J_\transv$之和，满足
+要看清$\bm A$由哪一部分电流产生，把式\eqref{eqn:Coulomb gauge A}中的$\bm J$分解成无旋的纵向电流$\bm J_{\mathrm{l}}$和无散的横向电流$\bm J_\transv$，即
 \[
     \curl\bm J_{\mathrm{l}} = \bm 0,\quad\div\bm J_\transv = 0.
 \]
-从而将式\eqref{eqn:Coulomb gauge A}解耦合为(略去推导过程)
+$\grad\Phi$没有旋度，而Coulomb规范下$\bm A$没有散度。分别比较式\eqref{eqn:Coulomb gauge A}的纵向和横向部分，得
 \begin{subequations}
     \begin{align}
         \frac1{c^2}\pp t\grad\Phi &= \mu_0\bm J_{\mathrm{l}};\\
         \laplacian\bm A - \frac1{c^2}\pv[2]{\bm A}t &= -\mu_0\bm J_\transv.
     \end{align}
 \end{subequations}
-这说明：标量势方程的源可以用纵向电流$\bm J_{\mathrm{l}}$表示；而矢量势满足波动方程，在空间中以光速$c$传播，其源可以用横向电流$\bm J_\transv$表示。在Coulomb规范下，横向电场由$-\p\bm A/\p t$给出，纵向电场由$-\grad\Phi$给出；将它们组合为可观测场后，才能讨论传播与因果关系。
+第一式表明，纵向电流决定纵向电场$-\grad\Phi$怎样随时间改变。第二式是以横向电流为源的波动方程，解出$\bm A$后即可求出横向电场$-\p\bm A/\p t$。
 
 \begin{example}{Coulomb规范下电磁波的表达}{em wave in Coulomb gauge}
     在全空间无源、无外加静电场并取无穷远处电势为零时，可取$\Phi = 0$；第二个方程
@@ -203,110 +204,102 @@ Maxwell方程组是4个联立的一阶偏微分方程组，它们将电场和磁
     \curl\bm E &= -\bm J_\magnetic - \pv{\bm B}t,\\
     \curl\bm H &= \bm J_\electric + \pv{\bm D}t.
 \end{align*}
-我们需要新的理论，标量势和矢量势的形式也需要改写。
-\footnote{事实上，无论磁荷存在与否，理论物理学家都可以提出许多漂亮的理论，但是决定磁荷存在性仍需要实验物理学家的实验验证。举个例子：Higgs粒子是粒子物理学标准模型(standard model)预言的粒子，也有一些Higgsless的理论
+此时若仍写$\bm B = \curl\bm A$，就会得到$\div\bm B = 0$，与第二式矛盾。因此一旦发现自由磁荷，就得重新考虑怎样用势表示场。
+\footnote{理论上能写出这样的方程，磁荷是否存在还须由实验回答。Higgs粒子也是一例。在2012年实验发现它以前，除了预言这一粒子的标准模型(standard model)，还有不含Higgs粒子的理论。}
 %\footnote{唐老师在课上不点名的提到了一位已经离开工物系的大佬，推测可能是高原宁院士。}
-大受欢迎，直到2012年Higgs粒子被发现。}
 \subsection{波动方程的Green函数}
-Lorenz规范下，$\Phi$和$\bm A$均满足有源波动方程
+Lorenz规范下，标量势和矢量势的各分量都服从有源波动方程。记所求分量为$\Psi$，取$\Psi = \Phi$时源项$f = \rho/\varepsilon_0$，取$\Psi = A_j$时$f = \mu_0 J_j$，于是
 \begin{equation}
-    \label{eqn:DAlembertianPsi=4pif}
-    \laplacian\Psi - \frac1{c^2}\pv[2]\Psi t = -4\pi f(\bm r,t).
+    \label{eq:ed-sourced-wave-equation}
+    \laplacian\Psi - \frac1{c^2}\pv[2]\Psi t = -f(\bm r,t).
 \end{equation}
-%其Green函数
-%\biggp{\laplacian-\frac1{c^2}\pp[2]t}G(\bm r,t;\bm r',t')=-4\pi\delta(\bm r-\bm r')\delta(t-t'),
-%表示在$\bm r'$处的点源，且仅在$t'$时刻激发。
-对$t$进行Fourier变换，%频域里
+取时间依赖$\e^{-\i\omega t}$，正变换为
 \[
-    (\laplacian + k^2)\hat\Psi(\bm r,\omega) = -4\pi\hat f(\bm r,\omega),
+    \hat\Psi(\bm r,\omega) = \intR\Psi(\bm r,t)\e^{\i\omega t}\d t .
 \]
-其中$k := \omega/c$。
-则频域中的Green函数$\hat G_k(\bm r,\bm r')$满足
+记$k = \omega/c$，则$(\laplacian+k^2)\hat\Psi = -\hat f$。与静电核\eqref{eq:ed-dirichlet-green-unit-source}一样，取单位点源。在均匀无界空间中，频域的Green函数满足
 \begin{equation}
     \label{eq:ed-helmholtz-green-source}
-    (\laplacian + k^2)\hat G_k(\bm r,\bm r') = -4\pi\delta(\bm r - \bm r').
+    (\laplacian + k^2)\hat G_k(\bm r,\bm r') = -\delta^{(3)}(\bm r - \bm r').
 \end{equation}
-%不同于时域中的Green函数$G(\bm r,t;\bm r',t')$
-$\hat G_k$是关于源点$\bm r'$球对称的，定义$\bm R := \bm r - \bm r'$可得
+由平移和旋转对称性，$\hat G_k$只依赖$R = \abs{\bm r-\bm r'}$。在源点以外，球对称的齐次方程化为
 \[
-    \frac1R\dd[2]R(R\hat G_k) + k^2\hat G_k = -4\pi\delta(\bm R),
+    \dd[2]R(R\hat G_k) + k^2(R\hat G_k) = 0 .
 \]
-当$R \neq 0$时，
+将解写成
 \[
-    \pp[2]R(R\hat G_k) + k^2(R\hat G_k) = 0 \implies \hat G_k^\pm(R) = \frac{\e^{\pm\i kR}}R
+    \hat G_k^\pm(R) = \frac{\e^{\pm\i kR}}{4\pi R},
 \]
-%即Green函数可以写成
-有两个线性无关的球面波(spherical wave)解，
-分别为发散(diverging)球面波$\hat G_k^+(R)$和会聚(converging)球面波$\hat G_k^-(R)$，后者的例子是透镜聚焦。则频域下Green函数是通解的线性组合
+对$k>0$，两支分别表示向外传播和向内会聚的球面波。任一球对称解均可写为线性组合
 \[
     \hat G_k(R) = A\hat G_k^+(R) + B\hat G_k^-(R),
 \]
-Green函数要求在点源处
+在以点源为中心的小球上积分，单位源要求短距离奇部与静电核$1/(4\pi R)$相同，故
 \[
-    \lim_{kR\to0}\hat G_k(R) = \frac1R \implies A + B = 1.
+    \lim_{R\to0}4\pi R\hat G_k(R) = 1 \implies A + B = 1.
 \]
 回到时域下的Green函数，满足
 \begin{equation}
     \label{eq:ed-wave-green-source}
-    \biggp{\laplacian - \frac1{c^2}\pp[2]t}G^\pm(\bm r,t;\bm r',t') = -4\pi\delta(\bm r - \bm r')\delta(t - t'),
+    \biggp{\laplacian - \frac1{c^2}\pp[2]t}G^\pm(\bm r,t;\bm r',t') = -\delta(\bm r - \bm r')\delta(t - t'),
 \end{equation}
-对$t$进行Fourier变换， 
+采用上述时间变换，
 \[
-    (\laplacian + k^2)\hat G(\bm r,\omega;\bm r',t') = -4\pi\delta(\bm r - \bm r')\e^{\i\omega t'}.
+    (\laplacian + k^2)\hat G(\bm r,\omega;\bm r',t') = -\delta(\bm r - \bm r')\e^{\i\omega t'}.
 \]
 可得 
 \[
-    \hat G^\pm(\bm r,\omega;\bm r',t') = \hat G_k^\pm(R)\e^{\i\omega t'} = \frac{\e^{\i(\pm kR+\omega t')}}R,
+    \hat G^\pm(\bm r,\omega;\bm r',t') = \hat G_k^\pm(R)\e^{\i\omega t'} = \frac{\e^{\i(\pm kR+\omega t')}}{4\pi R},
 \]
-进行Fourier反变换，
+记 $\tau = t - t'$，作 Fourier 反变换得
 \[
-    G^\pm(R,\tau) = \frac1{2\pi}\intR\frac{\e^{\i(\pm kR-\omega\tau)}}R\d\omega,\quad\tau := t - t',
+    G^\pm(R,\tau) = \frac1{2\pi}\intR\frac{\e^{\i(\pm kR-\omega\tau)}}{4\pi R}\d\omega.
 \]
 对于非色散(nondispersive)介质，$c$与频率无关，Green函数有通解
 \begin{equation}
     \label{eq:ed-causal-wave-green}
-    G^\pm(R,\tau) = \frac1R\delta\biggp{\tau \mp \frac Rc}
+    G^\pm(R,\tau) = \frac1{4\pi R}\delta\biggp{\tau \mp \frac Rc}
 \end{equation}
 即
 \begin{equation}
-    G^\pm(\bm r,t;\bm r',t') = \frac1{\abs{\bm r - \bm r'}}\delta\biggp{t' - \Bigp{t \mp \frac{\abs{\bm r - \bm r'}}c}}.
+    G^\pm(\bm r,t;\bm r',t') = \frac1{4\pi\abs{\bm r - \bm r'}}\delta\biggp{t' - \Bigp{t \mp \frac{\abs{\bm r - \bm r'}}c}}.
 \end{equation}
-分别为推迟(retarded)和超前(advanced) Green函数。$\delta$函数的自变量表明：在$\bm r$点于时间$t$观测的效应是由距离为$\bm R$的源在%推迟(或超前)
-时间为$t' = t \mp R/c$时的作用引起的。\footnote{课上的理解是：无穷远处产生的源经过$\bm r$后仍需要$R/c$的时间去经过$\bm r'$。}
-从而有源波动方程\eqref{eqn:DAlembertianPsi=4pif}的两个解为 
+分别为推迟(retarded)和超前(advanced) Green函数。推迟解的源时刻为$t'=t-R/c$；
+该源发出的扰动传播距离$R$后，在时刻$t$到达场点。超前解选取$t'=t+R/c$。
+从而有源波动方程\eqref{eq:ed-sourced-wave-equation}的两个解为
 \[
     \Psi^\pm(\bm r,t) = \int G^\pm(\bm r,t;\bm r',t')f(\bm r',t')\d V'\nd t',
 \]
-我们考虑一个在时间和空间中作局域分布的源$f(\bm r',t')$，这个源分布只在$t' = 0$前后一段有限的时间间隔内不为零。则在无源的波动方程仅仅满足其次波动方程
+我们考虑一个在时间和空间中作局域分布的源$f(\bm r',t')$，这个源分布只在$t' = 0$前后一段有限的时间间隔内不为零。在源开启前和关闭后，场均满足齐次波动方程
 \[
     \laplacian\Psi - \frac1{c^2}\pv[2]\Psi t = 0,
 \]
-想像两种极限情形：
+同一个解有两种写法，取决于我们指定的是源开启前的场，还是关闭后的场。
 \begin{compactenum}
-	\item $t \to -\infty$，存在一个特定的“背景”波$\Psi_\text{in}$，
+	\item 给定$t \to -\infty$时的入射波$\Psi_\text{in}$。加上源产生的推迟波，得
 	\begin{equation}
 	    \label{eq:ed-incoming-retarded-decomposition}
         \Psi(\bm r,t) = \Psi_\text{in}(\bm r,t) + \int G^+(\bm r,t;\bm r',t')f(\bm r',t')\d V'\nd t';
     \end{equation}
-	\item $t \to +\infty$，存在一个特定的“稳态”波$\Psi_\text{out}$，
+	\item 给定$t \to +\infty$时的出射波$\Psi_\text{out}$。从末态往回推，用超前Green函数写成
 	\begin{equation}
 	    \label{eq:ed-outgoing-advanced-decomposition}
         \Psi(\bm r,t) = \Psi_\text{out}(\bm r,t) + \int G^-(\bm r,t;\bm r',t')f(\bm r',t')\d V'\nd t',
     \end{equation}
 \end{compactenum}
-最常见的物理情景是$\Psi_\text{in} = 0$%“超前”这个概念总是太科幻了，
+通常计算一个独立的辐射源时，假定没有从远方传来的入射波，即$\Psi_\text{in} = 0$。这时只剩下推迟解
 \begin{subequations}
     \begin{align}
-        \Psi(\bm r,t) &= \int\frac{f(\bm r',t')}{\abs{\bm r - \bm r'}}\d V',\\
+        \Psi(\bm r,t) &= \frac1{4\pi}\int\frac{f(\bm r',t')}{\abs{\bm r - \bm r'}}\d V',\\
         t' &= t - \frac{\abs{\bm r - \bm r'}}c.
     \end{align}
 \end{subequations}
-物理学家已经就一维、二维和三维情形下的有限时间的初值和终值问题进行过广泛研究。\footnote{Morse and Feshbach, Methods of Theoretical Physics, pp.~843--847.}
+也可以在有限时刻给定初值或终值，求解方法见Morse和Feshbach的\textit{Methods of Theoretical Physics}，第843--847页。
 
 \subsection{推迟势和推迟场}
 
 
-如果电荷密度和电流密度分布随时间变化，观测点的标量势和矢量势将会延迟：
+观察者在时刻$t$测到的场取决于更早时刻的源。设源点到场点的距离为$R$，光从源点出发需经$R/c$才到达场点。于是Lorenz规范下的推迟势为
 \begin{subequations}
     \begin{align}
         \Phi(\bm r,t) &= \frac1{4\pi\varepsilon_0}\int\frac{\rho(\bm r',t')}{\abs{\bm r - \bm r'}}\d V',\\
@@ -326,7 +319,7 @@ Green函数要求在点源处
     \end{align}
 \end{subequations}
 % 注意上式中$\nabla'\rho$和$\nabla'\times\bm J$是先求梯度和散度再令$t'=t-R/c$。
-Jackson用$[\cdot]_\ret$表示赋值$t' = t - R/c$，这样的好处是可以有效区分$\grad[f]_\ret \neq [\grad f]_\ret$，因为前者的$t$与$\bm r'$有关，进一步的：
+沿用Jackson的记号，$[\cdot]_\ret$表示先做方括号内的运算，再代入$t' = t - R/c$。例如$[\nabla'\rho]_\ret$是在固定$t'$时对源点坐标求导。若先代入推迟时间再求$\nabla'[\rho]_\ret$，还得对$R$中所含的$\bm r'$求导。由链式法则，
 \begin{align*}
     [\nabla'\rho]_\ret &= \nabla'[\rho]_\ret - \Bigb{\pv\rho{t'}}_\ret\nabla'(t - R/c);\\
     [\nabla' \times \bm J]_\ret &= \nabla' \times [\bm J]_\ret + \Bigb{\pv{\bm J}{t'}}_\ret \times \nabla'(t - R/c).
@@ -381,14 +374,16 @@ Jackson用$[\cdot]_\ret$表示赋值$t' = t - R/c$，这样的好处是可以有
             \bm B(\rho,t) &= \frac{\mu_0I_0}{2\pi}\frac{ct}{\rho\sqrt{(ct)^2 - \rho^2}}\uvec\phi.
         \end{align}
     \end{subequations}
-    $t \to +\infty$时，电磁场趋于稳定，与恒稳电流情形相同：
+    $t \to +\infty$时，电磁场趋于稳定，与稳恒电流情形相同：
     \[
         \bm E = \bm 0,\quad\bm B = \frac{\mu_0I_0}{2\pi\rho}\uvec\phi.
     \]
 \end{example}
 \subsection{电磁Green张量与互易定理}
 \label{sec:dyadic-green}
-给定一个振荡电偶极，在另一点放置一根短探针，探针沿哪个方向才能测到电场？前面标量波动方程的Green函数给出了推迟时间。要直接从偶极矩求矢量电场，还须保留源与探针的方向。取时间因子$\e^{-\i\omega t}$，记$k = \omega/c$。在非磁、线性、空间局域的介质中，相对介电张量为$\bm\varepsilon_\relative(\bm r,\omega)$，Maxwell方程给出
+把一根短探针放在振荡电偶极附近，转动探针，测得的信号就会改变。因为探针只测量沿自身方向的电场分量，计算时既要知道偶极朝哪里振荡，也要知道探针朝向哪里。如何用Green函数表示这两个方向的关系？
+
+取时间因子$\e^{-\i\omega t}$，记$k = \omega/c$。设介质线性、非磁，且某点的电位移只取决于该点的电场。记相对介电张量为$\bm\varepsilon_\relative(\bm r,\omega)$，外加电流密度为$\bm J$。从Maxwell方程中消去磁场，得
 \begin{equation}
     \label{eq:ed-electric-wave-operator}
     \curl(\curl\bm E) - k^2\bm\varepsilon_\relative \cdot \bm E = \i\omega\mu_0\bm J .
@@ -398,10 +393,10 @@ Jackson用$[\cdot]_\ret$表示赋值$t' = t - R/c$，这样的好处是可以有
     \begin{align}
         \mathcal L_{\bm r}\bm G(\bm r,\bm r';\omega) &=
         \bm I\,\delta^{(3)}(\bm r - \bm r'),\\
-        \bm E(\bm r) &= \i\mu_0\omega\int\bm G(\bm r,\bm r';\omega) \cdot \bm J(\bm r')\,\d V'.
+        \bm E(\bm r) &= \i\mu_0\omega\int\bm G(\bm r,\bm r';\omega) \cdot \bm J(\bm r') \d V'.
     \end{align}
 \end{subequations}
-这里$\bm I$为单位张量，$\bm J$为给定的外加电流密度。位于$\bm r_0$的点偶极$\bm p$产生电流$\bm J = -\i\omega\bm p\,\delta^{(3)}(\bm r - \bm r_0)$，故探针测得的第$i$个分量是$\textstyle E_i = \mu_0\omega^2\sum_j G_{ij}p_j$。
+其中$\bm I$为单位张量。把位于$\bm r_0$的点偶极的电流密度$\bm J = -\i\omega\bm p\,\delta^{(3)}(\bm r - \bm r_0)$代入第二式，探针沿第$i$个坐标轴时测得的场为$\textstyle E_i = \mu_0\omega^2\sum_j G_{ij}p_j$。可见$G_{ij}$的第二个指标指定偶极的方向，第一个指标指定探针的方向。
 
 真空中取$R = \abs{\bm r - \bm r_0}$、$\uvec n = (\bm r - \bm r_0)/R$。令$g = \e^{\i kR}/(4\pi R)$，它满足$(\laplacian + k^2)g = -\delta^{(3)}(\bm r - \bm r_0)$。利用$\curl(\curl\bm E) = \grad(\div\bm E) - \laplacian\bm E$，可验得$\bm G_0 = (\bm I + k^{-2}\grad\grad)g$，两个梯度都对场点求导。于是在$R > 0$处，
 \begin{equation}
@@ -411,10 +406,10 @@ Jackson用$[\cdot]_\ret$表示赋值$t' = t - R/c$，这样的好处是可以有
     \bigb{3\uvec n(\uvec n \cdot \bm p) - \bm p}\biggr\}.
     \label{eqn:dyadic dipole field}
 \end{equation}
-近区的主项恢复静电偶极场。对于线性振荡的偶极，沿偶极轴观测，$1/R$项为零。在赤道面观测，这一项的电场沿偶极方向。
+近区以$1/R^3$项为主，恰好是静电偶极场。远区只看$1/R$项就能判断探针该怎样放。若偶极沿直线振荡，在偶极轴上这一项为零。在赤道面上，它的电场平行于偶极轴，把探针也沿这个方向放，信号就最强。
 
 \paragraph{交换源和探针}
-令$\bm J_1,\bm J_2$为两个同频电流源，用相同下标标记各自的场。将两组Maxwell方程交叉点乘并相减，若$\bm\varepsilon_\relative^\top = \bm\varepsilon_\relative$，得到
+设有两个同频电流源$\bm J_1,\bm J_2$，分别产生场$\bm E_1,\bm H_1$和$\bm E_2,\bm H_2$。展开下式左边的散度，用Maxwell方程替换电场和磁场的旋度。若介电张量对称，即$\bm\varepsilon_\relative^\top = \bm\varepsilon_\relative$，含电位移的两项就相互抵消，剩下
 \[
     \div(\bm E_1 \times \bm H_2 - \bm E_2 \times \bm H_1)
       = \bm E_2 \cdot \bm J_1 - \bm E_1 \cdot \bm J_2 .
@@ -422,21 +417,23 @@ Jackson用$[\cdot]_\ret$表示赋值$t' = t - R/c$，这样的好处是可以有
 理想导体壁上的切向电场为零，远处两组外行波的表面项相消。体积分后有
 \begin{equation}
     \label{eq:ed-lorentz-reciprocity-sources}
-    \int\bm E_2 \cdot \bm J_1\,\d V = \int\bm E_1 \cdot \bm J_2\,\d V.
+    \int\bm E_2 \cdot \bm J_1 \d V = \int\bm E_1 \cdot \bm J_2 \d V.
 \end{equation}
 用两个取向任意的点偶极作源，得到Lorentz互易定理
 \begin{equation}
     G_{ij}(\bm r,\bm r';\omega) = G_{ji}(\bm r',\bm r;\omega).
 \end{equation}
-源和探针互换时要同时交换两者的取向。推导中的点积没有复共轭，故具有对称复介电张量的吸收介质也可满足互易性。
+例如，在$\bm r'$处放一个沿$x$方向的偶极，在$\bm r$处测$y$方向的电场。换成在$\bm r$处放等强的$y$向偶极，在$\bm r'$处测$x$方向的电场，得到的复振幅相同。推导中的点积没有取复共轭，因此即使介质有吸收，只要复介电张量仍然对称，上述关系就成立。
 
 \paragraph{理想镜面旁的偶极}
 理想导体占据$z < 0$，真空中的偶极位于$\bm r_0 = (0,0,h)$。给定偶极矩的峰值复振幅$\bm p$，驱动源维持振荡所付出的时均功率为
 \[
-    P = -\frac12\Re\int\bm J\conj \cdot \bm E\,\d V
+    P = -\frac12\Re\int\bm J\conj \cdot \bm E \d V
       = \frac{\omega}{2}\Im\bigb{\bm p\conj \cdot \bm E(\bm r_0)} .
 \]
-导体无损，向上半空间辐射的功率便等于$P$。把$\bm G$分成真空项$\bm G_0$和反射项$\bm G_\mathrm{ref}$。重合点处真空Green张量的实部有奇性，计算功率所用的虚部却是有限的。展开$\sin(kR)/(4\pi R)$并对它作用$\bm I + k^{-2}\grad\grad$，得$\Im\bm G_0(\bm r_0,\bm r_0) = k\bm I/(6\pi)$。因此
+理想导体不吸收能量，驱动源提供的平均功率$P$全部辐射到上半空间。将$\bm G$分成真空项$\bm G_0$和反射项$\bm G_\mathrm{ref}$，就可以把自由空间的辐射功率$P_0$和镜面引起的改变量分开计算。
+
+计算$P_0$时，场点要回到偶极所在的位置。此时$\bm G_0$的实部发散，但决定功率的虚部有有限的极限。将$\sin(kR)/(4\pi R)$在$R = 0$附近展开到二次项，再作用$\bm I + k^{-2}\grad\grad$，得$\Im\bm G_0(\bm r_0,\bm r_0) = k\bm I/(6\pi)$。于是
 \begin{subequations}
     \label{eq:ed-dipole-environment-power}
     \begin{align}
@@ -480,7 +477,7 @@ Jackson用$[\cdot]_\ret$表示赋值$t' = t - R/c$，这样的好处是可以有
 \end{equation}
 在非线性介质中，关系变得复杂。
 \paragraph{微观场}
-考虑一个仅由电子和原子核构成的微观世界，由于原子之内是如此的空旷，以至于可以认为是真空条件，因此微观场的Maxwell方程
+若把原子核和电子逐一列为场源，介质中全部电荷和电流的贡献就都包含在源项里了。此时微观场满足真空形式的Maxwell方程组
 \begin{align*}
     \div\bm e &= \frac\varrho{\varepsilon_0},\\
     \div\bm b &= 0,\\
@@ -513,9 +510,7 @@ $\varrho,\bm j$是微观电荷密度和电流密度，$\bm e,\bm b$是微观电�
     \label{eqn:average j}
     \frac1{\mu_0}\curl\bm B - \varepsilon_0\pv{\bm E}t &= \ave{\bm j}.
 \end{align}
-因此导出场$\bm D$和$\bm H$是
-通过从$\ave\varrho$和$\ave{\bm j}$提出某些可以看作介质的宏观性质的贡献而引进的。
-下面便研究$\ave\varrho$和$\ave{\bm j}$。
+这里的$\ave\varrho$和$\ave{\bm j}$还包含分子内部的电荷和电流。把这部分贡献从源项中分出来，写到方程左边，就会自然地引入$\bm D$和$\bm H$。先看电荷密度。
 \paragraph{电荷密度}
 我们将电荷$\varrho$分为自由电荷$\varrho_{\mathrm{free}}$和束缚电荷$\varrho_{\mathrm{bound}}$，后者被束缚在分子中，因此
 \begin{align*}
@@ -592,7 +587,7 @@ $\ave{\bm j}$的推导比$\ave{\varrho}$的处理复杂的多，在这里仅给�
         \bm S &= \bm E \times \bm H .
     \end{align}
 \end{subequations}
-\begin{theorem}{Poynting定律(电磁场的能量守恒定律)}{Poynting theorem}
+\begin{law*}{Poynting定律(电磁场的能量守恒定律)}
     体积$V$内的储能增加率，加上通过边界向外流出的功率，等于场对该体积内电流做功的功率取负号。取面积元指向外侧，
     \begin{subequations}
         \label{eq:ed-poynting-theorem}
@@ -602,7 +597,7 @@ $\ave{\bm j}$的推导比$\ave{\varrho}$的处理复杂的多，在这里仅给�
                  &= -\int_V\bm J \cdot \bm E\d V .
         \end{align}
     \end{subequations}
-\end{theorem}
+\end{law*}
 若改用微观场，所有电荷的运动都计入总电流$\bm J_{\mathrm{tot}}$。直接从微观Maxwell方程得到与式\eqref{eq:ed-poynting-theorem}相同形式的守恒律，此时
 \begin{subequations}
     \label{eq:ed-microscopic-energy-and-flux}
@@ -645,8 +640,7 @@ $\ave{\bm j}$的推导比$\ave{\varrho}$的处理复杂的多，在这里仅给�
     \rho\bm E + \bm J \times \bm B &= \varepsilon_0(\div\bm E)\bm E + \biggp{\frac1{\mu_0}\curl\bm B - \varepsilon_0\pv{\bm E}t} \times \bm B\\
     &= \varepsilon_0\Bigb{\bm E(\div\bm E) - c^2\bm B \times (\curl\bm B) - \bm E \times (\curl\bm E) - \pp t(\bm E \times \bm B)},
 \end{align*}
-右边出现了%Poynting矢量对
-时间的导数，我们依此定义电磁场的动量
+右边最后一项是$-\varepsilon_0\bm E \times \bm B$对时间的导数。把它移到左边，与粒子动量的变化率合在一起，就能看出体积$V$内的电磁场动量为
 \begin{equation}
     \label{eq:ed-vacuum-field-momentum}
     \bm P_{\mathrm{f}} := \varepsilon_0\int_V\bm E \times \bm B\d V = \frac1{c^2}\int_V\bm E \times \bm H\d V.
@@ -660,7 +654,7 @@ $\ave{\bm j}$的推导比$\ave{\varrho}$的处理复杂的多，在这里仅给�
 \[
     \dv{\bm P_{\mathrm{m}}}t + \dv{\bm P_{\mathrm{f}}}t = \varepsilon_0\int_V\Bigb{\bm E(\div\bm E) - \bm E \times (\curl\bm E) - c^2\bm B \times (\curl\bm B)}\d V.
 \]
-右边的体积分完全可以加上$c^2\bm B(\div\bm B) \equiv 0$以更对称。并且注意到
+利用$\div\bm B = 0$，可在被积式中补上一项$c^2\bm B(\div\bm B)$。这样电场项和磁场项的形式就一样了。以电场项为例，
 \[
     [\bm E(\div\bm E) - \bm E \times (\curl\bm E)]_\alpha = \sum_\beta\pp{x_\beta}\Bigp{E_\alpha E_\beta - \frac12E^2\delta_{\alpha\beta}};
 \]
@@ -682,9 +676,9 @@ $\ave{\bm j}$的推导比$\ave{\varrho}$的处理复杂的多，在这里仅给�
 \end{equation}
 场的角动量密度为$\bm r \times \bm g$，力矩密度为$\bm r \times \bm f$。将动量方程对原点取力矩，由于$T_{ij} = T_{ji}$，对$\bm r$求导产生的项$\textstyle \sum_{jk}\epsilon_{ijk}T_{kj}$为零。对固定体积$V$积分得
 \begin{equation}
-    \dd t\int_V\bm r \times \bm g\,\d V
-    + \int_V\bm r \times \bm f\,\d V
-    = \oint_{\p V}\bm r \times (\bm T \cdot \uvec n)\,\d A .
+    \dd t\int_V\bm r \times \bm g \d V
+    + \int_V\bm r \times \bm f \d V
+    = \oint_{\p V}\bm r \times (\bm T \cdot \uvec n) \d A .
 \end{equation}
 这里$\uvec n$为外法向。按本节的应力符号，$-\bm r \times (\bm T \cdot \uvec n)$为单位面积上向外的角动量通量。对封闭面积分给出电磁场通过边界带走的角动量率。
 
@@ -694,7 +688,7 @@ $\ave{\bm j}$的推导比$\ave{\varrho}$的处理复杂的多，在这里仅给�
         2\pi b E_\phi(b) &= -\dv{\varPhi}t,\\
         N_z &= QbE_\phi(b) = -\frac{Q}{2\pi}\dv{\varPhi}t .
     \end{align*}
-    若初始磁通量为$\varPhi_0$，最终为零，则盘得到的角动量为$\Delta L_z = Q\varPhi_0/(2\pi)$。初始的静电场和静磁场已经携带角动量。改变磁通量时，感应电场可以把角动量转移给圆盘。实际装置的完整角动量收支还包括线圈、支架和穿过所选边界的场。
+    若初始磁通量为$\varPhi_0$，最终为零，则盘得到的角动量为$\D L_z = Q\varPhi_0/(2\pi)$。初始的静电场和静磁场已经携带角动量。改变磁通量时，感应电场可以把角动量转移给圆盘。实际装置的完整角动量收支还包括线圈、支架和穿过所选边界的场。
 \end{example}
 \subsection{色散介质中的Poynting定律}
 \label{ssec:Poynting in dissipative media}
@@ -721,7 +715,7 @@ $\ave{\bm j}$的推导比$\ave{\varrho}$的处理复杂的多，在这里仅给�
 取中心频率为$\omega_0$的窄带波包，记物理电场为$\Re[\bm E_{\mathrm{a}}(t)\e^{-\i\omega_0t}]$，其中$\bm E_{\mathrm{a}}$是缓变的峰值复振幅，磁场同理。将$-\i\omega\varepsilon(\omega)$在$\omega_0$处展开到一阶，$\p\bm D/\p t$的复包络为
 \[
     -\i\omega_0\varepsilon(\omega_0)\bm E_{\mathrm{a}}
-        + \eval{\dv{(\omega\varepsilon)}\omega}_{\omega_0}\pv{\bm E_{\mathrm{a}}}t .
+        + \Bigeval{\dv{(\omega\varepsilon)}\omega}_{\omega_0}\pv{\bm E_{\mathrm{a}}}t .
 \]
 在一个载波周期上取平均，相乘的两个实场给出各自复振幅乘积的一半实部。若频带透明，或吸收很弱且吸收项在带宽内的变化可忽略，则
 \[
@@ -791,20 +785,20 @@ $\ave{\bm j}$的推导比$\ave{\varrho}$的处理复杂的多，在这里仅给�
 \end{equation}
 此时从边界流入的平均功率全部交给显式电流。有吸收时，$2\i\omega(w_\electric - w_\magnetic)$的实部正是上节的$q_{\mathrm{abs}}$。
 \paragraph{阻抗和导纳}
-本节继续采用$\e^{-\i\omega t}$的时间约定。阻抗$Z$ (impedance)、电阻$R$ (resistance)、电抗$X$ (reactance)
+本节继续取时间因子$\e^{-\i\omega t}$。电压与电流的复振幅之比称为阻抗$Z$ (impedance)，实部称为电阻$R$ (resistance)，虚部称为电抗$X$ (reactance)，即
 \[
     Z = R + \i X,
 \]
-$X < 0$：感抗(inductance)；$X > 0$：容抗(capacitance)，因为$Z_L = -\i\omega L$、$Z_C = \i/(\omega C)$。\footnote{电气工程师的$i$已经被电流占用，故虚数单位采用j，阻抗写作$Z = R + \mathrm j X.$}
+电感的阻抗为$Z_L = -\i\omega L$，电容的阻抗为$Z_C = \i/(\omega C)$，故感抗为负，容抗为正。\footnote{电工学中常用$i$表示电流，用$\mathrm j$表示虚数单位，阻抗写作$Z = R + \mathrm j X$。}
 
-导纳$Y$ (admittance)、电导$G$ (conductance)、电纳$B$ (susceptance)
+反过来，电流与电压的复振幅之比称为导纳$Y$ (admittance)，实部称为电导$G$ (conductance)，虚部称为电纳$B$ (susceptance)，即
 \[
     Y = G + \i B,
 \]
-$B < 0$：容纳(capacitive susceptance)；$B > 0$：感纳(inductive susceptance)。若改用电工学常见的$\e^{+\i\omega t}$约定，上述电抗、电纳的符号均反转。
+由$Y = Z\inv$可知，电容的电纳为负，称为容纳(capacitive susceptance)。电感的电纳为正，称为感纳(inductive susceptance)。若改用电工学常见的$\e^{+\i\omega t}$约定，上述电抗、电纳的符号均反转。
 
-阻抗$Z$和导纳$Y$的关系为$Y = Z\inv$。
 \section{电磁场的变换性质、空间反演和时间反演}
+设把所有带电粒子都移到关于原点对称的位置，速度也都反向。在反演前后相互对应的两点，电场和磁场的方向各有什么变化？
 \begin{definition}{空间反演}{spatial reflection}
     空间反演(spatial reflection)变换或称宇称(parity)变换是指
     \[
@@ -821,16 +815,16 @@ $B < 0$：容纳(capacitive susceptance)；$B > 0$：感纳(inductive susceptanc
 \end{definition}
 
 \begin{corollary}
-    我们可以对熟知的一些矢量进行归类：
+    空间反演时，$\bm r$和$\bm p$都反向，因此角动量$\bm L = \bm r \times \bm p$不变。类似地，由Lorentz力在空间反演时反向，可以判断电场与磁场各属于哪一类。
     \begin{compactitem}
     	\item 真矢量：坐标$\bm r$、速度$\bm v$、动量$\bm p$、电场$\bm E$；
     	\item 赝矢量：角动量$\bm L$、力矩$\bm N$、磁场$\bm B$。
     \end{compactitem}
-    此外还有真标量(如质量$m$、电荷$q$)和赝标量(如混合积$\bm A \cdot (\bm B \times \bm C)$)之分。
+    质量$m$和电荷$q$在空间反演下不变，是真标量。三个真矢量的混合积$\bm A \cdot (\bm B \times \bm C)$在空间反演下变号，是赝标量。
 \end{corollary}
 
 \begin{remark}
-    Poynting矢量是真矢量与赝矢量叉乘($\bm S = \bm E \times \bm H$)，但其仍是真矢量。
+    空间反演时，$\bm E$反向，$\bm H$不变。因此Poynting矢量$\bm S = \bm E \times \bm H$反向，是真矢量。
 \end{remark}
 
 \begin{definition}{时间反演}{time reversal}
@@ -838,7 +832,7 @@ $B < 0$：容纳(capacitive susceptance)；$B > 0$：感纳(inductive susceptanc
     \[
         t' = -t,
     \]
-    同样有奇偶变换之分，但这与真赝矢量并无联系。
+    同是真矢量，位置$\bm r$在时间反演下不变，速度$\bm v$却反向。因此，不能由矢量在空间反演下的奇偶性推断它在时间反演下的奇偶性。
 \end{definition}
 
 将一段带电粒子的运动按相反的时间次序重放，在同一位置，电荷密度相同而电流反向。相应的源与场为

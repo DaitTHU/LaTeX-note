@@ -1,25 +1,22 @@
 \chapter{静电学}
 \label{chap:electrostatics}
 
-本章主要为一些基础性内容，分为两部分：
-\begin{compactenum}
-    \item 第一部分介绍了静电学(electrostatics)里的一些基本概念、定义等。所谓静，即电荷分布和场均与时间无关(time-independent)。
-    \item 第二部分主要是一些数学内容，如Green定理、Green函数等。
-\end{compactenum}
-在历史上，静电学是作为一门研究宏观现象(macroscopic phenomena)的科学而发展起来的，在其中会涉及到一些理想化的概念，如点电荷(point charge)模型。在描述一个点上的电场时，要注意它是宏观上足够小，微观上足够大的一个点。
+静电学讨论不随时间变化的电荷分布与电场。本章从Coulomb定律出发建立电场和电势，讨论表面电荷、静电能与电容，最后用接地和孤立导体说明电极的边界条件怎样决定电势。
+
+点电荷(point charge)是静电学中常用的理想模型。从远处看，一个带电小球可以近似为点电荷。反过来，谈到介质中某一点的宏观电场时，我们取的是这点附近一小块体积内的平均场。这块体积要能容纳许多分子，又要小到足以分辨宏观电场随位置的变化。
 
 \section{Coulomb定律}
 
-静电学的全部内容都出于Coulomb定律(Coulomb's law)的定量描述，Coulomb用一系列实验证明：当两个小带电体$q_1,q_2$的距离$r \gg$其本身的线度时，二者在空气(真空)中的作用力：
+Coulomb用实验研究了两个静止小带电体之间的作用力。当它们的间距$r$远大于各自的尺寸时，在真空中（在空气中也近似如此），这个力有以下性质。
 \begin{itemize}
-    \item 与每个带电体的电荷量$q_i$成正比；
+    \item 大小与两个带电体的电荷量绝对值的乘积$\abs{q_1q_2}$成正比；
     \item 与带电体之间距离的平方$r^2$成反比；
     \item 方向沿着这两个电荷的连线；
     \item 如果这两个带电体带异种电荷，则为吸引力；如果带同种电荷，则为排斥力。
 \end{itemize}
-此外，从实验上还证明了，某一小带电体周围的若干个其他小带电体产生的、作用在该小带电体上的总力，是各两体Coulomb力的矢量和。
+实验还表明，几个电荷同时作用于一个电荷时，可以分别算出每个电荷对它的Coulomb力，再取矢量和。这就是力的叠加原理。
 
-\begin{theorem}{Coulomb定律}{Coulomb's law}
+\begin{law*}{Coulomb定律}
     真空中的静止点电荷$q_1$相对$q_2$的位置为$\bm r$，则$q_1$受到$q_2$的静电力为：
     \begin{equation}
         \label{eqn:Coulomb law}
@@ -31,7 +28,7 @@
         k_\electric = \frac1{4\pi\varepsilon_0} = \qty{8.9875517923(14)E9}{\newton\metre\squared\per\coulomb\squared},
     \end{equation}
     其中$\varepsilon_0 = \qty{8.8541878128(13)E-12}{\coulomb\squared\per\newton\per\metre\squared}$是真空介电常数(vacuum permittivity)。
-\end{theorem}
+\end{law*}
 
 % Coulomb定律指出：静电力$F\propto 1/r^2$，即。
 % 严格地说，Coulomb的结论只适用于真空中的电荷。电介质中的电荷需见\chapref{chap:electrostatics of macroscopic media}中讨论。
@@ -39,14 +36,14 @@
 \section{电场}
 
 \begin{definition}{电场}{electric field}
-    电场(electric field) $\bm E$的强度定义为特定位置的单位电荷所受的力：
+    把试探电荷$q$放在待测点，设它受到的静电力为$\bm F$。在$q$对场源的影响可以忽略时，该点的电场强度(electric field)为
     \begin{equation}
         \bm E = \frac{\bm F}q.%\bm F=q\bm E,\quad
     \end{equation}
     % 在描述一个点上的电场时，要注意它是宏观上足够小、微观上足够大的一个点。
 \end{definition}
 \begin{remark}
-    与定义不同，将带有单位电荷的小带电体放在特定位置所测量得到的力未必是电场强度，因为它的存在可能显著地改变了原场的分布。因此必须采取极限的方法，即测定当小带电体的电荷量越来越小时，作用在其上的力与其电荷量的比值。\footnote{由于电荷是分立的，这种数学极限在物理上不可能实现。这也是宏观电磁学中数学理想化的一个例子。}
+    “单位电荷所受的力”指的是比值$\bm F/q$。若真的放入$\qty{1}{\coulomb}$的电荷，它可能使附近导体上的电荷重新分布，测得的就不再是原来的场。严格说，应取$q$趋于零时$\bm F/q$的极限。\footnote{电荷是分立的，不能无限分割。这里取极限是宏观电磁学中的一种数学理想化。}
 \end{remark}
 
 \begin{corollary}
@@ -83,14 +80,14 @@
     若已知$\rho(\bm r)$，我们可以根据积分\eqref{eqn:E(r)}求解静电场分布，但是这并不总是最方便的方法，下面我们介绍Gauss定律。
 \end{remark}
 
-\begin{theorem}{Gauss定律}{Gauss's law}
-    电场$\bm E$在一个封闭曲面$\p V$上的通量(flux)为$V$内的所有电荷$q_i$求和：
+\begin{law*}{Gauss定律}
+    电场$\bm E$穿过封闭曲面$\p V$的向外通量(flux)，等于曲面内的总电荷量除以$\varepsilon_0$，即
     \begin{equation}
         \label{eqn:Gauss law}
         \oint_{\p V}\bm E \cdot \d\bm A = \frac q{\varepsilon_0} = \frac1{\varepsilon_0}\int_V\rho(\bm r)\d V,
     \end{equation}
     其中$q$是$V$内的总电荷量。
-\end{theorem}
+\end{law*}
 
 \begin{proof}
     如\figref{fig:solid angle} 所示，
@@ -104,7 +101,7 @@
         \captionof{figure}{立体角元}
         \label{fig:solid angle}
     \end{notecaptionblock}
-    当$q$在$V$内时，$\d\Omega$对于全空间的积分为$4\pi$；而$q$在$V$外时，$\d\Omega$会相互抵消，净积分为0。
+    $\d\Omega$有正负之分。从点电荷出发的射线穿出曲面时取正号，穿入时取负号。若$q$在$V$内，每个方向上穿出比穿入多一次，故整个曲面上的立体角之和为$4\pi$。若$q$在$V$外，穿入、穿出成对抵消，和为零。
     因此点电荷场强在一个封闭曲面$\p V$上的通量为
     \[
         \oint_{\p V}\bm E \cdot \d\bm A = \begin{cases}
@@ -134,9 +131,8 @@
 % \end{remark}
 
 \begin{example}{无限大平板的静电场}{E of infinite plate}
-    无限大平板带有均匀面电荷密度$\sigma$，%求其电场。
-    由对称性，空间中任意一点处的电场一定是垂直平面向外的，
-    对一个截面为$A$的横跨平面的Gauss小药盒(pillbox)使用Gauss定律
+    无限大平板的面电荷密度为常量$\sigma$。由对称性，电场垂直于平板，板两侧等距离处的电场大小相等、方向相反。
+    取一个横跨平板的Gauss小药盒(pillbox)，使两个底面平行于平板、面积均为$A$。侧面没有电通量，两个底面上的外法向分量同为$E$，故
     \begin{equation}
         \label{eq:ed-infinite-sheet-field}
         2EA = \frac{\sigma A}{\varepsilon_0} \implies \bm E = \frac\sigma{2\varepsilon_0}\uvec n.
@@ -149,7 +145,7 @@
     \end{notecaptionblock}
 \end{example}
 \begin{example}{无限长直线}{E of infinite line}
-    无限长直线有均匀线电荷密度$\lambda$，由对称性，电场是垂直直线向外的，对一个高$L$半径$\rho$的同轴圆柱使用Gauss定律
+    无限长直线的线电荷密度为常量$\lambda$。由对称性，电场只有径向分量$E$，且仅与到直线的距离$\rho$有关。取半径为$\rho$、高为$L$的同轴圆柱为Gauss面，通量全部来自侧面，故
     \begin{equation}
         \label{eq:ed-infinite-line-field}
         E \cdot 2\pi\rho L = \frac{\lambda L}{\varepsilon_0} \implies \bm E = \frac{\lambda}{2\pi\varepsilon_0\rho}\uvec\rho.
@@ -160,7 +156,7 @@
         \label{fig:infinite line}
     \end{notecaptionblock}
     \tcblower
-    可以证明，均匀带电半圆在圆心处的电场与距离为半径的无限长直线的电场相同，因为可以构造二者微元的一一映射，如\figref{fig:semicircle <=> line} 所示。
+    还有一个有趣的结果。取半径为$\rho$的半圆弧和一条与它相切于弧中点的无限长直线，两者的线电荷密度均为$\lambda$。它们各自在圆心产生的电场完全相同。如\figref{fig:semicircle <=> line}所示，从圆心张开同一小角，直线上截得的电荷较多，恰好补偿了距离增大带来的场强减小。
     \begin{notecaptionblock}
         \tikzfigure{e-of-half-circle}
         \captionof{figure}{半圆与直线微元的一一映射}
@@ -168,12 +164,12 @@
     \end{notecaptionblock}
 \end{example}
 
-\begin{theorem}{电场的散度}{divE}
+\begin{law*}{Gauss定律的微分形式}
     \begin{equation}
         \label{eqn:divE}
         \div\bm E = \frac\rho{\varepsilon_0}.
     \end{equation}
-\end{theorem}
+\end{law*}
 
 \begin{proof}
     由散度定理\eqref{eqn:div}以及Gauss定律\eqref{eqn:Gauss law}，可得
@@ -222,7 +218,7 @@
         \label{eqn:gradPhi}
         \bm E = -\grad\Phi.
     \end{equation}
-    显然满足上式的$\Phi$并不唯一，但它们之间仅相差一个常量，因此在讨论电位时我们需要提前选定某一参考点(通常是无穷远处)电位为0。$\Phi$的最简单的形式是：
+    给$\Phi$加上一个常量，电场并不改变。要确定电势的数值，还须规定某个参考点的电势。对于局限在有限区域内的电荷分布，通常取无穷远处的电势为零。由各电荷元的电势叠加，得
     \begin{equation}
         \label{eqn:Phi-rho}
         \Phi(\bm r) := \frac1{4\pi\varepsilon_0}\int_V\frac{\rho(\bm r')}{\abs{\bm r' - \bm r}}\d V'.
@@ -278,9 +274,11 @@
 
 \paragraph{用球壳检验平方反比律}
 \label{par:photon mass test}
-上例给出一种零值实验：给空心导体球壳充电，Coulomb定律预言空腔中任意两点的电势差都为零。实验可以反复改变外壳电势，在腔内寻找与外壳电压同步的微弱信号。
+给一个空心导体球壳充电，腔内又没有其他电荷，按Coulomb定律，腔内任意两点间的电势差都应为零。因此不必直接比较不同距离上的电场强度。反复改变球壳电势，看腔内能否测到随之变化的电压，就可以检验平方反比律。
 
-具体看这个测量如何约束光子质量。若光子有静质量$m_\upgamma$，记$\kappa = m_\upgamma c/\hbar$，Proca理论中的点电荷势为$q\e^{-\kappa r}/(4\pi\varepsilon_0r)$。设理想球壳半径为$R$，电势为$V$（取无穷远处为零）。在没有探针扰动的球形空腔中，静电势满足$(\laplacian - \kappa^2)\Phi = 0$。球对称下$(r\Phi)'' = \kappa^2 r\Phi$，用球心处的正则性和$\Phi(R) = V$可得
+这项实验为什么还能限制光子的质量？若光子有静质量$m_\upgamma$，记$\kappa = m_\upgamma c/\hbar$，Proca理论给出的点电荷势为$q\e^{-\kappa r}/(4\pi\varepsilon_0r)$，比Coulomb势多了一个随距离衰减的因子。球壳上不同位置的电荷在腔内产生的电场就未必处处抵消。
+
+设球壳半径为$R$，相对于无穷远的电势为$V$。忽略探针对场的扰动，球形空腔内的电势满足$(\laplacian - \kappa^2)\Phi = 0$。由球对称性，$(r\Phi)'' = \kappa^2 r\Phi$。要求球心电势有限，$r\Phi$就只能正比于$\sinh(\kappa r)$。再用$\Phi(R) = V$定出比例系数，得到
 \begin{subequations}
     \label{eq:ed-proca-cavity-voltage}
     \begin{align}
@@ -290,7 +288,9 @@
         = \frac{(\kappa R)^2}{6} + \bigo((\kappa R)^4).
     \end{align}
 \end{subequations}
-所以在$\kappa R \ll 1$时，相对电压灵敏度$\delta$对应的光子质量尺度为$\hbar\sqrt{6\delta}/(cR)$。实际装置的系数取决于电极几何。Williams、Faller和Hill在1971年用同心导体的交变电压做了这类实验，按Proca模型得到$\kappa^2 = (1.04 \pm 1.2) \times 10^{-15}\,\si{\per\metre\squared}$，测量与零相容。\footnote{E. R. Williams, J. E. Faller and H. A. Hill, \href{https://doi.org/10.1103/PhysRevLett.26.721}{Phys. Rev. Lett. 26, 721 (1971)}。}
+若仪器能分辨的最小电势差为$\delta\abs V$，当$\kappa R \ll 1$时，能探测到的光子质量约为$\hbar\sqrt{6\delta}/(cR)$。同样的相对电压灵敏度下，球壳越大，就能探测越小的质量。
+
+实际装置中，这个估算的数值系数还随电极形状而变。Williams、Faller和Hill在1971年用同心导体和交变电压做了这类实验，按Proca模型得到$\kappa^2 = (1.04 \pm 1.2) \times 10^{-15}\,\si{\per\metre\squared}$，在测量误差范围内与零相符。\footnote{E. R. Williams, J. E. Faller and H. A. Hill, \href{https://doi.org/10.1103/PhysRevLett.26.721}{Phys. Rev. Lett. 26, 721 (1971)}。}
 
 \section{电荷的表面分布}
 
@@ -351,27 +351,26 @@
 
 \section{电场的能量}
 
-取无穷远点为参考点，一系列点电荷$q_1,\ldots,q_n$所带的静电势能(electrostatic potential energy)可通过归纳法得出：
+设各点电荷起初相距无穷远。依次把它们缓慢移到$\bm r_1,\ldots,\bm r_n$，移入第$i$个电荷时，只有先前放好的$i - 1$个电荷对它施力。外力所做的总功就是这组点电荷的静电势能(electrostatic potential energy)
 \begin{equation}
     \label{eqn:W-point-pairs}
     W = \frac1{4\pi\varepsilon_0}\sum_{i=1}^n\sum_{j=1}^{i-1}\frac{q_iq_j}{\abs{\bm r_i - \bm r_j}} = \frac1{8\pi\varepsilon_0}\sum_{i\neq j}\frac{q_iq_j}{\abs{\bm r_i - \bm r_j}}.
 \end{equation}
-对于连续分布的电荷：
+第一个求和中每对电荷只计一次。改为对所有$i \ne j$求和后，每对电荷都计了两次，因而要乘$1/2$。换成连续电荷分布，有
 \begin{equation}
     \label{eqn:W-qq}
     W = \frac1{8\pi\varepsilon_0}\iint_V\frac{\rho(\bm r)\rho(\bm r')}{\abs{\bm r - \bm r'}}\d V\nd V'.
 \end{equation}
-注意上式没有要求$\bm r \neq \bm r'$，可代入式\eqref{eqn:Phi-rho}，
+对于有界的体电荷密度，$\bm r' = \bm r$处的奇性可积，因为半径为$s$的薄球壳体积正比于$s^2\d s$，而被积式只含$1/s$的奇性。按式\eqref{eqn:Phi-rho}先对$\bm r'$积分，得
 \begin{equation}
     \label{eqn:W-rhoPhi}
     W = \frac12\int_V\rho(\bm r)\Phi(\bm r)\d V.
 \end{equation}
-可对上式进行变形，由式\eqref{eqn:divE}和\eqref{eqn:gradPhi}，$\rho = \varepsilon_0\div\bm E = -\varepsilon_0\laplacian\Phi$，
+还可以直接用电场表示这份能量。由式\eqref{eqn:divE}和\eqref{eqn:gradPhi}，$\rho = \varepsilon_0\div\bm E = -\varepsilon_0\laplacian\Phi$。代入后分部积分，得
 \begin{equation*}
     W = -\frac{\varepsilon_0}2\int_V\Phi\laplacian\Phi\d V = -\frac{\varepsilon_0}2\biggb{\oint_{\p V}\Phi\grad\Phi \cdot \d\bm A - \int_V\abs{\grad\Phi}^2\d V}
 \end{equation*}
-由于$V$是整个空间，故边界(无穷远处)的$\Phi = 0$，
-因此我们用场的形式表示静电势能
+取半径为$R$的大球包住全部电荷。球面上$\Phi$和$\abs{\grad\Phi}$分别至少按$1/R$和$1/R^2$衰减，乘上球面积后，边界项仍随$R$趋于无穷而趋于零。因此在全空间积分时，
 \begin{equation}
     \label{eqn:W-E}
     W = \frac{\varepsilon_0}2\int_V\abs{\bm E}^2\d V
@@ -382,13 +381,13 @@
 \end{equation}
 
 % 现在我们来审视式\eqref{eqn:W-qq}和式\eqref{eqn:W-E}，
-对足够光滑、局域且场能有限的连续电荷分布，式\eqref{eqn:W-qq}与式\eqref{eqn:W-E}相等，均包含自能和互能，总能量非负。离散点电荷的式\eqref{eqn:W-point-pairs}则只计算不同点电荷之间的互能，可以为负；若把点电荷场直接代入场能积分，还会包含发散的点电荷自能。因此不能把两种表达式在未处理自能时直接等同。
-为了解释这一点，考虑两个点电荷$q_1,q_2$的能量密度
+式\eqref{eqn:W-E}的被积函数处处非负，可是两个异号点电荷的静电势能却是负的，矛盾在哪里？
+
+对分布在有限区域内、足够光滑的连续电荷，式\eqref{eqn:W-qq}和式\eqref{eqn:W-E}都把自能和相互作用能算在内。前面计算点电荷势能的式\eqref{eqn:W-point-pairs}只算了不同电荷之间的相互作用能。要看清这一区别，把两个点电荷$q_1,q_2$的电场相加，再代入能量密度公式，得到
 \[
     w = \frac1{32\pi^2\varepsilon_0}\biggb{\frac{q_1^2}{\abs{\bm r - \bm r_1}^4} + \frac{q_2^2}{\abs{\bm r - \bm r_2}^4} + 2\frac{q_1q_2(\bm r - \bm r_1) \cdot (\bm r - \bm r_2)}{\abs{\bm r - \bm r_1}^3\abs{\bm r - \bm r_2}^3}}.
 \]
-前两项是自能项，在$\bm r = \bm r_1$或$\bm r = \bm r_2$处发散；
-最后一项是互能项，在全空间的积分正是静电势能的形式。
+前两项分别是两个点电荷自己的场对能量密度的贡献。即使移去另一个电荷，每一项在自己的电荷附近积分仍然发散。最后一项是两个场的交叉项，在全空间积分就得到$q_1q_2/(4\pi\varepsilon_0\abs{\bm r_1 - \bm r_2})$。异号电荷的这一项确实为负。
 
 \begin{example}{导体表面外侧的场能与电压力}{energy density of conductor}
     设静电平衡的导体表面与真空相邻，外法向为$\uvec n$。导体内部电场为零，由法向边界条件\eqref{eqn:En2-En1}，紧贴表面外侧的场为$\bm E_\mathrm{out} = (\sigma/\varepsilon_0)\uvec n$，因而
@@ -400,17 +399,17 @@
 \end{example}
 
 \paragraph{导体系统、电容}
-考虑一系列导体构成的系统，导体所带电荷分别为$Q_1,\ldots,Q_n$，由线性关系，导体表面电势
+以无穷远处为电势零点。设真空中有$n$个导体，位置和形状固定，各自带电$Q_1,\ldots,Q_n$。根据叠加原理，第$i$个导体的电势可写成
 \begin{equation}
     \label{eq:ed-potential-coefficients}
     V_i = \sum_{j=1}^np_{ij}Q_j,
 \end{equation}
-$p_{ij}$取决于导体的几何关系，这相当于一个矩阵，取逆即
+其中$p_{ij}$是仅给第$j$个导体单位电荷、其余各导体均保持电中性时，第$i$个导体的电势。它只取决于各导体的形状、尺寸和相对位置。求出矩阵$(p_{ij})$的逆矩阵$(C_{ij})$，就可以由电势反求电荷量，
 \begin{equation}
     Q_i = \sum_{j=1}^nC_{ij}V_j.
 \end{equation}
 \begin{compactitem}
-	\item $C_{ii}$即导体的电容(capacitance)，其物理意义是：当导体保持在单位电位、所有其他导体都保持在零电位时的导体的总电荷；
+	\item $C_{ii}$是第$i$个导体的电容(capacitance)，等于它保持单位电势、其余导体接地时它所带的总电荷量；
 	\item $i \ne j$时，$C_{ij}$是感应系数(coefficients of induction)，等于导体$j$置于单位电势、其余导体接地时导体$i$上的感应电荷。
 \end{compactitem}
 
@@ -448,331 +447,126 @@ $p_{ij}$取决于导体的几何关系，这相当于一个矩阵，取逆即
     W = \frac12\sum_{i=1}^nQ_iV_i = \frac12\sum_{i=1}^n\sum_{j=1}^nC_{ij}V_iV_j.
 \end{equation}
 
-\section{数学内容}
 
-\begin{definition}
-    {Poisson方程和Laplace方程}{}
-    结合式\eqref{eqn:divE}和\eqref{eqn:gradPhi}，便会得到Poisson方程
-    \begin{equation}
-        \label{eqn:Poisson}
-        \laplacian\Phi = -\frac\rho{\varepsilon_0}.
-    \end{equation}
-    特别地，$\rho \equiv 0$时，变成Laplace方程
-    \begin{equation}
-        \label{eqn:Laplace}
-        \laplacian\Phi = 0.
-    \end{equation}
-\end{definition}
-%式\eqref{eqn:Phi-rho}可以是Poisson方程的一个解。
-求解电势$\Phi$分布就需要求解Poisson方程\eqref{eqn:Poisson}。
-但是只有$V$内的条件是不够的，边界$\p V$上的电位也会影响$V$内的电场和电势分布。
+\section{静电场的边值问题}
+\label{sec:ed-electrostatic-boundaries}
 
-\subsection{Green定理}
-
-\begin{theorem}{Green定理}{Green's theorem}
-    Green公式
-    \begin{subequations}
-        \label{eqn:Green}
-        \begin{gather}
-            \label{eqn:Green I}
-            \int_V(\grad\phi \cdot \grad\psi + \phi\laplacian\psi)\d V = \oint_{\p V}\phi\pv\psi n\d A,\\
-            \label{eqn:Green II}
-            \int_V(\phi\laplacian\psi - \psi\laplacian\phi)\d V = \oint_{\p V}\biggp{\phi\pv\psi n - \psi\pv\phi n}\d A.
-        \end{gather}
-    \end{subequations}
-\end{theorem}
-
-\begin{proof}
-    对$\phi\grad\psi$应用散度定理\eqref{eqn:div}：
-    \[
-        \int_V\div(\phi\grad\psi)\d V = \oint_{\p V}\phi\grad\psi \cdot \d\bm A,
-    \]
-    便得到了Green第一公式；将$\phi,\psi$轮换后两式相减，便得到Green第二公式。
-\end{proof}
-
-\paragraph{考虑边界条件的电势}
-
-利用Green第二公式\eqref{eqn:Green II}，我们令$\phi := \Phi(\bm r'),\enspace\psi := \abs{\bm r - \bm r'}^{-1}$，则
-\[
-    \nabla'^2\phi = -\frac{\rho}{\varepsilon_0},\quad\nabla'^2\psi = -4\pi\delta(\bm r - \bm r'),
-\]
-我们选定$\bm r \in V$使得$\delta$函数的积分项得以保留，代入并移项得到
+电极接到电源时，已知量是电极的电势，电源可以向电极输送电荷；
+把电极与电源断开时，已知量变成总电荷，电势随周围电荷的位置而变。
+要从这两种实验条件求出电场，先指定求解区域$V$、其中的体电荷密度$\rho$和边界数据。
+由Gauss定律\eqref{eqn:divE}和$\bm E = -\grad\Phi$，真空中的电势满足
+\begin{subequations}
+    \begin{gather}
+        \laplacian\Phi = -\frac{\rho}{\varepsilon_0},\label{eqn:Poisson}\\
+        \laplacian\Phi = 0 \qquad (\rho = 0).\label{eqn:Laplace}
+    \end{gather}
+\end{subequations}
+静电平衡的导体是等势体。若给定各电极的电势（Dirichlet条件），电势解唯一。
+若给定整个边界上的外法向导数（Neumann条件），还须满足Gauss定律
 \begin{equation}
-    \label{eqn:Phi-rho with boundary}
-        \Phi(\bm r) = \frac1{4\pi\varepsilon_0}\int_V\frac{\rho(\bm r')}{\abs{\bm r - \bm r'}}\d V' + \frac1{4\pi}\oint_{\p V}\biggb{\frac1{\abs{\bm r - \bm r'}}\pv\Phi{n'} - \Phi(\bm r')\pp{n'}\biggp{\frac1{\abs{\bm r - \bm r'}}}}\d A',
+    \label{eq:ed-neumann-compatibility}
+    \oint_{\p V}\pv\Phi n\d A = -\frac1{\varepsilon_0}\int_V\rho\d V.
 \end{equation}
-与式\eqref{eqn:Phi-rho}对比，上式多了两项边界$\p V$上的积分，分别等价于：
-\begin{itemize}
-    \item 面电荷的电势($\p\Phi/\p n$不连续)
-    \begin{subequations}
-        \begin{align}
-            \Phi(\bm r) &= \frac1{4\pi\varepsilon_0}\oint_{\p V}\frac{\sigma(\bm r')}{\abs{\bm r - \bm r'}}\d A'\\
-            \sigma(\bm r) &= \varepsilon_0\pv\Phi{n}.
-        \end{align}
-    \end{subequations}
-    \item 电偶层的电势($\Phi$不连续)
-    \begin{subequations}
-        \begin{align}
-            \Phi(\bm r) &= \frac1{4\pi\varepsilon_0}\oint_{\p V}D(\bm r')\pp{n'}\biggp{\frac1{\abs{\bm r - \bm r'}}}\d A'\\
-            D(\bm r) &= -\varepsilon_0\Phi(\bm r).
-        \end{align}
-    \end{subequations}
-\end{itemize}
-因此，求解$V$内的电势$\Phi$分布问题，除了需要$V$内电荷密度$\rho$的分布，还需知道表面$\p V$上的电势条件($\Phi$或$\p\Phi/\p n$)，这称为边界条件(boundary condition)。
-我们可以对不同的边界条件进行分类：
-\begin{definition}{边界条件}{boundary condition}
-    \begin{itemize}
-        \item Dirichlet边界条件：给定表面上的电位
-        \begin{equation}
-            \label{eq:ed-dirichlet-data}
-            \eval{\Phi}_{\p V} = f;
-        \end{equation}
-        \item Neumann边界条件：给定表面上电位的法向导数
-        \begin{equation}
-            \label{eq:ed-neumann-data}
-            \biggeval{\pv\Phi n}_{\p V} = f;
-        \end{equation}
-        \item 混合边界条件：给定$\Gamma_{\text{D}}$上的电位和$\Gamma_{\text{N}}$上电位的法向导数
-        \begin{equation}
-            \label{eq:ed-mixed-boundary-data}
-            \eval{\Phi}_{\Gamma_{\text{D}}} = f,\quad
-            \biggeval{\pv\Phi n}_{\Gamma_{\text{N}}} = f',
-        \end{equation}
-        其中$\Gamma_{\text{D}},\Gamma_{\text{N}}$是表面$\p V$的一个划分，满足$\Gamma_{\text{D}} \cup \Gamma_{\text{N}} = \p V$且$\Gamma_{\text{D}} \cap \Gamma_{\text{N}} = \varnothing$；
-        \item Robin边界条件：给定表面上电位与其法向导数的线性组合
-        \begin{equation}
-            \label{eq:ed-robin-data}
-            \biggeval{\alpha\Phi + \beta\pv\Phi n}_{\p V} = f.
-        \end{equation}
-        % 其中$\alpha,\beta$可以是函数。
-    \end{itemize}
-\end{definition}
-
-\subsection{唯一性定理}
-
-\begin{theorem}{唯一性定理}{uniqueness theorem}
-    给定连通有界区域$V$内的电荷密度，Dirichlet边界条件唯一确定Poisson方程的电势解；满足相容性条件的Neumann边界条件则将电势确定到一个加法常数，电场仍唯一。
-\end{theorem}
-\begin{proof}
-    若存在两个解$\Phi_1,\Phi_2$满足同一个边界条件。令$U := \Phi_1 - \Phi_2$，则
+为什么给定电势可以唯一确定解，给定法向导数却还差一个常数？设$V$有界且连通，$U$是同一组边界条件下两个解的差。两解的电荷密度相同，故$\laplacian U = 0$。乘以$U$，在$V$上分部积分，得
 \[
-    \begin{cases}
-        \laplacian U = 0,\\
-        \eval{U}_{\p V} = 0\enspace\text{或}\enspace\biggeval{\pv Un}_{\p V} = 0,
-    \end{cases}
+    \int_V\abs{\grad U}^2\d V = \oint_{\p V}U\,\pv Un\d A.
 \]
-由Green第一公式\eqref{eqn:Green I}，令式中$\phi = \psi = U$，则
-\[
-    \int_V(U\cancel{\laplacian U} + \grad U \cdot \grad U)\d V = \oint_{\p V}\cancel{U\pv Un}\d A,
-\]
-即
-\[
-    \int_V\abs{\grad U}^2\d V = 0 \implies \abs{\grad U} \equiv 0 \implies U = \const.
-\]
-这说明$\Phi_1$和$\Phi_2$仅相差一个常数。对电位来说，这仅是参考点的差别。%唯一性定理得证。
-\end{proof}
+若给定电势，边界上$U = 0$。若给定法向导数，边界上$\p U/\p n = 0$。两种情形右边都为零，因而$\grad U = 0$，两解给出相同的电场。此时$U$在整个区域内是常数，只有第一种边界条件还要求这个常数为零。若求导体外部的场，还须指定无穷远处的条件。
 
-\begin{remark}
-    对于Dirichlet边界条件(以及混合边界条件)，可以由边界确定$U \equiv 0$，故解是唯一的；
-    对于Neumann边界条件，$U \equiv \const$，对电场而言$-\grad\Phi$也是唯一的。解的存在还要求边界数据与总电荷相容：
-    \begin{equation}
-        \label{eq:ed-neumann-compatibility}
-        \oint_{\p V}\pv\Phi n\d A = -\frac1{\varepsilon_0}\int_V\rho\d V.
-    \end{equation}
-\end{remark}
+断开电源后，即使已知孤立导体上的总电荷，也只知道法向电场在整个导体表面的积分。至于电荷怎样分布，还得利用导体表面处处等势的条件来求。
 
-\begin{remark}
-    对于Robin边界条件，
-    \[
-        \biggeval{\alpha U + \beta\pv Un}_{\p V} = 0 \implies \int_V\abs{\grad U}^2\d V = -\oint_{\p V}\alpha U^2/\beta\d A,
-    \]
-    当$\alpha,\beta$同号时，仍可得出$U \equiv 0$，解是唯一的。
-    但当$\alpha,\beta$异号时，无法保证解的唯一性。
-\end{remark}
+\subsection{点电荷与导体表面的感应电荷}
+真空中在$\bm r'$处放入点电荷$q$，保持各电极接地。把$\bm r$处的电势写为
+$\Phi(\bm r) = qG(\bm r,\bm r')/\varepsilon_0$，便定义了接地边界的Green函数。
+由式\eqref{eqn:Poisson}，
+\begin{equation}
+    \label{eq:ed-dirichlet-green-unit-source}
+    \begin{aligned}
+        -\laplacian G(\bm r,\bm r') &= \delta^{(3)}(\bm r - \bm r'),\\
+        \eval G_{\bm r\in\p V} &= 0.
+    \end{aligned}
+\end{equation}
+自由空间中$G_0 = 1/(4\pi\abs{\bm r - \bm r'})$。电极改变了电势，但$G-G_0$在源点正则，
+其物理来源是电极上的感应电荷。特定几何下，可以用位于$V$外的像电荷写出这部分电势。
+只要源和边界条件都正确，唯一性就保证所得势在$V$内处处正确。
+《数学物理方法》卷“导体边界与静电响应”给出指定电极电势、法向导数以及混合边界时的积分表示。
 
-\subsection{Green函数法求解Poisson方程}
-\label{ssec:Green solve Poisson}
-
-由于式\eqref{eqn:Phi-rho with boundary}同时出现了$\Phi$和$\p\Phi/\p n$的边界条件，因此它并不适合解静电场方程。我们需要寻找一种只含Dirichlet或Neumann边界条件的解。下面我们引入Green函数。
-\begin{definition}{Green函数}{Green function}
-    Green函数是满足如下方程的一系列函数：
+\begin{example}{点电荷与接地平面}{method of images, infinite plane conductor}
+    将点电荷$q$放在无限大接地导体平面$z = 0$上方，距平面$d$。求上半空间的电势。
+    \begin{notecaptionblock}
+        \includegraphics[width=10cm]{figures/image_charge_plane.pdf}
+        \captionof{figure}[接地平面前的点电荷与电场线]{取$q > 0$。白点为真电荷$q$，灰点为像电荷$-q$，两者距接地面均为$d$。电场线从真电荷出发，垂直抵达导体表面。}
+        \label{fig:method of images, plane}
+    \end{notecaptionblock}
+    记$\bm d = d\uvec z$。平面上的每一点到$\pm\bm d$等距，在$-\bm d$处放置像电荷$-q$，
+    便得到满足边界条件且在无穷远处趋于零的解
     \begin{equation}
-        \nabla'^2G(\bm r,\bm r') = -4\pi\delta(\bm r - \bm r').
-    \end{equation}
-\end{definition}
-回到Green第二公式\eqref{eqn:Green II}，这次令$\phi := \Phi(\bm r'),\enspace\psi := G(\bm r,\bm r')$，式\eqref{eqn:Phi-rho with boundary}变为
-\begin{equation*}
-    \Phi(\bm r) = \frac1{4\pi\varepsilon_0}\int_V\rho(\bm r')G(\bm r,\bm r')\d V' + \frac1{4\pi}\oint_{\p V}\biggb{G(\bm r,\bm r')\pv\Phi{n'} - \Phi(\bm r')\pv G{n'}}\d A'.
-\end{equation*}
-
-\begin{theorem}
-    {Dirichlet边界条件的Green函数}{Green function for Dirichlet boundary condition}
-    我们可设法找到一个$G$满足
-    \begin{equation}
-        \label{eqn:Dirichlet Green condition}
-        \eval{G(\bm r,\bm r')}_{\p V} \equiv 0,\tag{$\ast$}
-    \end{equation}
-    上式变为：
-    \begin{equation}
-        \label{eqn:Dirichlet Green}
-        \Phi(\bm r) = \frac1{4\pi\varepsilon_0}\int_V\rho(\bm r')G(\bm r,\bm r')\d V' - \frac1{4\pi}\oint_{\p V}\Phi(\bm r')\pv G{n'}\d A';
-    \end{equation}
-\end{theorem}
-
-\begin{theorem}
-    {Neumann边界条件的Green函数}{Green function for Neumann boundary condition}
-    由
-    \[
-        \oint_{\p V}\pv G{n'}\d A' = \int_V\nabla'^2G(\bm r,\bm r')\d V' = -4\pi,
-    \]
-    我们也可以设法找到一个$G$满足：
-    \begin{equation}
-        \label{eqn:Neumann Green condition}
-        \biggeval{\pv G{n'}}_{\p V} \equiv -\frac{4\pi}S,
-        \tag{$\ast\ast$}
-    \end{equation}
-    其中$S$是边界$\p V$的面积，
-    则
-    \begin{equation}
-        \label{eqn:Neumann Green}
-        \Phi(\bm r) = \ave\Phi_{\p V} + \frac1{4\pi\varepsilon_0}\int_V\rho(\bm r')G(\bm r,\bm r')\d V' + \frac1{4\pi}\oint_{\p V}G(\bm r,\bm r')\pv\Phi{n'}\d A',
-    \end{equation}
-    其中$\ave\Phi_{\p V}$是边界上的平均电势
-    \[
-        \ave\Phi_{\p V} := \frac1S\oint_{\p V}\Phi(\bm r')\d A'.
-    \]
-    对外部区域，若取电势在无穷远处趋于零，可在有限边界上选$\p G/\p n' = 0$；归一化所需的总通量$-4\pi$来自无穷远处的球面。
-\end{theorem}
-
-\begin{remark}
-    上述方法不依赖于边界条件$\Phi$或$\p\Phi/\p n$的具体表达式，因此是普遍的。但通常很难找到一个满足\eqref{eqn:Dirichlet Green condition}或\eqref{eqn:Neumann Green condition}的$G(\bm r, \bm r')$，因为它依赖于$\p V$的形状。
-\end{remark}
-
-\begin{example}{Green函数举例}{}
-    在无边界空间$V = \RR^3$中，可取
-    \begin{equation}
-        \label{eq:ed-poisson-free-green}
-        G(\bm r,\bm r') = \frac1{\abs{\bm r - \bm r'}} = \frac1{\sqrt{(x - x')^2 + (y - y')^2 + (z - z')^2}}.
-    \end{equation}
-    在上半空间$V = \set{(x,y,z)}{z > 0}$中，对于Dirichlet边界条件，需要在边界处即$z = 0$时$G(\bm r,\bm r') = 0$。可取$\bm r'$的对称点$\bm r'' = (x',y',-z')$，并取
-    \begin{equation}
-        \label{eq:ed-planar-dirichlet-green}
-        \begin{aligned}
-            G(\bm r,\bm r') &= \frac1{\abs{\bm r - \bm r'}} - \frac1{\abs{\bm r - \bm r''}}\\
-            &= \frac1{\sqrt{(x - x')^2 + (y - y')^2 + (z - z')^2}} - \frac1{\sqrt{(x - x')^2 + (y - y')^2 + (z + z')^2}}.
-        \end{aligned}
+        \Phi(\bm r) = \frac q{4\pi\varepsilon_0}
+        \biggp{\frac1{\abs{\bm r - \bm d}} - \frac1{\abs{\bm r + \bm d}}}.
     \end{equation}
 \end{example}
-\begin{theorem}
-    {Green函数的对称性}{}
-    对于Dirichlet边界条件，Green函数是对称的：
+
+\begin{example}{点电荷与接地导体球}{method of images, grounded sphere conductor}
+    半径为$a$的导体球接地，点电荷$q$位于$\bm d = d\uvec z$，$d > a$。
+    求球外的电势、球面感应电荷密度及$q$受的力。
+    取像点$\bm d' = a^2\bm d/d^2$。球面上任一点$\bm r$都满足
+    $\abs{\bm r - \bm d'} = (a/d)\abs{\bm r - \bm d}$，故取$q' = -aq/d$恰使球面电势为零。球外电势为
     \begin{equation}
-        \label{eq:ed-dirichlet-green-symmetry}
-        G(\bm r,\bm r') = G(\bm r',\bm r);
+        \Phi(\bm r) = \frac1{4\pi\varepsilon_0}
+        \biggp{\frac q{\abs{\bm r - \bm d}} + \frac{q'}{\abs{\bm r - \bm d'}}}.
     \end{equation}
-    但对于Neumann边界条件，还需加上一项才是对称的：
+    求解区域的外法向在球面指向球心，导体指向真空的法向则为$\uvec r$。
+    按式\eqref{eqn:En2-En1}，从球外一侧对电势求导，得到
     \begin{equation}
-        \label{eq:ed-neumann-green-symmetry}
-        G(\bm r,\bm r') - \frac1S\oint_{\p V}G(\bm r,\bm r'')\d A'' = G(\bm r',\bm r) - \frac1S\oint_{\p V}G(\bm r',\bm r'')\d A''.
+        \label{eqn:grounded sphere conductor-point, sigma}
+        \sigma(\theta) = -\varepsilon_0\biggeval{\pv\Phi r}_{a^+}
+        = -\frac q{4\pi a}\frac{d^2 - a^2}{(d^2 + a^2 - 2ad\cos\theta)^{3/2}}.
     \end{equation}
-    额外加的这一项并不影响电势$\Phi(\bm r)$。
-\end{theorem}
-Green函数可被拆解为
-\begin{equation}
-    \label{eq:ed-green-regular-part}
-    G(\bm r,\bm r') = \frac1{\abs{\bm r - \bm r'}} + F(\bm r,\bm r'),
-\end{equation}
-而$F$满足$V$内的Laplace方程
-\[
-    \nabla'^2F(\bm r,\bm r') = 0.
-\]
-$F(\bm r, \bm r')$与电像法有关(后面会讨论)。
-其物理意义为：
-$F(\bm r, \bm r')/4\pi\varepsilon_0$表示$V$外的电荷系统的势，
-以满足$\p V$上的边界条件。
-
-\subsectionstar{变分法}
-
-\begin{definition}
-    {泛函}{functional}
-    泛函(functional)是从函数空间到实数(或复数)的映射，通常表示为包含函数及其导数的定积分。
+    \begin{notecaptionblock}
+        \includegraphics[width=10cm]{figures/image_charge_sphere.pdf}
+        \captionof{figure}[接地球外的点电荷与电场线]{球心在$z = 0$，取$d = 2a$。白点为真电荷$q > 0$，灰点为像电荷$q' = -q/2$，位于$z = a^2/d$。一部分场线垂直抵达球面，另一部分伸向无穷远。}
+        \label{fig:method of images, sphere conductor grounded}
+    \end{notecaptionblock}
+    在紧贴球面的高斯面上积分，真实的感应总电荷等于像电荷$q'$。
+    扣除点电荷自己的场，剩余场就是像电荷的场，故径向力为
     \begin{equation}
-        I\bigb{y(x)} = \int_a^bf\bigp{x,y(x),y'(x)}\d x
+        \label{eqn:grounded sphere conductor-point, F}
+        F_r = \frac{qq'}{4\pi\varepsilon_0(d - a^2/d)^2}
+        = -\frac{q^2}{4\pi\varepsilon_0}\frac{ad}{(d^2 - a^2)^2}.
     \end{equation}
-\end{definition}
+    负号表示吸引。对式\eqref{eqn:grounded sphere conductor-point, sigma}给出的面电荷计算电压力，
+    将压力沿局部外法向在球面积分，便可得到导体所受的反作用力。
+\end{example}
 
-\begin{definition}{变分原理}{variational principle}
-    变分原理(variational principle)是指将物理问题转化为泛函极值问题的原理。
+\paragraph{固定电势和固定总电荷}
+若导体球接到电势为$V_0$的电源，在接地球的像电荷之外，再在球心加上
+$4\pi\varepsilon_0 a V_0$的像电荷即可。它在整个球面上产生相同的电势$V_0$。
+若导体球与电源断开且总电荷为$Q$，球心应补上$Q - q'$，这样包围球的高斯面内总电荷为$Q$。
+此时球面电势为$(Q - q')/(4\pi\varepsilon_0 a)$，随外电荷距离$d$而变。
 
-    比如：最小作用量原理、物理学中的Hamilton原理、静电学中的Thomson定理、光学中的Fermat原理
-\end{definition}
-Dirichlet边界条件的泛函
-\begin{equation}
-    I[\psi] = \frac12\int_V\grad\psi \cdot \grad\psi\d V - \int_Vg\psi\d V
-\end{equation}
-考虑一阶变分$\psi \to \psi + \vd\psi$，$\vd I := I[\psi + \vd\psi] - I[\psi]$
-\[
-    \vd I = \int_V\bigb{\grad\psi \cdot \grad(\vd\psi) - g\vd\psi}\d V = -\int_V(\laplacian\psi + g)\vd\psi\d V + \oint_{\p V}\pv\psi n\vd\psi\d A.
-\]
-考虑$\eval{\vd\psi}_{\p V} \equiv 0$，则泛函取极值(即$\vd I = 0$)当且仅当
-\begin{equation}
-    \laplacian\psi = -g.
-\end{equation}
+\subsection{平行板电离室的感应电流}
+电离室中，电子还没到达极板，外电路就已有电流。这是因为电子一移动，极板上的感应电荷就要重新分布，维持极板电势的电源也得随之输送或取走电荷。
 
-Neumann边界条件的泛函
-\begin{equation}
-    I[\psi] = \frac12\int_V\grad\psi \cdot \grad\psi\d V - \int_Vg\psi\d V - \oint_{\p V}f\psi\d A.
-\end{equation}
-可得 
-\[
-    \vd I = -\int_V(\laplacian\psi + g)\vd\psi\d V + \oint_{\p V}\biggp{\pv\psi n - f}\vd\psi\d A,
-\]
-则$\vd I = 0$当且仅当
+设两块大平板位于$z = 0,d$，电源维持两板电势，忽略边缘场。在板间放入点电荷$q$，求$z = d$极板上总电荷的改变量$\D Q_d$。可以先不求表面各点的电荷密度，改用静电互易关系。
+
+先解一个辅助问题。移去$q$，令$z = d$的极板电势为$V_*$，另一板接地。板间电势为$V_*z/d$，除以$V_*$得到无量纲的\textbf{权重势}$w(z) = z/d$。
+
+把放入$q$前后两个静电场的差与辅助场作比较。用辅助电势乘以实际增加的电荷，求和得到$qV_* w(z) + V_*\D Q_d$。按互易关系，交换两组电荷和电势，结果应当不变。交换后，辅助电荷只分布在极板上，而实际的极板电势没有改变，故这个和为零。
+
+若电荷沿板的法向以速度$v_z$漂移，对感应电荷求时间导数便得到电流，
 \begin{subequations}
+    \label{eq:ed-plate-induction}
     \begin{align}
-        \laplacian\psi &= -g,\\
-        \biggeval{\pv\psi n}_{\p V} &= f.
+        \D Q_d &= -q w(z) = -q z/d,\\
+        I_d &= \dv{\D Q_d}t = -q v_z/d .
     \end{align}
 \end{subequations}
+这里假定载流子移动得够慢，任一时刻都可按它当时的位置计算静电感应。载流子尚未到达极板时，$\D Q_d$的变化完全来自外电路，故把正电荷经外电路流入该板的方向取为电流正向。
+电子与正离子沿相反方向漂移，$qv_z$却同号，因此两者产生的电流相加。实际偏置电场决定漂移速度，电极的几何形状决定权重势。
+《核辐射物理及探测学》卷“电离室的工作机制和输出回路”用这两部分电流求脉冲信号。%
+\footnote{运动电荷感应电流的推导见 S.~Ramo, \href{https://doi.org/10.1109/JRPROC.1939.228757}{Currents Induced by Electron Motion} (1939)。}
 
-\subsectionstar{松弛法}
-
-有限差分法(finite difference method, FDM)用格点上的函数值近似微分项，将微分方程离散为代数方程组。
-\begin{definition}
-    {松弛法}{relaxation method}
-    松弛法(relaxation method)从格点值的一个初始估计出发，按各格点方程的残差修正估计，反复迭代以求得收敛解。
-\end{definition}
-
-采用直角网格划分，格点$(i,j)$处的电位为$\Phi_{i,j}$，网格间距为$h$，
-\begin{notecaptionblock}
-    \tikzfigure{finite-difference-method}
-    \captionof{figure}{有限差分法示意图}
-    \label{fig:finite difference method}
-\end{notecaptionblock}
-则
-\[
-    \Phi_{i\pm 1,j} = \Phi_{i,j} \pm h\biggeval{\pv\Phi x}_{i,j} + \frac{h^2}2\biggeval{\pv[2]\Phi x}_{i,j} \pm \frac{h^3}6\biggeval{\pv[3]\Phi x}_{i,j} + \bigo(h^4),
-\]
-$\Phi_{i,j\pm 1}$同理，可得
-\begin{subequations}
-    \begin{align}
-        \biggeval{\pv[2]\Phi x}_{i,j} &= \frac{\Phi_{i+1,j} + \Phi_{i-1,j} - 2\Phi_{i,j}}{h^2} + \bigo(h^2),\\
-        \biggeval{\pv[2]\Phi y}_{i,j} &= \frac{\Phi_{i,j+1} + \Phi_{i,j-1} - 2\Phi_{i,j}}{h^2} + \bigo(h^2),
-    \end{align}
-\end{subequations}
-故二维Poisson方程
-\[
-    \pv[2]\Phi x + \pv[2]\Phi y = f,
-\]
-对应的差分方程为五点差分格式(five-point difference formula)
-\begin{equation}
-    \Phi_{i+1,j} + \Phi_{i-1,j} + \Phi_{i,j+1} + \Phi_{i,j-1} - 4\Phi_{i,j} = h^2f_{i,j}.
-\end{equation}
-按$j$逐行、每行按$i$递增的顺序更新，逐次超松弛(successive over-relaxation, SOR)迭代采用已经更新的相邻格点：
-\begin{equation}
-    \Phi_{i,j}^{(n+1)} = (1 - \omega)\Phi_{i,j}^{(n)} + \frac\omega4\biggb{\Phi_{i+1,j}^{(n)} + \Phi_{i-1,j}^{(n+1)} + \Phi_{i,j+1}^{(n)} + \Phi_{i,j-1}^{(n+1)} - h^2f_{i,j}},
-\end{equation}
-在边长$L$、四边给定电势的正方形上取均匀方格，$0 < \omega < 2$时该迭代收敛，最优松弛因子为
-\begin{equation}
-    \omega_\text{opt} = \frac2{1 + \sin(\pi h/L)}.
-\end{equation}
+更一般的电极可以按边界形状选取正交函数展开。
+矩形槽、锥尖和圆柱电极的完整推导见《数学物理方法》卷“电极几何与静电势的模态展开”；
+复杂截面上的电势可用该卷“电势与电容的数值计算”中的三角形单元或五点差分求得。
+下章在处理介质界面时，边界条件还将包含两侧的介电常数。

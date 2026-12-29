@@ -1,18 +1,28 @@
 \chapter{宏观介质静电学}
 \label{chap:electrostatics of macroscopic media}
 
-本章内容分为两节：
-\begin{compactenum}
-    \item \secref{sec:multipole expansion}介绍给定电荷分布系统的电势及其多极展开(multipole expansion)，%及处在外场中的电荷系统能量的多极展开。
-    多极展开本质是利用逐项逼近的方法来计算电势或能量的，故在系统电荷的空间分布尤为复杂的情况下，使用多极展开去近似计算是一种行之有效的方法。
-    
-    和某些教材上使用并矢张量的标记法不同，本文使用的是球谐函数表示（通过球谐函数导出也更为自然和简洁）。
+离一团电荷很远时，计算电势往往只需知道电荷总量。若正负电荷恰好抵消，就得看正、负电荷的分布中心是否重合。\secref{sec:multipole expansion}用球谐函数把电势按距离的倒数展开，看看总电荷、电偶极矩和电四极矩依次出现在什么地方。这种写法也便于同直角坐标下的张量表示对照。
 
-    \item \secref{sec:dielectric}介绍了电介质(dielectrics)及含电介质的边值问题。并扼要介绍了分子极化率(atomic polarizability)和宏观电极化率 (susceptibility)的主要特征及彼此之间的关系，导出了 Clausius--Mossotti 方程。最后介绍了含电介质时系统的能量表示。
-\end{compactenum}
+电介质中的分子即使不带净电荷，在外场下也可能产生电偶极矩。\secref{sec:dielectric}先讨论这些偶极矩如何改变介质内外的电场，再用Clausius--Mossotti方程联系分子的极化率和整块介质的电极化率，最后计算含电介质时的静电能。
 
 \section{多极矩展开}
 \label{sec:multipole expansion}
+
+记$r_< = \min(r,r')$、$r_> = \max(r,r')$，两径向矢量的夹角为$\gamma$。立体角测度为$\d\Omega = \sin\theta \d\theta \d\phi$，单位球面上的函数内积为
+\begin{equation}
+    \label{eq:ed-angular-inner-product}
+    \inp{f}{g}_{S^2} = \int_{S^2}f(\Omega)\conj g(\Omega)\d\Omega .
+\end{equation}
+取球谐函数的归一化为$\inp{Y_{\ell m}}{Y_{\ell m}}_{S^2} = 1$。在$r_< < r_>$时，Legendre多项式的母函数给出Coulomb核的径向展开，再用球谐函数加法定理就能把场点和源点的角度分开。推导见《数学物理方法》卷“电极几何与静电势的模态展开”。
+\begin{subequations}
+    \begin{align}
+        \frac1{\abs{\bm r-\bm r'}} &=
+        \frac1{r_>}\sum_{\ell=0}^\infty\biggp{\frac{r_<}{r_>}}^\ell P_\ell(\cos\gamma),\label{eqn:1/|r-r'|}\\
+        \frac1{\abs{\bm r-\bm r'}} &=
+        \frac{4\pi}{r_>}\sum_{\ell=0}^\infty\frac{(r_</r_>)^\ell}{2\ell+1}
+        \sum_{m=-\ell}^{\ell}Y_{\ell m}\conj(\theta',\phi')Y_{\ell m}(\theta,\phi).\label{eqn:1/|r-r'|=YY}
+    \end{align}
+\end{subequations}
 
 考虑分布在有限体积$V$内的电荷系统$\rho(\bm r')$。取以展开原点为心、能包住全部电荷的球，考察球外点$\bm r$的电势。此时对所有源点均有$r > r'$。由$\Phi(\bm r)$的表达式\eqref{eqn:Phi-rho}和$1/\abs{\bm r - \bm r'}$的展开式\eqref{eqn:1/|r-r'|=YY}，代入$r_< = r',\,r_> = r$，有
 \begin{align}
@@ -23,9 +33,10 @@
     \label{eqn:Phi multipole}
     &=: \frac1{\varepsilon_0}\sum_{\ell=0}^\infty\sum_{m=-\ell}^\ell\frac{q_{\ell m}}{2\ell + 1}\frac{Y_{\ell m}(\theta,\phi)}{r^{\ell+1}}.
 \end{align}
-其中系数$q_{\ell m}$称为多极矩(multipole moment)
+其中系数$q_{\ell m}$称为多极矩(multipole moment)。把体电荷密度在源区外取为零，就可以先在每个半径$r'$上求它的球谐分量，再对半径积分：
 \begin{equation}
-    q_{\ell m} := \int_V\rho(\bm r'){r'^\ell}Y\conj_{\ell m}(\theta',\phi')\d V'.
+    q_{\ell m} := \int_V\rho(\bm r')r'^\ell Y_{\ell m}\conj(\theta',\phi')\d V'
+        = \int_0^\infty r'^{\ell+2}\inp{Y_{\ell m}}{\rho(r',\cdot)}_{S^2}\d r' .
 \end{equation}
 另一方面，也可应用式\eqref{eqn:1/|r-r'|}展开$1/\abs{\bm r - \bm r'}$：
 \begin{align}
@@ -48,7 +59,7 @@
 % 上式也可通过对$1/\abs{\bm r-\bm r'}$在$\bm r'=0$处Taylor展开推导得到。
 
 \begin{example}{前几个多极矩}{first few multipole moment}
-    易得
+    把$\ell = 0,1,2$的球谐函数逐一代入多极矩的定义，得
     \begin{subequations}
         \begin{align}
             q_{00} &= \frac1{\sqrt{4\pi}}\int_V\rho(\bm r')\d V' = \frac1{\sqrt{4\pi}}q;\\
@@ -59,9 +70,9 @@
             q_{22} &= \sqrt{\frac{15}{32\pi}}\int_V(x' - \i y')^2\rho(\bm r')\d V' = \sqrt{\frac5{96\pi}}(Q_{xx} - Q_{yy} - 2\i Q_{xy}).
         \end{align}
     \end{subequations}
-    负$m$项可由$q_{\ell,-m} = (-)^mq_{\ell m}\conj$推出，
+    电荷密度为实数，故$m < 0$的各项可由$q_{\ell,-m} = (-)^mq_{\ell m}\conj$求出。
     \tcblower
-    对于任何电荷分布，其最低阶的不为0的多极矩$q_{\ell m}$与原点的选择无关，但剩下所有较高阶的多极矩一般都与原点的位置有关。
+    平移原点不改变最低阶的非零多极矩，较高阶的多极矩一般会变。例如把原点平移$\bm a$，偶极矩就从$\bm p$变成$\bm p - q\bm a$。因此电中性系统的偶极矩与原点的选择无关。
 \end{example}
 \iffalse
 由式\eqref{eqn:Phi multipole}，电场分量可被表示为
@@ -133,8 +144,8 @@
 \[
     \Phi(\bm r) = \Phi(\bm 0) - \bm r \cdot \bm E(\bm 0) - \frac12\sum_{\alpha,\beta}x_\alpha x_\beta\pv{E_\beta}{x_\alpha}(\bm 0) + \cdots
 \]
-由于$\div\bm E = 0$，上式可减去$r^2\div\bm E(\bm 0)/6$凑成$Q_{\alpha\beta}$的形式，
-由外场相互作用能$\textstyle W = \int_V\rho\Phi\d V$得到（这里没有自能，故不含$1/2$因子）
+由于原点处没有外部源，$\div\bm E(\bm 0) = 0$。因此二次项中的$x_\alpha x_\beta$可以换成$x_\alpha x_\beta - r^2\delta_{\alpha\beta}/3$，与$\rho$相乘后积分就得到$Q_{\alpha\beta}/3$。
+把展开式代入相互作用能$\textstyle W = \int_V\rho\Phi\d V$。这里每个电荷只与给定的外场作用，没有重复计数，故不乘$1/2$。于是
 \begin{equation}
     W = q\Phi(\bm 0) - \bm p \cdot \bm E(\bm 0) - \frac16\sum_{\alpha,\beta}Q_{\alpha\beta}\pv{E_\beta}{x_\alpha}(\bm 0) + \cdots
 \end{equation}
@@ -155,7 +166,7 @@
     \label{eqn:F=(p dot nabla)E}
     \bm F = \int_V\rho\bm E\d V \simeq (\bm p \cdot \nabla)\bm E,
 \end{equation}
-一般地，$\bm p$不随坐标变化，上式也可写成$\grad(\bm p \cdot \bm E)$：
+若把$\bm p$看作常矢量，再利用静电场无旋的性质，就可以把力写成$\grad(\bm p \cdot \bm E)$。这是因为
 \[
     \grad(\bm p \cdot \bm E) = \bm p \times \cancel{(\curl\bm E)} + \bm E \times \cancel{(\curl\bm p)} + (\bm p \cdot \nabla)\bm E + (\bm E \cdot \cancel{\nabla)\bm p}.
 \]
@@ -180,14 +191,12 @@
 \end{compactenum}
 在静电场中，电介质内部可以存在电场，这是电介质与导体的基本区别。
 \paragraph{宏观电场}
-在前一章中，我们没有考虑有质介质(ponderable media)的存在，所以我们没有区分微观场(microscopic)和宏观场(macroscopic)。
-但是静电学主要涉及有质介质中的电荷和场，因此%它们各自的电响应必须考虑在内：(1)分子电荷密度会被扭曲。(2)每个分子的多极矩都是不同的。
-我们必须在微观层面上考虑有质介质的极化效应(polarization effect)。为了得到适用于宏观现象的Maxwell方程，我们对宏观小、微观大的区域求平均：% 在第6章中，我们只会小心翼翼地做到这一点
+在分子附近，微观电场$\bm E_\text{micro}$随位置剧烈变化。我们在\chapref{chap:electrostatics}里用一个电场值描述导体表面附近的场，已经相当于把这种起伏平均掉了。现在讨论电介质，也取一个包含许多分子、但比宏观场变化的尺度小得多的区域，定义宏观电场为
 \begin{equation}
     \label{eq:ed-macroscopic-electric-field}
     \bm E := \ave{\bm E_\text{micro}},
 \end{equation}
-则旋量方程\eqref{eqn:curlE}对求平均后的宏观电场$\bm E$适用：
+把同样大小和形状的区域平移到各处做平均，空间微分与平均的次序就可以互换。因此式\eqref{eqn:curlE}对宏观电场仍成立，即
 \begin{equation}
     \label{eqn:curlE-macro}
     \curl\bm E_\text{micro} = \bm 0 \implies \curl\bm E = \bm 0.
@@ -197,7 +206,7 @@
 \paragraph{电极化}
 
 %如果电场作用于由大量原子(或分子)组成的介质，束缚在每个分子中的电荷将执行摄动运动(perturbed motions)，由此在介质中产生了电极化。
-在电介质内的多极子被外电场极化的过程中，偶极子占主导地位。
+外电场会使分子内的正、负电荷相对位移，也会使有固有电偶极矩的分子倾向于沿场排列。这两种效应都能使一小块介质产生净电偶极矩。
 \begin{definition}
     {电极化强度}{electric polarization}
     定义电极化强度(electric polarization)为单位体积的电偶极矩
@@ -205,21 +214,19 @@
         \bm P := \sum_i N_i\ave{\bm p_i}.
     \end{equation}
 \end{definition}
-假设更高阶的宏观多极矩密度可忽略，则有质介质的电势为
+这里$N_i$是第$i$类分子的数密度，$\ave{\bm p_i}$是这类分子的平均电偶极矩。忽略更高阶的多极矩，把自由电荷与这些偶极子各自产生的电势相加，得
 \begin{align}
     \notag
-    \Phi(\bm r,\bm r') &= \frac1{4\pi\varepsilon_0}\int_V\biggb{\frac{\rho(\bm r')}{\abs{\bm r - \bm r'}} + \frac{\bm P(\bm r') \cdot (\bm r - \bm r')}{\abs{\bm r - \bm r'}^3}}\d V\\
+    \Phi(\bm r) &= \frac1{4\pi\varepsilon_0}\int_V\biggb{\frac{\rho(\bm r')}{\abs{\bm r - \bm r'}} + \frac{\bm P(\bm r') \cdot (\bm r - \bm r')}{\abs{\bm r - \bm r'}^3}}\d V'\\
     &= \frac1{4\pi\varepsilon_0}\int_V\frac{\rho(\bm r') - \div\bm P(\bm r')}{\abs{\bm r - \bm r'}}\d V'.
 \end{align}
-其中$\rho$是自由电荷(或过剩电荷)密度，
-$\rho_\pol := -\div\bm P$是极化电荷密度。%上式是由电荷分布$(\rho-\div\bm P)$激发电势的习惯表达式。
-从而
+第二行对源点坐标$\bm r'$作了分部积分。这里把介质外的$\bm P$取为零，积分区域包住整块介质，界面上$\bm P$的突变也计入散度。可见，除自由电荷密度$\rho$外，极化还相当于引入了电荷密度$\rho_\pol := -\div\bm P$。相应地，
 %由$\bm E=-\grad\Phi$，第一个Maxwell方程为
 \begin{equation}
     \label{eqn:divE-P}
     \div\bm E = -\laplacian\Phi = \frac{\rho - \div\bm P}{\varepsilon_0}.
 \end{equation}
-若极化不均匀，则任何小体积内的电荷都会有净增加或净减少，这对应$\div\bm P$这一项。
+例如，把一列首尾相接的相同偶极子排成直线，相邻两端的异号电荷在内部恰好抵消。若沿排列方向极化逐渐增强，内部的抵消就不完全了，此时$\div\bm P > 0$，留下的是负的极化电荷。
 \begin{definition}
     {电位移矢量}{electric displacement}
     将式\eqref{eqn:divE-P}移项，可定义电位移矢量(electric displacement)
@@ -267,7 +274,7 @@ $\rho_\pol := -\div\bm P$是极化电荷密度。%上式是由电荷分布$(\rho
     \div\bm E = \frac\rho\varepsilon.
 \end{equation}
 %各向同性
-均匀电介质中的所有问题都可归结为前几章的问题，仅需将所有的$\varepsilon_0$替换为$\varepsilon$。
+因此，若整个求解区域都充满同一种均匀、线性、各向同性的电介质，可以沿用真空中的静电场解法，把$\varepsilon_0$换成$\varepsilon$。若区域内有两种介质，还须看两边的场在界面处怎样衔接。
 
 \paragraph{表面分布}
 
@@ -285,19 +292,18 @@ $\rho_\pol := -\div\bm P$是极化电荷密度。%上式是由电荷分布$(\rho
 其中$\sigma_\pol$是边界上表面极化电荷密度；
 $\sigma$是宏观表面电荷密度（不包含极化电荷$\sigma_\pol$）。
 
-对于非均匀介质，极化电荷在介质内部随处可见；对于均匀介质，极化电荷仅位于自由电荷附近和两种不同介质之间的界面处；极化电荷所在的界面不是理想的几何界面，实际上，它们的厚度包含了几层分子。
+在上述均匀介质内部，无自由电荷处有$\div\bm E = 0$，因而$\div\bm P$也为零。到了介质的交界处，即使没有自由电荷，$\bm P$的法向分量也可能突变，形成表面极化电荷。实际的电荷层可有几层分子厚。若介质不均匀，即使远离界面和自由电荷，也可能有体极化电荷。
 
 \subsection{含电介质的边值问题}
 \label{ssec:boundary-value problem with dielectrics}
 
-我们可以推广之前介绍的方法来解决电介质的边界问题。
 \begin{example}{电介质中的镜像电荷}{method of images, dielectrics}
     两种均匀电介质以$z = 0$为界，$z > 0$一侧的介电常数为$\varepsilon_1$，$z < 0$一侧为$\varepsilon_2$，界面没有自由电荷。
     点电荷$q$位于$z$轴上的$z = d$处。场点$(\rho,z)$到真电荷及其镜像位置的距离分别为
     $R_1 = \sqrt{\rho^2 + (z - d)^2}$和$R_2 = \sqrt{\rho^2 + (z + d)^2}$。
     \begin{notecaptionblock}
-        \includegraphics[width=.98\linewidth]{figures/image_charge_dielectrics.pdf}
-        \captionof{figure}[两种电介质界面附近的电场线]{两种电介质中的电场线（$xz$截面）。竖线为界面$z = 0$，白点为正电荷$q$，灰点标出计算介质1中的场所用的镜像电荷$q'$的位置。两图取相同的界面交点以比较折角。}
+        \includegraphics[width=10cm]{figures/image_charge_dielectrics.pdf}
+        \captionof{figure}[两种电介质界面附近的电场线]{两种电介质在$z = 0$处相接，图中画出$xz$截面内的电场线。两图右侧介质的介电常数均为$\varepsilon_1$，底色越深表示介电常数越大。白点和灰点分别标出真电荷$q > 0$和计算右侧电场时所用的像电荷$q'$（上图为$-q/2$，下图为$q/2$）。两图的场线经过界面上的同一组点，可以逐点比较偏折方向。}
         \label{fig:method of images, dielectrics}
     \end{notecaptionblock}
     为了计算$z > 0$部分的电位，在$z < 0$部分与$q$对称的位置放置镜像电荷$q'$：
@@ -325,21 +331,27 @@ $\sigma$是宏观表面电荷密度（不包含极化电荷$\sigma_\pol$）。
     \end{align*}
     令$\theta_i$为界面处介质$i$内电场线与法线的夹角，取$0 \leq \theta_i < \pi/2$。
     由切向电场和法向电位移连续，有$\tan\theta_2 = (\varepsilon_2/\varepsilon_1)\tan\theta_1$。
-    因此在\figref{fig:method of images, dielectrics} 中，斜穿界面进入介质2的电场线在左图偏离法线，在右图向法线偏折。在介质2中，电势正比于$1/R_1$，故电场线沿直线延伸。
+    因此在\figref{fig:method of images, dielectrics} 中，斜穿界面进入介质2的电场线在上图偏离法线，在下图向法线偏折。在介质2中，电势正比于$1/R_1$，故电场线沿直线延伸。
     \tcblower 
     由式\eqref{eqn:Pn2-Pn1}，$z = 0$上极化电荷面密度为
     %\bm P_i=(\varepsilon_i-\varepsilon_0)\bm E_i=-(\varepsilon_i-\varepsilon_0)\grad\Phi(0^\pm).
     \[
         \sigma_\pol = P_{2z} - P_{1z} = -\frac q{2\pi}\frac{\varepsilon_0(\varepsilon_2 - \varepsilon_1)}{\varepsilon_1(\varepsilon_2 + \varepsilon_1)}\frac d{(\rho^2 + d^2)^{3/2}}.
     \]
-    当$\varepsilon_2/\varepsilon_1 \to \infty$时，$q' \to -q$，介质1内的电场趋于接地导体平面前的电场。
+    当$\varepsilon_2/\varepsilon_1 \to \infty$时，$q' \to -q$，介质1内的场线趋于\figref{fig:method of images, plane}中垂直抵达接地平面的分布。
 \end{example}
 \begin{example}{匀强电场中的介质球}{dielectric sphere in uniform electric field}
-    半径为$a$的介质球$\varepsilon$在匀强电场$E_0$中。其电势
-    \begin{alignat*}{2}
-        \Phi_1 &= \sum_{\ell=0}^\infty A_\ell r^\ell P_\ell(\cos\theta),&\quad&r < a\\
-        \Phi_2 &= \sum_{\ell=0}^\infty\bigb{B_\ell r^\ell + C_\ell r^{-(\ell+1)}}P_\ell(\cos\theta),&&r > a
-    \end{alignat*}
+    真空中放入半径为$a$、介电常数为$\varepsilon$的均匀球体，远处外场为$\bm E_0 = E_0\uvec z$。求球内外电势及球面的极化电荷。
+    \begin{notecaptionblock}
+        \includegraphics[width=10cm]{figures/dielectric_sphere.pdf}
+        \captionof{figure}[匀强外场中介质球的电场与表面极化电荷]{通过球心的截面，取$\varepsilon = 4\varepsilon_0$。场线按穿过中心截面的位置选取。箭头标示电场方向，球内场线平行，斜穿球面时方向改变。沿外场方向的一侧出现正束缚电荷，背向外场的一侧出现负束缚电荷。}
+        \label{fig:ed-dielectric-sphere-field}
+    \end{notecaptionblock}
+    取极轴沿$\bm E_0$，球内电势在原点正则。分别展开两侧的轴对称电势，得
+    \begin{align*}
+        \Phi_1 &= \sum_{\ell=0}^\infty A_\ell r^\ell P_\ell(\cos\theta), && r < a,\\
+        \Phi_2 &= \sum_{\ell=0}^\infty\bigb{B_\ell r^\ell + C_\ell r^{-(\ell+1)}}P_\ell(\cos\theta), && r > a.
+    \end{align*}
     又$r \to \infty$时，$\Phi_2 \simeq -E_0r\cos\theta$，故
     \[
         \Phi_2 = -E_0r\cos\theta + \sum_{\ell=0}^\infty C_\ell r^{-(\ell+1)}P_\ell(\cos\theta),
@@ -362,11 +374,17 @@ $\sigma$是宏观表面电荷密度（不包含极化电荷$\sigma_\pol$）。
         \label{eq:ed-dielectric-sphere-interior}
         E_1 = \frac{3}{\varepsilon_\relative + 2}E_0;
     \end{equation}
-    介质球外相当于外加场$E_0$加上原点的电偶极场，偶极矩朝向电偶极场的方向
+    当$\varepsilon_\relative \to \infty$时，球内场趋于零，球面成为等势面，此时球外场线沿球面法向入射或出射。
+    球外电场是匀强外场与位于球心的电偶极场的叠加。对图中的球体，诱导偶极矩沿着外场，其一般表达式为
     \begin{equation}
         \label{eq:ed-dielectric-sphere-dipole}
         \bm p = 4\pi\varepsilon_0\biggp{\frac{\varepsilon_\relative - 1}{\varepsilon_\relative + 2}}a^3\bm E_0,
     \end{equation}
+    可直接用\figref{fig:method of images, sphere conductor grounded}的像点核对导体极限。
+    在$z = -R,+R$分别放$+q,-q$，取$R \gg a$并保持$E_0 = 2q/(4\pi\varepsilon_0R^2)$固定，球附近的外场就趋于$E_0\uvec z$。
+    两个像电荷大小均为$aq/R$，相距$2a^2/R$，正像在右，因此偶极矩为$2qa^3/R^2 = 4\pi\varepsilon_0a^3E_0$。
+    这恰好等于式\eqref{eq:ed-dielectric-sphere-dipole}在$\varepsilon_\relative \to \infty$时的结果。
+
     球体内的电极化强度
     \begin{equation}
         \label{eqn:P-E}
@@ -382,16 +400,15 @@ $\sigma$是宏观表面电荷密度（不包含极化电荷$\sigma_\pol$）。
 \subsection{分子极化率和电极化率}
 \label{ssec:molecular polarizability and electric susceptibility}
 
-本节中讨论分子极化率(molecular polarizability) $\gamma_\molecule$和电极化率(electric susceptibility) $\chi_\electric$之间的关系。%我们仅从给它列个大纲开始。
+宏观电极化率$\chi_\electric$描述整块介质在宏观电场$\bm E$下的响应。要求出单个分子的电偶极矩，还得知道这个分子实际感受到的局域场$\bm E_{\mathrm{loc}}$。在稀薄介质中，两种场几乎相同。在致密介质中，近邻分子的影响不能忽略，记$\bm E_{\mathrm{loc}} = \bm E + \bm E_\internal$。
 
-在稀薄(rarefied)介质中，宏观场与作用在任何分子(或分子群)上的场几乎没有区别。在致密(dense)介质中，相邻分子的极化会产生一个内部场$\bm E_\internal$，所以分子所受的局域场为$\bm E_{\mathrm{loc}} = \bm E + \bm E_\internal$。
-内部场$\bm E_\internal$除了考虑相邻分子的贡献$\bm E_\near$外，还要减去可以用极化强度$\bm P$描述的平均贡献$\bm E_\pol$：
+怎样求出修正量$\bm E_\internal$？以所考察的分子为球心画一个小球。宏观场里已经算入了球内介质按连续极化分布产生的场$\bm E_\pol$。先减去这部分，再加上球内其余分子在球心实际产生的场$\bm E_\near$，就有
 \[
     \bm E_\internal = \bm E_\near - \bm E_\pol,
 \]
-由\eqref{eqn:int E dV}，极化强度$\bm P$贡献的平均场为$\bm E_\pol = -\bm P/3\varepsilon_0$；
+小球内可近似看作均匀极化。由式\eqref{eqn:int E dV}，$\bm E_\pol = -\bm P/(3\varepsilon_0)$。
 在立方对称晶格上，球形邻域内等价格点的偶极场相消。各向同性、分子取向关联很弱的介质也可近似取$\bm E_\near = \bm 0$。
-故$\bm E_\internal = \bm P/3\varepsilon_0$。
+在这些条件下，$\bm E_\internal = \bm P/(3\varepsilon_0)$。
 
 \begin{definition}
     {分子极化率}{molecular polarizability}
@@ -478,7 +495,7 @@ $\sigma$是宏观表面电荷密度（不包含极化电荷$\sigma_\pol$）。
 \]
 这样可以在全空间积分中将$\bm E \cdot \bm D$换成$\bm E \cdot \bm D_0$，将$\bm E_0 \cdot \bm D_0$换成$\bm E_0 \cdot \bm D$。用$\bm D_0 = \varepsilon_0\bm E_0$和$\bm D = \varepsilon_0\bm E + \bm P$得
 \begin{equation}
-    \Delta W = \frac12\int(\bm E \cdot \bm D_0 - \bm E_0 \cdot \bm D)\d V
+    \D W = \frac12\int(\bm E \cdot \bm D_0 - \bm E_0 \cdot \bm D)\d V
             = -\frac12\int_{\text{介质}}\bm P \cdot \bm E_0\d V .
 \end{equation}
 这个积分给出两种构型的总储能之差。要问插入后某处有多少储能，仍应使用该处的$\bm E \cdot \bm D/2$。
