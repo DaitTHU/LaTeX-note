@@ -1,6 +1,6 @@
 \chapter[正则变换与Hamilton--Jacobi理论]{正则变换与\\Hamilton--Jacobi理论}
 
-\section{什么样的变量替换保留Hamilton形式}
+\section{正则变换与生成函数}
 一般变量变换不保证新变量仍满足正则Hamilton方程。
 允许变量变换显含时间。在每个固定$t$，可逆光滑变换$(q,p) \mapsto (Q,P)$若满足
 \begin{equation}
@@ -28,7 +28,9 @@ $SJS\transp = J$（等价于$S\transp JS = J$）。
 不是每个正则变换都在整个相空间上具有同一种单值生成函数。
 
 \begin{example}{平移到匀速运动的坐标系}{cm-canonical-shift}
-对一维自由粒子，取$F_2 = (q - ut)P$，则$p = P$、$Q = q - ut$，
+对一维自由粒子，若改用相对于匀速运动原点的坐标$Q = q - ut$，它的共轭动量一定是$m\dot Q$吗？
+\begin{solution}
+取$F_2 = (q - ut)P$，则$p = P$、$Q = q - ut$。由于$\p F_2/\p t = -uP$，新Hamiltonian和运动方程为
 \begin{subequations}
  \begin{gather}
   K = \frac{P^2}{2m} - uP,\\
@@ -38,15 +40,16 @@ $SJS\transp = J$（等价于$S\transp JS = J$）。
 这里$P$仍等于原惯性系动量，不是$m\dot Q$。
 若还要让新动量等于相对动量，取
 $F_2 = (q - ut)P + muq - mu^2t/2$，便有$p = P + mu$、$Q = q - ut$且$K = P^2/(2m)$。
-两个选择都正则，但动量和Hamiltonian的含义不同。
+两种变换给出的$Q(t)$完全相同。只指定新坐标$Q$，还不能唯一确定它的共轭动量。
+\end{solution}
 \end{example}
 
-\section{作用量与角变量：把周期运动化为匀速转动}
-一自由度自治系统的正则闭轨道上定义作用量
+\section{作用量与角变量}
+设一自由度系统的Hamiltonian不显含时间，粒子沿相平面上的一条闭轨道做周期运动。沿运动方向绕行一周，定义作用量
 \begin{equation}
  I = \frac1{2\pi}\oint p\d q.
 \end{equation}
-积分沿运动方向绕一周期；$I$具有角动量量纲。
+对通常的振子，$I$就是闭轨道所围面积除以$2\pi$，量纲与角动量相同。
 在规则周期轨道族中，$I = I(E)$且
 \begin{equation}
  \dv I E = \frac1{2\pi}\oint\pv pE\d q
@@ -54,10 +57,10 @@ $F_2 = (q - ut)P + muq - mu^2t/2$，便有$p = P + mu$、$Q = q - ut$且$K = P^2
  = \frac{\mathcal T}{2\pi}.
  \label{eq:cm-action-period}
 \end{equation}
-这里利用$H(q,p) = E$隐式求导，转向点处的积分以适当极限解释。
-若能反解$E = H(I)$，对应角变量$\theta$满足
+固定$q$对$H(q,p) = E$求导，得$\dot q\,\p p/\p E = 1$。沿轨道又有$\d q/\dot q = \d t$，所以最后一个积分恰好是周期$\mathcal T$。在转向点$\dot q = 0$处，分别从两侧取极限。
+若能反解$E = H(I)$，取与 $I$ 共轭的角变量 $\theta$，约定相差 $2\pi$ 的角度表示同一点。Hamilton 正则方程给出
 \begin{equation}
- \dot I = 0,\qquad \dot\theta = \dv H I = \omega(I),\qquad \theta \sim \theta + 2\pi.
+ \dot I = 0,\qquad \dot\theta = \dv H I = \omega(I).
 \end{equation}
 对谐振子可以显式写出
 \begin{subequations}
@@ -68,44 +71,44 @@ $F_2 = (q - ut)P + muq - mu^2t/2$，便有$p = P + mu$、$Q = q - ut$且$K = P^2
  \end{align}
 \end{subequations}
 直接计算得$\{\theta,I\} = 1$，于是$\dot\theta = \omega$。
-原点$I = 0$的相位没有定义，所以这是有坐标退化点的局部表示。
+当$I = 0$时，振子静止在原点，无法为它指定相位。因此这组坐标只适用于$I > 0$。
 
 对于$n$自由度自治系统，设存在$n$个不显含时间、两两Poisson对易的守恒量$F_i$。
 若其微分$\d F_i$在某个紧致、连通的共同等值面上线性独立，
 则该等值面是不变环面，在其邻域可引入作用量--角变量，$H = H(I_1,\ldots,I_n)$。
-各角以固定频率推进，但频率比一般无理，运动未必闭合。
-缺少正则性、紧致性或独立性时，不能仅凭“有几个守恒量”就推出这一结构。
+每个角变量都随时间匀速变化。只有当各非零频率的比值都是有理数时，所有角变量才会同时回到初值，轨道才闭合。
+例如自由粒子在直线上运动，动量守恒，但等动量线不紧致，粒子不会周期性地回到原处。
 
 \section{慢变化参数与绝热不变量}
-设一自由度周期系统的外参数按慢时间变化，例如$\lambda(t) = \Lambda(\varepsilon t)$，
+设一自由度系统在外参量固定时做周期运动。现在让外参量缓慢变化，例如$\lambda(t) = \Lambda(\varepsilon t)$，
 其中$\Lambda$在所考察的慢时间区间内平滑，且自身及所需导数一致有界，$\varepsilon\mathcal T \ll 1$。
 若瞬时周期轨道族保持规则、运动远离分离曲线且频率不趋零，
 作用量$I$在绝热近似下保持不变。
-这里$I(t)$由冻结当前参数$\lambda(t)$、取当前能量$E(t)$的闭轨道定义；实际随时间演化的轨迹一般不闭合。
-这不是任意缓慢过程中的精确守恒律；误差由变化率、光滑性和考察时长控制。
+这里的“绝热”指外参量在一个运动周期内变化很小。《量子力学》中的绝热近似也涉及外参量的缓慢变化。《统计力学》热力学篇所说的绝热，则指系统与外界没有热交换。
+参数在变，实际轨迹一般不闭合，怎样计算$I(t)$？设想从时刻$t$起把$\lambda$固定在当时的值。经过当前相点、能量为$E(t)$的轨道是一条闭曲线。沿这条曲线积分，就得到$I(t)$。
+这个作用量只是近似守恒，误差还取决于参数变化的快慢、光滑程度和观察时间。
 
-对满足上述慢时间条件的谐振子，常用的小参数是$\abs{\dot\omega}/\omega^2 \ll 1$。
-仅有这个比值很小，不足以排除小振幅快速调制导致的参量共振。
-在绝热适用范围内，
+设谐振子的质量固定，频率缓慢变化，因而$\abs{\dot\omega}/\omega^2 \ll 1$。若只检查这个比值，就可能漏掉幅度很小、频率却接近$2\omega$的调制。这种调制持续许多周期后仍可引起参量共振。
+在绝热近似下，能量$E$和振幅$A$随频率的变化满足
 \begin{subequations}
  \begin{gather}
   I = \frac E\omega \simeq \const,\\
   E \propto \omega,\qquad A \propto \omega^{-1/2}
  \end{gather}
 \end{subequations}
-（质量固定）。频率升高时外部装置做功，能量并不守恒。
-谐振子还可给出直观的一阶检验：$\dot E = m\omega\dot\omega q^2$，故
+例如缓慢增大弹簧的刚度，振幅会减小，但外部装置对振子做功，能量反而增加。
+为什么$E/\omega$可以近似不变？对瞬时能量求导，利用运动方程得$\dot E = m\omega\dot\omega q^2$，于是
 \begin{equation}
  \dd{t}\Bigp{\frac E\omega}
  = \dot\omega\Bigp{mq^2 - \frac E{\omega^2}}.
 \end{equation}
-一个快周期内近似保持$E,\omega$不变，利用$\ave{q^2} = E/(m\omega^2)$，右侧平均为零。
-这说明慢变化主要造成周期内小起伏，而不是最低阶的持续漂移。
-单摆接近分离曲线时周期发散，原来很慢的参数变化也不再相对于运动足够慢，
+在一个振动周期内把$E,\omega$和$\dot\omega$近似看作常数。因为$\ave{q^2} = E/(m\omega^2)$，右边两项的周期平均恰好抵消。
+因此$E/\omega$在一个周期内虽有小幅起伏，一阶近似下却没有逐周期积累的变化。
+单摆接近分离曲线时，摆动周期趋于无穷大。在这样长的一个周期内，即使参数变化得很慢，也可能有显著改变，
 因此不可直接跨越分离曲线继续沿用$I \simeq \const$。
 
-\section{Hamilton--Jacobi方程从何而来}
-寻找一个生成函数$S(q,\alpha,t)$，使新Hamiltonian为零。
+\section{Hamilton--Jacobi方程}
+为什么要设法让新Hamiltonian为零？因为此时所有新坐标和新动量都保持不变。只要知道怎样从这些常数变回原来的坐标和动量，就解出了运动。为此寻找第二类生成函数$S(q,\alpha,t)$，其中$\alpha$是新动量。
 由式\eqref{eq:cm-f2}得到Hamilton--Jacobi方程
 \begin{equation}
  \pv St + H\Bigp{q,\frac{\p S}{\p q},t} = 0.
@@ -116,13 +119,15 @@ $\p^2 S/\p q_i\p\alpha_j$非退化，则
 \begin{equation}
  p_i = \pv S{q_i},\qquad \beta_i = \pv S{\alpha_i}
 \end{equation}
-给出运动，$\alpha_i,\beta_i$都是常数。它把求轨道转化为求一个偏微分方程的完整解族，
-并非任何单个特解都包含足够初值信息。
+就可以用初始坐标和动量确定常数$\alpha_i,\beta_i$。此后给定$t$，先由第二组等式解出$q_i(t)$，再代回第一组求$p_i(t)$。
+若只求得一个不含足够多独立参数的特解，一般就无法满足任意给定的初值。
 自治系统可设$S = W(q,\alpha) - E(\alpha)t$，得到定态方程$H(q,\p W/\p q) = E(\alpha)$；
 在适当区域内也可直接把$E$选作$n$个独立参数之一。
 
 \begin{example}{自由粒子与谐振子的Hamilton--Jacobi解}{cm-hj-example}
-一维自由粒子可取
+分别用Hamilton--Jacobi方程求一维自由粒子和一维谐振子的运动。振子到达转向点时，解法需要怎样调整？
+\begin{solution}
+自由粒子的动量保持不变。以动量$P$为参数，定态方程给出$\p W/\p q = P$，故可取
 \begin{equation}
  S(q,P,t) = Pq - \frac{P^2}{2m}t.
 \end{equation}
@@ -137,17 +142,16 @@ $\p^2 S/\p q_i\p\alpha_j$非退化，则
  \beta + t = \frac1\omega\arcsin\biggp{\sqrt{\frac{m\omega^2}{2E}}q},
 \]
 即$q = \sqrt{2E/(m\omega^2)}\sin[\omega(t + \beta)]$。
-转向点之后要更换动量平方根的分支，不能用一个主值反正弦覆盖整条周期轨道。
+到达右侧转向点后，粒子开始向左运动，$p$由正变负。此后求$W$要取负的平方根。若始终取反正弦的主值，就只能描述粒子向右运动的半个周期。
+\end{solution}
 \end{example}
 
-\section{可积性与混沌的边界}
-能量守恒只是把$2n$维相空间限制到一个能量面，通常不足以解出$n > 1$的所有运动。
-一般耦合非线性系统未必存在足够多的对易守恒量；
-正则变换本身也不能保证把任意Hamiltonian化成$n$个独立振子。
-实际研究可结合Poincaré截面、频谱及Lyapunov指数，但有限时间指数为正还需排除瞬态与数值误差。
-Hamilton混沌与相体积守恒相容：轨道可在不同方向拉伸和收缩，整体体积仍保持。
+\section{可积性与混沌}
+对两个相互作用的振子，能量守恒只给出两个坐标和两个动量之间的一个关系。即使选用正则变换，也未必能再找到一个独立的守恒量，把运动分解成两个独立的周期运动。
+混沌运动中，相邻初态的距离可以迅速增大。这与Liouville定理并不矛盾，因为一小片相空间区域沿一个方向拉长时，可以沿另一个方向收缩，体积保持不变。
+可以用Poincaré截面、频谱和Lyapunov指数研究这种运动。若只在较短时间内测得正的Lyapunov指数，还要延长计算时间、减小步长，检查这种增长是否只出现在初始阶段，或是由数值误差引起的。
 
 \paragraph{复习与阅读}
-正则变换保留方程结构；作用量--角变量利用周期性；Hamilton--Jacobi方法利用可分离性或完整积分。
-它们各有条件，并不是所有系统都能套用的万能求解步骤。
+在谐振子的例子中，用作用量和角变量描述运动，作用量不变，角变量匀速增加。
+用Hamilton--Jacobi方法求同一条轨道时，试比较振子经过转向点前后动量的符号。
 延伸阅读：Tong讲义第4章；Goldstein的正则变换与Hamilton--Jacobi理论。

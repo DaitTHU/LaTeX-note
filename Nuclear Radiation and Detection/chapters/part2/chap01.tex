@@ -1,51 +1,36 @@
 \chapter{辐射测量过程中的统计学}
-辐射测量中涉及到的各种现象都包含了随机性，
-随机性是核辐射测量的本质属性。
+把探测器固定在放射源旁，连续测几次，每次计数一分钟。即使源的活度几乎不变、仪器工作正常，前后几次的计数也很少完全相同。
 
 \begin{definition}{统计涨落}{fluctuation}
-	在同样的测量条件下，不同次测量结果之间存在的差异，称为统计涨落(fluctuation)。
+	在相同条件下重复测量，测量结果围绕平均值的随机变化称为统计涨落(fluctuation)。
 \end{definition}
-统计涨落是辐射测量过程无法消除的内在属性，它给出了辐射测量过程精度的极限。
+这一分钟有多少个核衰变，又有多少个粒子进入探测器，都是随机的。即使没有仪器噪声，计数也有涨落。
 \begin{definition}{准确度和精密度}{accuracy and precision}
-	准确度(accuracy)：测量值与被测对象真值的一致程度。
-	由测量值的平均值与真值的差来描述。
-
-	精密度(precision)：测量的可重复性或可靠性。
-	由测量的均方偏差来描述。	
+	准确度(accuracy)表示测量结果与真值有多接近。精密度(precision)表示重复测量的结果彼此有多接近，常用标准差描述。
 \end{definition}
-所有的实验结果都有系统误差(systematic errors)和偶然误差(random errors)的问题。
-系统误差影响测量的准确度，
-偶然误差影响测量的精密度。
+例如，计数器总漏掉一成脉冲，重复多次后取平均，仍会低估真实计数率。这种系统误差(systematic error)要靠校准或修正来减小。核衰变的随机性和仪器噪声都会引起偶然误差(random error)，延长计数时间通常能减小它们对平均计数率的影响。
 
-在核辐射测量中，偶然误差是一项主要的误差，其来源有二：
-\begin{compactenum}
-	\item 核事件的随机性导致的统计涨落；统计涨落是由核事件的内在物理属性所决定的，无法消除；
-	\item 测量仪器在正常工作条件下的测量误差。
-\end{compactenum}
-\paragraph{常用概率分布}
-Bernoulli实验、二项分布、Poisson分布、正态分布。
 \paragraph{串级随机变量}
-辐射测量中经常会遇到级联、倍增过程的涨落问题。串级(级联)随机变量就是随机变量$N$个随机变量$X$的和构成的随机变量$Y$
+一次测量中有$N$个粒子进入探测器，第$i$个粒子产生$X_i$个载流子。把各粒子产生的载流子数加起来，得到总数$Y$。这里每一项$X_i$是随机的，连要加多少项也由随机变量$N$决定。
 \begin{equation}\label{eq:nrd-random-sum}
-	Y = X_1 + \cdots + X_N,
+	Y = X_1 + \cdots + X_N.
 \end{equation}
-$N$是第一级，$X$是第二级。Bernoulli串Bernoulli仍是Bernoulli；
-Poisson串Bernoulli得到Poisson。
+这种先产生一批粒子，再由每个粒子产生下一批粒子的过程称为串级（或级联）过程。若只关心是否计数，就令$X_i$在记到一次时取1，否则取0。假设每个粒子被记录的概率相同，且记录与否彼此独立。若$N$只能取0或1，$Y$仍是Bernoulli变量。若$N$服从Poisson分布，$Y$也服从Poisson分布。
 
-若$X_i$独立同分布，且与$N$独立，则$Y$的期望和方差
+一般地，设各$X_i$与$X$同分布、相互独立，且与$N$独立。给定$N$时，$Y$的均值为$N\E(X)$，方差为$N\Var(X)$。再考虑$N$本身的涨落，得
 \begin{subequations}\label{eq:nrd-random-sum-moments}
 	\begin{align}
 		\E(Y) &= \E(N)\E(X),\\
 		\Var(Y) &= \Var(N)\E^2(X) + \E(N)\Var(X).
 	\end{align}
 \end{subequations}
-相对方差
+方差的第一项来自入射粒子数的涨落，第二项来自每个粒子产生的载流子数的涨落。两边除以$\E^2(Y)$，得到相对方差
 \begin{align}
 	\nu_Y^2 := \frac{\Var(Y)}{\E^2(Y)} = \nu_N^2 + \frac1{\E(N)}\nu_X^2.
 \end{align}
-因此，若第一级随机变量$N$的数学期望$\E(N)$很大，则可忽略第二级随机变量$X$的相对方差$\nu_X$。%对串级随机变量的相对方差$\nu_Y$的贡献。
+第二级的相对方差要除以平均入射粒子数$\E(N)$，因为每个粒子的贡献彼此独立。若$N$服从Poisson分布，则$\nu_N^2 = 1/\E(N)$，两项随$\E(N)$按相同比例减小，能否忽略第二项还要看$\nu_X^2$有多大。
 
-推广到$N$级串级随机变量
+对更多级的倍增过程，以下用$N$表示级数。设第$i$级每接收一个粒子就独立地产生$\xi_i$个粒子，$\xi$是一个初始粒子经过全部各级后产生的粒子总数。逐级应用式\eqref{eq:nrd-random-sum-moments}，得到
 \begin{subequations}\label{eq:nrd-cascade-fluctuations}
 	\begin{gather}
 		\E(\xi) = \E(\xi_1)\cdots \E(\xi_N),\\
@@ -56,80 +41,70 @@ Poisson串Bernoulli得到Poisson。
 \section{核衰变数与探测器计数的涨落分布}
 
 \paragraph{核衰变数的涨落}
-放射性衰变是随机过程，衰变规律为：
+对初始含$N_0$个母核的样品，由\lawref{law:nrd-exponential-decay}可得时刻$t$未衰变核数的统计平均
 \[
 	N = N_0\e^{-\lambda t}.
 \]
-每个放射性原子核在时间$t$内发生衰变是一个Bernoulli事件。对初始核数$N_0$固定、同一核素且各核独立衰变的样品，时间$t$内的母核衰变数服从二项分布$\BinDist(N_0,1 - \e^{-\lambda t})$；衰变链中的关联事件不能直接套用此结论。
+对单个母核，只需看它在时间$t$内是否衰变，这就是一次Bernoulli试验，衰变概率为$P = 1 - \e^{-\lambda t}$。若这$N_0$个母核属于同一核素且各自独立衰变，衰变数就服从二项分布$\BinDist(N_0,P)$。若把子核接着发生的衰变也计入，母、子核两次衰变有关联，就不能这样算了。
 
-通常放射源中的待衰变原子核数目$N_0$是很大的。若观测时间$t \ll T_{1/2}$，则可认为$t$时间内每个原子核衰变的概率$P = 1 - \e^{-\lambda t} \simeq \lambda t$，此时，我们可以认为核的衰变数服从Poisson分布。
-
-当期望衰变数较大时，Poisson分布可用正态分布近似。
+通常$N_0$很大，而观测时间$t \ll T_{1/2}$，所以$P \simeq \lambda t \ll 1$。衰变数可近似看作均值为$N_0\lambda t$的Poisson变量。若这个均值也很大，还可用正态分布近似。
 \paragraph{放射性测量的统计误差}
-脉冲计数器的测量过程可以划分为三个基本过程
+假定点源每次衰变各向同性地发射一个待测粒子。探测器对源张开的立体角为$\Omega$，本征探测效率为$\varepsilon$。从衰变到记录脉冲，要分清三个数：
 \begin{compactitem}
-	\item 源的发射粒子数$N_1$，服从Poisson分布
-	\item 进入探测器的粒子数$N_2$，Poisson串Bernoulli，服从Poisson分布
-	\item 被探测器测到的粒子数$N_3$，Poisson串Bernoulli，服从Poisson分布
+	\item 源发射了$N_1$个粒子。按上面的近似，$N_1$服从Poisson分布。
+	\item 其中$N_2$个进入探测器。用$X_2$表示一个粒子是否进入，进入的概率为$\E(X_2) = \Omega/(4\pi)$。
+	\item 仪器记下$N_3$个脉冲。用$X_3$表示入射粒子是否被记录，记录概率为$\E(X_3) = \varepsilon$。
 \end{compactitem}
-$N_3$为一个三级串级型随机变量。这里假设发射和探测概率稳定，各事件独立，且可忽略死时间和脉冲堆积。
+若各粒子独立，效率稳定，且死时间和脉冲堆积都可忽略，则$N_2,N_3$也各自服从Poisson分布。平均计数为
 \begin{align}\label{detector-expect}
 	\E(N_3) = \E(N_1)\E(X_2)\E(X_3) = N_0\lambda t \cdot \frac{\Omega}{4\pi} \cdot \varepsilon.
 \end{align}
-如果源非各向同性，$\Omega$改为$f(\Omega)$即可，上述结论仍然成立。%若$\E(N_3)$较大，可用正态分布描述。
+若源的发射有方向性，应对归一化的发射角分布在探测器所占的立体角内积分，用所得概率代替$\Omega/(4\pi)$。
 
-$\E(N)$较大时，其与有限次测量平均值$\avg N$或单次测量值$N$相差不大，标准偏差估计
+对Poisson计数$N$，方差等于均值。计数较多时，可以用重复测量的平均计数$\avg N$或一次测得的$N$估计均值，进而估计单次计数的标准差
 \begin{equation}\label{eq:nrd-poisson-count-uncertainty}
 	\sigma = \sqrt{\E(N)} \doteq \sqrt{\avg N} \doteq \sqrt N.
 \end{equation}
-此标准偏差仅由统计涨落引起，未考虑其它因素的贡献。
+这只估计了计数本身的涨落。实际测量还会受到仪器噪声等因素的影响。若独立重复测量$m$次，且各次计数同分布，用$m - 1$作分母得到的样本方差$s^2$是总体方差的无偏估计。开方后的$s$通常有偏。即使仪器噪声使总体方差增大，有限次测量算出的$s$也可能小于Poisson模型预期的$\sigma$。
 
-对独立同分布的重复测量，以自由度$m - 1$为分母的样本方差$s^2$是总体方差的无偏估计，样本标准差$s$本身通常不是无偏估计。额外的随机因素可能增大总体方差，但一次有限样本得到的$s$可能大于或小于Poisson预期值，不能要求$s \geq \sigma$必然成立。
-
-在测量过程中：$N$变大，$\sigma$也变大，以相对标准偏差来表示测量值的离散程度
+计数越多，绝对涨落越大，为什么精度反而提高了？因为标准差只随计数的平方根增大，相对标准差反而减小，
 \begin{align}
 	\nu_N = \frac{\sigma_N}N \doteq \frac{\sqrt N}N = \frac1{\sqrt N}.
 \end{align}
-期望值和标准偏差都在增大，但相对标准偏差随着期望值的增大而减小。
-
-欲使探测器计数的测量值达到某个相对精度（即相对均方根误差），计数的测量值分别应该达到
+例如，计数从100增至一万，标准差从10增至100，相对标准差却从\qty{10}{\percent}降至\qty{1}{\percent}。给定目标精度$\nu_N$，所需计数约为
 \begin{equation}\label{eq:nrd-required-counts}
 	\nu_N = \frac1{\sqrt N} \implies N = \frac1{\nu_N^2}.
 \end{equation}
 
-为了提高探测器计数的测量精度，由式(\ref{detector-expect})
+对前面的各向同性点源，代入式\eqref{detector-expect}可得
 \[
 	\nu_{N_3}^2 = \frac1{\avg N_3} = \frac{4\pi}{\Omega\varepsilon N_0\lambda t}.
 \]
-就应该：增大探测器立体角$\Omega$，增大探测器本征探测效率$\varepsilon$，增大源强$\lambda N_0$，延长测量时间$t$。
+增大立体角$\Omega$、提高本征探测效率$\varepsilon$、增大源强$\lambda N_0$或延长测量时间$t$，都能增加计数，减小相对涨落。
 
-\section{电离过程的涨落与Fano分布}
+\section{电离过程的涨落与Fano因子}
 
-带电粒子射入物质，$N$次碰撞形成的离子对\footnote{气体：电子--离子对；半导体：电子--空穴对}数目为$\avg n$，每次碰撞都是Bernoulli实验，服从二项分布。由于$N$可以很大，而$\avg n$是有限的，故二项分布可以近似为Poisson分布。
+即使每次只有一个粒子进入探测器，而且沉积的能量相同，产生的离子对数$n$也会不同。\footnote{气体中指电子--正离子对，半导体中指电子--空穴对。}
+能否也用Poisson分布估计$n$的涨落？若把每次碰撞看成一次独立的Bernoulli试验，碰撞次数很多、每次电离的概率很小，就会得到这一近似。
 
-但是上述分析并不准确，碰撞的过程并不是独立的：
-\begin{compactenum}
-	\item 能量小于电离能，仅仅激发，没有电离；
-	\item 电离，但电子不能继续电离；
-	\item 电离，且$\delta$电子可以继续电离。
-\end{compactenum}
-因此碰撞产生的总离子对数目不能用Poisson分布描述，通常用Fano因子描述其相对Poisson分布的方差偏离；Fano因子本身并不唯一确定整个概率分布：
-\begin{align}
-	F := \frac{\sigma^2}{\avg n},\quad\nu = \sqrt{\frac F{\avg n}}.
-\end{align}
-气体$F \sim 0.5$，半导体$F \sim 0.1$。
+实际上，一次碰撞可能只引起激发，也可能打出一个电子。若打出的电子能量足够高，它还会继续电离其他原子。总能量一定，一次碰撞消耗的能量越多，留给后续碰撞的就越少。各次电离之间有了关联，$n$的方差$\sigma^2$通常就不等于平均值$\avg n$。
+
+用实际方差除以同均值的Poisson分布的方差，得到\textbf{Fano因子}$F$。离子对数的相对标准差$\nu$随之确定，
+\begin{equation}\label{eq:nrd-fano-factor}
+	\begin{aligned}
+		F &:= \frac{\sigma^2}{\avg n},\\
+		\nu &= \frac{\sigma}{\avg n} = \sqrt{\frac F{\avg n}}.
+	\end{aligned}
+\end{equation}
+例如取气体$F \sim 0.5$、半导体$F \sim 0.1$，两者的涨落都比Poisson估计小。$F$只描述方差与均值的比值，不能由它推断整个概率分布。
 
 \section{粒子束脉冲的总电离电荷量的涨落}
 
-探测器有三种主要的工作方式：
-\begin{compactitem}
-	\item 脉冲型工作方式（测量单个粒子）；
-	\item 累计型工作方式（测量稳定粒子束流）；
-	\item 累计型工作方式（测量粒子束脉冲）。
-\end{compactitem}
-\paragraph{粒子束脉冲（累计型）的总电离电荷量的涨落}
-射入探测器的X光子数目$n_0$服从Poisson分布，探测器对入射光子的本征探测效率$\varepsilon$，则
-独立探测时，给定$n_0$后的$n_1$服从二项分布$\BinDist(n_0,\varepsilon)$；对Poisson入射流，$n_1$仍为Poisson变量，且$\avg n_1 = \varepsilon\avg n_0$。设每个被探测光子产生的离子对数为独立同分布的$n_{2,j}$，均值$\avg n_2$、方差$F\avg n_2$。总离子对数 $N$ 是一个随机和，其表达式、平均值和相对方差分别为
+粒子逐个到达时，可以逐个测量脉冲。对稳定束流，常测量平均电流。若许多粒子在一个短脉冲内到达，来不及逐个计数，便测量这束粒子产生的总电荷。
+
+以一束X射线脉冲为例。设入射光子数$n_0$服从Poisson分布，每个光子独立地以概率$\varepsilon$被探测到。给定$n_0$时，探测到的光子数$n_1$服从二项分布$\BinDist(n_0,\varepsilon)$。把$n_0$的涨落也算进去，$n_1$就服从均值为$\avg n_1 = \varepsilon\avg n_0$的Poisson分布。
+
+设每个被探测到的光子沉积的能量相同。第$j$个光子产生的离子对数记为$n_{2,j}$，各$n_{2,j}$相互独立且与$n_1$独立，均值为$\avg n_2$，方差为$F\avg n_2$。由式\eqref{eq:nrd-random-sum-moments}，总离子对数$N$满足
 \begin{subequations}\label{eq:nrd-integrated-charge-fluctuations}
 	\begin{align}
 		N &= \sum_{j=1}^{n_1}n_{2,j},\\
@@ -137,41 +112,42 @@ $\E(N)$较大时，其与有限次测量平均值$\avg N$或单次测量值$N$�
 		\nu_N^2 &= \frac1{\avg n_1}\Bigp{1 + \frac F{\avg n_2}}.
 	\end{align}
 \end{subequations}
-为了让信噪比更好，首先考虑增大第一级$\avg n_1$。
+若电荷全部收集，输出电荷量为$eN$，与$N$有相同的相对涨落。通常每个光子产生许多离子对，$F/\avg n_2 \ll 1$，此时脉冲之间的差异主要来自光子数的涨落。提高探测效率能增大$\avg n_1$，从而改善信噪比。
 
 \section{辐射粒子与信号的时间分布}
 
-核辐射事件及探测器的计数服从Poisson分布，单位时间脉冲数$n$的期望为$\lambda$，相邻两个脉冲的时间间隔$T$是一连续型随机变量
+从一个脉冲到达时开始计时，记等到下一个脉冲所需的时间为$T$。若活度和效率稳定，各事件独立，且可忽略死时间损失，可把脉冲序列看作Poisson过程。这里$\lambda$表示单位时间内的平均计数，区别于前面的衰变常数。
+
+要使$T$落在$[t,t + \D t)$内，前$t$内须没有脉冲，随后$\D t$内须至少有一个脉冲。两个时间段的计数独立（见《概率论与数理统计》“独立增量过程”），故
 \[
-	\P(t \leqslant T < t + \d t) = \P_t(0)\P_{\d t}(1) = \e^{-\lambda t} \cdot \lambda\d t
+	\P(t \leqslant T < t + \D t) = \e^{-\lambda t}(1 - \e^{-\lambda\D t}).
 \]
-故$T$服从指数分布
+除以 $\D t$，再取 $\D t\to 0^+$，得到 $T$ 的指数概率密度
 \begin{equation}\label{eq:nrd-event-waiting-time}
 	f(t) = \lambda\e^{-\lambda t},
 \end{equation}
-下一个脉冲出现在短时间内的概率（相对）较大。
+其中$t \ge 0$。例如，两个相邻脉冲的间隔短于$\tau$的概率为$1 - \e^{-\lambda\tau}$。这样的两个脉冲能否分别计数，取决于仪器的分辨时间。
 \begin{definition}{分辨时间}{resolving time}
-	分辨时间$\tau$是测量系统对入射粒子的响应时间，在这个时间内，系统无法再处理其它射线信号。
+	测量系统能把相继到来的两个粒子分别记录下来，所需的最短时间间隔称为分辨时间$\tau$。
 \end{definition}
-设真实入射率为$n$、记录率为$m$，入射事件构成稳定Poisson流。死时间损失取决于响应模型：
+设粒子以平均速率$n$按Poisson过程入射，仪器实际记录的计数率为$m$。每记下一次，仪器就有一段长为$\tau$的死时间。这时又来一个粒子，会不会让仪器重新开始计时？两种理想模型给出
 \begin{equation}\label{eq:nrd-dead-time-models}
 	m = \begin{cases}
 		n\e^{-n\tau},&\text{可延长死时间：每次入射均重启死时间},\\
 		n/(1 + n\tau),&\text{不可延长死时间：死时间内事件丢失而不延长}.
 	\end{cases}
 \end{equation}
-只有$n\tau \ll 1$时，两者才在最低阶近似一致。
+在可延长模型中，只有此前$\tau$内没有其他粒子入射的粒子才能被记录，这一概率为$\e^{-n\tau}$。在不可延长模型中，每次记录后先等$\tau$，再平均等$1/n$才有下一次记录，故$1/m = \tau + 1/n$。当$n\tau \ll 1$时，两式都给出$m \simeq n(1 - n\tau)$。
 \paragraph{相邻进位脉冲的时间间隔}
-在计数率较高时，需要使用具有进位系数$S$的定标器来计数。
-每接受来自探测器的$S$个信号，定标器产生一个进位信号脉冲。若输入定标器的信号可近似为速率$m$的Poisson流（死时间可忽略），则相邻进位脉冲时间间隔$T$服从Gamma分布
+定标器每收到$S$个脉冲就输出一个进位脉冲。若输入是计数率为$m$的Poisson过程，相邻两次进位的间隔$T_S$便是$S$个独立的指数等待时间之和，服从Gamma分布，其概率密度为
 \begin{equation}\label{eq:nrd-scaler-interval}
 	f_S(t) = \frac{(mt)^{S-1}}{(S - 1)!}m\e^{-mt}.
 \end{equation}
 最可能发生进位的时刻为
 \[
-	T = \frac{S - 1}m.
+	T_S = \frac{S - 1}m.
 \]
-相对标准偏差
+把各段等待时间的均值和方差分别相加，可得
 \begin{subequations}\label{eq:nrd-scaler-interval-moments}
 	\begin{align}
 		\avg T_S &= \frac Sm,\\
@@ -179,44 +155,45 @@ $\E(N)$较大时，其与有限次测量平均值$\avg N$或单次测量值$N$�
 		\nu_{T_S} &= \frac1{\sqrt S}.
 	\end{align}
 \end{subequations}
-因此当进位数很高的时候，就可以认为是一个周期信号了。
+所以$S$越大，进位脉冲的间隔相对于平均间隔的涨落越小。
 
 \section{计数统计误差的传递}
 
-在一般的核测量中，常涉及函数的统计误差的计算，也就是误差传递(error propagation)。若$x_1,\ldots,x_n$是相互独立的随机变量，其标准偏差分别为$\sigma_{x_1},\ldots,\sigma_{x_n}$，由这些随机变量导出的$y = f(x_1,\ldots,x_n)$的方差在一阶Taylor展开近似下为
+测样品时，有些脉冲来自本底。另测一次本底，再把两次计数率相减，就能估计样品的净计数率。两次测量都有涨落，相减时误差会不会也抵消一部分？这就要用到误差传递(error propagation)。
+
+设测量值$x_1,\ldots,x_n$相互独立，第$i$个测量值的标准差为$\sigma_{x_i}$。将待求量$y = f(x_1,\ldots,x_n)$在各测量值的均值附近展开到一阶，得
 \begin{equation}\label{eq:nrd-variance-propagation}
 	\sigma_y^2 = \Bigp{\pv y{x_1}}^2\sigma_{x_1}^2 + \cdots + \Bigp{\pv y{x_n}}^2\sigma_{x_n}^2.
 \end{equation}
-\paragraph{和差关系}存在本底时净计数误差的计算
+若样品和本底的校正共用同一标定量，两项估计可能相关；协方差须按《概率论与数理统计》“测量不确定度”的传播公式计入。
+\paragraph{和差}两次独立测量的结果无论相加还是相减，方差都相加。当和或差为正时，有
 \begin{equation}\label{eq:nrd-difference-uncertainty}
 	\sigma_{x_1\pm x_2}^2 = \sigma_{x_1}^2 + \sigma_{x_2}^2 \implies \nu_{x_1\pm x_2} = \frac{\sqrt{\sigma_{x_1}^2 + \sigma_{x_2}^2}}{x_1 \pm x_2}.
 \end{equation}
 
-\paragraph{倍数关系}$y = x_1x_2$或$y = x_1/x_2$的相对误差
+\paragraph{乘除}对乘积$y = x_1x_2$或商$y = x_1/x_2$，一阶近似下相加的是相对方差，
 \begin{equation}\label{eq:nrd-product-relative-variance}
 	\nu_y^2 = \nu_{x_1}^2 + \nu_{x_2}^2.
 \end{equation}
-计数率的误差：设在$t$时间内记录了$N$个计数，则计数率为$n = N/t$的标准偏差和相对标准偏差为
+\paragraph{计数率}在给定时间$t$内记录了$N$个脉冲。按Poisson模型估计计数率$n = N/t$的标准差和相对标准差，得到
 \begin{equation}\label{eq:nrd-count-rate-uncertainty}
 	\sigma_n = \sqrt{\frac nt},\quad\nu_n = \frac1{\sqrt N}.
 \end{equation}
-就统计误差而言，无论是一次测量还是多次测量，只要总的计数相同，多次测量平均计数率的相对误差和一次测量的计数率的相对误差是一致的。
-\paragraph{存在本底时净计数率误差的计算}辐射测量中，本底总是存在的——包括宇宙射线、环境中的天然放射性及仪器噪声等。为求得净计数，就需要进行两次测量：
+若计数率稳定且各段独立，把总计数除以总测量时间，所得统计精度与连续测量同样长的时间相同。
+\paragraph{扣除本底后的计数率误差}宇宙射线、环境中的天然放射性和仪器噪声都可能产生本底计数。把样品放入和移出后分别测量，得到
 \begin{compactitem}
 	\item 在时间$t_\mathrm b$内测得本底(background)的计数为$N_\mathrm b = n_\mathrm bt_\mathrm b$；
 	\item 在时间$t_\mathrm s$内测得样品(sample，含本底)的计数为$N_\mathrm s = n_\mathrm st_\mathrm s$。
 \end{compactitem}
-净计数率$n_0 = n_\mathrm s - n_\mathrm b$的相对标准偏差为：
+把这两次独立测量的计数率相减，得到净计数率$n_0 = n_\mathrm s - n_\mathrm b$。当$n_0 > 0$时，其相对标准差估计为
 \begin{equation}\label{eq:nrd-background-subtraction-uncertainty}
 	\nu_{n_0} = \frac1{n_\mathrm s - n_\mathrm b}\sqrt{\frac{n_\mathrm s}{t_\mathrm s} + \frac{n_\mathrm b}{t_\mathrm b}}.
 \end{equation}
-有本底存在时，需 要合理分配样品测量时间$t_\mathrm s$和本底测量时间$t_\mathrm b$
-
-若总测量时间$T = t_\mathrm s + t_\mathrm b$恒定，要求$n_0$误差最小，应分配$t_\mathrm s$和$t_\mathrm b$
+总测量时间$T = t_\mathrm s + t_\mathrm b$固定时，该花多少时间单独测本底？用预估计数率代入上式，将$t_\mathrm b$换成$T - t_\mathrm s$。要使根号内的量最小，令它对$t_\mathrm s$的导数为零，解得
 \begin{align}
 	\frac{t_\mathrm s}{t_\mathrm b} = \sqrt{\frac{n_\mathrm s}{n_\mathrm b}}.
 \end{align}
-相对方差
+若样品很弱，$n_\mathrm s \simeq n_\mathrm b$，两次测量就应各占一半时间。一般地，按上述最优比例分配时间，所得相对方差为
 \begin{align}
 	\nu_{n_0}^2 = \frac1{T\bigp{\sqrt{n_\mathrm s} - \sqrt{n_\mathrm b}}^2}.
 \end{align}

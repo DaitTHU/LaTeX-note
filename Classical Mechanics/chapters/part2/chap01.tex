@@ -1,6 +1,6 @@
-\chapter{从约束到Lagrange方程}
+\chapter{约束与Lagrange方程}
 
-\section{单摆为什么只需要一个方程}
+\section{广义坐标与自由度}
 平面单摆的质点有两个 Cartesian 坐标，却必须满足$x^2 + y^2 = l^2$。
 直接使用Newton方程，要同时求$x,y$和未知张力；用摆角$\theta$描述位置，约束自动满足，
 张力又与允许的瞬时位移垂直，因此可以在求摆角运动时消去。
@@ -9,20 +9,20 @@ Lagrange方法把这一想法推广到许多自由度。
 设$N$个粒子受到独立的完整约束$f_\alpha(\bm r_1,\ldots,\bm r_N,t) = 0$，
 局部可以用$n$个独立广义坐标表示位置：$\bm r_a = \bm r_a(q_1,\ldots,q_n,t)$。
 广义坐标可以是长度、角度或其他参数，未必具有相同量纲。
-“独立”要求约束的Jacobian具有所需的满秩；坐标在极点等位置退化时应换坐标。
+约束相互独立，是指约束函数对各粒子坐标的Jacobian矩阵满行秩。如果所选坐标在某处失效，例如球坐标在极点处无法确定方位角，就要换用别的坐标。
 
-在同一时刻比较两条允许位置，得到虚位移
+固定时刻$t$，比较两个相邻且都满足约束的位置，它们的差称为虚位移，
 \begin{equation}
  \vd\bm r_a = \sum_i\pv{\bm r_a}{q_i}\vd q_i,\qquad \vd t = 0.
 \end{equation}
-实际位移还包含约束显含时间的贡献，
+实际运动中时间也在变化，所以实际位移还多一项，
 \begin{equation}\label{eq:cm-actual-displacement}
  \d\bm r_a = \sum_i\pv{\bm r_a}{q_i}\d q_i + \pv{\bm r_a}{t}\d t.
 \end{equation}
-例如运动支座的约束力可对实际运动做功，同时对允许虚位移不做功。
+例如，想象在某一时刻把移动的支点固定住。摆球的虚位移只能沿圆弧的切线，张力与它垂直，虚功为零。实际运动时，支点还会带着摆球移动，这部分位移可以沿绳的方向，张力就能做功。
 
-\section{从Newton方程推导}
-以下在惯性系中使用Newton方程，并取各粒子质量$m_a$恒定。
+\section{d’Alembert原理与Lagrange方程}
+以下在惯性系中对各粒子应用\lawref{law:cm-newton-second}，并取各粒子质量$m_a$恒定。
 把力分为主动力$\bm F_a$与约束力$\bm R_a$。
 对于理想约束，$\textstyle \sum_a\bm R_a \cdot \vd\bm r_a = 0$，于是
 \begin{equation}
@@ -53,16 +53,17 @@ Lagrange方法把这一想法推广到许多自由度。
  \boxed{\dd{t}\pv L{\dot q_i} - \pv L{q_i} = Q_i^\nonconservative.}
  \label{eq:cm-el}
 \end{equation}
-广义力与对应坐标互为功的共轭：$Q_i\vd q_i$的量纲为能量。
+只让第$i$个广义坐标改变时，主动力所做的虚功为$Q_i\vd q_i$。因此，广义力的量纲取决于坐标的量纲。
 角坐标对应的广义力通常是力矩。
 
 式\eqref{eq:cm-el}适用于固定或显含时间的理想完整约束。
 对不可积的速度约束（非完整约束），须从允许虚位移与约束力出发，通常不能直接消元再对作用量变分；本章只对完整约束这样消元。
 
 \begin{example}{移动支点的单摆}{cm-moving-pendulum}
-支点沿水平方向按给定函数$a(t)$运动，取
-$x = a(t) + l\sin\theta$，$y = -l\cos\theta$。
-忽略仅依赖时间的加项后，
+长为$l$的单摆悬挂在沿水平直线运动的支点上，支点的位置为$a(t)$。若支点匀速运动，摆角随时间的变化规律会改变吗？若支点加速呢？
+\begin{solution}
+从竖直向下的方向量起摆角$\theta$。摆球的坐标为$x = a(t) + l\sin\theta$，$y = -l\cos\theta$。
+把坐标代入动能和势能，略去与$\theta$和$\dot\theta$都无关的$m\dot a^2/2$，得
 \begin{equation}
  L = \frac12ml^2\dot\theta^2 + ml\dot a\dot\theta\cos\theta + mgl\cos\theta.
 \end{equation}
@@ -70,11 +71,11 @@ Euler--Lagrange方程给出
 \begin{equation}
  \ddot\theta + \frac gl\sin\theta = -\frac{\ddot a}{l}\cos\theta.
 \end{equation}
-支点的加速度而非速度驱动摆角；$\ddot a = 0$时恢复普通单摆，符合Galileo相对性。
-该例中支点可以做功，不能预先假定摆的机械能守恒。
+支点匀速运动时，$\ddot a = 0$，摆角满足通常的单摆方程。支点向右加速时，摆球即使从最低点静止释放，也会相对支点向左摆。支点运动时张力可以对摆球做功，不能预先假定摆球的机械能守恒。
+\end{solution}
 \end{example}
 
-\section{驻定作用量，而不总是最小作用量}
+\section{作用量的驻定原理}
 对于无非保守广义力的系统，定义
 \begin{equation}
  S[q] = \int_{t_1}^{t_2}L(q,\dot q,t)\d t.
@@ -87,20 +88,24 @@ Euler--Lagrange方程给出
  + \int_{t_1}^{t_2}\sum_i\Bigp{\pv L{q_i} - \dd{t}\pv L{\dot q_i}}\vd q_i\d t.
 \end{align}
 端点项为零，对任意内部变分令$\vd S = 0$就得到Lagrange方程。
-这固定了两端的时刻与位置，并不要求粒子预先“知道终点”；预测仍可用初值求解。
+固定端点是为了比较连接这两个端点的不同路径。得到运动方程后，仍可由初始位置和速度求出以后的运动。
 驻定路径可能是局部最小或鞍点，不能一概称为“最小”。
 
-若$L' = L + \d F(q,t)/\nd t$，作用量只增加端点差，故固定端点方程不变。
-这解释了为什么不同形式的Lagrangian可以描述同一运动。
+给$L$加上一个全导数，令$L' = L + \d F(q,t)/\nd t$。对时间积分后，作用量的变化只取决于端点，
+\[
+ S'[q] - S[q] = F(q(t_2),t_2) - F(q(t_1),t_1).
+\]
+比较两条端点相同的路径时，这一项相消，所得运动方程也就相同。
 
-\section{约束反力与耗散怎样放回来}
+
+\section{约束反力与耗散广义力}
 若仍希望求约束力，可保留冗余坐标，并对完整约束$f_\alpha(q,t) = 0$引入乘子：
 \begin{equation}
  \dd{t}\pv L{\dot q_i} - \pv L{q_i}
  = Q_i^\nonconservative + \sum_\alpha\lambda_\alpha\pv{f_\alpha}{q_i}.
 \end{equation}
-配合约束方程一起求解。$\lambda_\alpha$的数值和量纲依赖$f_\alpha$的归一化，
-真实约束力是其与约束梯度的乘积；不要未经换算就把乘子本身叫作张力。
+配合约束方程一起求解。若把$f_\alpha$乘以一个非零常数，约束本身不变，乘子$\lambda_\alpha$却要除以同一个常数。
+乘子与约束函数偏导数的乘积$\lambda_\alpha\p f_\alpha/\p q_i$才是这条约束对第$i$个广义力的贡献。因此求绳的张力时还要看约束方程怎样写。
 
 对线性黏滞阻尼，若广义力可写为$\textstyle Q_i^\nonconservative = -\sum_jc_{ij}\dot q_j$，
 其中$C$对称半正定，可定义Rayleigh耗散函数
@@ -126,23 +131,23 @@ $q_j$称为循环坐标，$p_j$守恒。
 \end{equation}
 所以无非保守力且$\p L/\p t = 0$时$E_L$守恒。
 当$T$对$\dot q$为二次齐次式且$V$与速度无关时，由Euler齐次函数定理直接得到$E_L = T + V$。
-显含时间的坐标变换或速度相关相互作用，需要实际计算后再判断能量的物理含义。
+若坐标变换显含时间，或相互作用与速度有关，就要从定义算出$E_L$，再与实验室系中的机械能比较。
 
-对不改变时间的无穷小变换$\vd q_i = \epsilon\xi_i(q,t)$，若对任意允许路径
-（而非仅对某条运动方程的解）都有$\vd L = \epsilon\d B/\nd t$，由运动方程可得
+假定没有非保守广义力。对坐标作无穷小变换$\vd q_i = \epsilon\xi_i(q,t)$，保持时间不变。先考察任意一条满足约束的路径，看$L$的变化能否写成全导数$\vd L = \epsilon\d B/\nd t$。
+如果能，再沿实际运动的路径计算$\vd L$。用Lagrange方程把$\p L/\p q_i$换成$\dot p_i$，便得到
 \begin{subequations}
  \begin{align}
   \vd L &= \epsilon\dd{t}\biggp{\sum_i p_i\xi_i},\\
   \mathcal Q &= \sum_i p_i\xi_i - B = \const.
  \end{align}
 \end{subequations}
-这是一种常用的Noether关系：连续对称性可以允许Lagrangian改变一个全导数。
-空间平移给出动量，旋转给出角动量；时间平移的结论由式\eqref{eq:cm-lagrange-energy}体现。
-上述推导对在壳运动且无非保守广义力成立，不能把有外部驱动的粒子子系统任意视为封闭系统。
+第一式与假设中的全导数相等，移项便得到第二式中的守恒量。这就是Noether定理在时间不变的坐标变换下的结果。
+例如，若沿某一方向平移时$L$不变，沿该方向的总动量就守恒。绕固定轴转动的对称性同样给出角动量沿该轴的分量守恒。时间平移与能量守恒的关系见式\eqref{eq:cm-lagrange-energy}。
 
 \begin{example}{匀速旋转竖直圆环上的小珠}{cm-hoop}
-半径$a$的光滑竖直圆环绕竖直直径以给定角速度$\Omega$转动，
-用从最低点量起的$\theta$描述小珠。惯性系动能和势能给出
+半径为$a$的光滑竖直圆环绕竖直直径以角速度$\Omega$匀速转动。质量为$m$的小珠可沿圆环自由滑动。转得越来越快时，小珠在最低点还能稳定吗？求稳定平衡位置和相应的小振动频率。
+\begin{solution}
+从最低点量起角度$\theta$。小珠沿环的速率为$a\abs{\dot\theta}$，随环绕竖直轴转动的速率为$a\abs{\Omega\sin\theta}$。这两个速度互相垂直，因此
 \begin{equation}
  L = \frac12ma^2\bigl(\dot\theta^2 + \Omega^2\sin^2\theta\bigr) + mga\cos\theta,
 \end{equation}
@@ -156,8 +161,8 @@ $q_j$称为循环坐标，$p_j$守恒。
 最低点在$\Omega^2 < g/a$时稳定，小振动频率为$\sqrt{g/a - \Omega^2}$。
 当$\Omega^2 > g/a$时，出现$\cos\theta_0 = g/(a\Omega^2)$的两个稳定平衡，
 其小振动频率为$\abs{\Omega\sin\theta_0}$；最低点变得不稳定。
-临界点$\Omega^2 = g/a$的二阶项消失，但四阶项为正，仍需非线性分析。
-这里守恒的是$E_L = ma^2\dot\theta^2/2 + V_\eff$，
-不是小珠的惯性系机械能；维持圆环匀速转动的电机参与能量交换。
+临界时$\Omega^2 = g/a$，$V_\eff$在最低点附近的二次项消失，首个随角度变化的项为$mga\theta^4/8$。最低点仍然稳定，但回复力矩正比于$\theta^3$，线性近似给不出振动周期。
+由于$L$不显含时间，$E_L = ma^2\dot\theta^2/2 + V_\eff$守恒。小珠离转轴的距离改变时，电机要维持圆环匀速转动，就可能通过圆环对小珠做功。因此在实验室系中，小珠的机械能可以改变。
+\end{solution}
 \end{example}
 

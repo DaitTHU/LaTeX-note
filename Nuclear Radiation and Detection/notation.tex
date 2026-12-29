@@ -1,6 +1,10 @@
 % 正文与图册共同使用的核素、稳定性、参考系和截面记号
+\RequirePackage{mathtools}
 \newcommand*{\nuc}[1]{\mathrm{#1}}
-\NewDocumentCommand{\nuclide}{o m m}{{^{#2}\IfValueT{#1}{_{#1}}\nuc{#3}}}
+% 质量数与原子序数靠元素符号一侧对齐。
+\NewDocumentCommand{\nuclide}{o m m}{%
+    \IfValueTF{#1}{\prescript{#2}{#1}{\nuc{#3}}}{{}^{#2}\nuc{#3}}%
+}
 \newcommand*{\stable}{\text{ (stable)}}
 \newcommand*{\LAB}{\mathrm L}
 \newcommand*{\scattered}{\mathrm{sc}}
