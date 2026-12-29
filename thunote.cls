@@ -58,6 +58,9 @@
 \newtheorem*{corollary}{推论}
 \newtheorem*{remark}{注}
 \newtheorem*{lemma}{引理}
+\newenvironment{solution}
+  {\par\smallskip\noindent\textbf{解}\quad\ignorespaces}
+  {\par}
 \everymath{\displaystyle}
 % \allowdisplaybreaks[4] % 0: no-break; 4: force-break
 
@@ -96,6 +99,7 @@
 \newcommand{\appref}[1]{附录 \ref{#1}}
 \newcommand{\dfnref}[1]{定义 \ref{#1}}
 \newcommand{\thmref}[1]{定理 \ref{#1}}
+\newcommand{\lawref}[1]{定律 \ref{#1}}
 \newcommand{\exmref}[1]{例 \ref{#1}}
 \newcommand{\figref}[1]{图 \ref{#1}}
 \newcommand{\tabref}[1]{表 \ref{#1}}
@@ -105,6 +109,13 @@
 \newcommand{\pagenumref}[1]{\getpagerefnumber{#1}}
 
 \RequirePackage{float}
+\RequirePackage[above]{placeins}
+% 中等大小的图表尽量和正文同页，图表合计占满七成版心才单独成页。
+\renewcommand{\topfraction}{.8}
+\renewcommand{\bottomfraction}{.5}
+\renewcommand{\floatpagefraction}{.7}
+\setlength{\intextsep}{12pt plus 2pt minus 4pt}
+\setlength{\textfloatsep}{18pt plus 3pt minus 5pt}
 \RequirePackage{graphicx}
 \newcommand{\tikzfigure}[2][]{%
   \IfRefUndefinedExpandable{tikz:#2}{%
@@ -117,9 +128,15 @@
 \RequirePackage[hypcap=false]{caption}
 \RequirePackage{subcaption}
 \RequirePackage{booktabs}
-% Keep an in-place illustration or short table with its caption, also inside breakable boxes.
+% An inner minipage must not collect the enclosing tcolorbox's pending notes.
+\newinsert\thu@captionfootins
+\newcount\thu@captionfootnote
+\skip\thu@captionfootins=\skip\@mpfootins
 \newenvironment{notecaptionblock}
-  {\begin{center}\begin{minipage}{\linewidth}\centering}
+  {\begin{center}%
+   \let\@mpfootins\thu@captionfootins
+   \let\c@mpfootnote\thu@captionfootnote
+   \begin{minipage}{\linewidth}\centering}
   {\end{minipage}\end{center}}
 
 \RequirePackage{siunitx}[2021/05/17]
@@ -133,68 +150,38 @@
 \DeclareSIUnit\atm{atm}
 
 \RequirePackage{tcolorbox}
-\tcbuselibrary{theorems, skins, breakable}
+\tcbuselibrary{theorems, skins, breakable, hooks}
 \definecolor{MatchaGreen}{HTML}{73C088}
-\newtcbtheorem[number within = section]{example}{例}{
+\definecolor{MelancholyBlue}{HTML}{9EAABA}
+\definecolor{PureBlue}{HTML}{80A3D0}
+\definecolor{PeachRed}{HTML}{EA868F}
+\definecolor{LawViolet}{HTML}{806995}
+\definecolor{SchembriumYellow}{HTML}{fbd26a}
+\tcbset{thu theorem/.style={
   enhanced, breakable, sharp corners,
+  % 跨页时避免把段落首行单留在框底，或把引出公式的末行单留在续框开头。
+  before upper pre={\clubpenalty=10000\displaywidowpenalty=10000\relax},
   attach boxed title to top left = {yshifttext = -1mm},
   before skip = 2ex,
-  colback = MatchaGreen!5,                % 文本框内的底色
-  colframe = MatchaGreen,                 % 文本框框沿的颜色
-  fonttitle = \bfseries,                  % 标题字体用粗体    
-  % coltitle default white,
-  boxed title style = {
-		sharp corners, size = small, colback = MatchaGreen,
-	}
-}{exm}
-\definecolor{MelancholyBlue}{HTML}{9EAABA}
+  % Flush pending floats before measuring the box. On the last page of a
+  % split box, prevent later floats from moving above its continuation.
+  before pre={\ifinner\else\FloatBarrier\fi},
+  extras last={code={\suppressfloats[t]}},
+  colback = #1!5,
+  colframe = #1,
+  fonttitle = \bfseries,
+  boxed title style = {sharp corners, size = small, colback = #1},
+}}
+\newtcbtheorem[number within = section]{example}{例}{thu theorem=MatchaGreen}{exm}
 \newcounter{pslt}
-\newtcbtheorem[use counter = pslt]{postulate}{假设}{
-  enhanced, breakable, sharp corners,
-  attach boxed title to top left = {yshifttext = -1mm}, 
-	before skip = 2ex,
-  colback = MelancholyBlue!5, 
-	colframe = MelancholyBlue, 
-	fonttitle = \bfseries,
-  boxed title style = {
-		sharp corners, size = small, colback = MelancholyBlue,
-	}
-}{psl}
-\definecolor{PureBlue}{HTML}{80A3D0}
-\newtcbtheorem[number within = section]{definition}{定义}{
-  enhanced, breakable, sharp corners,
-  attach boxed title to top left = {yshifttext = -1mm}, 
-	before skip = 2ex,
-  colback = PureBlue!5, 
-	colframe = PureBlue, 
-	fonttitle = \bfseries,
-  boxed title style = {
-		sharp corners, size = small, colback = PureBlue,
-	}
-}{dfn}
-\definecolor{PeachRed}{HTML}{EA868F}
-\newtcbtheorem[number within = section]{theorem}{定理}{
-  enhanced, breakable, sharp corners,
-  attach boxed title to top left = {yshifttext = -1mm}, 
-	before skip = 2ex,
-  colback = PeachRed!5, 
-	colframe = PeachRed, 
-	fonttitle = \bfseries,
-  boxed title style = {
-		sharp corners, size = small, colback = PeachRed,
-	}
-}{thm}
-\definecolor{SchembriumYellow}{HTML}{fbd26a}
+\newtcbtheorem[use counter = pslt]{postulate}{假设}{thu theorem=MelancholyBlue}{psl}
+\newtcbtheorem[number within = section]{definition}{定义}{thu theorem=PureBlue}{dfn}
+\newtcbtheorem[number within = section]{theorem}{定理}{thu theorem=PeachRed}{thm}
+\newtcbtheorem[number within = section]{law}{定律}{thu theorem=LawViolet}{law}
+\newtcolorbox{model}[1]{thu theorem=MelancholyBlue!65!black,breakable=false,title={模型：#1}}
 \newtcbtheorem[number within = section]{method}{方法}{
-  enhanced, breakable, sharp corners,
-  attach boxed title to top left = {yshifttext = -1mm}, 
-	before skip = 2ex,
-  colback = SchembriumYellow!5, 
-	colframe = SchembriumYellow, 
-	fonttitle = \bfseries,
-  boxed title style = {
-		sharp corners, size = small, colback = SchembriumYellow,
-	}
+  thu theorem=SchembriumYellow,
+  coltitle = black!85,
 }{mtd}
 
 

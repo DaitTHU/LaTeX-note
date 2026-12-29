@@ -2,7 +2,7 @@
 
 ## 跨卷共用的符号
 
-十卷正文共用 `mathdef.tex`。选命令时先看公式中对象的定义，再看字形。下表给出正文里最容易混用的几组。
+九卷正文共用 `mathdef.tex`。选命令时先看公式中对象的定义，再看字形。下表给出正文里最容易混用的几组。
 
 | 对象 | 统一写法 | 使用约定 |
 | --- | --- | --- |
@@ -30,10 +30,9 @@
 
 | 笔记 | 留在本卷的约定与定义位置 |
 | --- | --- |
-| 微积分 · [Calc.tex](Calculus/Calc.tex) | `\vimplies`、`\viff` 排列竖式推理链。连续可微性、梯度与多元函数的偏导采用共享写法。 |
 | 线性代数 · [LA.tex](Linear%20Algebra/LA.tex) | 列空间与零空间沿用共享的 `\colsp(A)`、`\nullsp(A)`。`\cof`、`\adj` 为余子式矩阵与伴随矩阵的算符，`\AM`、`\GM` 标出代数与几何重数。复内积 `\inp{u}{v}` 对第二个变元线性。 |
 | 数值分析 · [NA.tex](Numerical%20Analysis/NA.tex) | `\frobnorm{A}` 和 `\cond(A)` 分别给出 Frobenius 范数和条件数。本卷复内积对第一个变元线性，展开系数时共轭的位置随之确定。 |
-| 数学物理方法 · [MMP.tex](Method%20of%20Mathematics%20and%20Physics/MMP.tex) | `\LT` 与 `\SLop` 都排作花体 L，分别表示 Laplace 变换与 Sturm–Liouville 微分算子。`\testspace`、`\Schwartz` 分别是紧支撑光滑试验函数空间和 Schwartz 空间。分布对试验函数的作用是线性配对。 |
+| 数学物理方法 · [MMP.tex](Method%20of%20Mathematics%20and%20Physics/MMP.tex) | `\LT` 与 `\SLop` 分别排作正体 Lap 和 $\mathsf A$，表示 Laplace 变换与 Sturm–Liouville 空间算子。一般微分方程中的算子用 `\PDEop`（$\mathsf P$）。`\testspace`、`\Schwartz` 分别是紧支撑光滑试验函数空间和 Schwartz 空间。分布对试验函数的作用是线性配对。 |
 | 概率论与数理统计 · [PS.tex](Probability%20and%20Statistics/PS.tex) | 事件补集、矩母函数、特征函数、单卷用到的分布族和三种收敛箭头在此定义。一次 Bernoulli 试验用 `\BernDist(p)`，二项计数用 `\BinDist(n,p)`，多项计数用 `\MultDist`。 |
 | 经典力学 · [CM.tex](Classical%20Mechanics/CM.tex) | 非保守力、外力、转动与惯性参考系的下标由 `\nonconservative`、`\external`、`\rotating`、`\inertial` 给出。位置、动量、角动量等随具体力学问题定义。 |
 | 量子力学 · [QM.tex](Quantum%20Mechanics/QM.tex) | `\op A`、`\one`、`\HH`、`\Dom` 标明算符、单位算符、Hilbert 空间与定义域。态和矩阵元采用共享 Dirac 括号。 |
@@ -45,9 +44,15 @@
 
 角括号的含义也要看操作对象。统计力学中，`\ave{S_i}` 表示格点自旋的热平均，Ising 模型的求和指标 `\langle ij\rangle` 则枚举最近邻格点对。
 
-复分析目前只有独立图册。图中的虚数单位使用共享的 `\i`，圆盘、上半平面和映射变量沿用图内定义。
+数学物理方法的复变函数章与该卷图册共用虚数单位 `\i`。共形映射例题以实际半径定出长度尺度，使用圆盘坐标 $w$ 和上半平面坐标 $z$，由电势取导数时恢复实际长度。
 
-数学物理方法用 `\FT` 表示 Fourier 变换，系数 `1/(2\pi)` 放在逆变换中。量子力学以动量 *p* 标记平面波，位置与动量表象之间的正逆变换各带系数 `1/\sqrt{2\pi\hbar}`。从一卷取用另一卷的变换表时，要同时换算积分变量和归一化系数。
+数学物理方法将 Fourier 像写作 $\hat f(k)$，单边 Laplace 像写作 $F(s)$；温升 $\vartheta(x,t)$ 与弦位移 $y(x,t)$ 的 Laplace 像分别写作 $\Theta(x,s)$ 和 $Y(x,s)$。Fourier 变换的系数 `1/(2\pi)` 放在逆变换中。量子力学以动量 *p* 标记平面波，位置与动量表象之间的正逆变换各带系数 `1/\sqrt{2\pi\hbar}`。从一卷取用另一卷的变换表时，要同时换算积分变量和归一化系数。
+
+## Green 函数的源与归一化
+
+跨卷借用逆算子核时，先写出算子、积分测度以及边界或因果条件。对给定算子 $\mathsf P$ 和测度 $\mathrm d\mu$，取 $\mathsf P_x G(x,x')=\delta_\mu(x,x')$，其中对 $\mathrm d\mu(x')$ 积分的单位点源满足 $\int\delta_\mu(x,x') f(x')\,\mathrm d\mu(x')=f(x)$。例如对三维体积元，静电学取 $\mathsf P=-\nabla^2$，自由空间有 $G_0=1/(4\pi R)$。点电荷的势为 $qG_0/\varepsilon_0$。若展开的是 Coulomb 核 $1/R$，它等于 $4\pi G_0$。
+
+电动力学的推迟核还要对源时刻积分。取 $\mathsf P=c^{-2}\partial_t^2-\nabla^2$ 时，自由空间有 $G_{\mathrm R}=\delta(t-t'-R/c)/(4\pi R)$。量子力学的能量预解式以 $E-\hat H$ 为算子，其源、系数和量纲随之改变。统计力学的温度 Green 函数依热平均和虚时排序定义，费米、玻色统计分别给出反周期和周期条件。
 
 ## 微分与指数
 
@@ -69,7 +74,7 @@
 \pv{y}{x},\qquad \pv[n]{y}{x},\qquad \pw{z}{x}{y}.
 ~~~
 
-数学模式中 `\i` 表示虚数单位，`\e` 表示自然指数的底，基本电荷写作斜体 `e`。热量、功的过程微元可写 `\vd Q`、`\vd W`，状态函数的全微分写 `\d U`，有限增量写 `\Delta U`。Dirac 分布 `\delta(x)` 和 Kronecker 符号 `\delta_{ij}` 使用普通的希腊字母。一维积分反复用到两个固定区间。`\intR` 展开为 `\int_{-\infty}^\infty`，`\intRplus` 展开为 `\int_0^\infty`。上限是变量的 `\int_{-\infty}^x`、从 `a` 起的尾积分 `\int_a^\infty` 及端点代入 `\eval{F}_0^\infty` 直接写界限。
+数学模式中 `\i` 表示虚数单位，`\e` 表示自然指数的底，基本电荷写作斜体 `e`。热量、功的过程微元可写 `\vd Q`、`\vd W`，状态函数的全微分写 `\d U`，有限增量写 `\D U`。`\D` 也用于两值之差和区间宽度，如能级差 `\D E`、时间步长 `\D t`。标准差 `\Delta X`、前向差分算符 `\Delta` 和单独命名的失谐量 `\Delta` 沿用希腊字母。Dirac 分布 `\delta(x)` 和 Kronecker 符号 `\delta_{ij}` 使用普通的希腊字母。一维积分反复用到两个固定区间。`\intR` 展开为 `\int_{-\infty}^\infty`，`\intRplus` 展开为 `\int_0^\infty`。上限是变量的 `\int_{-\infty}^x`、从 `a` 起的尾积分 `\int_a^\infty` 及端点代入 `\eval{F}_0^\infty` 直接写界限。
 
 正文需要无点的 i 或带下点的字母时，可用 `\dotlessi` 或 `\dotbelow{a}`。
 
@@ -177,14 +182,35 @@
 \end{equation}
 ~~~
 
-Hamilton 正则方程等成对短式可以并排，便于横向比较两个正则变量的位置和符号。适用条件和指标范围也可紧随主式。确有多列需要逐行对照时，用 `alignat` 并以 `\quad` 等命令设置列组间距。
+Hamilton 正则方程等成对短式可以并排，便于横向比较两个正则变量的位置和符号。适用条件和指标范围也可紧随主式，例如 `f(x) = 1/x,\quad x > 0`。
 
-章、节、小节分别使用 chapref、secref、ssecref。
-重要结论连同条件放入 theorem，具体计算放入 example，
-概念与符号约定放入 definition，不给孤立公式加框。
+检查 `\quad`、`\qquad` 和 `\enspace` 时，可以试着把前一项换成更长的式子。如果下一列因此错位，就给它单独设对齐点。例如，量子力学卷中，粒子从左侧入射，势阶两侧的波数分别为 $k,q$。把反射振幅和反射率放在左列，透射振幅和透射率放在右列，两列各自按等号对齐。
+
+~~~LaTeX
+\begin{subequations}
+    \begin{align}
+        r &= \frac{k - q}{k + q}, & t &= \frac{2k}{k + q},\\
+        R &= \abs{r}^2, & T &= \frac{q}{k}\abs{t}^2.
+    \end{align}
+\end{subequations}
+~~~
+
+`align` 自动分配列组间距。确需统一指定列组间距时可用 `alignat`，各行沿用同一组对齐点。增广矩阵写作 `\begin{bmatrix}A & b\end{bmatrix}`。数值分析卷的 Newton–Cotes 表中，每个节点下标占一列。图中也可以让标注跟随数据，例如钋衰变图用 `(energy |- excited)` 取能量表头的横坐标和相应能级的纵坐标。
+
+章、节、小节分别使用 `\chapref`、`\secref`、`\ssecref`。概念和符号约定可放入 `definition`，陈述定理时把成立条件写进 `theorem` 框。
+
+物理定律按节独立编号，用 `\lawref` 指向整段陈述。例如，比较热力学第二定律的 Clausius 和 Kelvin 表述时，两处引用分别指向各自的定律框。按名称就能指明的定律可用无编号的 `\begin{law*}{Faraday电磁感应定律}`。推导中若调用它的微分形式，就用 `\eqref{eqn:curlE-B}` 引用相应的式号。
+
+例题用 `example`。题干写完后另起一段，把解答放在 `\begin{solution} ... \end{solution}` 中。环境自动排出“解”，与整道题共用一个例号。介绍物理模型时，可用无编号的 `\begin{model}{液滴模型}` 集中交代模型假设，再在正文展开推导。
+
+数值分析卷用 `pseudocode` 排需要逐步执行的算法。每一步写成一个 `\item`，循环体再缩进一层。递推式可直接放进相应步骤，沿用原来的公式环境和式号。例如，Neville 插值表先填对角元，再逐列向上填表，内层循环里就写求当前表项的公式。
 
 ## 数学源码中的空格
 
+正文中，右括号紧接行内公式时，在公式外留一个普通空格，如 `位置角（position angle） $\psi$` 和 `(a) $AB$`。括注在字体命令中时写成 `\textbf{失效时间（死时间）} $t_\mathrm d$`。公式内的右括号仍紧接收尾的分隔符，如 `$f(x)$`。
+
 新写或实质修订公式时，用普通空格帮助读源码的人看清结构。在主关系符和连接各项的二元加减号两侧各留一个空格，例如 `E = p^2/(2m) + V(x)`、`a \le b`。显式的点乘或叉乘也可这样写，如 `\bm L = \bm r \times \bm p`。对齐点放在关系符前，写作 `x &= -y + z`。一元正负号贴着操作数，简单斜线比、幂和短指标保持紧凑，如 `-x`、`p/q`、`x^2`、`a_{i+1}`、`\sum_{n=0}^N`。
 
-数学模式中的普通源码空格通常不产生可见间距。例如 `a+b` 和 `a + b` 排印相同。控制词后接字母时要留出边界，如 `\sin x`；`\text{for all}` 里的空格属于文字。实际的数学间距由符号类别和宏决定，例如 `\int_a^b f(x) \d x` 中的微分宏已处理微分前的间距。
+数学模式中的普通源码空格通常不产生可见间距。例如 `a+b` 和 `a + b` 排印相同。控制词后接字母时要留出边界，如 `\sin x`。`\text{for all}` 里的空格属于文字。
+
+写 `\int_a^b f(x) \d x`、`A \e^{\i kx}`、`a \exp(-x)`、`c \tr(A)` 时，宏或运算符已经处理了前面的间距。公式源码换行后，上一行末尾的 `\,` 仍会生效。检查时把相邻两行连起来读。若括号与内容看起来不协调，先检查括号的大小、作用范围和符号类别，再决定是否需要调整间距。`mathdef.tex` 中的 `\mathop{}\!` 是 `\d`、`\e`、`\vd`、`\uvec` 的内部实现，正文直接调用相应的宏。
