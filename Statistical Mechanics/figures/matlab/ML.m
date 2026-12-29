@@ -1,24 +1,17 @@
-figure
-hold on
-
+ax = sm_plot_axes();
 p = 0.5;
 N = [100 1000 10000];
 
 for n = N
-    x = 0 : n;
+    x = 0:n;
     f = binomial_mass(n, p);
-    lincomp(plot(x / n, f * n, LineWidth=2), disp=true)
+    lincomp(plot(ax, x/n, f*n));
 end
 
-xticks(0:0.25:1)
-xlabel('$x$', Interpreter='latex')
-ylabel('$f(x)$', Interpreter='latex')
+xticks(ax, 0:0.25:1)
+yticks(ax, 0:20:80)
+xlabel(ax, "$x$")
+ylabel(ax, "$f(x)$")
+pad_legend(legend(ax, "$N = " + N + "$", FontSize=ax.FontSize, Location="northeast"));
 
-grid on
-box on
-
-pad_legend(legend("$N="+N+"$", Interpreter="latex"));
-
-set(gcf, Position=[200 200 500 400])
-
-exportgraphics(gca, "../ML_distribution.pdf", ContentType="vector", BackgroundColor="none")
+exportgraphics(ax, "../ML_distribution.pdf", ContentType="vector", BackgroundColor="none")

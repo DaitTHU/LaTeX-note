@@ -1,16 +1,16 @@
 \chapter{简单系统的热力学性质}
 \label{chap:simple system}
 
-\section{形式关系}
+\section{广延性与热力学基本关系}
 
 \begin{definition}
 	{广延量和强度量}{extensive parameter & intensive parameter}
-	将处于同一状态的样品等比例放大，内能$U$、体积$V$、熵$S$和摩尔数$n$也随之等比例增大，这些量称为广延量(extensive parameter)。当子系统间的相互作用和界面贡献可忽略时，熵可加：
+	将处于同一状态的样品等比例放大，内能$U$、体积$V$、熵$S$和物质的量$n$也随之等比例增大，这些量称为广延量(extensive parameter)。当子系统间的相互作用和界面贡献可忽略时，熵可加：
 	\begin{equation}
 		S(U,V,n) = \sum_{i=1}^kS_i(U_i,V_i,n_i).
 	\end{equation}
 	而温度$T$、压强$p$%和化学势$\mu$
-	等物理量在样品等比例放大时保持不变，称为强度量(intensive parameter)。子系统间可自由交换热量时，平衡要求温度相等；可通过无外载荷的活动隔板交换体积时，平衡还要求压强相等。
+	等物理量在样品等比例放大时保持不变，称为强度量(intensive parameter)。
 \end{definition}
 
 \begin{theorem}
@@ -35,70 +35,69 @@
 	取$\lambda = 1$即得\eqref{eqn:Euler's equation}。
 \end{proof}
 
+对于单组分、仅有体积功的均匀系统，若物质的量$n$也可改变，内能便是$U(S,V,n)$。在熵和体积固定时，内能随物质的量的变化率$\mu := (\p U/\p n)_{S,V}$称为摩尔化学势。因此，\eqref{eqn:dU=TdS-pdV}推广为
+\begin{equation}
+	\label{eq:sm-variable-amount-first-law}
+	\d U = T\d S - p\d V + \mu\d n.
+\end{equation}
+
 \begin{corollary}
-	对单组分、仅有体积功的均匀系统，忽略表面效应时，$U = U(S,V,n)$对全部广延变量是一阶齐次的，故
+	由内能的广延性，$U(S,V,n)$是一阶齐次函数。由Euler方程和\eqref{eq:sm-variable-amount-first-law}得
 	\begin{equation}
 		\label{eqn:U=TS-pV}
 		U = TS - pV + \mu n.
 	\end{equation}
-	其中$\mu := (\p U/\p n)_{S,V}$为摩尔化学势，详见\secref{sec:chemical potential}。即使过程保持$n$不变，Euler方程中仍有$\mu n$。平衡黑体辐射的光子数可自由调节，$\mu = 0$，此时$U = TS - pV$。
+固定$n$时，微分式中的$\mu\d n$为零。Euler方程比较的是把整份样品按比例放大前后的内能，放大时$n$也随之增加，所以式中的$\mu n$仍须保留。
 	定义摩尔内能$u := U/n$、摩尔熵$s := S/n$、摩尔体积$v := V/n$，以及摩尔热容$c_V := C_V/n$、$c_p := C_p/n$。
 \end{corollary}
 
 \begin{theorem}
 	{Gibbs--Duhem关系}{Gibbs-Duhem relation}
-	上述单组分系统的强度量满足：
+	温度、压强和化学势满足
 	\begin{equation}
 		S\d T - V\d p + n\d\mu = 0.
 	\end{equation}
 \end{theorem}
 
 \begin{proof}
-	对\eqref{eqn:U=TS-pV}两边微分，再与$\d U = T\d S - p\d V + \mu\d n$比较即得
-	\[
-		0 = S\d T - V\d p + n\d\mu.
-		\qedhere
-	\]
+	对\eqref{eqn:U=TS-pV}两边微分，再与\eqref{eq:sm-variable-amount-first-law}比较即得。
 \end{proof}
 
-\begin{example}{用形式关系求基本方程}{}
+\begin{example}{由内能和状态方程求熵}{}
 	某热力学系统的内能和状态方程为
 	\begin{align*}
 		U &= \frac12pV,\\
 		T^2 &= A\frac{U^{3/2}}{Vn^{1/2}}.
 	\end{align*}
-	其中常数$A > 0$，求系统的基本方程。
-
-	条件中出现的广延量为$U,V,n$，因此用熵表象，考虑单位摩尔熵$s = s(u,v)$
+	其中$A > 0$为常数。求熵$S$与$U,V,n$的关系。
+	\begin{solution}
+	先求摩尔熵$s(u,v)$。将$U = nu$、$V = nv$代入题给两式，分别求出$\d s$中$\d u$和$\d v$的系数，
 	\begin{align*}
 		\frac1T &= A^{-1/2}u^{-3/4}v^{1/2},\\
 		\frac pT &= 2A^{-1/2}u^{1/4}v^{-1/2}.
 	\end{align*}
-	凑微分：
+	第一项对$u$积分给出$4A^{-1/2}u^{1/4}v^{1/2}$。再对$v$求偏导，恰好得到第二个系数，所以
 	\begin{gather*}
 		\d s = \frac1T\d u + \frac pT\d v = A^{-1/2}(u^{-3/4}v^{1/2}\d u + 2u^{1/4}v^{-1/2}\d v) = 4A^{-1/2}\d(u^{1/4}v^{1/2}),\\
 		\implies
 		s = 4A^{-1/2}u^{1/4}v^{1/2} + s_0,
 	\end{gather*}
-	即
+	其中$s_0$是积分常数。将摩尔熵乘以$n$，得到
 	\[
 		S = 4A^{-1/2}U^{1/4}V^{1/2}n^{1/4} + ns_0.
 	\]
+	\end{solution}
 \end{example}
 
-\section{热力学其他表象}
+\section{Legendre变换与热力学势}
 
-在能量表象和熵表象中，广延量是数学上的独立变量，而强度量是被导出的物理量；%这与现实中实验操作的便利性截然不同。
-然而，有时强度量更容易测量或控制，
-最突出的是熵$S$和温度$T$这一对共轭变量：并不存在可以测量和控制熵的仪器，而温度计和恒温器在实验室中十分常见。
-这种情况下更适合将强度量作为独立变量，广延量作为导出量。
-这就需要Legendre变换。
+已知$U(S,V)$，可以对熵求偏导数算出温度。若实验中把样品浸在恒温槽里，直接给定的是温度，熵反而未知。怎样把自变量从$S,V$换成$T,V$？这就要用到Legendre变换。
 % 这样还能够导出很多其它的热力学表象。
 
 
 \begin{theorem}
 	{Legendre变换}{Legendre transformation}
-	考虑函数$y = y(x)$，其在$x$处的切线斜率为$p$、纵截距为$\psi$，则存在$(x,y) \mapsto (p,\psi)$：
+	通常用曲线上一点的坐标$(x,y)$来描述曲线。也可以用这点处的切线来描述它。记切线的斜率为$p$，纵截距为$\psi$，则
 	\begin{subequations}
 		\label{eqn:Legendre transformation}
 		\begin{align}
@@ -106,7 +105,7 @@
 			\psi &= y - px,
 		\end{align}
 	\end{subequations}
-	称为Legendre变换。
+	若斜率$p$能唯一确定切点，就可以把截距写成$p$的函数$\psi(p)$。这种从$y(x)$到$\psi(p)$的变换称为Legendre变换。
 	\begin{notecaptionblock}
 		\tikzfigure{legendre-transform}
 		\captionof{figure}{Legendre变换}
@@ -145,27 +144,27 @@
 \end{corollary}
 
 \begin{example}{分析力学中的Legendre变换}{}
-	Lagrange量$L(q,\dot q,t)$可以完整刻画一个力学系统，
+	在分析力学中，Lagrangian记作$L(q,\dot q,t)$，
 	其中$q = (q_1,q_2,\ldots,q_r)$为广义坐标，$\dot q = (\dot q_1,\dot q_2,\ldots,\dot q_r)$为广义速度。广义动量定义为
 	\[
 		p_i := \pv L{\dot q_i}.
 	\]
-	如果以动量代替速度作为独立变量，则需要对$\dot q_i$做Legendre变换，引入Hamilton量
+	若给定$q,t$后能从这些方程解出速度，就可以改用动量作自变量。力学中定义Hamiltonian时，取上面所定义的Legendre变换的相反数，
 	\begin{equation}
 		H(q,p,t) := \sum_{i=1}^rp_i\dot q_i - L(q,\dot q,t).
 	\end{equation}
-	这样$H(q,p,t)$关于广义动量$p_i$的导数便是广义速度
+	对$p_i$求导时，右边两项中由速度变化产生的贡献恰好抵消，只剩下
 	\[
 		\pv H{p_i} = \dot q_i.
 	\]
 \end{example}
 
-从已有的能量$U = U(S,V)$出发，进行一系列Legendre变换，得到其它热力学表象。
+以下考虑物质的量固定、只做体积功的样品。此时\eqref{eq:sm-variable-amount-first-law}化为$\d U = T\d S - p\d V$。以$S,V$为自变量，内能的一阶偏导数分别给出$T$和$-p$。$S,V$称为内能的自然变量。
 % 从能量$\d U=T\d S-p\d V$出发
 
 \begin{definition}
 	{焓}{enthalpy}
-	考虑等压过程，$V \to p = -\p U/\p V$，可得焓(enthalpy) $H = H(S,p)$
+	用压强$p$替换体积$V$，得到焓(enthalpy) $H(S,p)$，
 	\begin{subequations}
 		\begin{align}
 			H &= U + pV,\\
@@ -179,7 +178,7 @@
 
 \begin{definition}
 	{Helmholtz自由能}{Helmholtz free energy}
-	考虑等温过程，$S \to T = \p U/\p S$，可得Helmholtz自由能$F = F(T,V)$
+	用温度$T$替换熵$S$，得到Helmholtz自由能$F(T,V)$，
 	\begin{subequations}
 		\begin{align}
 			F &= U - TS,\\
@@ -192,12 +191,12 @@
 \end{definition}
 
 \begin{corollary}
-	自发的等温等容过程中$\Delta F = \Delta U - T\Delta S = Q - T\Delta S \leq 0$自由能减少。
+	设样品只与温度为$T_0$的热库换热，初末态均与热库热平衡。样品吸热$Q$时，两者总熵变为$\D S_\tot = \D S - Q/T_0$。若容器刚性，$Q = \D U$，故自发变化满足$\D F = -T_0\D S_\tot \le 0$。
 \end{corollary}
 
 \begin{definition}
 	{Gibbs自由能}{Gibbs free energy}
-	考虑等温等压过程，$(S,V) \to (T,p)$，可得Gibbs自由能$G = G(T,p)$
+	用温度和压强替换熵和体积，得到Gibbs自由能$G(T,p)$，
 	\begin{subequations}
 		\begin{align}
 			G &= U - TS + pV,\\
@@ -210,17 +209,17 @@
 \end{definition}
 
 \begin{corollary}
-	自发的等温等压过程中$\Delta G = \Delta U - T\Delta S + p\Delta V = Q - T\Delta S \leq 0$自由能减少。
+	保持上述换热条件，改用承受恒定外压$p_0$的活塞，则$Q = \D U + p_0\D V$。若样品初末态的压强均为$p_0$，自发变化满足$\D G = -T_0\D S_\tot \le 0$。若过程中有熵产生，刚性容器里的$F$和恒压活塞下的$G$就分别严格减小。由此可以判断变化的方向，却不能算出变化有多快。
 \end{corollary}
 
 \begin{definition}{特性函数}{characterist funtion}
-	适当选取自变量，只需一个热力学量就可决定均匀系统的全部热力学性质，这样的函数称为特性函数(characterist funtion)。
-	包括$U(S,V),H(S,p),F(T,V),G(T,p)$等。
+	若从一个函数就能求出均匀系统的全部热力学性质，这个函数就称为特性函数(characteristic function)。选择合适的自变量很重要。
+	例如，知道$F$怎样随$T$和$V$变化，就可以分别对它们求偏导，再取负号，得到熵和压强。同样，$U(S,V)$、$H(S,p)$和$G(T,p)$也都是特性函数。
 \end{definition}
 
 \begin{theorem}
 	{Maxwell关系}{Maxwell relation}
-	由特性函数$U(S,V),F(T,V),H(S,p),G(T,p)$的二阶导可交换：
+	对上述四个特性函数交换混合偏导的次序，得到
 	\begin{subequations}
 		\begin{alignat}{3}
 			\label{eqn:Maxwell relation U}
@@ -233,14 +232,11 @@
 			\pw GTp &= \pw GpT& &\implies& -\pvat{V}{T}{p} &= \pvat{S}{p}{T}.
 		\end{alignat}
 	\end{subequations}
-	称为Maxwell关系。
-	可以借助图形记忆，如\figref{fig:Maxwell relation} 所示，
-	外围方形四边上的$U,F,H,G$是四个特性函数，每边的两个顶点分别是状态参量，如$U(S,V)$，对角线连接状态参量和导出量，箭头方向表示正负号，如$\d U = T\d S - p\d V$。再由二阶导可交换便可得到Maxwell关系。
-	至于\figref{fig:Maxwell relation} 中字母的顺序，则可以通过一句口诀中的首字母记忆。
-	\footnote{其实还不如直接记住$\d U = T\d S - p\d V$和$H = U + pV$，剩下的其实很自然得都出来了。}
+	这些等式称为Maxwell关系。以$F$为例，由$\d F = -S\d T - p\d V$读出两个一阶偏导数。对$-S$再求关于$V$的偏导，对$-p$再求关于$T$的偏导，所得结果相等。这样就能把难测的熵变换成可测的压强变化。
+	\figref{fig:Maxwell relation}中，每条边上的字母表示一个热力学势，两端的字母是它的自然变量。沿对角线可以找到相应的导数，箭头提示符号。例如$U$所在的一边连接$S,V$，相应的导数为$T,-p$。图注中各词的首字母给出了方图中字母的排列顺序。
 	\begin{notecaptionblock}
 		\tikzfigure{thermodynamic-square}
-		\captionof{figure}{\textbf{G}ood \textbf{p}hysicists \textbf{H}ave \textbf{S}tudied \textbf{U}nder \textbf{V}ery \textbf{F}ine \textbf{T}eachers.}
+		\captionof{figure}[热力学势与自然变量的记忆方图]{\textbf{G}ood \textbf{p}hysicists \textbf{H}ave \textbf{S}tudied \textbf{U}nder \textbf{V}ery \textbf{F}ine \textbf{T}eachers.}
 		\label{fig:Maxwell relation}
 	\end{notecaptionblock}
 \end{theorem}
@@ -254,7 +250,7 @@
 			\pv[2]Gp &=&\pvat{V}{p}{T} &= -V\kappa_T.
 		\end{alignat}
 	\end{subequations}
-	因此难以直接测量的响应函数(热力学偏微分)都可以用$C_p,\alpha,\kappa_T$来表示。
+这样，$G$的三个独立二阶偏导数都可以由定压热容$C_p$、热膨胀系数$\alpha$和等温压缩系数$\kappa_T$求出。
 \end{corollary}
 
 \begin{example}
@@ -268,9 +264,8 @@
 
 \begin{example}
 	{热容差}{}
-	由于液体一般很难压缩，等容热容$C_V$相比等压热容$C_p$更难测量，但是我们可以将二者的差用$\alpha,\kappa_T$表示出来。
-	继续\exmref{exm:ideal gas U and C} 的推导。
-	利用Maxwell关系\eqref{eqn:Maxwell relation F}，
+	液体很难压缩，定容加热时即使体积只改变一点，也会明显影响压强。因此实验中常测量$C_p$，再由热容差求$C_V$。
+	沿用\exmref{exm:ideal gas U and C} 中将热容差写成内能偏导数的方法，利用Maxwell关系\eqref{eqn:Maxwell relation F}，得到
 	\[
 		C_p - C_V = \biggb{\pvat{U}{V}{T} + p}\pvat{V}{T}{p} = T\pvat{S}{V}{T}\pvat{V}{T}{p} = T\pvat{p}{T}{V}\pvat{V}{T}{p}.
 	\]
@@ -283,14 +278,16 @@
 	\begin{equation}
 		\kappa_S := -\frac1V\pvat{V}{p}{S},
 	\end{equation}
-	压缩率的差也存在类似的关系，自证不难
+	在$\d S = (C_p/T)\d T - V\alpha\d p$中令$\d S = 0$，求出等熵时的$\d T/\nd p$。再代入$\d V = V\alpha\d T - V\kappa_T\d p$，得到
 	\begin{equation}
 		\kappa_T - \kappa_S = \frac{VT\alpha^2}{C_p}.
 	\end{equation}
 \end{example}
 
 \begin{example}{}{}
-	化简$\pvat{p}{U}{G} = \pvat{U}{p}{G}^{-1}$，由$\d U = T\d S - p\d V$可得
+	化简$\pvat{p}{U}{G}$。
+	\begin{solution}
+	由$\d U = T\d S - p\d V$可得
 	\[
 		\pvat{U}{p}{G} = T\pvat{S}{p}{G} - p\pvat{V}{p}{G},
 	\]
@@ -309,85 +306,91 @@
 	\[
 		\pvat{p}{U}{G} = \biggp{-TV\alpha + \frac{VC_p}S + pV\kappa_T - \frac{pV^2\alpha}S}^{-1}.
 	\]
+	\end{solution}
 \end{example}
 
 \section{最值原理}
 
-热机能输出多少功，取决于它可以和哪些热源交换热量。先考虑封闭系统只与温度为$T_0 > 0$的热库换热，记$Q$为系统吸收的热量，$W_{\mathrm{out}}$为系统对外输出的总功。
+先考虑一个只与热库$T_0$换热的封闭系统，记$Q$为吸热量，$W_\out$为对外输出的总功。
 
 \begin{theorem}
 	{最大功原理}{maximum work principle}
-	给定初末态和上述热库，系统对外输出的功满足$W_{\mathrm{out}} \leq T_0\Delta S - \Delta U$。可逆过程达到这一上限。
+	给定初末态，系统对外输出的功满足$W_\out \leq T_0\D S - \D U$。可逆过程达到这一上限。
 \end{theorem}
 
 \begin{proof}
-	由第一定律，$W_{\mathrm{out}} = Q - \Delta U$。热库放出热量$Q$，系统与热库的总熵变为$\Delta S_{\mathrm{tot}} = \Delta S - Q/T_0 \geq 0$。消去$Q$得
+	由热力学第一定律（\lawref{law:first law of thermodynamics}），$W_\out = Q - \D U$。热库放出热量$Q$，系统与热库的总熵变为$\D S_\tot = \D S - Q/T_0 \geq 0$。消去$Q$得
 	\[
-		W_{\mathrm{out}} = T_0\Delta S - \Delta U - T_0\Delta S_{\mathrm{tot}} .
+		W_\out = T_0\D S - \D U - T_0\D S_\tot .
 	\]
 	可逆过程的总熵变为零，产生熵会使输出功减少。
 \end{proof}
 
 \begin{corollary}
-	若系统初末态的温度均为$T_0$，可逆过程输出的总功等于Helmholtz自由能的减少量$-\Delta F$。若还需在环境压强$p_0$下排开体积$\Delta V$，可供其他用途的功须扣去$p_0\Delta V$。系统与给定环境达到平衡时所能输出的最大有用功称为㶲(exergy)。
+	若系统初末态的温度均为$T_0$，可逆过程输出的总功等于Helmholtz自由能的减少量$-\D F$。
+	若还需在环境压强$p_0$下排开体积$\D V$，可供其他用途的功须扣去$p_0\D V$。
 \end{corollary}
 
-\begin{example}{}{}
+\begin{example}{两份气体之间的热机能做多少功}{}
 	两份各为$n$摩尔、体积固定的理想气体具有相同的常热容$cnR$。它们与外界绝热，通过循环热机交换能量，初温分别为$T_1,T_2$，求热机所能输出的最大功。
 
-	平衡态两系统温度相等$T$，则能量变化
+	\begin{solution}
+	热机每完成一个循环就回到原态。装置不从外界吸热，所以输出的功全部来自两份气体内能的减少。一直运行到两份气体的温度相同，记末温为$T$，则
 	\[
-		\Delta U = cnR(2T - T_1 - T_2).
+		\D U = cnR(2T - T_1 - T_2).
 	\]
-	为使功最大，应为可逆过程，即
+	末温越低，输出的功越多。但两份气体的总熵不能减少，而总熵随末温升高而增加。因此最低的末温对应总熵不变，即热机可逆运行的情形，
 	\[
-		\Delta S = cnR\biggp{\ln\frac T{T_1} + \ln\frac T{T_2}} = cnR\ln\biggp{\frac{T^2}{T_1T_2}} = 0
+		\D S = cnR\biggp{\ln\frac T{T_1} + \ln\frac T{T_2}} = cnR\ln\biggp{\frac{T^2}{T_1T_2}} = 0
 		\implies T = \sqrt{T_1T_2}.
 	\]
-	最大功为
+	将这个末温代回内能变化式，得到最大功
 	\begin{equation}
 		\label{eq:sm-maximum-work-two-reservoirs}
-		W_{\mathrm{out,max}} = -\Delta U = cnR\Bigp{\sqrt{T_1} - \sqrt{T_2}}^2.
+		W_{\out,\max} = -\D U = cnR\Bigp{\sqrt{T_1} - \sqrt{T_2}}^2.
 	\end{equation}
+	\end{solution}
 \end{example}
 \begin{example}{}{}
-	三份体积固定的理想气体具有相同的常热容$cnR$，初温分别为$T_1,T_2,T_3$。用循环热机在它们之间传递能量，整个装置与外界既不换热也不做功，求其中一份气体所能达到的最大温度。
-
+	在上例的绝热装置中加入第三份同样的定容理想气体，三份气体的初始温度分别为$T_1,T_2,T_3$。这次循环热机只在装置内部传递能量，整个装置与外界没有功交换，求其中一份气体所能达到的最大温度。
+	\begin{solution}
 	设目标气体的末温为$T_\hi$。给定$T_\hi$时，另两份气体的总内能固定，因而其温度之和固定。两温相等时乘积最大，其总熵也最大。因此求可达的最高温度时，可以令另两份气体的末温同为$T_\lo$。由能量守恒，
 	\[
 		T_\hi + 2T_\lo = T_1 + T_2 + T_3 =: T_\tot.
 	\]
 	总熵变
 	\[
-		\Delta S = cnR\ln\biggp{\frac{T_\lo^2T_\hi}{T_1T_2T_3}} \geq 0
+		\D S = cnR\ln\biggp{\frac{T_\lo^2T_\hi}{T_1T_2T_3}} \geq 0
 		\implies (T_\tot - T_\hi)^2T_\hi \geq 4T_1T_2T_3.
 	\]
-	阴影部分便对应满足条件的$T_\hi$的范围(显然，阴影部分总是存在的)，
-	进而可得到其最大值$T_{\max}$。
+	图中阴影的右端点给出$T_\hi$的最大值$T_{\max}$。
 	\begin{notecaptionblock}
 		\tikzfigure{hot-reservoir-temperature}
 		\captionof{figure}{$T_\hi$满足的条件}
 	\end{notecaptionblock}
+	\end{solution}
 \end{example}
+
+回到物质的量固定、只做体积功的样品。在相同的外部条件下，比较内部参量取不同值时的热力学势。
 
 \begin{theorem}
 	{能量最小原理}{minimum energy principle}
-	在正温区，固定总熵、体积、物质的量及其他外部约束，平衡态使内能对可变内部参量取最小值。
+	固定熵和体积时，平衡态使内能最小。
 \end{theorem}
 
 \begin{proof}
-	设平衡态的能量和熵为$U_*,S_*$。固定其余外部约束和任意内部参量$X$，有$S(U_*,X) \le S_*$。由于$(\p S/\p U)_X = 1/T > 0$，在同一正温支上，能量低于$U_*$的态达不到$S_*$。故在给定熵$S_*$的态中，$U_*$是最小能量。
+	记平衡态的内能和熵为$U_*,S_*$。熵最大原理给出$S(U_*,X) \le S_*$，其中$X$是可变的内部参量。固定$X$时，熵随内能单调增加，因为$(\p S/\p U)_X = 1/T > 0$。内能低于$U_*$的态，其熵必小于$S_*$。因此在给定熵$S_*$的各态中，$U_*$最小。
 
-	在严格稳定的平衡点附近，这一原理也可写成微分形式。在给定总内能时，平衡态使熵最大，
+	固定总内能时，熵在严格稳定的平衡点取极大值，故有
 	\begin{equation}
 		\label{eq:sm-fixed-energy-entropy-maximum}
 		\pvat{S}{X}{U} = 0,\quad\biggp{\pv[2]SX}_U < 0.
 	\end{equation}
-	为方便，记能量的一阶导
+	现在改为固定熵，考察内能随内部参量$X$怎样变化。由隐函数求导法则，平衡点处有
 	\[
 		L := \pvat{U}{X}{S} = -\Biggdivision{\pvat{S}{X}{U}}{\pvat{S}{U}{X}} = -T\pvat{S}{X}{U} = 0.
 	\]
-	再证能量的二阶导为正
+	再对$X$求导。将$L$看成$U,X$的函数，利用平衡点处$L = 0$，得到
 	\[
 		\biggp{\pv[2]UX}_S = \pvat{L}{X}{S} = \pvat{L}{U}{X}\cancel{\pvat{U}{X}{S}} + \pvat{L}{X}{U} = 0 - T\biggp{\pv[2]SX}_U > 0.
 		\qedhere
@@ -396,23 +399,21 @@
 
 \begin{theorem}
 	{Helmholtz自由能最小原理}{}
-	与正温热库$T_\reservoir$接触、总体积和粒子数固定且仅有体积功的系统，移除内部约束后达到平衡态使得Helmholtz自由能最小。
+	固定温度和体积时，平衡态使Helmholtz自由能最小。
 	%平衡态下，系统与热库进行热接触	时，系统的各个无约束的内部参量取值满足在 T = Tr 的条件下最小化 Helmholtz 自由能。
 \end{theorem}
 
 \begin{proof}
-	在定容、无其他功的条件下，热库放出的热量等于系统增加的内能。由系统和热库的总熵变化，
+	用热库维持温度$T_0$。样品定容，吸热量为$\D U$，故
 	\[
-		\Delta S_\tot = \Delta S - \frac{\Delta U}{T_\reservoir}
-		= -\frac{\Delta(U - T_\reservoir S)}{T_\reservoir} \geq 0 .
+		\D S_\tot = \D S - \frac{\D U}{T_0}
+		= -\frac{\D(U - T_0 S)}{T_0} \geq 0 .
 	\]
-	在总能量给定时，最大化总熵等价于最小化$U - T_\reservoir S$。与热库达到热平衡的各候选态都有$T = T_\reservoir$，此量等于系统的Helmholtz自由能$F$。
-	
+	总熵最大时，$U - T_0 S$最小。各候选态的温度均为$T_0$，故此量就是样品的Helmholtz自由能$F$。
 \end{proof}
 
 \begin{corollary}
-	平衡态的限制条件为$T = T_\reservoir$。
-	当这个系统被活塞隔开时
+	用无摩擦、无外载荷的活动活塞将样品分成两部分，两侧各自封闭、均与热库接触。比较相邻活塞位置时，总体积固定，故$\d V_2 = -\d V_1$。平衡位置使总自由能的一阶变化为零，
 	\[
 		\d F = \pv F{V_1}\d V_1 + \pv F{V_2}\d V_2 = (-p_1 + p_2)\d V_1 = 0.
 	\]
@@ -421,25 +422,27 @@
 
 \begin{theorem}
 	{焓最小原理}{}
-	与恒压库接触、保持熵和粒子数不变且仅有体积功的系统，移除内部约束后达到平衡态使得焓最小。
+	固定熵和压强时，平衡态使焓最小。
 \end{theorem}
 
 \begin{theorem}
 	{Gibbs自由能最小原理}{}
-	与恒温恒压库接触、粒子数固定且仅有体积功的系统，移除内部约束后达到平衡态使得Gibbs自由能最小。
+	固定温度和压强时，平衡态使Gibbs自由能最小。
 \end{theorem}
 
 \section{稳定性}
 \label{sec:thermo-stability}
 
-把一个均匀系统分成等大的两部分，固定每部分的物质的量。若从一部分向另一部分转移少量能量和体积，两部分的熵的一阶变化相消。要使均匀态在这些扰动下稳定，总熵的二阶变化应为负。因此在严格稳定的单相区，$S(U,V)$的Hessian矩阵$H_S$负定，即
+将两份相同的样品组成一个孤立系统，允许它们交换能量和体积。两份样品的初态相同时，无论向哪一侧转移少量能量或体积，总熵的一阶变化都为零。要使这个平衡态稳定，转移后的总熵至多与原来相等。对每份物质的量固定的样品，这就要求平衡熵$S(U,V)$是凹函数。在$S$二阶可微处，任意方向的二阶变分都满足$\delta^2 S \le 0$。
+
+若每个非零扰动$(\delta U,\delta V)$都使$\delta^2 S < 0$，则熵的二阶偏导数组成的Hessian矩阵$H_S$负定，即
 \begin{subequations}
 	\begin{gather}
 		\pv[2]SU < 0,\\
 		\det H_S = \pv[2]SU\pv[2]SV - \biggp{\pw SUV}^2 > 0.
 	\end{gather}
 \end{subequations}
-这两个条件分别约束热容和压缩率。由$S_U = 1/T$和$S_V = p/T$，将二次型写成
+第一个条件说明，定容时$S_U = 1/T$随内能增加而减小，即温度升高，故$C_V > 0$。要同时考察体积的扰动，由$S_V = p/T$将二次型写成
 \[
 	\delta^2 S = \delta(1/T)\,\delta U + \delta(p/T)\,\delta V.
 \]
@@ -451,14 +454,13 @@
 \begin{equation}
 	\delta^2 S = -\frac{C_V}{T^2}(\delta T)^2 - \frac{1}{TV\kappa_T}(\delta V)^2.
 \end{equation}
-在$T > 0$时，严格稳定要求$C_V > 0$且$\kappa_T > 0$。前者使子系统吸收能量后温度升高，后者使等温压缩时压强升高，两种响应都有助于恢复平衡。特别地，$\kappa_T > 0$要求等温线的斜率$(\p p/\p V)_T < 0$。这是对小扰动的局域判据；判断气液两相中哪一相稳定，还要比较两相的自由能，见\secref{ssec:liquid-gas phase transition}。
+第二项还要求$\kappa_T > 0$，即等温压缩时压强升高，等温线的斜率$(\p p/\p V)_T < 0$。这些条件判定对小扰动的稳定性。气液两相的自由能比较见\ssecref{ssec:liquid-gas phase transition}。
 
-\section{样例系统}
+\section{气体、黑体辐射与电磁介质}
 
 \subsection{理想气体}
 
-前面已经给过，在一定温度范围内，
-理想气体内能和状态方程为
+在摩尔定容热容可取常数$cR$的温区，理想气体的内能和状态方程为
 \begin{subequations}
 	\begin{align}
 		u &= cRT,\\
@@ -489,17 +491,15 @@ Gibbs自由能$g = u - Ts + pv$是$T,p$的函数：
 \begin{equation}
 	\frac gT = -R\ln\biggb{\biggp{\frac T{T_0}}^{c+1}\frac{p_0}p} + \frac{g_0}{T_0}.
 \end{equation}
-% 考虑等温过程，$\Delta G=nRT\ln(p'/p)$，这一简单关系在\chapref{chap:phase}中会被用到。
+% 考虑等温过程，$\D G=nRT\ln(p'/p)$，这一简单关系在\chapref{chap:phase}中会被用到。
 
 \subsectionstar{van der Waals气体}
 
-在低温、高压的条件下，理想气体就与实际气体相差较远了。
-van der Waals气体是对理想气体的一个比较好的修正：
-取参考态$(u_0,v_0)$的摩尔熵为$s_0$。从理想气体的熵式出发，将摩尔内能减去平均吸引势能$-a/v$，并将摩尔体积减去排除体积$b$，得到
+上一章用van der Waals状态方程\eqref{eqn:vdW}讨论了节流制冷。也可以从理想气体的熵式出发，把分子间吸引和排除体积写进基本方程。热运动可用的摩尔内能为$u - (-a/v) = u + a/v$，可用的摩尔体积为$v - b$。取参考态$(u_0,v_0)$的摩尔熵为$s_0$，得到
 \begin{equation}
 	s = s_0 + R\ln\biggb{\biggp{\frac{u + a/v}{u_0 + a/v_0}}^c\frac{v - b}{v_0 - b}} .
 \end{equation}
-由此可得到van der Waals气体的内能和状态方程：
+分别利用$(\p s/\p u)_v = 1/T$和$(\p s/\p v)_u = p/T$，得到van der Waals气体的内能和状态方程，
 \begin{subequations}
 	\begin{gather}
 		u = cRT - \frac av,\\
@@ -515,7 +515,7 @@ van der Waals气体是对理想气体的一个比较好的修正：
 		\kappa_T &= \frac{v^2(v - b)^2}{RTv^3 - 2a(v - b)^2}.
 	\end{align}
 \end{subequations}
-在低密度极限$v \to \infty$下，形式变成$pv = RT$，$\alpha = 1/T$，$\kappa_T = v/RT = 1/p$，变成理想气体情形。
+在低密度极限$v \to \infty$下，恢复理想气体的结果$pv = RT$、$\alpha = 1/T$、$\kappa_T = 1/p$。
 
 \subsectionstar{黑体辐射}
 
@@ -528,7 +528,7 @@ van der Waals气体是对理想气体的一个比较好的修正：
 \end{subequations}
 其中$\sigma$是Stefan--Boltzmann常数，$c$在这里是光速。
 
-可得相应函数(恒压过程同时也为恒温过程，$C_p,\alpha,\kappa_T$无意义)：
+辐射压强只由温度决定。固定压强就固定了温度，无法再靠改变温度来测定$C_p$和$\alpha$。固定温度时，改变体积也不会改变压强，因而得不到有限的$\kappa_T$。定容时则可以直接求出
 \begin{subequations}
 	\begin{align}
 		C_V &= \pvat{U}{T}{V} = 4\frac UT = \frac{16\sigma}cVT^3,\\
@@ -539,8 +539,7 @@ van der Waals气体是对理想气体的一个比较好的修正：
 \begin{equation}
 	S = \frac43\frac UT = \frac{16\sigma}{3c}VT^3.
 \end{equation}
-因此可逆绝热过程满足$VT^3 = \const$；
-Gibbs自由能
+因此可逆绝热过程满足$VT^3 = \const$。平衡辐射的光子数可自由调节，光子化学势为零。相应地，Euler方程给出$U = TS - pV$，由以上结果也可直接验证
 \begin{equation}
 	G = U - TS + pV = 0.
 \end{equation}

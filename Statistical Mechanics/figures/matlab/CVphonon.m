@@ -1,25 +1,22 @@
-figure
+[ax, guide] = sm_plot_axes();
 T = linspace(0, 1.2, 1201);
 % For theta_D/T >= 50 the relative tail of the heat-capacity integral
 % is below 6e-17, so its infinite-limit value is sufficient.
 C = (12*pi^4/5)*T.^3;
 thermal = T > 1/50;
 C(thermal) = 9*T(thermal).^3.*arrayfun(@(t) integral(@debyeKernel, 0, 1/t), T(thermal));
-p1 = lincomp(plot(T, C, LineWidth=2));
-hold on
-
+lincomp(plot(ax, T, C));
 T0 = linspace(0, 0.234, 1000);
-p2 = lincomp(plot(T0, 12*pi^4/5 * T0.^3, 'k--'));
+lowT = lincomp(plot(ax, T0, 12*pi^4/5*T0.^3, "--", Color=guide, LineWidth=0.58));
+uistack(lowT, "bottom")
 
-set(gca, Children=[p1 p2])
+sm_readout(ax, [0 1.2], [3 3])
+ylim(ax, [0 3.15])
+yticks(ax, 0:0.5:3)
+xlabel(ax, "$T/\theta_{\mathrm{D}}$")
+ylabel(ax, "$C_V/(Nk_{\mathrm{B}})$")
 
-grid on
-xlabel("$T/\theta_{\mathrm{D}}$", Interpreter="latex")
-ylabel("$C_V/(Nk_{\mathrm{B}})$", Interpreter="latex")
-
-set(gcf, Position=[200 200 700 400])
-
-exportgraphics(gca, "../C_Vphonon.pdf", ContentType="vector", BackgroundColor="none")
+exportgraphics(ax, "../C_Vphonon.pdf", ContentType="vector", BackgroundColor="none")
 
 
 function f = debyeKernel(x)

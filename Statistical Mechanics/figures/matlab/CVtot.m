@@ -1,38 +1,26 @@
 % Heteronuclear rotor with vibrational and rotational temperatures near O2.
-
-figure
-
+[ax, guide] = sm_plot_axes();
 Tv = 2.23e3;
 Tr = 2.40;
-
 T = logspace(-2, 5, 10000);
 
-Ct = 3 / 2;
+Ct = 3/2;
 Cv = vibrational_heat_capacity(T/Tv);
 Cr = rotational_heat_capacity(T/Tr);
+[logT, C] = xycomp(log10(T), Ct + Cv + Cr);
+plot(ax, 10.^logT, C)
 
-[T_, C_] = xycomp(log10(T), Ct + Cv + Cr);
-p1 = plot(10.^T_, C_, LineWidth=2);
-hold on
-p2 = plot([1e-2 1e1], [1 1] * 5/2, 'k--');
-p3 = plot([1e-2 1e4], [1 1] * 7/2, 'k--');
-p4 = plot([1 1] * Tr, [0 5/2], 'k--');
-p5 = plot([1 1] * Tv, [0 7/2], 'k--');
+% Link each limiting value on the ordinate to its plateau.
+xscale(ax, "log")
+axis(ax, [1e-2 1e5 1.2 3.8])
+ax.XMinorTick = "off";
+sm_readout(ax, [1e-2 0.3; 1e-2 20; 1e-2 4e4]', [1.5 1.5; 2.5 2.5; 3.5 3.5]')
+yticks(ax, [1.5 2.5 3.5])
+yticklabels(ax, ["$3/2$", "$5/2$", "$7/2$"])
+plot(ax, [Tr Tr; Tv Tv]', [1.2 1.29; 1.2 1.29]', "-", Color=guide, LineWidth=0.5)
+text(ax, [Tr Tv], [1.32 1.32], ["$\theta_{\mathrm{r}}/\mathrm{K}$", "$\theta_{\mathrm{v}}/\mathrm{K}$"], ...
+    HorizontalAlignment="center", VerticalAlignment="bottom")
+xlabel(ax, "$T/\mathrm{K}$")
+ylabel(ax, "$C_V/(Nk_{\mathrm{B}})$")
 
-% xline([Tr Tv], 'k--')
-% yline([5/2 7/2], 'k--')
-
-set(gca, Children=[p1 p2 p3 p4 p5])
-
-grid on
-xscale log
-ylim([0 4])
-xlabel("$T/\mathrm{K}$", Interpreter="latex")
-ylabel("$C_V/(Nk_{\mathrm{B}})$", Interpreter="latex")
-
-text([Tr Tv], [0.15 0.15], ["$\theta_{\mathrm{r}}/\mathrm{K}$", "$\theta_{\mathrm{v}}/\mathrm{K}$"], ...
-    Interpreter="latex", HorizontalAlignment="center", BackgroundColor="white")
-
-set(gcf, Position=[200 200 700 500])
-
-exportgraphics(gca, "../C_Vtot.pdf", ContentType="vector", BackgroundColor="none")
+exportgraphics(ax, "../C_Vtot.pdf", ContentType="vector", BackgroundColor="none")

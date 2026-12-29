@@ -1,21 +1,13 @@
-figure
+[ax, guide] = sm_plot_axes();
 T = linspace(0, 3, 1000);
 C = rotational_heat_capacity(T);
+lincomp(plot(ax, T, C));
 
-p1 = lincomp(plot(T, C, LineWidth=2));
-hold on
-% t << 1 limit
 t = linspace(0.001, 0.604, 1000);
-p2 = lincomp(plot(t, 12 * exp(-2./ t)./ t.^2, 'k--'));
-% t >> 1 limit
-p3 = plot([0 max(T)], [1 1], 'k--');
+lowT = lincomp(plot(ax, t, 12*exp(-2./t)./t.^2, "--", Color=guide, LineWidth=0.58));
+uistack(lowT, "bottom")
+sm_readout(ax, [0 3], [1 1])
+xlabel(ax, "$T/\theta_{\mathrm{r}}$")
+ylabel(ax, "$C_{V,\mathrm{r}}/(Nk_{\mathrm{B}})$")
 
-set(gca, Children=[p1 p2 p3])
-
-grid on
-xlabel("$T/\theta_{\mathrm{r}}$", Interpreter="latex")
-ylabel("$C_{V,\mathrm{r}}/(Nk_{\mathrm{B}})$", Interpreter="latex")
-
-set(gcf, Position=[200 200 600 400])
-
-exportgraphics(gca, "../C_Vrot.pdf", ContentType="vector", BackgroundColor="none")
+exportgraphics(ax, "../C_Vrot.pdf", ContentType="vector", BackgroundColor="none")

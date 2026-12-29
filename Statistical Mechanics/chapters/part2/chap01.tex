@@ -1,6 +1,6 @@
 \chapter{近独立粒子系统的统计分布}
 
-统计物理用微观量的统计平均描述宏观性质。给定初态，经典正则方程决定一条轨道，Schrödinger方程决定封闭量子系统的态演化。实验给定的宏观量通常容许大量不同的微观状态，统计计算还需指定这些状态的概率。
+已知一瓶气体的温度、体积和粒子数，我们仍不知道每个分子在哪里、朝哪个方向运动。若已知微观初态，经典力学可用正则方程求出运动轨迹，量子力学可用Schrödinger方程求出封闭系统的态随时间的变化。统计物理要做的是找出给定宏观条件下各微观状态出现的概率，再用这些概率求压强、内能等宏观量。
 
 % 概率基本知识：概念、互斥事件几率的加法定理、独立事件几率的乘法定理、条件概率、二项分布、Poisson分布、Gauss分布、多个随机变量的联合概率分布、统计平均值和涨落等。
 
@@ -26,25 +26,25 @@
 
 \begin{definition}
 	{微观状态和宏观状态}{microstate and macrostate}
-	对本章的近独立粒子系统，用粒子在单粒子态$\ket{i,j}$上的分配来标记计数所用的多体基矢。每一种允许的分配计作一个微观状态(microstate)。
+	对于近独立粒子系统，指定粒子怎样分配到各个单粒子态$\ket{i,j}$上，就指定了一个多体基矢。计数时，每一种允许的分配算作一个微观状态(microstate)。
 	若只记录各能级$\varepsilon_i$的粒子数，就得到这里采用的宏观状态(macrostate)。
 
 	记分布$\{a_i\}$表示有$a_i$个粒子处于能级$\varepsilon_i$，其对应的微观状态数为$\Omega$。
 \end{definition}
 
 \begin{corollary}
-	计数时只记录能级占据数$a_i$，一个分布可以对应多种微观分配。例如，当能级简并时，同一能级内还可区分不同的单粒子态$\ket{i,j}$。
+	同一宏观状态可以对应许多微观状态。例如，若某能级有两个简并态，上面只有一个粒子，那么粒子占据其中任一态，能级的占据数都等于一。
 \end{corollary}
 
-对于粒子总数$N$、内能$U$和体积$V$确定的平衡态孤立粒子系统，做出两点假设。
+现在固定孤立系统的粒子数$N$、内能$U$和体积$V$。要从微观状态数推算各个分布在平衡时出现的概率，还需要一个假设。
 
 \begin{postulate}
 	{等概率假设}{equal-probability hypothesis}
-	系统的各个微观状态出现的概率相等，即所有分布的总微观状态数$\textstyle\sum_k\Omega_k$的倒数。
+	在给定条件下，所有允许的微观状态等可能出现。若第$k$种分布包含$\Omega_k$个微观状态，则每个微观状态出现的概率都是总态数$\textstyle\sum_k\Omega_k$的倒数。
 \end{postulate}
 
 \begin{remark}
-	尽管我们无法直接证明这个假设，但也无从相信某种微观状态更独特，也就是说，我们选取了最简单的均匀分布作为微观状态的先验分布。
+	这里假定等概率的是微观状态。一个宏观状态包含的微观状态越多，它出现的概率就越大。
 \end{remark}
 
 \begin{postulate}
@@ -61,23 +61,22 @@
 % \end{remark}
 
 \begin{example}
-	{}{}
+	{两个盒子中的小球数}{}
 	考虑两个盒子，$N$个可区分的小球独立地落入左盒或右盒，每个小球落入两盒的概率各为$1/2$。
-	我们统计左边盒子中的小球数量$X$作为宏观状态分布。
-	$X = k$的分布对应的微观状态数为
+	只记左盒中的小球数$X$，就指定了一个宏观状态。若还要说明是哪几个球在左盒，就得从$N$个球中选出这$X$个。因此$X = k$对应的微观状态数为
 	\begin{equation}
 		\label{eq:sm-binomial-multiplicity}
 		\Omega(X = k) = \binom Nk := \frac{N!}{k!(N - k)!}.
 	\end{equation}
-	根据等概率假设，$X$服从二项分布，每种分布的概率为
+	每个小球有两种去向，共有$2^N$个等可能的微观状态。所以$X$服从二项分布，
 	\[
 		\P(X = k) = \frac{\Omega(X = k)}{\sum_{k=0}^N\Omega(X = k)} = \frac1{2^N}\binom Nk.
 	\]
-	占比$x = X/N$取离散值$k/N$。图中按相邻取值的间距$1/N$将概率质量换算为密度高度$f(k/N) = N\P(X = k)$。分布以$1/2$为中心，标准差为$1/(2\sqrt N)$，大$N$时半高宽也正比于$1/\sqrt N$。
-	对于宏观系统，粒子数$N$通常在$\NA \sim 10^{23}$量级，在这一量级下，$X/N$以极高概率落在$1/2$的很小邻域内；这不意味着某个精确取值（例如$X = N/2$）的概率接近1。
+	左盒中小球的占比$x = X/N$每次只能改变$1/N$的整数倍。作图时把每个取值$k/N$对应的概率分摊到宽为$1/N$的小区间上，纵坐标就应取$f(k/N) = N\P(X = k)$。这样，每个小区间上的面积恰好等于相应的概率。$x$的均值为$1/2$，标准差为$1/(2\sqrt N)$。当$N$很大时，峰的半高宽也正比于$1/\sqrt N$。
+	当$N$达到$10^{23}$量级时，几乎每次都能看到左右两边各有约一半的小球。不过，即使$N$为偶数，两边小球数恰好相等的概率也很小。
 	\begin{notecaptionblock}
-		\includegraphics[width=0.6\linewidth]{figures/ML_distribution.pdf}
-		\captionof{figure}{分布的概率密度随$N$的变化}
+		\includegraphics{figures/ML_distribution.pdf}
+		\captionof{figure}{左盒中小球占比 $X/N$ 的分布}
 		\label{fig:ML example}
 	\end{notecaptionblock}
 \end{example}
@@ -99,13 +98,13 @@
 
 \paragraph{经典分布}
 
-下面首先介绍基于经典力学的经典统计力学中的分布——经典Boltzmann分布。
-粒子是可以分辨的，比如一些定域分子(如固体晶格).
+先考虑能逐个区分粒子的情形。
+例如，晶体中的原子若始终在各自的格点附近振动，就可以按格点给它们编号。
 
 \begin{definition}{经典Boltzmann系统}{Boltzmann system}
-	性质：粒子可以分辨，量子态容纳粒子数不受限制。
+	粒子可以区分，每个单粒子态能容纳任意多个粒子。
 
-	微观状态数：$N$个粒子全排，除去各能级内$a_i$全排，且能级内可占据$\omega_i$中任一态
+	先把$N$个粒子分配到各能级。同一能级内的$a_i$个粒子交换排列顺序，不改变分组，所以共有$\textstyle N!/\prod_i a_i!$种分法。分到第$i$个能级的每个粒子又各有$\omega_i$个单粒子态可选。将这些选择数相乘，得到
 	\begin{subequations}
 		\label{eqn:Boltzmann system}
 		\begin{equation}
@@ -143,18 +142,18 @@
 	\[
 		L := \ln\multiplicity{M} + \alpha\Bigp{N - \sum_i a_i} + \beta\Bigp{U - \sum_i a_i\varepsilon_i}.
 	\]
-	由最概然分布假设，要求
+	使$\ln\Omega$最大的分布应满足驻点条件
 	\[
 		\pv L{a_i} = \ln\biggp{\frac{\omega_i}{a_i}} - \alpha - \beta\varepsilon_i = 0
 		\implies
 		a_i = \omega_i\e^{-\alpha-\beta\varepsilon_i}.
 	\]
-	验证$\p^2L/\p a_i^2 = -1/a_i < 0$确为极大值点。
+	这里$\p^2L/\p a_i^2 = -1/a_i < 0$，不同占据数的混合二阶偏导数为零。因此从这个驻点沿任意允许方向稍作改变，$\ln\Omega$都会减小。
 \end{proof}
 
 \paragraph{量子分布}
 
-量子粒子与经典粒子是显著不同的，有全同性和自旋两个特点。
+对于能在整个容器中自由运动的全同量子粒子，交换两个粒子的编号不会产生新的微观状态。计数时还要看它们能否占据同一个单粒子态。
 
 \begin{theorem}
 	{量子粒子全同性原理}{}
@@ -172,7 +171,7 @@
 \end{theorem}
 
 \begin{definition}{Bose系统}{Bose system}
-	性质：粒子不可分辨，量子态容纳粒子数不受限制。
+	全同Bose子不可区分，每个单粒子态能容纳任意多个粒子。
 
 	把$a_i$个相同的粒子符号和$\omega_i - 1$个隔板排成一列，隔板间的粒子数依次给出各单粒子态的占据数。各能级的分配数相乘得到
 	\begin{subequations}
@@ -201,11 +200,11 @@
 		\implies
 		a_i = \frac{\omega_i}{\e^{\alpha+\beta\varepsilon_i} - 1}.
 	\]
-	验证$\p^2L/\p a_i^2 = -\omega_i/[a_i(a_i + \omega_i)] < 0$确为极大值点。
+	和经典情形一样，混合二阶偏导数为零。又因$\p^2L/\p a_i^2 = -\omega_i/[a_i(a_i + \omega_i)] < 0$，所得分布确实使$\ln\Omega$取极大值。
 \end{proof}
 
 \begin{definition}{Fermi系统}{Fermi System}
-	特点：粒子不可分辨，量子态容纳最多一个粒子。
+	全同Fermi子不可区分，每个单粒子态至多容纳一个粒子。
 
 	在能级$i$的$\omega_i$个单粒子态中选取$a_i$个，各放入一个粒子，得到微观状态数
 	\begin{subequations}
@@ -234,7 +233,7 @@
 		\implies
 		a_i = \frac{\omega_i}{\e^{\alpha+\beta\varepsilon_i} + 1}.
 	\]
-	验证$\p^2L/\p a_i^2 = -\omega_i/[a_i(\omega_i - a_i)] < 0$确为极大值点。
+	在$0 < a_i < \omega_i$时，$\p^2L/\p a_i^2 = -\omega_i/[a_i(\omega_i - a_i)] < 0$。混合二阶偏导数仍为零，所以这也是极大值。
 \end{proof}
 
 \begin{definition}
@@ -261,11 +260,12 @@
 	全同粒子的半经典统计权重等于可分辨粒子计数除以$N!$。在固定$N$时，这个因子对所有分布相同，不影响最概然分布。
 \end{remark}
 
-\begin{notecaptionblock}
-	\includegraphics[width=0.8\linewidth]{figures/Boltzmann_Bose_Fermi.pdf}
-	\captionof{figure}{三种分布的比较}
+\begin{figure}[htbp]
+	\centering
+	\includegraphics{figures/Boltzmann_Bose_Fermi.pdf}
+	\caption[Bose、Boltzmann 和 Fermi 分布的单态平均占据数]{三种分布的单态平均占据数。水平虚线标出 Fermi 占据数的上限 $1$，竖虚线标出 Bose 分布从右侧发散的位置 $\alpha + \beta\varepsilon_i = 0$。}
 	\label{fig:Boltzmann Bose Fermi}
-\end{notecaptionblock}
+\end{figure}
 
 \paragraph{最概然方法误差估计}
 
@@ -278,7 +278,7 @@
 	\label{eq:sm-most-probable-fluctuation-weight}
 	\ln\frac{\Omega\{a_i\}}{\Omega\{a_{i,\mostprobable}\}}
 	= -\frac12\sum_i a_{i,\mostprobable}\delta_i^2
-	+ \bigo\!\left(\sum_i a_{i,\mostprobable}|\delta_i|^3\right).
+	+ \bigo\biggp{\sum_i a_{i,\mostprobable}|\delta_i|^3}.
 \end{equation}
 若受到扰动的能级组总共含有量级为$N \sim 10^{23}$的粒子，且各组相对偏差的绝对值约为$10^{-4}$，则该分布相对于最概然分布的权重已极小：
 \[
@@ -362,7 +362,7 @@
 \end{proof}
 
 \begin{remark}
-	上面固定了$N$，积分常数可以依赖$N$。对可分辨粒子取$S_0 = 0$，最后一步对最概然分布的态数使用了Stirling近似。若只给定总能量和粒子数，还须把能壳内各个分布的态数相加。在最概然方法适用的热力学极限中，这个求和与最大项给出相同的熵的广延主项。
+	上面固定了$N$，积分常数可以依赖$N$。对可分辨粒子取$S_0 = 0$，最后一步对最概然分布的态数使用了Stirling近似。若只给定总能量和粒子数，还须把能壳内各个分布的态数相加。当最概然分布足以代表平衡态时，先求和再取对数与只取最大项的对数，所得熵中正比于$N$的那一项相同。
 
 	对于全同粒子的半经典气体，置换因子给出$S_0 = -\kB\ln N!$。保留热力学极限的主项时，
 	\[
@@ -388,7 +388,7 @@
 
 \section{单粒子态的半经典描述}
 
-由理论力学内容，系统的Hamilton量$H \equiv \varepsilon$，广义坐标$q_i$与广义动量$p_i$有关系
+当相邻能级非常密集时，一个个列出能级再求和很不方便。能否直接用经典力学中的位置和动量估算量子态的数目？先回顾单个粒子的运动。记它的Hamiltonian为$H(q,p) = \varepsilon$，则正则方程为
 \[
 	\dot q_i = \pv H{p_i},\quad\dot p_i = -\pv H{q_i}.
 \]
@@ -410,9 +410,7 @@
 \end{theorem}
 
 \begin{corollary}
-	由于$(q,p)$是连续的，
-	将配分函数写成$\mu$空间中相体积元$\d\omega$的积分形式，
-	由极限定理，相体积元$\d\omega$中所含量子态的数量为$\d\omega/h^\gamma$，即
+现在可以把单粒子配分函数中对量子态的求和换成积分。将$\mu$空间分成许多小块，每块内能量的变化可以忽略，却又包含足够多的量子态。体积为$\d\omega$的小块约含$\d\omega/h^\gamma$个轨道态，因此
 	\begin{equation}
 		\label{eq:sm-semiclassical-one-particle-partition}
 		Z = \sum_i \omega_i\e^{-\beta\varepsilon_i} \to \int_\mu\frac{\nd\omega}{h^\gamma}\e^{-\beta\varepsilon}.
@@ -443,7 +441,7 @@
 	\[
 		\varepsilon = \frac{p^2}{2m} + \frac12m\omega^2x^2.
 	\]
-	考虑能量$\leq \varepsilon$的相空间体积$\Omega(\varepsilon)$，由椭圆面积公式：
+	在$(q,p)$平面上，能量不超过$\varepsilon$的点填满一个椭圆。用两个半轴求出它的面积，就得到相空间体积$\Omega(\varepsilon)$，
 	\begin{equation}
 		\Omega(\varepsilon) = \int_{\leq\varepsilon}\d\omega = \pi\sqrt{2m\varepsilon}\sqrt{\frac{2\varepsilon}{m\omega^2}} = \frac{2\pi\varepsilon}\omega
 		\implies
@@ -453,30 +451,28 @@
 	\[
 		\varepsilon_n = \biggp{n + \frac12}\hbar\omega,\quad\omega_n = 1.
 	\]
-	$\varepsilon_{n-1} \to \varepsilon_n$只有一个状态，
-	相体积为$h$
+	把能量上限从$\varepsilon_{n-1}$提高到$\varepsilon_n$，恰好多计入一个量子态。相应增加的相空间面积为
 	\[
-		\Delta\Omega(\varepsilon_n) = \frac{2\pi}\omega\hbar\omega = h.
+		\D\Omega(\varepsilon_n) = \frac{2\pi}\omega\hbar\omega = h.
 	\]
 	\tcblower
 	二维谐振子的Hamilton量为
 	\[
 		\varepsilon = \frac{p_x^2 + p_y^2}{2m} + \frac12m\omega^2(x^2 + y^2).
 	\]
-	由4维单位球体积公式
+	将两个动量分量各除以$\sqrt{2m\varepsilon}$，两个坐标各除以$\sqrt{2\varepsilon/(m\omega^2)}$，能量不超过$\varepsilon$的区域就变成四维单位球。将球的体积乘回四个缩放因子，得到
 	\begin{equation}
 		\Omega(\varepsilon) = \frac{\pi^2}2 \cdot 2m\varepsilon \cdot \frac{2\varepsilon}{m\omega^2} = \frac{2\pi^2\varepsilon^2}{\omega^2}
 		\implies
 		g(\varepsilon) = \frac1{h^2 }\dv\Omega\varepsilon = \frac{4\pi^2\varepsilon}{h^2\omega^2}.
 	\end{equation}
-	另一方面
+	在量子力学中，两个方向的量子数满足$n_x + n_y = n$。从$(0,n)$到$(n,0)$共有$n + 1$种取法，故
 	\[
 		\varepsilon_n = (n + 1)\hbar\omega,\quad\omega_n = n + 1.
 	\]
-	即$\varepsilon_{n-1} \to \varepsilon_n$有$(n + 1)$个状态，每个状态的
-	相体积为
+	将相邻两能级之间增加的相体积除以新增的$n + 1$个态，就得到每个态平均占据的相体积，
 	\[
-		\frac{\Delta\Omega(\varepsilon_n)}{n + 1} = \frac{2\pi^2\hbar^2(2n + 1)}{n + 1} \to h^2.
+		\frac{\D\Omega(\varepsilon_n)}{n + 1} = \frac{2\pi^2\hbar^2(2n + 1)}{n + 1} \to h^2.
 	\]
 \end{example}
 \begin{example}{转子}{rotor}
@@ -491,14 +487,13 @@
 		\implies
 		g(\varepsilon) = \frac1{h^2}\dv\Omega\varepsilon = \frac{8\pi^2I}{h^2}.
 	\end{gather}
-	另一方面
+	量子转子的轨道角动量量子数为$\ell$时，磁量子数从$-\ell$取到$\ell$，故
 	\[
 		\varepsilon_\ell = \frac{\hbar^2}{2I}\ell(\ell + 1),\quad\omega_\ell = 2\ell + 1.
 	\]
-	$\varepsilon_{\ell-1} \to \varepsilon_\ell$有$(2\ell + 1)$个状态，每个状态的
-	相体积为
+	能量上限由$\varepsilon_{\ell-1}$升至$\varepsilon_\ell$时，新增$2\ell + 1$个态，每个态平均占据的相体积为
 	\[
-		\frac{\Delta\Omega(\varepsilon_\ell)}{2\ell + 1} = \frac{8\pi^2\hbar^2\ell}{2\ell + 1} \to h^2.
+		\frac{\D\Omega(\varepsilon_\ell)}{2\ell + 1} = \frac{8\pi^2\hbar^2\ell}{2\ell + 1} \to h^2.
 	\]
 \end{example}
 \begin{example}{单原子分子}{monatomic molecule}
@@ -519,21 +514,17 @@
 		\label{eq:sm-cubic-box-spectrum}
 		\varepsilon_{n_x,n_y,n_z} = \frac{h^2}{8mL^2}(n_x^2 + n_y^2 + n_z^2),
 	\end{equation}
-	同一球面上的格点数给出该能级的轨道简并度。球面以内（含球面）的格点数给出截至该能量的累计轨道态数$\mathcal N(\varepsilon)$。球半径远大于格点间距时，用第一卦限内的球体积近似求和，得
+	球面上的格点数是该能级的轨道简并度。把球内的格点也算进去，便得到能量不超过$\varepsilon$的轨道态总数。球半径远大于格点间距时，可用第一卦限内的球体积估算这个数，
 	\[
 		\mathcal N(\varepsilon) \simeq \frac18 \cdot \frac{4\pi}3\biggp{\frac{8mL^2\varepsilon}{h^2}}^{3/2} = \frac{4\pi V}{3h^3}(2m\varepsilon)^{3/2}.
 	\]
-	由此得到每个轨道态的平均相体积，并可从累计态数求得相同的半经典态密度：
+	每个轨道态的平均相体积和态密度分别为
 	\begin{align*}
 		\frac{\Omega(\varepsilon)}{\mathcal N(\varepsilon)} &\simeq h^3,\\
 		g(\varepsilon) &\simeq \dv{\mathcal N}{\varepsilon}.
 	\end{align*}
 	\tcblower
-	极端相对论情形下
-	\[
-		\varepsilon = cp = c\sqrt{p_x^2 + p_y^2 + p_z^2}.
-	\]
-	故
+	若粒子的动量远大于$mc$，可取$\varepsilon \simeq cp$。此时动量球的半径由$\sqrt{2m\varepsilon}$变为$\varepsilon/c$，因此
 	\begin{equation}
 		\Omega(\varepsilon) = V \cdot \frac{4\pi}3\biggp{\frac\varepsilon{c}}^3
 		\implies
@@ -557,7 +548,7 @@
 		\implies
 		\pv\varepsilon V = -\frac13\frac\varepsilon V.
 	\]
-	相似的
+	因此同样的求和中，能量对体积的导数带来的系数从$2/3$变为$1/3$，得到
 	\begin{equation}
 		p = \frac13\frac UV.
 	\end{equation}

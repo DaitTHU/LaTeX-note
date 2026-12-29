@@ -1,19 +1,17 @@
-figure
-T = linspace(0, 3, 10000);
+[ax, guide] = sm_plot_axes();
+T = linspace(0, 3, 1000);
 C = vibrational_heat_capacity(T);
+lincomp(plot(ax, T, C));
 
-p1 = lincomp(plot(T, C, LineWidth=2));
-hold on
-% t << 1 limit
-beta = 1./T(2:end);
-p2 = lincomp(plot(T, [0 beta.^2.*exp(-beta)], 'k--'));
+% Leading low-temperature term over the range where the curves separate.
+t = T(T > 0 & T <= 0.40);
+beta = 1./t;
+lowT = lincomp(plot(ax, [0 t], [0 beta.^2.*exp(-beta)], "--", Color=guide, LineWidth=0.58));
+uistack(lowT, "bottom")
+sm_readout(ax, [0 3], [1 1])
+ylim(ax, [0 1.07])
+yticks(ax, 0:0.2:1)
+xlabel(ax, "$T/\theta_{\mathrm{v}}$")
+ylabel(ax, "$C_{V,\mathrm{v}}/(Nk_{\mathrm{B}})$")
 
-set(gca, Children=[p1 p2])
-
-grid on
-xlabel("$T/\theta_{\mathrm{v}}$", Interpreter="latex")
-ylabel("$C_{V,\mathrm{v}}/(Nk_{\mathrm{B}})$", Interpreter="latex")
-
-set(gcf, Position=[200 200 700 400])
-
-exportgraphics(gca, "../C_Vvib.pdf", ContentType="vector", BackgroundColor="none")
+exportgraphics(ax, "../C_Vvib.pdf", ContentType="vector", BackgroundColor="none")

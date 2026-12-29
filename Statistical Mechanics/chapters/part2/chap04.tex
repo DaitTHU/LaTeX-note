@@ -4,8 +4,7 @@
 
 \paragraph{系统微观状态的经典描述}
 
-经典理论中，粒子状态由$\mu$空间中的广义坐标$q$与广义动量$p$描述。
-而系统的微观状态由$\varGamma$空间描述。
+设容器中有$N$个粒子。在单粒子的$\mu$空间中，要用$N$个点才能标出它们各自的位置和动量。把这些坐标和动量按顺序排在一起，就可以用一个点表示整个系统的微观状态。这个点所在的空间称为$\varGamma$空间。
 
 \begin{definition}{$\varGamma$空间}{Gamma space}
 	$\varGamma$空间是系统中所有粒子的广义坐标$q_1,\ldots,q_f$与广义动量$p_1,\ldots,p_f$张成的空间。相体积元
@@ -48,7 +47,7 @@
 
 \begin{theorem}
 	{Liouville定理}{Liouville Theorem}
-	孤立系统在$\varGamma$空间中运动时，其分布函数$\rho(q,p,t)$满足Liouville方程
+	《经典力学》的 Liouville 定理表明，Hamilton 流保持正则相体积。由于跟随同一小体积运动的系综成员数也保持不变，孤立系统在 $\varGamma$ 空间中的分布函数$\rho(q,p,t)$满足Liouville方程
 	\begin{equation}
 		\dv\rho t = \pv\rho t + \sum_{i=1}^f\Bigp{\pv\rho{q_i}\pv H{p_i} - \pv\rho{p_i}\pv H{q_i}} = 0.
 	\end{equation}
@@ -64,7 +63,7 @@
 % \end{proof}
 
 \begin{definition}{系综}{ensemble}
-	系综(ensemble)是大量微观结构、宏观条件相同的系统的集合。
+	设想按同样的宏观条件反复制备一个系统。每次制备时，粒子的位置和动量可以不同。把所有这些具有相同微观结构、满足同样宏观条件的系统副本放在一起，就得到一个系综(ensemble)。固定的宏观量不同，常用的系综也不同。
 	\begin{compactitem}
 		\item 微正则系综(microcanonical ensemble)：孤立系统，$N,V,U$恒定；
 		\item 正则系综(canonical ensemble)：封闭系统，$N,V,T$恒定；
@@ -105,26 +104,28 @@
 			g(E) &= \frac{V^N(2\pi m)^s E^{s-1}}{N!h^{3N}\Gamma(s)}. \label{eqn:microcanonical ideal gas density}
 		\end{align}
 	\end{subequations}
-	在薄壳近似下，固定能量分辨率$\delta E$，记由壳熵$S = \kB\ln[g(E)\delta E]$的偏导定义的温度和压强为$T_{\rm s},p_{\rm s}$。则
+	在能量区间$[E,E + \delta E]$内，微观态数约为$g(E)\delta E$。固定$\delta E$，由熵$S = \kB\ln[g(E)\delta E]$求出温度$T_{\rm s}$和压强$p_{\rm s}$，
 	\begin{align*}
 		\frac1{T_{\rm s}} &= \pvat{S}{E}{V,N} = \frac{(s - 1)\kB}{E},\\
 		\frac {p_{\rm s}}{T_{\rm s}} &= \pvat{S}{V}{E,N} = \frac{N\kB}{V}.
 	\end{align*}
-	因此$p_{\rm s}V = N\kB T_{\rm s}$，$E/N = (3/2 - 1/N)\kB T_{\rm s}$。另由器壁碰撞的动量通量，薄壳极限下的力学压强满足$p_{\rm mech}V = 2E/3$。两种压强的相对差为$1/(s - 1)$，在热力学极限下消失。
+	因此$p_{\rm s}V = N\kB T_{\rm s}$，$E/N = (3/2 - 1/N)\kB T_{\rm s}$。也可以直接计算分子在单位时间内传给单位面积器壁的法向动量。在薄壳极限下，这样算出的压强满足$p_{\rm mech}V = 2E/3$。两种压强的相对差为$1/(s - 1)$，在热力学极限下消失。
 \end{example}
 
 \section{正则系综}
 
-系统$A$和热源$A_\reservoir$组成孤立系统。弱耦合下总能量为$E^{(0)} = E_s + E_\reservoir$。当$A$处于能量为$E_s$的微观态$s$时，其概率正比于热源的态数$\Omega_\reservoir(E^{(0)} - E_s)$。取平衡平均能量$\bar E$和$\bar E_\reservoir = E^{(0)} - \bar E$。当能量交换引起的热源温度变化可忽略时，在$\bar E_\reservoir$附近展开有
+系统$A$和热库$A_\reservoir$合起来构成孤立系统。两者的相互作用能可以忽略，所以总能量为$E^{(0)} = E_s + E_\reservoir$。若指定$A$处于微观态$s$，热库就只剩下$E^{(0)} - E_s$的能量。此时热库每一个允许的微观态都对应整个孤立系统的一个微观态。因此$A$处于$s$的概率正比于$\Omega_\reservoir(E^{(0)} - E_s)$。
+
+记两部分的平衡平均能量为$\bar E$和$\bar E_\reservoir = E^{(0)} - \bar E$。热库很大，交换能量时温度几乎不变。以$\beta$记$\ln\Omega_\reservoir$在$\bar E_\reservoir$处对能量的导数，在该处展开到一阶，得
 \[
 	\ln\Omega_\reservoir(E^{(0)} - E_s) \simeq \ln\Omega_\reservoir(\bar E_\reservoir) - \beta(E_s - \bar E).
 \]
-故分布概率
+右边依赖微观态$s$的只有$-\beta E_s$。取指数，再将概率归一化，得到
 \begin{equation}
 	\label{eq:sm-canonical-state-probability}
 	\rho_s \propto \e^{-\beta E_s}\xrightarrow{\text{normalize}}\rho_s = Z^{-1}\e^{-\beta E_s}.
 \end{equation}
-配分函数
+归一化因子$Z$称为正则配分函数，
 \begin{equation}
 	\label{eq:sm-canonical-partition}
 	Z = \sum_s\e^{-\beta E_s}.
@@ -200,52 +201,11 @@
 		p = \frac1\beta\pv{\ln Z}V = \frac N{\beta V} = \frac{N\kB T}V.
 	\end{align}
 \end{example}
-保持$N/V$不变并令$N,V \to \infty$，上述两种系综给出相同的每粒子内能和压强。对具有稳定短程相互作用的可加系统，在均匀单相区，选取相应的能量密度与温度即可用两种系综求平衡态方程。孤立系统的总能量在运动中守恒，能壳宽度表示制备的能量分辨率。正则系统与热库交换能量，其平衡涨落满足$(\Delta E)^2 = \kB T^2C_V$。
-
-\subsection{量子系综与自由能变分原理}
-\label{sec:gibbs-variational}
-
-给定温度和Hamilton算符，如何在所有量子态中选出热平衡态？沿用《量子力学》卷中密度算符的记号，以正算符$\hat\rho$描述系统，$\tr\hat\rho = 1$，测量$\hat A$的平均值为$\tr(\hat\rho\hat A)$。在微正则系综中，若$\hat P_E$投影到指定能壳，等概率假设给出$\hat\rho_{\mathrm{mc}} = \hat P_E/\tr\hat P_E$。在正则系综中，系统与温度为$T > 0$的热库交换能量。对固定粒子数和体积的系统，定义内能、von Neumann熵和自由能泛函
-\begin{subequations}
-	\label{eq:sm-density-operator-functionals}
-	\begin{align}
-		U[\hat\rho] &= \tr(\hat\rho\hat H),\\
-		S[\hat\rho] &= -\kB\tr(\hat\rho\ln\hat\rho),\\
-		\mathcal F_T[\hat\rho] &= U[\hat\rho] - T S[\hat\rho].
-	\end{align}
-\end{subequations}
-熵按密度算符的本征值计算，约定$0\ln0 = 0$。令$\beta = 1/(\kB T)$，并假定配分函数$Z = \tr\e^{-\beta\hat H}$及所讨论态的内能和熵有限。代入Gibbs态$\hat\rho_\beta = \e^{-\beta\hat H}/Z$得
-\begin{equation}
-	\mathcal F_T[\hat\rho] - F
-	= \kB T\,\tr\!\left[\hat\rho(\ln\hat\rho - \ln\hat\rho_\beta)\right].
-	\label{eq:gibbs-var}
-\end{equation}
-其中$F = -\kB T\ln Z$为平衡自由能。
-
-右端的迹称为量子相对熵。在有限维空间中可以直接证明它非负。取$\hat\rho$与$\hat\rho_\beta$各自的本征基$\{\ket a\}$、$\{\ket b\}$，本征值分别为$p_a \geqslant 0$、$q_b > 0$。两组基的重叠权重$w_{ab} = |\langle a|b\rangle|^2$各行、各列之和都为一，因而$\textstyle \sum_{a,b}w_{ab}(-p_a + q_b) = 0$。将这项加入相对熵就有
-\[
-	\tr\!\left[\hat\rho(\ln\hat\rho - \ln\hat\rho_\beta)\right]
-	= \sum_{a,b}w_{ab}\left[p_a\ln\frac{p_a}{q_b} - p_a + q_b\right] \geqslant 0.
-\]
-括号内的函数作为$p_a$的函数在$p_a = q_b$处取唯一最小值零。取等号时，每个$\ket a$仅在本征值$q_b = p_a$的子空间内有分量，因此$\hat\rho = \hat\rho_\beta$。证明对彼此不对易的试探态和Hamilton算符同样成立。由此得到自由能变分原理
-\begin{equation}
-	\label{eq:sm-gibbs-variational-principle}
-	F = \min_{\hat\rho}\mathcal F_T[\hat\rho] = \mathcal F_T[\hat\rho_\beta].
-\end{equation}
-在能量本征基中，每个能量为$E_s$的态权重为$\e^{-\beta E_s}/Z$，简并能级中的各态等权。在受限的一族试探态中求最小值，就给出真实自由能的上界。下面用它计算铁磁体的平均场。
-
-若系统与粒子源交换粒子，而系统自身的Hamilton算符满足$[\hat H,\hat N] = 0$，则$\hat H$与$\hat N$具有共同本征基。将上面的变分量改为$\mathcal F_T[\hat\rho] - \mu\tr(\hat\rho\hat N)$，并在所有粒子数扇区取迹，得到
-\begin{subequations}
-	\label{eq:sm-grand-canonical-density-operator}
-	\begin{align}
-		\hat\rho_{\beta,\mu} &= \frac{\e^{-\beta(\hat H-\mu\hat N)}}{\Xi},\\
-		\Xi &= \tr\e^{-\beta(\hat H-\mu\hat N)}.
-	\end{align}
-\end{subequations}
+保持$N/V$不变并令$N,V \to \infty$，上述两种系综给出相同的每粒子内能和压强。对具有稳定短程相互作用的可加系统，在均匀单相区，只要让微正则系综的能量密度等于正则系综的平均能量密度，两者就给出相同的宏观状态方程。不过，在孤立系统中，能壳有宽度是因为制备时无法把能量指定得无限精确。每个系统的总能量仍然守恒。与热库接触的系统却能随时吸收或放出能量，其平衡涨落满足 $(\Delta E)^2 = \kB T^2 C_V$。《数学物理方法》“Laplace 渐近法与能量涨落”从 $g(E)\e^{-\beta E}$ 的峰顶曲率估计这一涨落，并以有限粒子数的理想气体比较最概然能量和平均能量。
 
 \subsection{实际气体的状态方程}
 
-$N$个全同粒子，体积$V$，
+从上述理想气体的相空间积分出发，保留分子间势能，就能算出压强偏离理想气体状态方程的首项。设体积 $V$ 内有 $N$ 个全同粒子，总能量为
 \[
 	E = E_\transl + \varPhi + E_{\mathrm i}.
 \]
@@ -284,11 +244,12 @@ $N$个全同粒子，体积$V$，
 \[
 	\int f(r_{12})\d\bm r_1\nd\bm r_2 = \int f(r)\d\bm r\nd\bm R = -2Va_2(T).
 \]
-第二级Virial系数
+这里把每对粒子的贡献写成$-2Va_2(T)$，其中$a_2(T)$称为第二维里系数，
 \begin{align}
 	a_2(T) = -\frac12\int f(r)\d\bm r = -2\pi\intRplus\bigp{\e^{-\beta\phi(r)} - 1}r^2\d r
 \end{align}
-在热力学极限中，$N^2a_2/V$一般并不小，不能将$Q$截断后直接使用$\ln(1 - x) \simeq -x$。应对$\ln Q$作连通集团展开：在低密度且高阶集团贡献可忽略时，保留二体项得到
+每一对粒子的修正虽小，粒子对却有$N(N - 1)/2$个。在热力学极限下，$N^2a_2/V$通常很大。因此把$Q$只写到这一项，再套用$\ln(1 - x) \simeq -x$，就超出了近似的适用范围。
+可直接对$\ln Q$按密度展开。取对数后，彼此独立的几组粒子对所给的乘积项相消，只剩通过相互作用连在一起的粒子组的贡献，这叫连通集团展开。密度足够低时，保留两个粒子组成的集团，得
 \begin{align}
 	\ln Q = N\ln V - \frac{N(N - 1)}Va_2(T) + \cdots \simeq N\ln V - \frac{N^2}Va_2(T).
 \end{align}
@@ -334,9 +295,43 @@ $N$个全同粒子，体积$V$，
 	\end{align}
 \end{example}
 
+\subsection{量子系综与自由能变分原理}
+\label{sec:gibbs-variational}
+
+给定温度和Hamilton算符，如何在所有量子态中选出热平衡态？沿用《量子力学》卷中密度算符的记号，以正算符$\hat\rho$描述系统，$\tr\hat\rho = 1$，测量$\hat A$的平均值为$\tr(\hat\rho\hat A)$。在微正则系综中，若$\hat P_E$投影到指定能壳，等概率假设给出$\hat\rho_{\mathrm{mc}} = \hat P_E/\tr\hat P_E$。在正则系综中，系统与温度为$T > 0$的热库交换能量。对固定粒子数和体积的系统，定义内能、von Neumann熵和自由能泛函
+\begin{subequations}
+	\label{eq:sm-density-operator-functionals}
+	\begin{align}
+		U[\hat\rho] &= \tr(\hat\rho\hat H),\\
+		S[\hat\rho] &= -\kB\tr(\hat\rho\ln\hat\rho),\\
+		\mathcal F_T[\hat\rho] &= U[\hat\rho] - T S[\hat\rho].
+	\end{align}
+\end{subequations}
+熵按密度算符的本征值计算，约定$0\ln0 = 0$。令$\beta = 1/(\kB T)$，并假定配分函数$Z = \tr\e^{-\beta\hat H}$及所讨论态的内能和熵有限。代入Gibbs态$\hat\rho_\beta = \e^{-\beta\hat H}/Z$得
+\begin{equation}
+	\mathcal F_T[\hat\rho] - F
+	= \kB T \tr\bigb{\hat\rho(\ln\hat\rho - \ln\hat\rho_\beta)}.
+	\label{eq:gibbs-var}
+\end{equation}
+其中$F = -\kB T\ln Z$为平衡自由能。
+
+右端的迹称为量子相对熵。在有限维空间中可以直接证明它非负。取$\hat\rho$与$\hat\rho_\beta$各自的本征基$\{\ket a\}$、$\{\ket b\}$，本征值分别为$p_a \geqslant 0$、$q_b > 0$。两组基的重叠权重$w_{ab} = |\langle a|b\rangle|^2$各行、各列之和都为一，因而$\textstyle \sum_{a,b}w_{ab}(-p_a + q_b) = 0$。将这项加入相对熵就有
+\[
+	\tr\bigb{\hat\rho(\ln\hat\rho - \ln\hat\rho_\beta)}
+	= \sum_{a,b}w_{ab}\left[p_a\ln\frac{p_a}{q_b} - p_a + q_b\right] \geqslant 0.
+\]
+括号内的函数作为$p_a$的函数在$p_a = q_b$处取唯一最小值零。取等号时，每个$\ket a$仅在本征值$q_b = p_a$的子空间内有分量，因此$\hat\rho = \hat\rho_\beta$。证明对彼此不对易的试探态和Hamilton算符同样成立。由此得到自由能变分原理
+\begin{equation}
+	\label{eq:sm-gibbs-variational-principle}
+	F = \min_{\hat\rho}\mathcal F_T[\hat\rho] = \mathcal F_T[\hat\rho_\beta].
+\end{equation}
+在能量本征基中，每个能量为$E_s$的态权重为$\e^{-\beta E_s}/Z$，简并能级中的各态等权。在受限的一族试探态中求最小值，就给出真实自由能的上界。在《量子力学》的基态变分法中，归一化试探态给出基态能量的上界；这里变分的是含熵项的自由能，容许试探密度算符是混合态。下面在 Ising 模型中以每个格点的平均自旋为变分参数，求这个上界。
+
 \subsection{Ising模型与平均场近似}
 
-Fe、Ni、Co等铁磁性物质在Curie温度以下可以自发磁化。Lenz提出的Ising模型用格点上的两个自旋取向描述这种有序化。设$N$个格点上的自旋$S_i = \pm1$，每个磁矩的大小为$\mu$，沿自旋轴的外磁场为$H$。记$h = \mu_0\mu H$，则能量和正则配分函数为
+Fe、Ni、Co 等铁磁性物质在 Curie 温度以下可以自发磁化。Lenz 提出的 Ising 模型用格点上的两个自旋取向描述这种有序化。
+\begin{model}{Ising 模型}
+在 $N$ 个格点上取自旋 $S_i = \pm1$，每对最近邻 $\langle ij\rangle$ 只计一次。磁矩大小为 $\mu$，外磁场 $H$ 沿自旋轴。记 $h = \mu_0\mu H$，则能量和正则配分函数为
 \begin{subequations}
 	\label{eq:sm-ising-hamiltonian}
 	\begin{align}
@@ -344,7 +339,8 @@ Fe、Ni、Co等铁磁性物质在Curie温度以下可以自发磁化。Lenz提�
 		Z &= \sum_{S_1,\ldots,S_N=\pm1}\e^{-\beta E\{S_i\}}.
 	\end{align}
 \end{subequations}
-$\langle ij\rangle$对每个无序最近邻对只计一次。以下取均匀铁磁耦合$\varepsilon_{ij} = J > 0$，每个格点有$z$个近邻，如正方晶格的$z = 4$。Hamilton算符在这些自旋构型组成的基中对角。
+\end{model}
+Hamilton 算符在这些自旋构型组成的基中对角。以下取均匀铁磁耦合 $\varepsilon_{ij} = J > 0$，每个格点有 $z$ 个近邻，如正方晶格的 $z = 4$。
 
 \paragraph{独立自旋试探态}
 
@@ -372,14 +368,16 @@ $\langle ij\rangle$对每个无序最近邻对只计一次。以下取均匀铁�
 \end{align*}
 常数项补偿了相邻格点对同一条键的重复计数。在自洽解上，$-\kB T\ln Z_{\mathrm{MF}}/N = f_{\mathrm{var}}(m)$，总磁矩为$VM = N\mu m$。零场时$f_{\mathrm{var}}''(0) = \kB T - zJ$。高温下自由能在$m = 0$取最小值，低于$T_\Curie = zJ/\kB$时出现一对非零的极小点。这个平均场临界点给出Landau理论的临界指数，临界附近空间涨落的作用见\secref{sec:critical-fluctuations}。独立自旋的假设将不同格点间的连通关联$\ave{S_iS_j} - \ave{S_i}\ave{S_j}$全部置零。下面在一维链上直接计算这项关联。
 
-\subsection{一维Ising链的转移矩阵与关联长度}
+\subsectionstar{一维Ising链的转移矩阵与关联长度}
 \label{sec:ising-chain}
 
 将$N \geqslant 3$个自旋排成格距为$a$的环，规定$S_{N+1} = S_1$。先令$h = 0$，记$K = \beta J$。每条键的Boltzmann权重只依赖两端自旋，取$+1,-1$为行、列顺序，定义转移矩阵
 \begin{equation}
 	\label{eq:sm-ising-transfer-matrix}
-	\mathsf T_{\sigma\sigma'} = \e^{K\sigma\sigma'},\qquad
-	\mathsf T = \begin{pmatrix}\e^K&\e^{-K}\\\e^{-K}&\e^K\end{pmatrix}.
+	\begin{aligned}
+		\mathsf T_{\sigma\sigma'} &= \e^{K\sigma\sigma'},\\
+		\mathsf T &= \begin{pmatrix}\e^K&\e^{-K}\\\e^{-K}&\e^K\end{pmatrix}.
+	\end{aligned}
 \end{equation}
 将$\mathsf T_{S_1 S_2}\cdots\mathsf T_{S_N S_1}$对所有自旋求和，每个内部指标的求和都是一次矩阵乘法，首尾相接给出迹。$\mathsf T$的对称、反对称本征矢$(1,\pm1)^{\mathsf T}/\sqrt2$对应本征值$\lambda_+ = 2\cosh K$、$\lambda_- = 2\sinh K$，故
 \begin{equation}
@@ -413,9 +411,9 @@ $\langle ij\rangle$对每个无序最近邻对只计一次。以下取均匀铁�
 	\label{eq:sm-ising-domain-wall-probability}
 	p_{\mathrm{wall}} = \frac{1 - \ave{S_iS_{i+1}}}{2} = \frac{1}{1 + \e^{2K}} .
 \end{equation}
-在均匀背景中翻转一段自旋只需付出两道畴壁的能量$4J$，畴段可以任意长。正温下有限的畴壁密度破坏长程有序，低温时相邻畴壁的平均间距$a/p_{\mathrm{wall}}$约为$2\xi$。
+设链上的自旋起初全都同向。把连续的一段自旋翻转，只有两端的键能改变。不论这段有多长，总能量都只增加$4J$。只要温度高于零，无限长的链上就有非零密度的畴壁，因而不能维持长程有序。低温时，相邻畴壁的平均间距$a/p_{\mathrm{wall}}$约为$2\xi$。
 
-还可以用弱磁场同时检验关联和磁化。记$\textstyle m = N^{-1}\sum_i\ave{S_i}$。对有限环的Boltzmann权重关于$h$求导，得到
+相邻自旋越倾向于同向排列，一个很弱的外场就越容易使整条链磁化。这个关系可以定量算出。记$\textstyle m = N^{-1}\sum_i\ave{S_i}$。对有限环的Boltzmann权重关于$h$求导，得到
 \begin{equation}
 	\label{eq:sm-finite-spin-response}
 	\pv m h = \frac{\beta}{N}\sum_{ij}\bigb{\ave{S_i S_j} - \ave{S_i}\ave{S_j}}.
@@ -433,7 +431,7 @@ $\langle ij\rangle$对每个无序最近邻对只计一次。以下取均匀铁�
 \begin{subequations}
 	\label{eq:sm-ising-field-free-energy}
 	\begin{align}
-		\lambda_+(h) &= \e^K\!\left[\cosh(\beta h) + \sqrt{\sinh^2(\beta h) + \e^{-4K}}\right],\\
+		\lambda_+(h) &= \e^K\Bigb{\cosh(\beta h) + \sqrt{\sinh^2(\beta h) + \e^{-4K}}},\\
 		f &= -\kB T\ln\lambda_+(h).
 	\end{align}
 \end{subequations}
@@ -442,7 +440,7 @@ $\langle ij\rangle$对每个无序最近邻对只计一次。以下取均匀铁�
 \section{巨正则分布}
 %巨正则分布是$V$恒定，并与恒温粒子源接触而达平衡系统服从的分布，平衡时，温度$T$和化学势$\mu$相同。
 
-与正则分布相似，系统与热源构成孤立系统，总能量和总粒子数恒定。给定粒子数 $N$，用 $s$ 标记该粒子数下的微观态，$E_{N,s}$ 为该态的能量。系统具有粒子数 $N$ 并处于该态的概率满足
+正则系综允许系统与库交换能量。若接触面也允许粒子通过，系统本身的粒子数随之涨落，而系统与库的总粒子数和总能量仍然固定。给定粒子数 $N$，用 $s$ 标记该粒子数下的微观态，$E_{N,s}$ 为该态的能量。系统具有粒子数 $N$ 并处于该态的概率满足
 \[
 	\rho_{N,s} \propto \Omega_\reservoir(N_\reservoir,E_\reservoir) = \Omega_\reservoir(N^{(0)} - N,E^{(0)} - E_{N,s}).
 \]
@@ -463,36 +461,45 @@ $\langle ij\rangle$对每个无序最近邻对只计一次。以下取均匀铁�
 \begin{align}
 	\Xi = \sum_{N=0}^\infty\frac1{N!h^{Nr}}\e^{-\alpha N}\int\e^{-\beta E(q,p,y)}\prod_{i=1}^{Nr}\d q_i\nd p_i.
 \end{align}
-\paragraph{巨配分函数与配分函数的关系}有时，如量子统计情形，$\Xi$比$Z$计算方便
+\paragraph{巨配分函数与配分函数的关系}先固定$N$，把这一粒子数下所有微观态的权重相加，就得到$q^N Z_N$。再对所有可能的粒子数求和，得到
 \[
 	\Xi(\alpha,\beta,y) = \sum_{N=0}^\infty\sum_s\e^{-\alpha N-\beta E_{N,s}} = \sum_Nq^NZ_N(\beta,y).
 \]
 其中逸度(fugacity)为$q = \e^{-\alpha}$。
 
-\paragraph{巨正则分布的热力学公式}宏观量等于对应微观量的统计平均值
+\paragraph{巨正则分布的热力学公式}对$\ln\Xi$求偏导，分别对$\alpha$和$\beta$求导时要把另一个量和外参量$y$固定。对$\alpha$求导会从指数中带出$-N$，因而
 \begin{align}
 	\ave N = \sum_N\sum_s N\rho_{N,s} = -\pv{\ln\Xi}\alpha.
 \end{align}
-内能
+对$\beta$求导则带出$-E_{N,s}$，得到内能
 \begin{align}
 	U = \ave E = \sum_N\sum_s E_{N,s}\rho_{N,s} = -\pvat{\ln\Xi}{\beta}{\alpha,y}.
 \end{align}
-状态方程
+若改变外参量$y$，能级也随之移动，相应的平均广义力为
 \begin{align}
 	\ave Y = \sum_N\sum_s\pv{E_{N,s}}y\rho_{N,s} = -\frac1\beta\pv{\ln\Xi}y.
 \end{align}
-熵，首先由
+现在把这三个结果代入$\ln\Xi$的全微分，将$\d\alpha$和$\d\beta$两项移到左边，得
 \begin{align*}
 	\d(\ln\Xi + \alpha\ave N + \beta\ave E) = \alpha\d\ave N + \beta\d\ave E - \beta\ave Y\d y = \beta\Bigp{\d\ave E - \ave Y\d y + \frac\alpha\beta\d\ave N}.
 \end{align*}
-故$\mu = -\alpha/\beta,\;\beta = 1/(\kB T)$，熵
+与热力学基本关系比较，得到$\mu = -\alpha/\beta$、$\beta = 1/(\kB T)$。积分得到熵，
 \begin{align}
 	S = \kB(\ln\Xi + \alpha\ave N + \beta\ave E){\color{lightgray}\, + \,S'}.
 \end{align}
-由Boltzmann关系，$S' = 0$
+和正则系综一样，把$\rho_{N,s}$代入统计熵的定义便可确定$S' = 0$，
 \begin{align}
 	S = -\kB\sum_N\sum_s\rho_{N,s}\ln\rho_{N,s}.
 \end{align}
+对量子系统，还可以直接写出具有上述微观态概率的密度算符。若系统自身的 Hamilton 算符满足$[\hat H,\hat N] = 0$，则$\hat H$与$\hat N$具有共同本征基。将\ssecref{sec:gibbs-variational}的变分量改为$\mathcal F_T[\hat\rho] - \mu\tr(\hat\rho\hat N)$，并在所有粒子数扇区取迹，得到
+\begin{subequations}
+	\label{eq:sm-grand-canonical-density-operator}
+	\begin{align}
+		\hat\rho_{\beta,\mu} &= \frac{\e^{-\beta(\hat H-\mu\hat N)}}{\Xi},\\
+		\Xi &= \tr\e^{-\beta(\hat H-\mu\hat N)}.
+	\end{align}
+\end{subequations}
+
 \paragraph{巨正则势}
 对内能作Legendre变换，以$T,V,\mu$为独立变量。代入熵的统计表达式得到巨正则势
 \begin{align}
@@ -516,7 +523,7 @@ $\langle ij\rangle$对每个无序最近邻对只计一次。以下取均匀铁�
 \begin{align}
 	(\Delta E)^2 = \kB T^2\pvat{U}{T}{V,\bar N}
 	+ \frac{K_{EN}^2}{(\Delta N)^2}
-	= \kB T^2 C_{V,\bar N} + \pvat{U}{\bar N}{V,T}^{\!2}(\Delta N)^2 .
+	= \kB T^2 C_{V,\bar N} + \pvat{U}{\bar N}{V,T}^2(\Delta N)^2 .
 \end{align}
 \begin{example}{巨正则系综中的单原子理想气体}{}
 	对同一种非简并理想气体，$Z_N = Z_\transl^N/N!$，故
@@ -538,29 +545,29 @@ $\langle ij\rangle$对每个无序最近邻对只计一次。以下取均匀铁�
 	P_{N,a} = \sum_{s:\,E_{N,s}=E_{N,a}}\rho_{N,s} = \Xi^{-1}g_{N,a}\e^{-\alpha N-\beta E_{N,a}}.
 \]
 
-对于近独立粒子系统，单粒子能级$\varepsilon_i$，简并度$\omega_i$，对应分布$\{a_i\}$时，系统粒子数$N_{\{a_i\}}$，能量$E_{\{a_i\}}$
+对于近独立粒子系统，记第$i$个能级的能量为$\varepsilon_i$、简并度为$\omega_i$。若已知各能级的粒子数$\{a_i\}$，就能算出总粒子数和总能量，
 \[
 	N_{\{a_i\}} = \sum_ia_i,\quad E_{\{a_i\}} = \sum_ia_i\varepsilon_i.
 \]
-微观态数
+在每个能级内分别安排这$a_i$个粒子，再将各能级的排法数相乘，得到微观态数
 \[
 	\Omega_{\{a_i\}} = \prod_i\Omega_{a_i}.
 \]
-其中$\Omega_{a_i}$为$a_i$个粒子在$\varepsilon_i$能级上微观方式数。
+其中$\Omega_{a_i}$是把$a_i$个粒子放入第$i$个能级的$\omega_i$个单粒子态的排法数。
 
-系统具有分布$\{a_i\}$的几率：
+同一分布下的微观态等能，故该分布出现的概率为
 \[
 	\rho_{\{a_i\}} = \Xi^{-1}\Omega_{\{a_i\}}\e^{-\alpha N_{\{a_i\}}-\beta E_{\{a_i\}}} = \Xi^{-1}\prod_i\Omega_{a_i}\e^{-\alpha{a_i}-\beta{a_i\varepsilon_i}}.
 \]
-总巨配分函数
+在巨正则系综中，总粒子数没有固定。对所有分布求和时，可以分别对各能级的占据数求和，再把结果相乘，
 \[
 	\Xi = \sum_{\{a_i\}}\prod_i\Omega_{a_i}\e^{-\alpha{a_i}-\beta{a_i\varepsilon_i}} = \prod_i\Xi_i.
 \]
-其中 
+其中第$i$个能级的贡献为
 \[
 	\Xi_i = \sum_{a_i}\Omega_{a_i}\e^{-\alpha{a_i}-\beta{a_i\varepsilon_i}}.
 \]
-则
+对第$i$个能级内的占据数取平均，其他能级的因子与分母中的相应因子相消，得到
 \begin{align*}
 	\ave{a_i} = \sum_{\{a_i\}}a_i\rho_{\{a_i\}} = \Xi_i^{-1}\sum_{a_i}a_i\Omega_{a_i}\e^{-\alpha{a_i}-\beta{a_i\varepsilon_i}} = -\pv{\ln\Xi_i}\alpha.
 \end{align*}

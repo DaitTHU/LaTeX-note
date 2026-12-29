@@ -21,11 +21,11 @@
 	Z_\transl = \intRplus g(\varepsilon)\e^{-\beta\varepsilon}\d\varepsilon = \frac{2\pi V}{h^3}(2m)^{3/2}\intRplus\sqrt\varepsilon\e^{-\beta\varepsilon}\d\varepsilon = V\biggp{\frac{2\pi m}{h^2\beta}}^{3/2}.
 \end{equation}
 考虑只有平动的情况，如单原子分子，
-\footnote{统计力学部分，$n := N/V$表示粒子数密度，而不再表示摩尔数。}
+\footnote{统计力学部分，$n := N/V$表示粒子数密度，而不再表示物质的量。}
 \[
 	\e^{\alpha} = \frac{Z_\transl}N = \frac1n\biggp{\frac{2\pi m\kB T}{h^2}}^{3/2},
 \]
-说明在稀薄、高温、大质量的情况下，$\e^\alpha \gg 1$，满足非简并条件。
+由上式可见，气体越稀薄、温度越高、分子质量越大，就越容易满足非简并条件$\e^\alpha \gg 1$。
 另外，非简并条件也可以写成$\e^{-\alpha} = n\lambda_T^3 \ll 1$的形式，
 其中$\lambda_T$是能量为$\pi\kB T$时的de Broglie波长
 \begin{equation}
@@ -47,33 +47,32 @@
 将状态方程$pV = N\kB T$与实验得到的理想气体状态方程\eqref{eqn:pV=nRT}对比，可得理想气体常数$R = \kB\NA$。
 由于国际单位制直接指定了$\kB$和$\NA$的值，因此$R$的数值也是精确的。
 
-\begin{theorem}
-	{Maxwell速度分布律}{Maxwell distribution of velocities}
+\begin{law*}{Maxwell速度分布律}
 	速率在$(v,v + \d v)$范围内的粒子数密度为
 	\begin{equation}
 		f(v)\d v = 4\pi n\biggp{\frac m{2\pi\kB T}}^{3/2}\e^{-mv^2/2\kB T}v^2\d v.
 	\end{equation}
 	\begin{notecaptionblock}
-		\includegraphics[width=0.8\linewidth]{figures/Maxwell_distribution.pdf}
-		\captionof{figure}{氧气分子的 Maxwell 速率分布。纵轴为概率密度 $p(v) = f(v)/n$，其对速率的积分为 1。}
+		\includegraphics{figures/Maxwell_distribution.pdf}
+		\captionof{figure}[氧气分子的 Maxwell 速率分布]{氧气分子的 Maxwell 速率分布。纵轴为概率密度 $p(v) = f(v)/n$，其对速率的积分为 1。}
 		\label{fig:Maxwell distribution}
 	\end{notecaptionblock}
-\end{theorem}
+\end{law*}
 
 \begin{proof}
-	动量在$\d p = \d p_x\nd p_y\nd p_z$范围内的粒子数密度为
+	先求单位体积内，有多少粒子的动量落在动量空间的小体积元$\d p = \d p_x\nd p_y\nd p_z$中。由半经典Boltzmann分布，这个数为
 	\[
 		\e^{-\alpha-\beta\varepsilon}\frac{\d p}{h^3} = \frac n{(2\pi m\kB T)^{3/2}}\e^{-\beta(p_x^2+p_y^2+p_z^2)/2m}\d p_x\nd p_y\nd p_z,
 	\]
-	由$p_i = mv_i$，可得
+	由$p_i = mv_i$，三个动量分量换成速度分量时，体积元要乘上$m^3$，即$\d p = m^3\d v_x\nd v_y\nd v_z$。因此
 	\begin{equation}
 		f(v_x,v_y,v_z)\d v_x\nd v_y\nd v_z = n\biggp{\frac m{2\pi\kB T}}^{3/2}\e^{-m(v_x^2+v_y^2+v_z^2)/2\kB T}\d v_x\nd v_y\nd v_z.
 	\end{equation}
-	易证，$f(v_x,v_y,v_z)$是归一化的：
+	对所有速度积分，应当得到单位体积内的粒子总数。分别计算三个Gauss积分，确有
 	\[
 		\intR\intR\intR f(v_x,v_y,v_z)\d v_x\nd v_y\nd v_z = n.
 	\]
-	将坐标$(v_x,v_y,v_z)$换为球坐标$(v,\theta,\phi)$，并对$\theta,\phi$直接积分，便得到速率的分布。
+	若只关心速率，就把速度空间中方向不同、大小相近的粒子全部数上。球坐标下体积元为$v^2\sin\theta\d v\nd\theta\nd\phi$。分布只依赖$v$，对方向积分后便留下球壳体积$4\pi v^2\d v$，得到上面的速率分布。
 \end{proof}
 
 \begin{corollary}
@@ -87,23 +86,22 @@
 	\end{subequations}
 	取$x$轴正向指向器壁，单位时间碰撞单位面积器壁的粒子数为
 	\begin{equation}
-		\Gamma = \int_{v_x>0} v_x f(v_x,v_y,v_z)\,\d^3v = \frac14n\ave v.
+		\Gamma = \int_{v_x>0} v_x f(v_x,v_y,v_z) \d^3v = \frac14n\ave v.
 	\end{equation}
 \end{corollary}
 
 \subsection{振动}
 \label{ssec:vibration}
 
-考虑一维振动，%取约化质量$\mu$，
-有
+将分子中两个原子沿键方向的相对振动近似成频率为$\nu$的一维谐振动。振动能级及其简并度为
 \[
 	\varepsilon_\vib = h\nu\biggp{n + \frac12},\quad\omega_\vib = 1.
 \]
-能量间距$\Delta\varepsilon_\vib = h\nu \sim \qty{0.1}{\electronvolt} > \qty{0.025}{\electronvolt}$常温，因此必须考虑能级的分立性。
+例如，若相邻振动能级相差$h\nu \simeq \qty{0.1}{\electronvolt}$，室温下的$\kB T$只有约$\qty{0.025}{\electronvolt}$。此时大部分分子仍在振动基态，不能把振动能量看作连续变量。
 定义振动的特征温度
 \begin{equation}
 	\label{eq:sm-vibrational-temperature}
-	\theta_\vib := \frac{\Delta\varepsilon_\vib}\kB = \frac{h\nu}\kB \sim \qty{e3}{\kelvin}.
+	\theta_\vib := \frac{\D\varepsilon_\vib}\kB = \frac{h\nu}\kB \sim \qty{e3}{\kelvin}.
 \end{equation}
 则配分函数
 \begin{equation}
@@ -131,8 +129,8 @@
 \end{equation}
 
 \begin{notecaptionblock}
-	\includegraphics[width=0.8\linewidth]{figures/C_Vvib.pdf}
-	\captionof{figure}{振动热容的 $C_{V,\vib}/(N\kB)\vs T/\theta_\vib$ 曲线}
+	\includegraphics{figures/C_Vvib.pdf}
+	\captionof{figure}[简谐振动的热容]{简谐振动的热容。弯曲的虚线为只保留第一激发态贡献的低温近似，水平线标出高温极限 $N\kB$。}
 	\label{fig:C_Vvib - T}
 \end{notecaptionblock}
 
@@ -140,8 +138,8 @@
 	{Einstein固体热容模型}{Einstein solid heat capacity model}
 
 	讨论固体晶格振动对$C_V$的贡献。
-	晶格间强耦合，当$T$不太高时，振幅小，晶格振动可约化为$3N$个独立、可区别的简谐振动。
-	Einstein假设振动频率$\nu_i = \nu$是一样的，
+	晶体中一个原子运动时会牵动周围的原子。若振幅足够小，就可以像《经典力学》处理耦合振子那样，把$N$个原子的振动分解为$3N$个彼此独立的简正振动。
+	Einstein进一步假设所有简正振动的频率都相同，即$\nu_i = \nu$，
 	\[
 		\varepsilon_n = h\nu\biggp{n + \frac12},\quad n = 0,1,2,\ldots
 	\]
@@ -151,12 +149,11 @@
 		C_V = 3N\kB\Einstein\biggp{\frac{\theta_{\Einstein}}T},
 	\end{equation}
 	其中Einstein温度$\theta_{\Einstein} = h\nu/\kB \sim \qtyrange{100}{300}{\kelvin}$。
-	在低温下$C_V \propto T^{-2}\e^{-\theta_{\Einstein}/T}$与实验定性相符，定量不符。
-	因为有低频模式在低温时仍能被激发，从而对$C_V$有贡献。(见Debye模型)
+	在低温下，这个模型给出$C_V \propto T^{-2}\e^{-\theta_{\Einstein}/T}$。它正确预言了热容趋于零，却把热容随降温而减小的速度估计得太快。实际晶体还有许多频率很低的振动，在这样的低温下仍能被激发。后面的Debye模型将计入这些振动。
 
 \end{example}
 
-平动动能含三个动量二次项。一维简谐振动有一个振动自由度，其能量含动能和势能两个二次项。这解释了经典极限下$U_\transl = 3N\kB T/2$、$U_\vib = N\kB T$。
+分子沿三个方向平动，动能中有三个平方项。一维简谐振动虽只有一个自由度，动能和势能中却各有一个平方项。在经典极限下，每个独立的平方项平均贡献$\kB T/2$，所以$U_\transl = 3N\kB T/2$、$U_\vib = N\kB T$。
 
 \begin{theorem}{能量均分定理}{energy equipartition}
 	在经典正则分布中，若广义坐标或动量$x$取遍实轴，且在Hamilton量中只以独立二次项$Ax^2$出现（$A > 0$），则该项的平均能量为$\kB T/2$。
@@ -166,7 +163,7 @@
 	由正则权重分部积分，边界项$x\e^{-\beta Ax^2}$在两端均为零，因此
 	\[
 		\ave{Ax^2} = -\frac{1}{2\beta}
-		\frac{\intR x\,\d(\e^{-\beta Ax^2})}{\intR\e^{-\beta Ax^2}\d x}
+		\frac{\intR x \d(\e^{-\beta Ax^2})}{\intR\e^{-\beta Ax^2}\d x}
 		= \frac1{2\beta} = \frac12\kB T.\qedhere
 	\]
 \end{proof}
@@ -204,8 +201,8 @@
 在任意正温下，按单分子转动配分函数取平均，有$C_{V,\rot}/(N\kB) = \beta^2(\ave{\varepsilon_\rot^2} - \ave{\varepsilon_\rot}^2)$。\figref{fig:C_Vrot - T}中的热容在$T \simeq 0.807\theta_\rot$处达到$1.098N\kB$，随后从上方趋于经典值$N\kB$。
 
 \begin{notecaptionblock}
-	\includegraphics[width=0.8\linewidth]{figures/C_Vrot.pdf}
-	\captionof{figure}{转动热容的 $C_{V,\rot}/(N\kB)\vs T/\theta_\rot$ 曲线}
+	\includegraphics{figures/C_Vrot.pdf}
+	\captionof{figure}[异核双原子分子的转动热容]{异核双原子分子的转动热容。弯曲的虚线为 $\ell = 0,1$ 两个能级给出的低温近似。升温越过峰值后，热容从上方趋于水平线所示的 $N\kB$。}
 	\label{fig:C_Vrot - T}
 \end{notecaptionblock}
 
@@ -216,8 +213,8 @@
 在上述双原子分子模型中，取与氧气相近的特征温度$\theta_\rot = \qty{2.40}{K}$、$\theta_\vib = \qty{2230}{K}$，并对所有非负整数$\ell$求和。随着转动、振动相继被激发，\figref{fig:C_V - T} 中的热容依次接近$3N\kB/2$、$5N\kB/2$和$7N\kB/2$。实际的$^{16}\mathrm{O}_2$在电子基态只允许奇数转动量子数，计算其低温热容需使用相应的分子能级。
 
 \begin{notecaptionblock}
-	\includegraphics[width=0.8\linewidth]{figures/C_Vtot.pdf}
-	\captionof{figure}{双原子分子模型的总热容随温度的变化}
+	\includegraphics{figures/C_Vtot.pdf}
+	\captionof{figure}[双原子分子模型的总热容]{双原子分子模型的总热容。水平虚线从纵轴引至三个热容平台。横轴上的两处标记分别给出转动和振动的特征温度。}
 	\label{fig:C_V - T}
 \end{notecaptionblock}
 
@@ -232,7 +229,7 @@
 	\label{eq:sm-lande-factor}
 	g = 1 + \frac{j(j + 1) + s(s + 1) - \ell(\ell + 1)}{2j(j + 1)}.
 \end{equation}
-取外加磁场$B = \mu_0 H$沿$z$方向，以$m = \mu_z/(g\muB)$标记磁矩的取向。忽略局域场修正，单个粒子的能量为
+取外加磁场$B = \mu_0 H$沿$z$方向，以 $m = \mu_z/(g\muB)$ 标记磁矩的取向。《量子力学》“Zeeman效应”用 $m_j$ 标记角动量投影 $J_z = m_j\hbar$。由于电子带负电，同一磁子态在本节记为 $m = -m_j$。忽略局域场修正，单个粒子的能量为
 \begin{equation}
 	\label{eq:sm-zeeman-levels}
 	\varepsilon_m = -\mu_z B = -g\muB Bm,\qquad m = -j,-j + 1,\ldots,j.
@@ -249,14 +246,14 @@
 		U &= -N\pvat{\ln Z}{\beta}{B} = -BVM.
 	\end{align}
 \end{subequations}
-此处$U$是包含Zeeman能的自旋Hamilton量的平均值，其磁功项为$-VM\,\d B$。\chapref{chap:simple system}采用磁功$B\,\d m$，其中$m = VM$；将该章的内能作变换$U \mapsto U - Bm$即得这里的能量约定。
+此处$U$是包含Zeeman能的自旋Hamilton量的平均值，其磁功项为$-VM \d B$。\chapref{chap:simple system}采用磁功$B \d m$，其中$m = VM$；将该章的内能作变换$U \mapsto U - Bm$即得这里的能量约定。
 式中的Brillouin函数为
 \begin{equation}
 	\label{eq:sm-brillouin-function}
 	\Brillouin_j(a) := \frac1j\biggB{\biggp{j + \frac12}\coth\biggb{\biggp{j + \frac12}a} - \frac12\coth\frac a2}.
 \end{equation}
 \begin{notecaptionblock}
-	\includegraphics[width=0.8\linewidth]{figures/Brillouin.pdf}
+	\includegraphics{figures/Brillouin.pdf}
 	\captionof{figure}{Brillouin函数$\Brillouin_j(a)$}
 	\label{fig:Brillouin function}
 \end{notecaptionblock}
@@ -271,13 +268,12 @@
 \[
 	M \simeq \frac{n\mu_0\muB^2g^2j(j + 1)}{3\kB T}H.
 \]
-\begin{theorem}
-	{Curie定律}{Curie's Law}
+\begin{law*}{Curie定律}
 	在弱场极限下，磁化强度$M = \chi H$与外场强度$H$成正比，体磁化率$\chi$与绝对温度成反比：
 	\begin{equation}
 		\chi = \frac{n\mu_0\muB^2g^2j(j + 1)}{3\kB T} \propto \frac1T.
 	\end{equation}
-\end{theorem}
+\end{law*}
 低温强场极限下，$a \gg 1$，$\Brillouin_j(a) \simeq 1$
 \[
 	M \simeq n\muB gj.
@@ -305,13 +301,13 @@
 \[
 	\frac1T = \pvat{S}{U}{V,N},
 \]
-一般情况下，内能越高，可能的微观状态数越多，熵越大，温度为正。但也有例外，这使负绝对温度的实现成为可能。
+温度的正负取决于熵随内能增大而上升还是下降。若能量有上限，接近上限时，继续增加能量反而可能使可供选择的微观状态变少。这时熵减小，温度就是负的。
 
 \paragraph{核自旋系统}
 
 在固定外磁场$B$下，考虑自旋量子数为$1/2$的核，其磁矩的两个投影对应能量$\pm\varepsilon$。取$\varepsilon > 0$，
-记两种取向的核磁矩数为$N_\pm$，
-由系统的粒子数和能量关系：
+记能量为$+\varepsilon$、$-\varepsilon$的原子核数分别为$N_+$、$N_-$。
+将粒子总数和总能量写成这两个数的函数，再解出$N_\pm$，得
 \[
 	\begin{cases}
 		N = N_+ + N_- \\
@@ -320,8 +316,8 @@
 	\implies
 	N_\pm = \frac N2\biggp{1 \pm \frac U{N\varepsilon}}.
 \]
-微观状态数$\Omega = N!/(N_+!N_-!)$，
-熵
+从$N$个核中选出$N_+$个占据上能级，其余的核就都在下能级。因此微观状态数为$\Omega = N!/(N_+!N_-!)$。
+用Stirling公式计算熵，得
 \begin{align*}
 	S & = \kB\ln\biggp{\frac{N!}{N_+!N_-!}} \simeq \kB(N\ln N - N_+\ln N_+ - N_-\ln N_-).
 	  \\ & = N\kB\biggb{\ln 2 - \frac12\biggp{1 + \frac U{N\varepsilon}}\ln\biggp{1 + \frac U{N\varepsilon}} - \frac12\biggp{1 - \frac U{N\varepsilon}}\ln\biggp{1 - \frac U{N\varepsilon}}}
@@ -334,26 +330,26 @@
 		< 0,&N_- < N_+
 	\end{cases}
 \end{equation}
-当能量$U$从负转正的过程中，绝对温度的变化为
+两能级占据数相等时，能量为零，熵最大，$1/T = 0$。再给系统输入能量，上能级占据数就超过下能级，温度变为负值。若从温度$T_0 > 0$的状态出发，逐渐增加能量，直到两个能级的占据数恰好互换，温度依次经历
 \[
-	+T_0\enspace \longrightarrow \enspace +\infty\enspace \to \enspace -\infty\enspace \longrightarrow \enspace -T_0
+	+T_0 \longrightarrow +\infty \to -\infty \longrightarrow -T_0
 \]
 \begin{notecaptionblock}
 	\tikzfigure{spin-temperature}
-	\captionof{figure}{$T\vs N_+$图像}
+	\captionof{figure}[核自旋系统的正温与负温]{核自旋系统的温度随上能级占据数 $N_+$ 的变化。竖虚线处两能级等占据，$1/T = 0$。}
 \end{notecaptionblock}
 
 \begin{remark}
-	实现负绝对温度的条件相当苛刻：
+	怎样才能把核自旋单独看成一个有温度的系统，并使这个温度为负？
 	\begin{compactenum}
-		\item 系统的能量$U$有上界；
-		\item 系统内部实现平衡（系统能与环境隔绝一段时间）。即
+		\item 自旋系统的能量要有上界，才可能让高能态比低能态占据得更多。
+		\item 核自旋之间要来得及达到平衡，而它们与晶格交换的能量还很少。换言之，要满足
 		\begin{center}
 			系统内部弛豫时间$\ll$系统与环境之间的弛豫时间
 		\end{center}
 		对于LiF晶体，前者为$\qty{e-5}{\second}$，后者为$\qty{5}{\minute}$。
 		1951年，Purcell和Pound在很纯的LiF晶体的核自旋系统中实现了负绝对温度的状态。
 	\end{compactenum}
-	只有满足以上条件，划分才有意义。
+	因此负温描述的是这段时间内的核自旋。晶格仍可以保持正温。
 \end{remark}
 

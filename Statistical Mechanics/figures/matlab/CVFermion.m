@@ -1,4 +1,4 @@
-figure
+[ax, guide] = sm_plot_axes();
 alpha = [-40 : -11, -10 : .1 : 1.3];
 fHalf = fermiIntegral(.5, alpha);
 fThreeHalves = fermiIntegral(1.5, alpha);
@@ -6,22 +6,19 @@ fFiveHalves = fermiIntegral(2.5, alpha);
 T = (fThreeHalves * 3 * sqrt(pi) / 4).^(-2/3);
 C = 15/4 * fFiveHalves ./ fThreeHalves - 9/4 * fThreeHalves ./ fHalf;
 
-p1 = lincomp(plot([0 T], [0 C], LineWidth=2), disp=true);
-hold on
-t0 = [0 0.31];
-p2 = plot(t0, pi^2/2*t0, 'k--');
+lincomp(plot(ax, [0 T], [0 C]));
+t0 = [0 0.30];
+lowT = plot(ax, t0, pi^2/2*t0, "--", Color=guide, LineWidth=0.58);
+uistack(lowT, "bottom")
 
-set(gca, Children=[p1 p2])
+sm_readout(ax, [0 2], [1.5 1.5])
+axis(ax, [0 2 0 1.58])
+yticks(ax, 0:0.5:1.5)
+xticks(ax, 0:0.5:2)
+xlabel(ax, "$T/T_{\mathrm{F}}$")
+ylabel(ax, "$C_V/(Nk_{\mathrm{B}})$")
 
-xlabel("$T/T_{\mathrm{F}}$", Interpreter="latex")
-ylabel("$C_V/(Nk_{\mathrm{B}})$", Interpreter="latex")
-
-grid on
-axis([0 2 0 1.5])
-
-set(gcf, Position=[200 200 600 450])
-
-exportgraphics(gca, "../C_VFermion.pdf", ContentType="vector", BackgroundColor="none")
+exportgraphics(ax, "../C_VFermion.pdf", ContentType="vector", BackgroundColor="none")
 
 % Fermi integral F_s(alpha) = -Li_s(-exp(-alpha)).
 function F = fermiIntegral(s, alpha)
